@@ -6,6 +6,7 @@ mod duplicate_function_definition;
 mod external_declaration_shadowing;
 mod identifier_not_found;
 mod identifier_not_namespace;
+mod identifier_not_type_name;
 mod identifier_redeclaration;
 mod imported_declaration_not_found;
 mod incompatible_built_in_target;
@@ -25,6 +26,7 @@ pub use duplicate_function_definition::DuplicateFunctionDefinition;
 pub use external_declaration_shadowing::ExternalDeclarationShadowing;
 pub use identifier_not_found::IdentifierNotFound;
 pub use identifier_not_namespace::IdentifierNotNamespace;
+pub use identifier_not_type_name::IdentifierNotTypeName;
 pub use identifier_redeclaration::IdentifierRedeclaration;
 pub use imported_declaration_not_found::ImportedDeclarationNotFound;
 pub use incompatible_built_in_target::IncompatibleBuiltInTarget;
@@ -92,6 +94,8 @@ define_diagnostic_kind! {
         /// The library name in a `using ... for` directive names a declaration
         /// that is not a library.
         UsingClauseNotLibrary(UsingClauseNotLibrary),
+        /// A type name resolved to a declaration that is not a type.
+        IdentifierNotTypeName(IdentifierNotTypeName),
 
         /// A built-in is not compatible with the currently selected language version.
         IncompatibleBuiltInVersion(IncompatibleBuiltInVersion),

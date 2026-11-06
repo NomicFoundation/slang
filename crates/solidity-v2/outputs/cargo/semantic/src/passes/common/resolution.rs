@@ -3,8 +3,9 @@ use std::sync::Arc;
 
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
-    AmbiguousReference, IdentifierNotFound, IdentifierNotNamespace, NamespaceMemberNotFound,
-    UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction, UsingClauseNotLibrary,
+    AmbiguousReference, IdentifierNotFound, IdentifierNotNamespace, IdentifierNotTypeName,
+    NamespaceMemberNotFound, UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction,
+    UsingClauseNotLibrary,
 };
 use slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind;
 use slang_solidity_v2_common::diagnostics::kinds::type_system::InvalidBase;
@@ -84,6 +85,15 @@ impl IdentifierPathContext {
             .find_definition_by_id(definition_id)
             .expect("a resolution names a registered definition");
         match self {
+            Self::Type => match definition {
+                Definition::Contract(_)
+                | Definition::Interface(_)
+                | Definition::Library(_)
+                | Definition::Struct(_)
+                | Definition::Enum(_)
+                | Definition::UserDefinedValueType(_) => Ok(()),
+                _ => Err(IdentifierNotTypeName.into()),
+            },
             Self::Base => match definition {
                 Definition::Contract(_) | Definition::Interface(_) => Ok(()),
                 _ => Err(InvalidBase.into()),
@@ -100,13 +110,11 @@ impl IdentifierPathContext {
                 _ => Err(UsingClauseNotFunction.into()),
             },
             // TODO(validation): these contexts take any declaration for now.
-            // Each should reject the ones it cannot name: a type name, an
-            // override list, an event, an error, and a modifier invocation,
-            // which names a modifier in the contract's hierarchy, or a base
-            // contract when the function is a constructor.
-            Self::Type | Self::Override | Self::ModifierInvocation | Self::Event | Self::Error => {
-                Ok(())
-            }
+            // Each should reject the ones it cannot name: an override list,
+            // an event, an error, and a modifier invocation, which names a
+            // modifier in the contract's hierarchy, or a base contract when
+            // the function is a constructor.
+            Self::Override | Self::ModifierInvocation | Self::Event | Self::Error => Ok(()),
         }
     }
 }
