@@ -4,8 +4,8 @@ use std::sync::Arc;
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
     AmbiguousReference, IdentifierNotFound, IdentifierNotNamespace, IdentifierNotTypeName,
-    NamespaceMemberNotFound, UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction,
-    UsingClauseNotLibrary,
+    NamespaceMemberNotFound, OverrideNotAContract, UsingClauseFunctionNotFreeOrLibrary,
+    UsingClauseNotFunction, UsingClauseNotLibrary,
 };
 use slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind;
 use slang_solidity_v2_common::diagnostics::kinds::type_system::InvalidBase;
@@ -98,6 +98,10 @@ impl IdentifierPathContext {
                 Definition::Contract(_) | Definition::Interface(_) => Ok(()),
                 _ => Err(InvalidBase.into()),
             },
+            Self::Override => match definition {
+                Definition::Contract(_) | Definition::Interface(_) => Ok(()),
+                _ => Err(OverrideNotAContract.into()),
+            },
             Self::UsingLibrary => match definition {
                 Definition::Library(_) => Ok(()),
                 _ => Err(UsingClauseNotLibrary.into()),
@@ -110,11 +114,11 @@ impl IdentifierPathContext {
                 _ => Err(UsingClauseNotFunction.into()),
             },
             // TODO(validation): these contexts take any declaration for now.
-            // Each should reject the ones it cannot name: an override list,
-            // an event, an error, and a modifier invocation, which names a
-            // modifier in the contract's hierarchy, or a base contract when
-            // the function is a constructor.
-            Self::Override | Self::ModifierInvocation | Self::Event | Self::Error => Ok(()),
+            // Each should reject the ones it cannot name: an event, an error,
+            // and a modifier invocation, which names a modifier in the
+            // contract's hierarchy, or a base contract when the function is a
+            // constructor.
+            Self::ModifierInvocation | Self::Event | Self::Error => Ok(()),
         }
     }
 }

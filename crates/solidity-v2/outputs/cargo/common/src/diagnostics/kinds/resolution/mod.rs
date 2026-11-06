@@ -14,6 +14,7 @@ mod incompatible_built_in_version;
 mod member_not_found;
 mod namespace_member_not_found;
 mod no_matching_callable_declaration;
+mod override_not_a_contract;
 mod using_clause_function_not_free_or_library;
 mod using_clause_not_function;
 mod using_clause_not_library;
@@ -34,6 +35,7 @@ pub use incompatible_built_in_version::IncompatibleBuiltInVersion;
 pub use member_not_found::MemberNotFound;
 pub use namespace_member_not_found::NamespaceMemberNotFound;
 pub use no_matching_callable_declaration::NoMatchingCallableDeclaration;
+pub use override_not_a_contract::OverrideNotAContract;
 use serde::Serialize;
 pub use using_clause_function_not_free_or_library::UsingClauseFunctionNotFreeOrLibrary;
 pub use using_clause_not_function::UsingClauseNotFunction;
@@ -94,6 +96,9 @@ define_diagnostic_kind! {
         /// The library name in a `using ... for` directive names a declaration
         /// that is not a library.
         UsingClauseNotLibrary(UsingClauseNotLibrary),
+        /// An entry of an `override` list is neither a contract nor an
+        /// interface.
+        OverrideNotAContract(OverrideNotAContract),
         /// A type name resolved to a declaration that is not a type.
         IdentifierNotTypeName(IdentifierNotTypeName),
 
