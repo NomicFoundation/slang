@@ -334,16 +334,15 @@ impl Pass<'_> {
         // Resolved before entering the function's scope, so this starts at
         // the enclosing contract, or at the file for a free function.
         let identifier_path = &modifier_invocation.name;
-        let constructor_of = if is_constructor {
-            self.current_contract_node_id()
-        } else {
-            None
+        let context = IdentifierPathContext::ModifierInvocation {
+            contract_id: self.current_contract_node_id(),
+            is_constructor,
         };
         let path_resolution = resolve_identifier_path(
             self.binder,
             identifier_path,
             self.current_scope_id(),
-            IdentifierPathContext::ModifierInvocation { constructor_of },
+            context,
         );
         if let Some((identifier, kind)) = path_resolution.diagnostic(identifier_path) {
             self.push_diagnostic(identifier, kind);

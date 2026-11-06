@@ -4,8 +4,9 @@ use std::sync::Arc;
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
     AmbiguousReference, IdentifierNotFound, IdentifierNotModifierOrBase, IdentifierNotNamespace,
-    IdentifierNotTypeName, NamespaceMemberNotFound, OverrideNotAContract,
-    UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction, UsingClauseNotLibrary,
+    IdentifierNotTypeName, ModifierNotInContractHierarchy, NamespaceMemberNotFound,
+    OverrideNotAContract, UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction,
+    UsingClauseNotLibrary,
 };
 use slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind;
 use slang_solidity_v2_common::diagnostics::kinds::type_system::InvalidBase;
@@ -28,9 +29,13 @@ pub(crate) enum IdentifierPathContext {
     Base,
     /// An entry of an `override` list.
     Override,
-    /// A modifier invocation: a modifier or, on the constructor of
-    /// `constructor_of`, a base whose constructor is invoked.
-    ModifierInvocation { constructor_of: Option<NodeId> },
+    /// A modifier invocation in the header of a function of `contract_id`,
+    /// if any: a modifier of its hierarchy or, on its constructor, a base
+    /// whose constructor is invoked.
+    ModifierInvocation {
+        contract_id: Option<NodeId>,
+        is_constructor: bool,
+    },
     /// The library of a `using L for` directive.
     UsingLibrary,
     /// A function of a `using {f} for` directive.
@@ -113,14 +118,29 @@ impl IdentifierPathContext {
                 Definition::Function(_) => Err(UsingClauseFunctionNotFreeOrLibrary.into()),
                 _ => Err(UsingClauseNotFunction.into()),
             },
-            // TODO(validation): a modifier invocation must also name a modifier
-            // in the contract's hierarchy.
-            Self::ModifierInvocation { constructor_of } => match definition {
-                Definition::Modifier(_) => Ok(()),
+            Self::ModifierInvocation {
+                contract_id,
+                is_constructor,
+            } => match definition {
+                // A free function cannot have modifiers at all, which is
+                // reported on its own.
+                Definition::Modifier(_) => match contract_id {
+                    Some(contract_id)
+                        if !definition_is_in_hierarchy_of_contract(
+                            binder,
+                            definition_id,
+                            contract_id,
+                        ) =>
+                    {
+                        Err(ModifierNotInContractHierarchy.into())
+                    }
+                    _ => Ok(()),
+                },
                 Definition::Contract(_) | Definition::Interface(_)
-                    if constructor_of.is_some_and(|contract_id| {
-                        definition_is_base_of_contract(binder, definition_id, contract_id)
-                    }) =>
+                    if is_constructor
+                        && contract_id.is_some_and(|contract_id| {
+                            definition_is_base_of_contract(binder, definition_id, contract_id)
+                        }) =>
                 {
                     Ok(())
                 }
@@ -154,6 +174,27 @@ fn definition_is_base_of_contract(binder: &Binder, base_id: NodeId, contract_id:
     binder
         .get_linearised_bases(contract_id)
         .is_none_or(|bases| bases.iter().skip(1).any(|base| *base == base_id))
+}
+
+/// Whether the member `member_id` is declared in `contract_id` or in one of its
+/// bases. A library has no bases. A contract whose bases failed to linearise
+/// is reported on its own, so any member may be in its hierarchy.
+fn definition_is_in_hierarchy_of_contract(
+    binder: &Binder,
+    member_id: NodeId,
+    contract_id: NodeId,
+) -> bool {
+    let Some(owner_id) = binder.enclosing_definition_node_id(member_id) else {
+        return false;
+    };
+    owner_id == contract_id
+        || match binder.get_linearised_bases(contract_id) {
+            Some(bases) => bases.contains(&owner_id),
+            None => !matches!(
+                binder.find_definition_by_id(contract_id),
+                Some(Definition::Library(_))
+            ),
+        }
 }
 
 /// Why an `IdentifierPath` resolution stops at one of its identifiers.
