@@ -3,9 +3,9 @@ use std::sync::Arc;
 
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
-    AmbiguousReference, IdentifierNotFound, IdentifierNotNamespace, IdentifierNotTypeName,
-    NamespaceMemberNotFound, OverrideNotAContract, UsingClauseFunctionNotFreeOrLibrary,
-    UsingClauseNotFunction, UsingClauseNotLibrary,
+    AmbiguousReference, IdentifierNotFound, IdentifierNotModifierOrBase, IdentifierNotNamespace,
+    IdentifierNotTypeName, NamespaceMemberNotFound, OverrideNotAContract,
+    UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction, UsingClauseNotLibrary,
 };
 use slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind;
 use slang_solidity_v2_common::diagnostics::kinds::type_system::InvalidBase;
@@ -28,9 +28,9 @@ pub(crate) enum IdentifierPathContext {
     Base,
     /// An entry of an `override` list.
     Override,
-    /// A modifier invocation: a modifier, or a base whose constructor is
-    /// invoked.
-    ModifierInvocation,
+    /// A modifier invocation: a modifier or, on the constructor of
+    /// `constructor_of`, a base whose constructor is invoked.
+    ModifierInvocation { constructor_of: Option<NodeId> },
     /// The library of a `using L for` directive.
     UsingLibrary,
     /// A function of a `using {f} for` directive.
@@ -51,7 +51,7 @@ impl IdentifierPathContext {
             Self::Type
             | Self::Base
             | Self::Override
-            | Self::ModifierInvocation
+            | Self::ModifierInvocation { .. }
             | Self::UsingLibrary
             | Self::UsingFunction => Binder::resolve_in_scope_as_namespace,
         }
@@ -65,7 +65,7 @@ impl IdentifierPathContext {
     fn accepts_overload_set(self, set_kind: OverloadSetKind) -> bool {
         match self {
             Self::Event => true,
-            Self::ModifierInvocation => matches!(set_kind, OverloadSetKind::Modifier),
+            Self::ModifierInvocation { .. } => matches!(set_kind, OverloadSetKind::Modifier),
             Self::Type
             | Self::Base
             | Self::Override
@@ -113,12 +113,23 @@ impl IdentifierPathContext {
                 Definition::Function(_) => Err(UsingClauseFunctionNotFreeOrLibrary.into()),
                 _ => Err(UsingClauseNotFunction.into()),
             },
+            // TODO(validation): a modifier invocation must also name a modifier
+            // in the contract's hierarchy.
+            Self::ModifierInvocation { constructor_of } => match definition {
+                Definition::Modifier(_) => Ok(()),
+                Definition::Contract(_) | Definition::Interface(_)
+                    if constructor_of.is_some_and(|contract_id| {
+                        definition_is_base_of_contract(binder, definition_id, contract_id)
+                    }) =>
+                {
+                    Ok(())
+                }
+                _ => Err(IdentifierNotModifierOrBase.into()),
+            },
             // TODO(validation): these contexts take any declaration for now.
-            // Each should reject the ones it cannot name: an event, an error,
-            // and a modifier invocation, which names a modifier in the
-            // contract's hierarchy, or a base contract when the function is a
-            // constructor.
-            Self::ModifierInvocation | Self::Event | Self::Error => Ok(()),
+            // Each should reject the ones it cannot name: an event and an
+            // error.
+            Self::Event | Self::Error => Ok(()),
         }
     }
 }
@@ -134,6 +145,15 @@ fn is_free_or_library_function(binder: &Binder, definition_id: NodeId) -> bool {
                 Some(Definition::Library(_))
             )
         })
+}
+
+/// Whether `base_id` is one of the bases of `contract_id`. A contract whose
+/// bases failed to linearise is reported on its own, so anything may be one of
+/// its bases.
+fn definition_is_base_of_contract(binder: &Binder, base_id: NodeId, contract_id: NodeId) -> bool {
+    binder
+        .get_linearised_bases(contract_id)
+        .is_none_or(|bases| bases.iter().skip(1).any(|base| *base == base_id))
 }
 
 /// Why an `IdentifierPath` resolution stops at one of its identifiers.
