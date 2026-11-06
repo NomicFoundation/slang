@@ -3,10 +3,10 @@ use std::sync::Arc;
 
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
-    AmbiguousReference, IdentifierNotFound, IdentifierNotModifierOrBase, IdentifierNotNamespace,
-    IdentifierNotTypeName, ModifierNotInContractHierarchy, NamespaceMemberNotFound,
-    OverrideNotAContract, UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction,
-    UsingClauseNotLibrary,
+    AmbiguousReference, IdentifierNotError, IdentifierNotEvent, IdentifierNotFound,
+    IdentifierNotModifierOrBase, IdentifierNotNamespace, IdentifierNotTypeName,
+    ModifierNotInContractHierarchy, NamespaceMemberNotFound, OverrideNotAContract,
+    UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction, UsingClauseNotLibrary,
 };
 use slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind;
 use slang_solidity_v2_common::diagnostics::kinds::type_system::InvalidBase;
@@ -146,10 +146,14 @@ impl IdentifierPathContext {
                 }
                 _ => Err(IdentifierNotModifierOrBase.into()),
             },
-            // TODO(validation): these contexts take any declaration for now.
-            // Each should reject the ones it cannot name: an event and an
-            // error.
-            Self::Event | Self::Error => Ok(()),
+            Self::Event => match definition {
+                Definition::Event(_) => Ok(()),
+                _ => Err(IdentifierNotEvent.into()),
+            },
+            Self::Error => match definition {
+                Definition::Error(_) => Ok(()),
+                _ => Err(IdentifierNotError.into()),
+            },
         }
     }
 }
