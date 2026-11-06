@@ -574,6 +574,22 @@ mod resolution {
         }
 
         #[test]
+        fn contract_member_function_called() -> Result<()> {
+            run(
+                "resolution/expected_function_in_using_directive",
+                "contract_member_function_called",
+            )
+        }
+
+        #[test]
+        fn contract_under_wildcard() -> Result<()> {
+            run(
+                "resolution/expected_function_in_using_directive",
+                "contract_under_wildcard",
+            )
+        }
+
+        #[test]
         fn error() -> Result<()> {
             run("resolution/expected_function_in_using_directive", "error")
         }
@@ -636,6 +652,14 @@ mod resolution {
             run(
                 "resolution/expected_function_in_using_directive",
                 "not_a_library",
+            )
+        }
+
+        #[test]
+        fn not_a_library_for_undeclared_type() -> Result<()> {
+            run(
+                "resolution/expected_function_in_using_directive",
+                "not_a_library_for_undeclared_type",
             )
         }
 
@@ -8415,6 +8439,11 @@ mod type_system {
         #[test]
         fn library() -> Result<()> {
             run("type_system/invalid_base", "library")
+        }
+
+        #[test]
+        fn struct_with_arguments() -> Result<()> {
+            run("type_system/invalid_base", "struct_with_arguments")
         }
     }
 

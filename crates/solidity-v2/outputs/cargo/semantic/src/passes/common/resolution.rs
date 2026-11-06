@@ -3,9 +3,12 @@ use std::sync::Arc;
 
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
-    AmbiguousReference, IdentifierNotFound, IdentifierNotNamespace, NamespaceMemberNotFound,
+    AmbiguousReference, IdentifierNotFound, IdentifierNotFunctionOrNotUnique,
+    IdentifierNotLibraryName, IdentifierNotNamespace, NamespaceMemberNotFound,
+    NonFreeOrLibraryFunctionInUsingDirective,
 };
 use slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind;
+use slang_solidity_v2_common::diagnostics::kinds::type_system::InvalidBase;
 use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_ir::ir;
 
@@ -57,7 +60,8 @@ impl IdentifierPathContext {
     /// Whether the path may end at an overload set, which is narrowed to one
     /// declaration after resolution: any overloads of an event, by the
     /// arguments of the `emit`, and the overrides of a virtual modifier, by
-    /// the contract it runs in.
+    /// the contract it runs in. Every declaration of the set is still checked
+    /// for its kind.
     fn accepts_overload_set(self, binder: &Binder, definition_ids: &[NodeId]) -> bool {
         match self {
             Self::Event => true,
@@ -75,6 +79,72 @@ impl IdentifierPathContext {
             | Self::Error => false,
         }
     }
+
+    /// Checks a single declaration the path ends at.
+    fn check_definition(
+        self,
+        binder: &Binder,
+        definition_id: NodeId,
+    ) -> Result<(), DiagnosticKind> {
+        let definition = binder
+            .find_definition_by_id(definition_id)
+            .expect("a resolution names a registered definition");
+        match self {
+            Self::Base => match definition {
+                Definition::Contract(_) | Definition::Interface(_) => Ok(()),
+                _ => Err(InvalidBase.into()),
+            },
+            Self::UsingLibrary => match definition {
+                Definition::Library(_) => Ok(()),
+                _ => Err(IdentifierNotLibraryName.into()),
+            },
+            Self::UsingFunction => match definition {
+                Definition::Function(_) if is_free_or_library_function(binder, definition_id) => {
+                    Ok(())
+                }
+                Definition::Function(_) => Err(NonFreeOrLibraryFunctionInUsingDirective.into()),
+                _ => Err(IdentifierNotFunctionOrNotUnique.into()),
+            },
+            // TODO(validation): these contexts take any declaration for now.
+            // Each should reject the ones it cannot name: a type name, an
+            // override list, an event, an error, and a modifier invocation,
+            // which names a modifier in the contract's hierarchy, or a base
+            // contract when the function is a constructor.
+            Self::Type | Self::Override | Self::ModifierInvocation | Self::Event | Self::Error => {
+                Ok(())
+            }
+        }
+    }
+
+    /// The diagnostic the context reports, on the last identifier, for a path
+    /// that fails to look up or ends at a redeclaration. Only a `using`
+    /// directive gives one, since it reports any name it cannot attach the
+    /// same way; every other context reports why the path failed.
+    fn unusable_name_diagnostic(self) -> Option<DiagnosticKind> {
+        match self {
+            Self::UsingLibrary => Some(IdentifierNotLibraryName.into()),
+            Self::UsingFunction => Some(IdentifierNotFunctionOrNotUnique.into()),
+            Self::Type
+            | Self::Base
+            | Self::Override
+            | Self::ModifierInvocation
+            | Self::Event
+            | Self::Error => None,
+        }
+    }
+}
+
+/// Whether the function `definition_id` is free, ie. has no enclosing
+/// definition, or is declared in a library.
+fn is_free_or_library_function(binder: &Binder, definition_id: NodeId) -> bool {
+    binder
+        .enclosing_definition_node_id(definition_id)
+        .is_none_or(|enclosing_id| {
+            matches!(
+                binder.find_definition_by_id(enclosing_id),
+                Some(Definition::Library(_))
+            )
+        })
 }
 
 /// Why an `IdentifierPath` resolution stops at one of its identifiers.
@@ -82,9 +152,11 @@ enum IdentifierPathStop {
     /// It is reported on its own: a redeclaration where it is declared, and
     /// an import of a file that could not be resolved where it is imported.
     ReportedElsewhere,
-    /// It is reported here: it does not name a single declaration, or names
-    /// one without the members the path goes on to.
-    Report(DiagnosticKind),
+    /// It does not name a single declaration, or names one without the
+    /// members the path goes on to.
+    Lookup(DiagnosticKind),
+    /// The last identifier names a declaration the context cannot take.
+    WrongKind(DiagnosticKind),
 }
 
 /// The first identifier of an `IdentifierPath` that does not name a
@@ -140,20 +212,26 @@ pub(crate) fn namespace_member_not_found(
 /// context only judges what the last identifier names.
 ///
 /// The path stops at the first identifier that does not name a declaration it
-/// can use, which is reported unless it is reported on its own.
+/// can use, which is reported unless it is reported on its own. A `using`
+/// directive reports a path that fails to look up with its own diagnostic, on
+/// the last identifier.
 pub(crate) fn resolve_identifier_path(
     binder: &mut Binder,
     identifier_path: &ir::IdentifierPath,
     starting_scope_id: ScopeId,
     context: IdentifierPathContext,
 ) -> IdentifierPathResolution {
+    let last_index = identifier_path.len() - 1;
     match resolve_identifier_path_internal(binder, identifier_path, starting_scope_id, context) {
         Ok(resolution) => IdentifierPathResolution {
             resolution,
             failure: None,
         },
         Err((index, stop)) => {
-            // The identifiers after a failing one name nothing.
+            // The path names nothing from the identifier it stops at onwards.
+            // TODO: keep what that identifier names for tooling, while still
+            // treating it as unresolved for the analysis.
+            binder.fixup_reference(identifier_path[index].id(), Resolution::Unresolved);
             for identifier in &identifier_path[index + 1..] {
                 binder.insert_reference(Reference::new(
                     Arc::clone(identifier),
@@ -162,7 +240,16 @@ pub(crate) fn resolve_identifier_path(
             }
             let failure = match stop {
                 IdentifierPathStop::ReportedElsewhere => None,
-                IdentifierPathStop::Report(kind) => Some(IdentifierPathFailure { index, kind }),
+                IdentifierPathStop::Lookup(kind) => {
+                    Some(match context.unusable_name_diagnostic() {
+                        Some(kind) => IdentifierPathFailure {
+                            index: last_index,
+                            kind,
+                        },
+                        None => IdentifierPathFailure { index, kind },
+                    })
+                }
+                IdentifierPathStop::WrongKind(kind) => Some(IdentifierPathFailure { index, kind }),
             };
             IdentifierPathResolution {
                 resolution: Resolution::Unresolved,
@@ -240,9 +327,9 @@ fn resolve_identifier_path_component(
     // unresolution is judged before following aliases.
     match found {
         Resolution::Unresolved if index == 0 => {
-            Err(IdentifierPathStop::Report(IdentifierNotFound.into()))
+            Err(IdentifierPathStop::Lookup(IdentifierNotFound.into()))
         }
-        Resolution::Unresolved => Err(IdentifierPathStop::Report(
+        Resolution::Unresolved => Err(IdentifierPathStop::Lookup(
             namespace_member_not_found(identifier_path, index).into(),
         )),
         found => Ok(binder.follow_symbol_aliases(found)),
@@ -262,7 +349,7 @@ fn find_resolved_qualifier_scope_id(
                 if is_unresolved_import(binder, *definition_id) {
                     IdentifierPathStop::ReportedElsewhere
                 } else {
-                    IdentifierPathStop::Report(
+                    IdentifierPathStop::Lookup(
                         IdentifierNotNamespace {
                             name: qualifier.unparse().to_owned(),
                         }
@@ -273,7 +360,7 @@ fn find_resolved_qualifier_scope_id(
         }
         Resolution::Ambiguous(definition_ids) => {
             Err(if is_overload_or_override_set(binder, definition_ids) {
-                IdentifierPathStop::Report(ambiguous_reference(qualifier))
+                IdentifierPathStop::Lookup(ambiguous_reference(qualifier))
             } else {
                 IdentifierPathStop::ReportedElsewhere
             })
@@ -295,24 +382,29 @@ fn check_identifier_path_last_component(
     identifier: &ir::Identifier,
     resolution: &Resolution,
 ) -> Result<(), IdentifierPathStop> {
-    match resolution {
-        Resolution::Ambiguous(definition_ids)
-            if !is_overload_or_override_set(binder, definition_ids) =>
-        {
-            Err(IdentifierPathStop::ReportedElsewhere)
-        }
-        Resolution::Ambiguous(definition_ids)
-            if !context.accepts_overload_set(binder, definition_ids) =>
-        {
-            Err(IdentifierPathStop::Report(ambiguous_reference(identifier)))
+    let kind_check = match resolution {
+        Resolution::Definition(definition_id) => context.check_definition(binder, *definition_id),
+        Resolution::Ambiguous(definition_ids) => {
+            if !is_overload_or_override_set(binder, definition_ids) {
+                // A redeclaration is reported where it is declared, but a
+                // `using` directive cannot attach any of its declarations.
+                let Some(kind) = context.unusable_name_diagnostic() else {
+                    return Err(IdentifierPathStop::ReportedElsewhere);
+                };
+                return Err(IdentifierPathStop::WrongKind(kind));
+            }
+            if !context.accepts_overload_set(binder, definition_ids) {
+                return Err(IdentifierPathStop::Lookup(ambiguous_reference(identifier)));
+            }
+            definition_ids
+                .iter()
+                .try_for_each(|definition_id| context.check_definition(binder, *definition_id))
         }
         // An alias leading nowhere is reported where it is imported. A
         // built-in is not reachable from where paths resolve.
-        Resolution::Definition(_)
-        | Resolution::Ambiguous(_)
-        | Resolution::BuiltIn(_)
-        | Resolution::Unresolved => Ok(()),
-    }
+        Resolution::BuiltIn(_) | Resolution::Unresolved => Ok(()),
+    };
+    kind_check.map_err(IdentifierPathStop::WrongKind)
 }
 
 fn ambiguous_reference(identifier: &ir::Identifier) -> DiagnosticKind {

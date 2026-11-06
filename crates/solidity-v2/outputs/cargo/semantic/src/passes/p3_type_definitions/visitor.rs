@@ -488,11 +488,14 @@ impl Visitor for Pass<'_> {
     fn enter_using_directive(&mut self, node: &ir::UsingDirective) -> bool {
         match &node.clause {
             ir::UsingClause::IdentifierPath(identifier_path) => {
-                self.resolve_identifier_path(identifier_path, IdentifierPathContext::UsingLibrary);
+                self.resolve_and_check_identifier_path(
+                    identifier_path,
+                    IdentifierPathContext::UsingLibrary,
+                );
             }
             ir::UsingClause::UsingDeconstruction(using_deconstruction) => {
                 for symbol in using_deconstruction.symbols.iter() {
-                    self.resolve_identifier_path(
+                    self.resolve_and_check_identifier_path(
                         &symbol.name,
                         IdentifierPathContext::UsingFunction,
                     );
@@ -516,14 +519,9 @@ impl Visitor for Pass<'_> {
                 };
                 match &node.clause {
                     ir::UsingClause::IdentifierPath(identifier_path) => {
-                        let scope_id =
-                            match self.find_library_scope_id_for_identifier_path(identifier_path) {
-                                Ok(scope_id) => scope_id,
-                                Err(kind) => {
-                                    self.push_diagnostic(identifier_path.last().unwrap(), kind);
-                                    return;
-                                }
-                            };
+                        let Some(scope_id) = self.find_library_scope_id(identifier_path) else {
+                            return;
+                        };
                         UsingDirective::new_single_type(scope_id, type_id)
                     }
                     ir::UsingClause::UsingDeconstruction(using_deconstruction) => {
@@ -540,11 +538,12 @@ impl Visitor for Pass<'_> {
                                         .follow_symbol_aliases(reference.resolution.clone())
                                 });
 
-                            if let Some(kind) = self.validate_using_directive_symbol(&resolution) {
-                                self.push_diagnostic(symbol_name, kind);
-                            }
-
+                            // A rejected name is not attached, which its
+                            // resolution has reported.
                             let definition_ids = resolution.get_definition_ids();
+                            if definition_ids.is_empty() {
+                                continue;
+                            }
                             if let Some(operator) = &symbol.alias {
                                 // Append since `-` can bind a unary and a binary function.
                                 operators
@@ -579,13 +578,8 @@ impl Visitor for Pass<'_> {
                     // only libraries can be attached to all types
                     return;
                 };
-                let scope_id = match self.find_library_scope_id_for_identifier_path(identifier_path)
-                {
-                    Ok(scope_id) => scope_id,
-                    Err(kind) => {
-                        self.push_diagnostic(identifier_path.last().unwrap(), kind);
-                        return;
-                    }
+                let Some(scope_id) = self.find_library_scope_id(identifier_path) else {
+                    return;
                 };
                 UsingDirective::new_all(scope_id)
             }
