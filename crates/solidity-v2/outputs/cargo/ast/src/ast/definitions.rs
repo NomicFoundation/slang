@@ -214,6 +214,8 @@ impl<'a> Definition<'a> {
         }
     }
 
+    /// The references that name this definition. This includes a reference
+    /// whose position rejects it, which is reported.
     pub fn references(&self) -> Vec<Reference<'a>> {
         match self {
             Definition::Constant(constant_definition) => constant_definition.references(),

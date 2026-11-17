@@ -26,6 +26,12 @@ impl<'a> Reference<'a> {
         self.identifier.name()
     }
 
+    /// Returns `true` if the position of the reference rejects what it names,
+    /// which is reported. See `Identifier::is_rejected_reference`.
+    pub fn is_rejected(&self) -> bool {
+        self.identifier.is_rejected_reference()
+    }
+
     pub fn resolve_to_definition(&self) -> Option<Definition<'a>> {
         self.identifier.resolve_to_definition()
     }

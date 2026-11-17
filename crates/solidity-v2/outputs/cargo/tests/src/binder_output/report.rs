@@ -8,7 +8,7 @@ use slang_solidity_v2_common::collections::SortedMap;
 use solidity_v2_testing_utils::reporting::diagnostic;
 
 use super::report_data::{
-    CollectedDefinition, CollectedIdentifier, CollectedReference, CollectedResolution, ReportData,
+    CollectedDefinition, CollectedIdentifier, CollectedReference, ReportData,
 };
 
 const SEPARATOR: &str =
@@ -170,13 +170,7 @@ fn render_bindings_for_file(
             continue;
         }
 
-        let message = match &reference.resolution {
-            CollectedResolution::Unresolved => "unresolved".to_string(),
-            CollectedResolution::BuiltIn => "built-in".to_string(),
-            CollectedResolution::Definition(definition_id) => {
-                format!("ref: {definition_id}")
-            }
-        };
+        let message = reference.render_resolution("ref: ");
         builder.add_label(new_label(reference.identifier.range(), &message));
     }
 

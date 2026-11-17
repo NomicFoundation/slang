@@ -56,6 +56,24 @@ pub(crate) enum CollectedResolution {
 pub(crate) struct CollectedReference<'a> {
     pub(crate) identifier: CollectedIdentifier<'a>,
     pub(crate) resolution: CollectedResolution,
+    /// The reference names a declaration its position rejects
+    pub(crate) rejected: bool,
+}
+
+impl CollectedReference<'_> {
+    /// How the resolution is rendered, a definition after `prefix` (eg. `#`
+    /// or `ref: `). Only a rejected reference that still names a definition
+    /// is marked, as one naming several declarations renders as unresolved.
+    pub(crate) fn render_resolution(&self, prefix: &str) -> String {
+        match &self.resolution {
+            CollectedResolution::Unresolved => "unresolved".to_string(),
+            CollectedResolution::BuiltIn => "built-in".to_string(),
+            CollectedResolution::Definition(definition_id) if self.rejected => {
+                format!("{prefix}{definition_id} (rejected)")
+            }
+            CollectedResolution::Definition(definition_id) => format!("{prefix}{definition_id}"),
+        }
+    }
 }
 
 // Implementation
@@ -228,6 +246,7 @@ impl<'a> Visitor<'a> for ReferenceCollector<'a> {
             self.all_references.push(CollectedReference {
                 identifier,
                 resolution,
+                rejected: node.is_rejected_reference(),
             });
             bound = true;
         }
@@ -271,13 +290,7 @@ impl Display for CollectedReference<'_> {
             "Ref: [\"{identifier}\" @ {file_id}:{line}:{column}] -> {definition}",
             identifier = identifier.node.name(),
             file_id = identifier.node.get_file_id(),
-            definition = match &self.resolution {
-                CollectedResolution::Unresolved => "unresolved".to_string(),
-                CollectedResolution::BuiltIn => "built-in".to_string(),
-                CollectedResolution::Definition(definition_id) => {
-                    format!("#{definition_id}")
-                }
-            },
+            definition = self.render_resolution("#"),
             line = identifier.line,
             column = identifier.column,
         )

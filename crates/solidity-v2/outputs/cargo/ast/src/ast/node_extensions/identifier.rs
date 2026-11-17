@@ -17,9 +17,20 @@ impl<'a> IdentifierStruct<'a> {
             .is_some()
     }
 
+    /// Returns `true` if the identifier is a reference whose position rejects
+    /// what it names, which is reported. A reference rejected for naming a
+    /// single declaration still resolves to it, so tooling can navigate it.
+    pub fn is_rejected_reference(&self) -> bool {
+        self.semantic()
+            .binder()
+            .is_rejected_reference(self.ir_node().id())
+    }
+
     /// Attempts to resolve the identifier to a definition, following symbol
     /// aliases (import deconstructions). Returns `None` if the identifier is
-    /// not acting as a reference, or the reference cannot be resolved.
+    /// not acting as a reference, or the reference cannot be resolved. A
+    /// reference whose position rejects what it names, which is reported,
+    /// still resolves to it.
     pub fn resolve_to_definition(&self) -> Option<Definition<'a>> {
         let definition = self
             .semantic()
@@ -32,7 +43,8 @@ impl<'a> IdentifierStruct<'a> {
     /// symbols. If the identifier refers to a direct definition, this is
     /// equivalent to `resolve_to_definition()`. Returns `None` if the
     /// identifier is not acting as a reference, or the reference cannot be
-    /// resolved.
+    /// resolved. A reference whose position rejects what it names, which is
+    /// reported, still resolves to it.
     pub fn resolve_to_immediate_definition(&self) -> Option<Definition<'a>> {
         let definition_id = self
             .semantic()
