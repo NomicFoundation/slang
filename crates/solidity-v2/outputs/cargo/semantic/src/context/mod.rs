@@ -282,27 +282,24 @@ impl SemanticContext {
     }
 
     /// The declaration the reference identifier `node_id` resolves to,
-    /// following symbol aliases. `None` when it is not a reference, or names
-    /// no declaration or several.
+    /// following symbol aliases. This includes a declaration of a kind its
+    /// position cannot take, which is reported. `None` when it is not a
+    /// reference, or names no declaration or several.
     pub fn resolve_reference_identifier_to_definition(
         &self,
         node_id: NodeId,
     ) -> Option<&Definition> {
-        let reference = self
-            .binder()
-            .find_reference_by_identifier_node_id(node_id)?;
-        self.binder()
-            .find_resolved_definition(&reference.resolution)
+        let resolution = self.binder().find_resolution_including_rejected(node_id)?;
+        self.binder().find_resolved_definition(resolution)
     }
 
     pub fn resolve_reference_identifier_to_immediate_definition_id(
         &self,
         node_id: NodeId,
     ) -> Option<NodeId> {
-        let reference = self
-            .binder()
-            .find_reference_by_identifier_node_id(node_id)?;
-        reference.resolution.as_definition_id()
+        self.binder()
+            .find_resolution_including_rejected(node_id)?
+            .as_definition_id()
     }
 
     pub fn storage_size_of_type_id(&self, type_id: TypeId) -> Option<StorageSize> {
