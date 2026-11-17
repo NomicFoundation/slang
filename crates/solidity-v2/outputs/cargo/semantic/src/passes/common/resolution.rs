@@ -340,10 +340,9 @@ pub(crate) fn resolve_identifier_path(
             failure: None,
         },
         Err((index, stop)) => {
-            // The path names nothing from the identifier it stops at onwards.
-            // TODO: keep what that identifier names for tooling, while still
-            // treating it as unresolved for the analysis.
-            binder.fixup_reference(identifier_path[index].id(), Resolution::Unresolved);
+            // The path names nothing from the identifier it stops at onwards,
+            // though tooling keeps what that identifier names.
+            binder.reject_reference(identifier_path[index].id());
             for identifier in &identifier_path[index + 1..] {
                 binder.insert_reference(Reference::new(
                     Arc::clone(identifier),

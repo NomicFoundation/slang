@@ -1,0 +1,59 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics:
+[type-system/invalid-base] Error: Only a contract or interface can be used as a base.
+   ╭─[main.sol:7:15]
+   │
+ 7 │ contract C is T {}
+   │               ┬  
+   │               ╰── Error occurred here.
+───╯
+
+------------------------------------------------------------------------
+
+Definitions (4):
+- Def: #1 ["S" @ lib.sol:3:8] (struct)
+- Def: #2 ["a" @ lib.sol:4:13] (struct member, type: uint256)
+- Def: #3 ["T" @ main.sol:5:14] (imported symbol)
+- Def: #4 ["C" @ main.sol:7:10] (contract)
+
+------------------------------------------------------------------------
+
+References (2):
+- Ref: ["S" @ main.sol:5:9] -> #1
+- Ref: ["T" @ main.sol:7:15] -> #3 (rejected)
+
+------------------------------------------------------------------------
+
+Unbound identifiers (0):
+
+------------------------------------------------------------------------
+
+Bindings: 
+   ╭─[lib.sol:1:1]
+   │
+ 3 │ struct S {
+   │        ┬  
+   │        ╰── name: 1
+ 4 │     uint256 a;
+   │             ┬  
+   │             ╰── name: 2
+───╯
+
+------------------------------------------------------------------------
+
+Bindings: 
+   ╭─[main.sol:1:1]
+   │
+ 5 │ import {S as T} from "lib.sol";
+   │         ┬    ┬  
+   │         ╰─────── ref: 1
+   │              │  
+   │              ╰── name: 3
+   │ 
+ 7 │ contract C is T {}
+   │          ┬    ┬  
+   │          ╰─────── name: 4
+   │               │  
+   │               ╰── ref: 3 (rejected)
+───╯
