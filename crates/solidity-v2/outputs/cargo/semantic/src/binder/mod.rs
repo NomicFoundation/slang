@@ -409,8 +409,14 @@ impl Binder {
         let reference = self.references.get_mut(&node_id).unwrap();
         let resolution = std::mem::replace(&mut reference.resolution, Resolution::Unresolved);
         if !matches!(resolution, Resolution::Unresolved) {
-            self.rejected_references.insert(node_id, resolution);
+            self.insert_rejected_resolution(node_id, resolution);
         }
+    }
+
+    /// Records what the unresolved reference at `node_id` names, when its
+    /// position hides every declaration found, which is reported on its own.
+    pub(crate) fn insert_rejected_resolution(&mut self, node_id: NodeId, resolution: Resolution) {
+        self.rejected_references.insert(node_id, resolution);
     }
 
     pub fn find_reference_by_identifier_node_id(&self, node_id: NodeId) -> Option<&Reference> {
