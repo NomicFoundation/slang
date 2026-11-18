@@ -396,11 +396,29 @@ impl Binder {
 
     pub(crate) fn insert_reference(&mut self, reference: Reference) {
         let node_id = reference.node_id();
-        self.references.insert(node_id, reference);
+        if self.references.insert(node_id, reference).is_some() {
+            unreachable!("attempt to insert duplicate reference on node {node_id:?}");
+        }
     }
 
+    /// Narrows the reference at `node_id` down to the single declaration or
+    /// built-in its use selects, eg. the overload its arguments match. A
+    /// reference whose position cannot use what it names goes through
+    /// `Self::reject_reference` instead. As a rejected reference is always
+    /// unresolved, this never touches one.
     pub(crate) fn fixup_reference(&mut self, node_id: NodeId, resolution: Resolution) {
+        assert!(
+            matches!(
+                resolution,
+                Resolution::Definition(_) | Resolution::BuiltIn(_)
+            ),
+            "attempt to fix up reference on node {node_id:?} to {resolution:?}"
+        );
         let reference = self.references.get_mut(&node_id).unwrap();
+        assert!(
+            !matches!(reference.resolution, Resolution::Unresolved),
+            "attempt to fix up unresolved reference on node {node_id:?}"
+        );
         reference.resolution = resolution;
     }
 
@@ -411,7 +429,23 @@ impl Binder {
         let reference = self.references.get_mut(&node_id).unwrap();
         let resolution = std::mem::replace(&mut reference.resolution, Resolution::Unresolved);
         if !matches!(resolution, Resolution::Unresolved) {
-            self.rejected_references.insert(node_id, resolution);
+            self.insert_rejected_resolution(node_id, resolution);
+        }
+    }
+
+    /// Records what the unresolved reference at `node_id` names, when its
+    /// position hides every declaration found, which is reported on its own.
+    pub(crate) fn insert_rejected_resolution(&mut self, node_id: NodeId, resolution: Resolution) {
+        assert!(
+            matches!(self.references[&node_id].resolution, Resolution::Unresolved),
+            "attempt to reject resolved reference on node {node_id:?}"
+        );
+        if self
+            .rejected_references
+            .insert(node_id, resolution)
+            .is_some()
+        {
+            unreachable!("attempt to reject reference on node {node_id:?} twice");
         }
     }
 
