@@ -1,3 +1,4 @@
+use std::cmp::Ordering;
 use std::fmt;
 use std::str::FromStr;
 
@@ -36,40 +37,72 @@ impl Number {
     pub(crate) fn from_decimal_number_expression(
         decimal_number_expression: &ir::DecimalNumberExpression,
     ) -> Option<Self> {
-        let mut decimal = decimal_number_expression.literal.unparse().to_owned();
+        let unit = decimal_number_expression
+            .unit
+            .as_ref()
+            .map_or_else(|| BigInt::from(1u32), number_unit_multiplier);
+
+        Self::from_decimal_literal(decimal_number_expression.literal.unparse(), &unit)
+    }
+
+    /// The value of a decimal literal like `1_000`, `1.5e3` or `2E-4`, scaled by
+    /// its `unit` multiplier, or `None` if it isn't valid.
+    ///
+    /// A value that takes more than 4096 bits is invalid, and so is an exponent
+    /// outside `i32`.
+    ///
+    /// Note: This function follows `solc` order of checks to avoid divergent behaviour.
+    fn from_decimal_literal(literal: &str, unit: &BigInt) -> Option<Self> {
+        let mut decimal = literal.to_owned();
         decimal.retain(|c| c != '_');
-        // Split off the exponent in-place, leaving `decimal` as the mantissa.
+        // Split off the exponent, leaving `decimal` as the mantissa.
         let exponent = match decimal.find(['e', 'E']) {
             Some(idx) => {
-                let exp = decimal[idx + 1..].parse::<i64>().ok()?;
-                decimal.truncate(idx);
-                exp
+                let exponent = decimal.split_off(idx);
+                Some(exponent[1..].to_owned())
             }
-            None => 0,
+            None => None,
         };
         // Record the fraction width and then strip the `.` so the buffer is
         // pure digits ready to be parsed as the numerator.
         let fraction_len = decimal.find('.').map_or(0, |idx| decimal.len() - idx - 1);
         decimal.retain(|c| c != '.');
         let numerator = BigInt::from_str(&decimal).ok()?;
-        let unit = decimal_number_expression
-            .unit
-            .as_ref()
-            .map_or_else(|| BigInt::from(1u32), number_unit_multiplier);
-        let scaled_numerator = numerator * unit;
-        let decimal_shift = exponent - i64::try_from(fraction_len).ok()?;
-        let denominator =
-            BigInt::from(10u32).pow(u32::try_from(decimal_shift.unsigned_abs()).ok()?);
-        if decimal_shift >= 0 {
-            Some(Self::Integer(scaled_numerator * denominator))
-        } else if scaled_numerator.is_multiple_of(&denominator) {
-            Some(Self::Integer(scaled_numerator / denominator))
-        } else {
-            Some(Self::from_rational(BigRational::new(
-                scaled_numerator,
-                denominator,
-            )))
+
+        // `0E...` is zero, whatever the exponent.
+        if numerator.is_zero() {
+            return Some(Self::Integer(BigInt::zero()));
         }
+
+        let exponent = match exponent {
+            Some(exponent) => exponent.parse::<i32>().ok()?,
+            None => 0,
+        };
+
+        let mantissa = BigRational::new(
+            numerator,
+            BigInt::from(10u32).pow(u32::try_from(fraction_len).ok()?),
+        );
+        let exponent_abs = exponent.unsigned_abs();
+        let scaled = match exponent.cmp(&0) {
+            Ordering::Equal => mantissa,
+            Ordering::Greater => {
+                if !fits_precision_base10(mantissa.numer(), exponent_abs) {
+                    return None;
+                }
+                mantissa * BigRational::from(BigInt::from(10u32).pow(exponent_abs))
+            }
+            Ordering::Less => {
+                if !fits_precision_base10(mantissa.denom(), exponent_abs) {
+                    return None;
+                }
+                mantissa / BigRational::from(BigInt::from(10u32).pow(exponent_abs))
+            }
+        };
+
+        Some(Self::from_rational(
+            scaled * BigRational::from(unit.clone()),
+        ))
     }
 
     pub fn from_literal_kind(kind: &LiteralKind) -> Option<Self> {
@@ -284,6 +317,32 @@ impl fmt::Display for Number {
             ),
         }
     }
+}
+
+/// Whether `mantissa * 10^exponent` fits in the 4096 bits of a rational
+/// constant, estimated without building the value.
+///
+/// The estimate adds the mantissa's bits to `exponent * log2(10)`, rounded
+/// through an `f64`, rather than measuring the value itself, because `solc`
+/// does (`fitsPrecisionBaseX`): an exact measure would accept or reject
+/// different literals.
+fn fits_precision_base10(mantissa: &BigInt, exponent: u32) -> bool {
+    const BITS_MAX: u64 = 4096;
+
+    if mantissa.is_zero() {
+        return true;
+    }
+
+    let most_significant_bit = mantissa.bits() - 1;
+    if most_significant_bit > BITS_MAX {
+        return false;
+    }
+
+    // `exponent` is at most `i32::MAX` in magnitude, so this is exact enough.
+    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    let exponent_bits = (f64::from(exponent) * std::f64::consts::LOG2_10).floor() as u64;
+
+    most_significant_bit + exponent_bits < BITS_MAX
 }
 
 fn number_unit_multiplier(unit: &ir::NumberUnit) -> BigInt {
@@ -517,6 +576,69 @@ mod tests {
             BigInt::from(numerator),
             BigInt::from(denominator),
         ))
+    }
+
+    fn decimal(literal: &str) -> Option<Number> {
+        Number::from_decimal_literal(literal, &BigInt::from(1))
+    }
+
+    #[test]
+    fn parses_decimal_literals() {
+        assert_eq!(decimal("1_000"), Some(integer(1000)));
+        assert_eq!(decimal("1.5e3"), Some(integer(1500)));
+        assert_eq!(decimal("2E-4"), Some(rational(1, 5000)));
+        assert_eq!(decimal("1.5"), Some(rational(3, 2)));
+        assert_eq!(
+            Number::from_decimal_literal("2.5", &BigInt::from(1000)),
+            Some(integer(2500))
+        );
+    }
+
+    /// `0E...` is zero without computing `10^exponent`, however large, and
+    /// even beyond the `i32` limit.
+    #[test]
+    fn zero_with_any_exponent_is_zero() {
+        assert_eq!(decimal("0E123456789"), Some(integer(0)));
+        assert_eq!(decimal("0.0e-123456789"), Some(integer(0)));
+        assert_eq!(decimal("0e2147483648"), Some(integer(0)));
+    }
+
+    /// The limits on a literal: its value fits in 4096 bits, and
+    /// its exponent in an `i32`. Neither is computed when it doesn't.
+    #[test]
+    fn rejects_decimal_literals_beyond_the_limits() {
+        // 10^1233 takes 4096 bits; 10^1234 doesn't fit.
+        assert!(decimal("1E1233").is_some());
+        assert!(decimal("1E1234").is_none());
+        assert!(decimal("1E-1233").is_some());
+        assert!(decimal("1E-1234").is_none());
+        assert!(decimal("1E123456789").is_none());
+        assert!(decimal("1E-2147483648").is_none());
+
+        // A fractional mantissa is checked in its reduced form: the numerator
+        // of 3/2 against a positive exponent, the denominator of 1/2 against a
+        // negative one.
+        assert!(decimal("1.5e1232").is_some());
+        assert!(decimal("1.5e1233").is_none());
+        assert!(decimal("0.5e-1233").is_none());
+
+        // The unit applies after the check.
+        assert_eq!(
+            Number::from_decimal_literal("1e1233", &BigInt::from(10u64.pow(18))),
+            Some(Number::Integer(BigInt::from(10u32).pow(1251)))
+        );
+
+        // Without an exponent, nothing is checked.
+        let digits = "9".repeat(1300);
+        assert!(decimal(&digits).is_some());
+        assert!(decimal(&format!("{digits}e0")).is_some());
+    }
+
+    /// Beyond `i32`, an exponent is invalid whatever the precision.
+    #[test]
+    fn rejects_exponents_beyond_i32() {
+        assert!(decimal("1e2147483648").is_none());
+        assert!(decimal("1e-2147483649").is_none());
     }
 
     #[test]

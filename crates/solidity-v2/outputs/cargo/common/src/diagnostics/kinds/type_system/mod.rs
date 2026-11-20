@@ -32,6 +32,7 @@ mod missing_index;
 mod modifier_outside_function_header;
 mod named_arguments_in_conversion;
 mod named_arguments_to_built_in_function;
+mod number_literal_beyond_precision;
 mod partially_applied_function_used_as_value;
 mod receive_function_parameters;
 mod storage_layout_base_non_integer;
@@ -84,6 +85,7 @@ pub use missing_index::MissingIndex;
 pub use modifier_outside_function_header::ModifierOutsideFunctionHeader;
 pub use named_arguments_in_conversion::NamedArgumentsInConversion;
 pub use named_arguments_to_built_in_function::NamedArgumentsToBuiltInFunction;
+pub use number_literal_beyond_precision::NumberLiteralBeyondPrecision;
 pub use partially_applied_function_used_as_value::PartiallyAppliedFunctionUsedAsValue;
 pub use receive_function_parameters::ReceiveFunctionParameters;
 use serde::Serialize;
@@ -213,6 +215,8 @@ define_diagnostic_kind! {
         PartiallyAppliedFunctionUsedAsValue(PartiallyAppliedFunctionUsedAsValue),
         /// A number literal too large for any EVM type.
         LiteralTooLarge(LiteralTooLarge),
+        /// A decimal number literal beyond the precision of a rational constant.
+        NumberLiteralBeyondPrecision(NumberLiteralBeyondPrecision),
         /// The two branches of a conditional have no common type.
         IncompatibleConditionalBranches(IncompatibleConditionalBranches),
         /// An array literal has no elements to deduce its type from.

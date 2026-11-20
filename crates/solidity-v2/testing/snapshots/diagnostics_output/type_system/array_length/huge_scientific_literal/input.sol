@@ -2,7 +2,7 @@
 pragma solidity *;
 
 contract C {
-    // A scientific literal whose value is too large to represent is rejected
-    // as an invalid array length (and must not be expensive to evaluate).
+    // A scientific literal beyond the 4096 bits of a constant is reported, and
+    // so is the invalid array length it makes, without evaluating the literal.
     uint256[1.111111E1111111111111] a;
 }

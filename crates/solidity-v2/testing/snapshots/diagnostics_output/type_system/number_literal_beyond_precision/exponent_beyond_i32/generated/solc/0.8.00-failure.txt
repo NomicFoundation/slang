@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 2826] Error: Invalid literal value.
+   ╭─[input.sol:7:12]
+   │
+ 7 │     return 1e2147483648;
+   │            ──────┬─────  
+   │                  ╰─────── Error occurred here.
+───╯

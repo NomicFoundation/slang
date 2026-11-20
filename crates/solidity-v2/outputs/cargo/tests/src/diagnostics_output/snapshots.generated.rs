@@ -8734,6 +8734,82 @@ mod type_system {
         }
     }
 
+    mod number_literal_beyond_precision {
+        use super::*;
+
+        #[test]
+        fn beyond_precision() -> Result<()> {
+            run(
+                "type_system/number_literal_beyond_precision",
+                "beyond_precision",
+            )
+        }
+
+        #[test]
+        fn constant_initializer() -> Result<()> {
+            run(
+                "type_system/number_literal_beyond_precision",
+                "constant_initializer",
+            )
+        }
+
+        #[test]
+        fn exponent_beyond_i32() -> Result<()> {
+            run(
+                "type_system/number_literal_beyond_precision",
+                "exponent_beyond_i32",
+            )
+        }
+
+        #[test]
+        fn fractional_mantissa_beyond_precision() -> Result<()> {
+            run(
+                "type_system/number_literal_beyond_precision",
+                "fractional_mantissa_beyond_precision",
+            )
+        }
+
+        #[test]
+        fn fractional_mantissa_with_negative_exponent_beyond_precision() -> Result<()> {
+            run(
+                "type_system/number_literal_beyond_precision",
+                "fractional_mantissa_with_negative_exponent_beyond_precision",
+            )
+        }
+
+        #[test]
+        fn negative_exponent_beyond_precision() -> Result<()> {
+            run(
+                "type_system/number_literal_beyond_precision",
+                "negative_exponent_beyond_precision",
+            )
+        }
+
+        #[test]
+        fn unit_applies_after_the_limit() -> Result<()> {
+            run(
+                "type_system/number_literal_beyond_precision",
+                "unit_applies_after_the_limit",
+            )
+        }
+
+        #[test]
+        fn untyped_literal_uses() -> Result<()> {
+            run(
+                "type_system/number_literal_beyond_precision",
+                "untyped_literal_uses",
+            )
+        }
+
+        #[test]
+        fn zero_with_any_exponent() -> Result<()> {
+            run(
+                "type_system/number_literal_beyond_precision",
+                "zero_with_any_exponent",
+            )
+        }
+    }
+
     mod partially_applied_function_used_as_value {
         use super::*;
 
