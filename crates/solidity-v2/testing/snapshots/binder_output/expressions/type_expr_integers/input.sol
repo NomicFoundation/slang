@@ -10,7 +10,5 @@ contract Test {
 }
 
 library Utils {
-    function nop(uint x) internal {
-        return x;
-    }
+    function nop(uint x) internal {}
 }

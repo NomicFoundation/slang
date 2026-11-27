@@ -9,7 +9,7 @@ contract C {
         return E(1).selector;
     }
 
-    function present() internal {
+    function present() internal returns (bytes32) {
         return E.selector;
     }
 }
