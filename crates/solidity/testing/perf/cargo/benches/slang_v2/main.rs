@@ -186,6 +186,8 @@ bench_projects! {
     }
 }
 
+// PRs measure and alert on this benchmark alone, selected by its ID.
+// __SLANG_V2_PR_BENCHMARK__ (keep in sync)
 bench_projects! {
     #[library_benchmark(setup = user_workflow_setup)]
     fn user_workflow(
