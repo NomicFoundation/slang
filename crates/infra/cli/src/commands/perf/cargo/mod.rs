@@ -6,7 +6,7 @@ use infra_utils::commands::Command;
 use infra_utils::paths::{FileWalker, PathExtensions};
 
 use crate::commands::perf::binaries;
-use crate::toolchains::bencher::{BencherProject, BencherThreshold, run_bench};
+use crate::toolchains::bencher::{BencherProject, BencherThreshold, PrUpload, run_bench};
 use crate::toolchains::pipenv::PipEnv;
 use crate::utils::DryRun;
 
@@ -17,16 +17,11 @@ pub struct CargoController {
     bench: Benches,
     #[command(flatten)]
     dry_run: DryRun,
-    /// Run as a PR benchmark with regression detection via bencher start points.
-    ///
-    /// Defaults to "fast" mode (DHAT skipped, Callgrind only). Pass
-    /// "--pr-benchmark=full" to also run DHAT.
+    /// Run as a PR benchmark, uploaded to the PR's bencher branches (see each mode).
     #[arg(
         long,
         value_name = "MODE",
-        num_args = 0..=1,
         require_equals = true,
-        default_missing_value = "fast",
         conflicts_with = "dry_run"
     )]
     pr_benchmark: Option<PrBenchmarkMode>,
@@ -64,20 +59,46 @@ enum Benches {
     },
 }
 
-#[derive(Clone, Debug, Default, PartialEq, Eq, ValueEnum)]
+#[derive(Clone, Debug, PartialEq, Eq, ValueEnum)]
 enum PrBenchmarkMode {
-    /// Skip DHAT (run Callgrind only) to keep PRs fast.
-    #[default]
-    Fast,
-    /// Run DHAT too, matching what `main` measures.
-    Full,
+    /// Measure the PR's base commit: the first arm of a base-vs-head comparison ('slang-v2' only).
+    ///
+    /// Runs the PR benchmark alone, and records its numbers as the only report on the PR's
+    /// bencher branch, without thresholds.
+    Base,
+    /// Measure the PR's own commit, right after "base" in the same job ('slang-v2' only).
+    ///
+    /// Runs the PR benchmark alone, and compares it against the "base" report with thresholds,
+    /// posting the result to the PR. This is the only PR benchmark that alerts.
+    Head,
+    /// Measure every benchmark of the suite on the PR's commit, as `main` does, on request.
+    ///
+    /// Uploaded next to `main`'s results, and never alerts.
+    Extras,
 }
+
+/// The only 'slang-v2' benchmark that PRs measure and alert on: a whole user session, measured on
+/// both the PR's base and head commits (see `PrBenchmarkMode::Base`).
+// __SLANG_V2_PR_BENCHMARK__ (keep in sync)
+const SLANG_V2_PR_FILTER: &str = "slang_v2::pipeline::user_workflow::*";
+
+/// The GitHub check that the PR benchmark's results are posted under: `Bencher Report (<id>)`.
+const SLANG_V2_PR_CI_ID: &str = "v2-pr";
 
 /// The package holding every cargo benchmark suite.
 const PACKAGE: &str = "solidity_testing_perf_cargo";
 
 impl CargoController {
     pub fn execute(&self) -> Result<()> {
+        ensure!(
+            matches!(self.bench, Benches::SlangV2)
+                || !matches!(
+                    self.pr_benchmark,
+                    Some(PrBenchmarkMode::Base | PrBenchmarkMode::Head)
+                ),
+            "'--pr-benchmark=base|head' only applies to 'slang-v2'."
+        );
+
         match &self.bench {
             Benches::Comparison => self.run_gungraun_suite("comparison", BencherProject::CargoCmp),
             Benches::Slang => self.run_gungraun_suite("slang", BencherProject::CargoSlang),
@@ -150,22 +171,23 @@ impl CargoController {
             BencherThreshold::new(measure, upper_boundary).with_max_sample_size("1")
         };
 
-        // DHAT is much slower than Callgrind, so fast PR benchmarks skip it and
-        // run Callgrind only.
-        // __SLANG_PERF_SKIP_DHAT_ENV__ (keep in sync)
-        let skip_dhat = matches!(self.pr_benchmark, Some(PrBenchmarkMode::Fast));
-        let bench_env: &[(&str, &str)] = if skip_dhat {
-            &[("SLANG_PERF_SKIP_DHAT", "1")]
-        } else {
-            &[]
+        let (pr_upload, filter) = match self.pr_benchmark {
+            None => (None, None),
+            Some(PrBenchmarkMode::Base) => (Some(PrUpload::Base), Some(SLANG_V2_PR_FILTER)),
+            Some(PrBenchmarkMode::Head) => (
+                Some(PrUpload::Head {
+                    ci_id: SLANG_V2_PR_CI_ID,
+                }),
+                Some(SLANG_V2_PR_FILTER),
+            ),
+            Some(PrBenchmarkMode::Extras) => (Some(PrUpload::Extras), None),
         };
 
-        run_bench(
-            self.dry_run.get(),
-            self.pr_benchmark.is_some(),
-            bencher_project,
-            "rust_gungraun",
-            &[
+        let thresholds = if matches!(pr_upload, Some(PrUpload::Base | PrUpload::Extras)) {
+            // The base arm is only a baseline for the head arm, and extras never alert.
+            vec![]
+        } else {
+            vec![
                 // Most measures use a tight 1% threshold:
                 threshold("estimated-cycles", "0.01"),
                 threshold("instructions", "0.01"),
@@ -194,8 +216,28 @@ impl CargoController {
                 threshold("l1-hits", "1"),
                 threshold("ll-hits", "1"),
                 threshold("ram-hits", "1"),
-            ],
-            bench_env,
+            ]
+        };
+
+        let mut bench_env = vec![];
+
+        // For extras we skip DHAT, since it takes hours to run.
+        // __SLANG_PERF_SKIP_DHAT_ENV__ (keep in sync)
+        if pr_upload == Some(PrUpload::Extras) {
+            bench_env.push(("SLANG_PERF_SKIP_DHAT", "1"));
+        }
+
+        if let Some(filter) = filter {
+            bench_env.push(("GUNGRAUN_FILTER", filter));
+        }
+
+        run_bench(
+            self.dry_run.get(),
+            pr_upload,
+            bencher_project,
+            "rust_gungraun",
+            &thresholds,
+            &bench_env,
             &test_runner,
         );
 
