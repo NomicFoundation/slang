@@ -69,7 +69,7 @@ Automated dependency updates are handled by [Renovate](https://docs.renovatebot.
 
 **Grouping strategy:** minor and patch updates are grouped into a single PR per ecosystem to reduce review overhead. Major-version bumps arrive as individual PRs, since they often require code changes. GitHub Actions updates are grouped including majors.
 
-**Benchmark dependencies:** `tree-sitter`, `tree-sitter-solidity`, and `solar` are grouped into a dedicated PR labeled `ci:perf`, since version changes can affect benchmark baselines. This keeps them isolated from other dependency updates so regressions are easy to attribute.
+**Benchmark dependencies:** `tree-sitter`, `tree-sitter-solidity`, and `solar` are grouped into a dedicated PR labeled `ci:perf:cmp`, since version changes can affect benchmark baselines. This keeps them isolated from other dependency updates so regressions are easy to attribute.
 
 **Security:** Renovate opens vulnerability-fix PRs immediately (bypassing schedule and cooldown) using both GitHub's Security Advisory database and [OSV](https://osv.dev/).
 
