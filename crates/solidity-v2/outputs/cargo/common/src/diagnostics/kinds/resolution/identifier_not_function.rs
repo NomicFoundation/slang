@@ -6,15 +6,15 @@ use crate::diagnostics::severity::DiagnosticSeverity;
 /// A symbol in a `using {...} for` directive names a declaration that is not a
 /// function.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
-pub struct IdentifierNotFunctionOrNotUnique;
+pub struct IdentifierNotFunction;
 
-impl DiagnosticExtensions for IdentifierNotFunctionOrNotUnique {
+impl DiagnosticExtensions for IdentifierNotFunction {
     fn severity(&self) -> DiagnosticSeverity {
         DiagnosticSeverity::Error
     }
 
     fn code(&self) -> &'static str {
-        "resolution/identifier-not-function-or-not-unique"
+        "resolution/identifier-not-function"
     }
 
     fn message(&self) -> String {

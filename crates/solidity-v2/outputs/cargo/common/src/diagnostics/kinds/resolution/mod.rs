@@ -5,7 +5,7 @@ mod duplicate_event_definition;
 mod duplicate_function_definition;
 mod external_declaration_shadowing;
 mod identifier_not_found;
-mod identifier_not_function_or_not_unique;
+mod identifier_not_function;
 mod identifier_not_library_name;
 mod identifier_not_namespace;
 mod identifier_redeclaration;
@@ -24,7 +24,7 @@ pub use duplicate_event_definition::DuplicateEventDefinition;
 pub use duplicate_function_definition::DuplicateFunctionDefinition;
 pub use external_declaration_shadowing::ExternalDeclarationShadowing;
 pub use identifier_not_found::IdentifierNotFound;
-pub use identifier_not_function_or_not_unique::IdentifierNotFunctionOrNotUnique;
+pub use identifier_not_function::IdentifierNotFunction;
 pub use identifier_not_library_name::IdentifierNotLibraryName;
 pub use identifier_not_namespace::IdentifierNotNamespace;
 pub use identifier_redeclaration::IdentifierRedeclaration;
@@ -85,7 +85,7 @@ define_diagnostic_kind! {
 
         /// A symbol in a `using {...} for` directive names a declaration that
         /// is not a function.
-        IdentifierNotFunctionOrNotUnique(IdentifierNotFunctionOrNotUnique),
+        IdentifierNotFunction(IdentifierNotFunction),
         /// A `using {...} for` directive attached a function that is neither
         /// file-level nor a library function.
         NonFreeOrLibraryFunctionInUsingDirective(NonFreeOrLibraryFunctionInUsingDirective),

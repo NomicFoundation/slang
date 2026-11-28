@@ -3,9 +3,8 @@ use std::sync::Arc;
 
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
-    AmbiguousReference, IdentifierNotFound, IdentifierNotFunctionOrNotUnique,
-    IdentifierNotLibraryName, IdentifierNotNamespace, NamespaceMemberNotFound,
-    NonFreeOrLibraryFunctionInUsingDirective,
+    AmbiguousReference, IdentifierNotFound, IdentifierNotFunction, IdentifierNotLibraryName,
+    IdentifierNotNamespace, NamespaceMemberNotFound, NonFreeOrLibraryFunctionInUsingDirective,
 };
 use slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind;
 use slang_solidity_v2_common::diagnostics::kinds::type_system::InvalidBase;
@@ -102,7 +101,7 @@ impl IdentifierPathContext {
                     Ok(())
                 }
                 Definition::Function(_) => Err(NonFreeOrLibraryFunctionInUsingDirective.into()),
-                _ => Err(IdentifierNotFunctionOrNotUnique.into()),
+                _ => Err(IdentifierNotFunction.into()),
             },
             // TODO(validation): these contexts take any declaration for now.
             // Each should reject the ones it cannot name: a type name, an
