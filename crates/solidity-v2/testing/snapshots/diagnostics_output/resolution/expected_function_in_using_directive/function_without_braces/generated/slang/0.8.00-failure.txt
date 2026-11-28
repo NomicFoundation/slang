@@ -10,7 +10,7 @@ Diagnostics: 2
    │           ╰─────────── Error occurred here.
 ───╯
 
-[resolution/identifier-not-library-name] Error: Identifier not found or not a library name.
+[resolution/identifier-not-library-name] Error: Identifier is not a library name.
    ╭─[input.sol:8:7]
    │
  8 │ using f for uint256;

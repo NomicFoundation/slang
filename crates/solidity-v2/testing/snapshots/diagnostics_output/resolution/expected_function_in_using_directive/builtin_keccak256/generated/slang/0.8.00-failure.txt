@@ -10,7 +10,7 @@ Diagnostics: 2
    │               ╰─────────────── Error occurred here.
 ───╯
 
-[resolution/identifier-not-function-or-not-unique] Error: Identifier is not a function name or not unique.
+[resolution/identifier-not-found] Error: Identifier not found.
    ╭─[input.sol:4:8]
    │
  4 │ using {keccak256} for bytes;

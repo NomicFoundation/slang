@@ -10,7 +10,7 @@ Diagnostics: 2
    │             ╰───────── Error occurred here.
 ───╯
 
-[resolution/identifier-not-function-or-not-unique] Error: Identifier is not a function name or not unique.
+[resolution/identifier-not-function-or-not-unique] Error: Identifier is not a function name.
    ╭─[input.sol:8:12]
    │
  8 │     using {K} for *;

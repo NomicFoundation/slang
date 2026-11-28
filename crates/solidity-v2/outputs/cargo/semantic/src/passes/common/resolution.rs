@@ -114,23 +114,6 @@ impl IdentifierPathContext {
             }
         }
     }
-
-    /// The diagnostic the context reports, on the last identifier, for a path
-    /// that fails to look up. Only a `using` directive gives one, since it
-    /// reports any name it cannot attach the same way; every other context
-    /// reports why the path failed.
-    fn unusable_name_diagnostic(self) -> Option<DiagnosticKind> {
-        match self {
-            Self::UsingLibrary => Some(IdentifierNotLibraryName.into()),
-            Self::UsingFunction => Some(IdentifierNotFunctionOrNotUnique.into()),
-            Self::Type
-            | Self::Base
-            | Self::Override
-            | Self::ModifierInvocation
-            | Self::Event
-            | Self::Error => None,
-        }
-    }
 }
 
 /// Whether the function `definition_id` is free, ie. has no enclosing
@@ -151,11 +134,10 @@ enum IdentifierPathStop {
     /// It is reported on its own: a redeclaration where it is declared, and
     /// an import of a file that could not be resolved where it is imported.
     ReportedElsewhere,
-    /// It does not name a single declaration, or names one without the
-    /// members the path goes on to.
-    Lookup(DiagnosticKind),
-    /// The last identifier names a declaration the context cannot take.
-    WrongKind(DiagnosticKind),
+    /// It is reported here: it does not name a single declaration, names one
+    /// without the members the path goes on to, or, as the last identifier,
+    /// names a declaration of a kind the context cannot take.
+    Report(DiagnosticKind),
 }
 
 /// The first identifier of an `IdentifierPath` that does not name a
@@ -211,16 +193,13 @@ pub(crate) fn namespace_member_not_found(
 /// context only judges what the last identifier names.
 ///
 /// The path stops at the first identifier that does not name a declaration it
-/// can use, which is reported unless it is reported on its own. A `using`
-/// directive reports a path that fails to look up with its own diagnostic, on
-/// the last identifier.
+/// can use, which is reported unless it is reported on its own.
 pub(crate) fn resolve_identifier_path(
     binder: &mut Binder,
     identifier_path: &ir::IdentifierPath,
     starting_scope_id: ScopeId,
     context: IdentifierPathContext,
 ) -> IdentifierPathResolution {
-    let last_index = identifier_path.len() - 1;
     match resolve_identifier_path_internal(binder, identifier_path, starting_scope_id, context) {
         Ok(resolution) => IdentifierPathResolution {
             resolution,
@@ -239,16 +218,7 @@ pub(crate) fn resolve_identifier_path(
             }
             let failure = match stop {
                 IdentifierPathStop::ReportedElsewhere => None,
-                IdentifierPathStop::Lookup(kind) => {
-                    Some(match context.unusable_name_diagnostic() {
-                        Some(kind) => IdentifierPathFailure {
-                            index: last_index,
-                            kind,
-                        },
-                        None => IdentifierPathFailure { index, kind },
-                    })
-                }
-                IdentifierPathStop::WrongKind(kind) => Some(IdentifierPathFailure { index, kind }),
+                IdentifierPathStop::Report(kind) => Some(IdentifierPathFailure { index, kind }),
             };
             IdentifierPathResolution {
                 resolution: Resolution::Unresolved,
@@ -326,9 +296,9 @@ fn resolve_identifier_path_component(
     // unresolution is judged before following aliases.
     match found {
         Resolution::Unresolved if index == 0 => {
-            Err(IdentifierPathStop::Lookup(IdentifierNotFound.into()))
+            Err(IdentifierPathStop::Report(IdentifierNotFound.into()))
         }
-        Resolution::Unresolved => Err(IdentifierPathStop::Lookup(
+        Resolution::Unresolved => Err(IdentifierPathStop::Report(
             namespace_member_not_found(identifier_path, index).into(),
         )),
         found => Ok(binder.follow_symbol_aliases(found)),
@@ -348,7 +318,7 @@ fn find_resolved_qualifier_scope_id(
                 if is_unresolved_import(binder, *definition_id) {
                     IdentifierPathStop::ReportedElsewhere
                 } else {
-                    IdentifierPathStop::Lookup(
+                    IdentifierPathStop::Report(
                         IdentifierNotNamespace {
                             name: qualifier.unparse().to_owned(),
                         }
@@ -358,7 +328,7 @@ fn find_resolved_qualifier_scope_id(
             })
         }
         Resolution::Ambiguous(definition_ids) => Err(if is_overload_set(binder, definition_ids) {
-            IdentifierPathStop::Lookup(ambiguous_reference(qualifier))
+            IdentifierPathStop::Report(ambiguous_reference(qualifier))
         } else {
             // Declarations of different kinds sharing a name are a redeclaration,
             // which is reported where they are declared.
@@ -395,7 +365,7 @@ fn check_identifier_path_last_component(
                 return Err(IdentifierPathStop::ReportedElsewhere);
             }
             if !context.accepts_overload_set(binder, definition_ids) {
-                return Err(IdentifierPathStop::Lookup(ambiguous_reference(identifier)));
+                return Err(IdentifierPathStop::Report(ambiguous_reference(identifier)));
             }
             definition_ids
                 .iter()
@@ -405,7 +375,7 @@ fn check_identifier_path_last_component(
         // built-in is not reachable from where paths resolve.
         Resolution::BuiltIn(_) | Resolution::Unresolved => Ok(()),
     };
-    kind_check.map_err(IdentifierPathStop::WrongKind)
+    kind_check.map_err(IdentifierPathStop::Report)
 }
 
 fn ambiguous_reference(identifier: &ir::Identifier) -> DiagnosticKind {

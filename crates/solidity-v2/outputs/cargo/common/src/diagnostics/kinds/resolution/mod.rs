@@ -83,14 +83,14 @@ define_diagnostic_kind! {
         /// members.
         IdentifierNotNamespace(IdentifierNotNamespace),
 
-        /// A symbol in a `using {...} for` directive did not resolve to a
-        /// unique function.
+        /// A symbol in a `using {...} for` directive names a declaration that
+        /// is not a function.
         IdentifierNotFunctionOrNotUnique(IdentifierNotFunctionOrNotUnique),
         /// A `using {...} for` directive attached a function that is neither
         /// file-level nor a library function.
         NonFreeOrLibraryFunctionInUsingDirective(NonFreeOrLibraryFunctionInUsingDirective),
-        /// The library name in a `using ... for` directive did not resolve to
-        /// a unique library.
+        /// The library name in a `using ... for` directive names a declaration
+        /// that is not a library.
         IdentifierNotLibraryName(IdentifierNotLibraryName),
 
         /// A built-in is not compatible with the currently selected language version.

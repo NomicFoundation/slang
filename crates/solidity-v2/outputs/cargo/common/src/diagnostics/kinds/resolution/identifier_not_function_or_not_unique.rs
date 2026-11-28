@@ -3,8 +3,8 @@ use serde::Serialize;
 use crate::diagnostics::extensions::DiagnosticExtensions;
 use crate::diagnostics::severity::DiagnosticSeverity;
 
-/// A symbol in a `using {...} for` directive did not resolve to a unique
-/// declaration (it is either undeclared or ambiguous).
+/// A symbol in a `using {...} for` directive names a declaration that is not a
+/// function.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
 pub struct IdentifierNotFunctionOrNotUnique;
 
@@ -18,6 +18,6 @@ impl DiagnosticExtensions for IdentifierNotFunctionOrNotUnique {
     }
 
     fn message(&self) -> String {
-        "Identifier is not a function name or not unique.".to_owned()
+        "Identifier is not a function name.".to_owned()
     }
 }
