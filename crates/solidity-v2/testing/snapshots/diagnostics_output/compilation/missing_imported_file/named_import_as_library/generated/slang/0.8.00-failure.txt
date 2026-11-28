@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[compilation/missing-imported-file] Error: Imported file is missing: lib/missing.sol
+   ╭─[main.sol:5:17]
+   │
+ 5 │ import {L} from "lib/missing.sol";
+   │                 ────────┬────────  
+   │                         ╰────────── Error occurred here.
+───╯

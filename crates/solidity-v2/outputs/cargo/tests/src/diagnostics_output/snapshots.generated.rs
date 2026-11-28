@@ -21,6 +21,24 @@ mod compilation {
         }
 
         #[test]
+        fn named_import_as_library() -> Result<()> {
+            run(
+                "compilation/missing_imported_file",
+                "named_import_as_library",
+            )
+        }
+
+        #[test]
+        fn namespace_as_base() -> Result<()> {
+            run("compilation/missing_imported_file", "namespace_as_base")
+        }
+
+        #[test]
+        fn namespace_as_library() -> Result<()> {
+            run("compilation/missing_imported_file", "namespace_as_library")
+        }
+
+        #[test]
         fn qualified_through_alias() -> Result<()> {
             run(
                 "compilation/missing_imported_file",

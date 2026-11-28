@@ -383,7 +383,12 @@ fn check_identifier_path_last_component(
     resolution: &Resolution,
 ) -> Result<(), IdentifierPathStop> {
     let kind_check = match resolution {
-        Resolution::Definition(definition_id) => context.check_definition(binder, *definition_id),
+        Resolution::Definition(definition_id) => {
+            if is_unresolved_import(binder, *definition_id) {
+                return Err(IdentifierPathStop::ReportedElsewhere);
+            }
+            context.check_definition(binder, *definition_id)
+        }
         Resolution::Ambiguous(definition_ids) => {
             if !is_overload_or_override_set(binder, definition_ids) {
                 // A redeclaration is reported where it is declared, but a
