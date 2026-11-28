@@ -1417,10 +1417,26 @@ mod resolution {
         }
 
         #[test]
+        fn event_and_function_in_emit() -> Result<()> {
+            run(
+                "resolution/identifier_redeclaration",
+                "event_and_function_in_emit",
+            )
+        }
+
+        #[test]
         fn free_function_vs_contract() -> Result<()> {
             run(
                 "resolution/identifier_redeclaration",
                 "free_function_vs_contract",
+            )
+        }
+
+        #[test]
+        fn function_and_event_as_qualifier() -> Result<()> {
+            run(
+                "resolution/identifier_redeclaration",
+                "function_and_event_as_qualifier",
             )
         }
 

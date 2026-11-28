@@ -65,12 +65,11 @@ impl IdentifierPathContext {
     fn accepts_overload_set(self, binder: &Binder, definition_ids: &[NodeId]) -> bool {
         match self {
             Self::Event => true,
-            Self::ModifierInvocation => definition_ids.iter().all(|definition_id| {
-                matches!(
-                    binder.find_definition_by_id(*definition_id),
-                    Some(Definition::Modifier(_))
-                )
-            }),
+            // An overload set has a single kind, so the first one tells.
+            Self::ModifierInvocation => matches!(
+                binder.find_definition_by_id(definition_ids[0]),
+                Some(Definition::Modifier(_))
+            ),
             Self::Type
             | Self::Base
             | Self::Override
@@ -117,9 +116,9 @@ impl IdentifierPathContext {
     }
 
     /// The diagnostic the context reports, on the last identifier, for a path
-    /// that fails to look up or ends at a redeclaration. Only a `using`
-    /// directive gives one, since it reports any name it cannot attach the
-    /// same way; every other context reports why the path failed.
+    /// that fails to look up. Only a `using` directive gives one, since it
+    /// reports any name it cannot attach the same way; every other context
+    /// reports why the path failed.
     fn unusable_name_diagnostic(self) -> Option<DiagnosticKind> {
         match self {
             Self::UsingLibrary => Some(IdentifierNotLibraryName.into()),
@@ -358,13 +357,13 @@ fn find_resolved_qualifier_scope_id(
                 }
             })
         }
-        Resolution::Ambiguous(definition_ids) => {
-            Err(if is_overload_or_override_set(binder, definition_ids) {
-                IdentifierPathStop::Lookup(ambiguous_reference(qualifier))
-            } else {
-                IdentifierPathStop::ReportedElsewhere
-            })
-        }
+        Resolution::Ambiguous(definition_ids) => Err(if is_overload_set(binder, definition_ids) {
+            IdentifierPathStop::Lookup(ambiguous_reference(qualifier))
+        } else {
+            // Declarations of different kinds sharing a name are a redeclaration,
+            // which is reported where they are declared.
+            IdentifierPathStop::ReportedElsewhere
+        }),
         // An alias leading nowhere is reported where it is imported. A
         // built-in has no members a path can name, and is not reachable from
         // where paths resolve.
@@ -390,13 +389,10 @@ fn check_identifier_path_last_component(
             context.check_definition(binder, *definition_id)
         }
         Resolution::Ambiguous(definition_ids) => {
-            if !is_overload_or_override_set(binder, definition_ids) {
-                // A redeclaration is reported where it is declared, but a
-                // `using` directive cannot attach any of its declarations.
-                let Some(kind) = context.unusable_name_diagnostic() else {
-                    return Err(IdentifierPathStop::ReportedElsewhere);
-                };
-                return Err(IdentifierPathStop::WrongKind(kind));
+            if !is_overload_set(binder, definition_ids) {
+                // Declarations of different kinds sharing a name are a redeclaration,
+                // which is reported where they are declared.
+                return Err(IdentifierPathStop::ReportedElsewhere);
             }
             if !context.accepts_overload_set(binder, definition_ids) {
                 return Err(IdentifierPathStop::Lookup(ambiguous_reference(identifier)));
@@ -433,16 +429,20 @@ fn is_unresolved_import(binder: &Binder, definition_id: NodeId) -> bool {
         .is_none()
 }
 
-/// Whether the declarations sharing a name are overloads or overrides of each
-/// other, rather than a redeclaration. Only functions and events can be
-/// overloaded, and modifiers resolve to all of their overrides.
-fn is_overload_or_override_set(binder: &Binder, definition_ids: &[NodeId]) -> bool {
-    definition_ids.iter().all(|definition_id| {
-        matches!(
-            binder.find_definition_by_id(*definition_id),
-            Some(Definition::Function(_) | Definition::Event(_) | Definition::Modifier(_))
-        )
-    })
+/// Whether the declarations sharing a name overload each other, rather than
+/// being a redeclaration: they are all functions, all events, or all
+/// modifiers, which resolve to all of their overrides.
+fn is_overload_set(binder: &Binder, definition_ids: &[NodeId]) -> bool {
+    let all = |is_kind: fn(&Definition) -> bool| {
+        definition_ids.iter().all(|definition_id| {
+            binder
+                .find_definition_by_id(*definition_id)
+                .is_some_and(is_kind)
+        })
+    };
+    all(|definition| matches!(definition, Definition::Function(_)))
+        || all(|definition| matches!(definition, Definition::Event(_)))
+        || all(|definition| matches!(definition, Definition::Modifier(_)))
 }
 
 /// When a symbol resolves to an ambiguous set of Solidity functions
