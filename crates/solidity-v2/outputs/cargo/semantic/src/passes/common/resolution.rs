@@ -61,14 +61,10 @@ impl IdentifierPathContext {
     /// arguments of the `emit`, and the overrides of a virtual modifier, by
     /// the contract it runs in. Every declaration of the set is still checked
     /// for its kind.
-    fn accepts_overload_set(self, binder: &Binder, definition_ids: &[NodeId]) -> bool {
+    fn accepts_overload_set(self, set_kind: OverloadSetKind) -> bool {
         match self {
             Self::Event => true,
-            // An overload set has a single kind, so the first one tells.
-            Self::ModifierInvocation => matches!(
-                binder.find_definition_by_id(definition_ids[0]),
-                Some(Definition::Modifier(_))
-            ),
+            Self::ModifierInvocation => matches!(set_kind, OverloadSetKind::Modifier),
             Self::Type
             | Self::Base
             | Self::Override
@@ -326,13 +322,15 @@ fn find_resolved_qualifier_scope_id(
                 }
             })
         }
-        Resolution::Ambiguous(definition_ids) => Err(if is_overload_set(binder, definition_ids) {
-            IdentifierPathStop::Report(ambiguous_reference(qualifier))
-        } else {
-            // Declarations of different kinds sharing a name are a redeclaration,
-            // which is reported where they are declared.
-            IdentifierPathStop::ReportedElsewhere
-        }),
+        Resolution::Ambiguous(definition_ids) => {
+            Err(if overload_set_kind(binder, definition_ids).is_some() {
+                IdentifierPathStop::Report(ambiguous_reference(qualifier))
+            } else {
+                // Declarations of different kinds sharing a name are a redeclaration,
+                // which is reported where they are declared.
+                IdentifierPathStop::ReportedElsewhere
+            })
+        }
         // An alias leading nowhere is reported where it is imported. A
         // built-in has no members a path can name, and is not reachable from
         // where paths resolve.
@@ -358,12 +356,12 @@ fn check_identifier_path_last_component(
             context.check_definition(binder, *definition_id)
         }
         Resolution::Ambiguous(definition_ids) => {
-            if !is_overload_set(binder, definition_ids) {
+            let Some(set_kind) = overload_set_kind(binder, definition_ids) else {
                 // Declarations of different kinds sharing a name are a redeclaration,
                 // which is reported where they are declared.
                 return Err(IdentifierPathStop::ReportedElsewhere);
-            }
-            if !context.accepts_overload_set(binder, definition_ids) {
+            };
+            if !context.accepts_overload_set(set_kind) {
                 return Err(IdentifierPathStop::Report(ambiguous_reference(identifier)));
             }
             definition_ids
@@ -398,20 +396,30 @@ fn is_unresolved_import(binder: &Binder, definition_id: NodeId) -> bool {
         .is_none()
 }
 
-/// Whether the declarations sharing a name overload each other, rather than
-/// being a redeclaration: they are all functions, all events, or all
-/// modifiers, which resolve to all of their overrides.
-fn is_overload_set(binder: &Binder, definition_ids: &[NodeId]) -> bool {
-    let all = |is_kind: fn(&Definition) -> bool| {
-        definition_ids.iter().all(|definition_id| {
-            binder
-                .find_definition_by_id(*definition_id)
-                .is_some_and(is_kind)
-        })
+/// The kind of declaration an overload set is made of.
+#[derive(Clone, Copy, PartialEq)]
+enum OverloadSetKind {
+    Function,
+    Event,
+    /// A modifier resolves to all of its overrides.
+    Modifier,
+}
+
+/// The kind of the overload set the declarations sharing a name form, or
+/// `None` when they are a redeclaration instead: only functions, events and
+/// modifiers share a name, and only with declarations of their own kind.
+fn overload_set_kind(binder: &Binder, definition_ids: &[NodeId]) -> Option<OverloadSetKind> {
+    let kind_of = |definition_id: &NodeId| match binder.find_definition_by_id(*definition_id) {
+        Some(Definition::Function(_)) => Some(OverloadSetKind::Function),
+        Some(Definition::Event(_)) => Some(OverloadSetKind::Event),
+        Some(Definition::Modifier(_)) => Some(OverloadSetKind::Modifier),
+        _ => None,
     };
-    all(|definition| matches!(definition, Definition::Function(_)))
-        || all(|definition| matches!(definition, Definition::Event(_)))
-        || all(|definition| matches!(definition, Definition::Modifier(_)))
+    let set_kind = kind_of(&definition_ids[0])?;
+    definition_ids[1..]
+        .iter()
+        .all(|definition_id| kind_of(definition_id) == Some(set_kind))
+        .then_some(set_kind)
 }
 
 /// When a symbol resolves to an ambiguous set of Solidity functions
