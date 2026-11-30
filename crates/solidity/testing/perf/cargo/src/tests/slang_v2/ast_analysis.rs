@@ -26,28 +26,37 @@ pub fn run(unit: Input) -> Output {
 }
 
 pub fn test(unit: Input) -> Output {
+    let AnalysisWalk {
+        resolved_references_count,
+        typed_expressions_count,
+    } = walk(&unit);
+
+    Output {
+        unit,
+
+        resolved_references_count,
+        typed_expressions_count,
+    }
+}
+
+pub fn walk(unit: &CompilationUnit) -> AnalysisWalk {
     let mut walk = AnalysisWalk::default();
 
     for file in unit.files() {
         accept_source_unit(&file.ast(), &mut walk);
     }
 
-    Output {
-        unit,
-
-        resolved_references_count: walk.resolved_references_count,
-        typed_expressions_count: walk.typed_expressions_count,
-    }
+    walk
 }
 
 #[derive(Default)]
-struct AnalysisWalk {
+pub struct AnalysisWalk {
     resolved_references_count: usize,
     typed_expressions_count: usize,
 }
 
-impl Visitor for AnalysisWalk {
-    fn visit_identifier(&mut self, node: &Identifier) {
+impl Visitor<'_> for AnalysisWalk {
+    fn visit_identifier(&mut self, node: &Identifier<'_>) {
         if black_box(node.resolve_to_definition()).is_some()
             || black_box(node.resolve_to_built_in()).is_some()
         {
@@ -55,7 +64,7 @@ impl Visitor for AnalysisWalk {
         }
     }
 
-    fn enter_expression(&mut self, node: &Expression) -> bool {
+    fn enter_expression(&mut self, node: &Expression<'_>) -> bool {
         if black_box(node.get_type()).is_some() {
             self.typed_expressions_count += 1;
         }

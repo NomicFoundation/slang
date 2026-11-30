@@ -8,7 +8,7 @@ use crate::abi::entries::{Entry, Function, Parameter, SpellingPolicy};
 use crate::abi::{AbiMutability, SignatureHasher};
 use crate::ast::{StateVariableDefinitionStruct, StateVariableVisibility};
 
-impl StateVariableDefinitionStruct {
+impl<'a> StateVariableDefinitionStruct<'a> {
     pub fn is_externally_visible(&self) -> bool {
         matches!(
             self.attributes().visibility(),
@@ -18,9 +18,9 @@ impl StateVariableDefinitionStruct {
 
     /// The type of the variable's generated getter. Only a public variable has one, so every getter
     /// computation starts here.
-    fn getter_function_type(&self) -> Option<&FunctionType> {
+    fn getter_function_type(&self) -> Option<&'a FunctionType> {
         let Type::Function(function_type) =
-            self.semantic.types().get_type_by_id(self.getter_type_id()?)
+            self.semantic().types().get_type_by_id(self.getter_type_id()?)
         else {
             unreachable!("getter type is not a function");
         };
@@ -37,7 +37,7 @@ impl StateVariableDefinitionStruct {
                         parameter.name().map(str::to_owned),
                         parameter.type_id()?,
                         false,
-                        &self.semantic,
+                        self.semantic(),
                     )
                 })
                 .collect::<Option<Vec<_>>>()
@@ -52,8 +52,8 @@ impl StateVariableDefinitionStruct {
         let (inputs, outputs) = self.extract_getter_type_parameters_abi()?;
 
         Some(Entry::Function(Function {
-            node_id: self.ir_node.id(),
-            name: self.ir_node.name.unparse().to_string(),
+            node_id: self.ir_node().id(),
+            name: self.ir_node().name.unparse().to_string(),
             inputs,
             outputs,
             state_mutability: AbiMutability::View,
@@ -73,7 +73,7 @@ impl StateVariableDefinitionStruct {
         self.write_signature(
             self.getter_function_type()?,
             &mut signature,
-            |out, type_id| Ok(self.semantic.write_type_internal_name(type_id, out)?),
+            |out, type_id| Ok(self.semantic().write_type_internal_name(type_id, out)?),
         )
         .ok()?;
         Some(signature)
@@ -92,7 +92,7 @@ impl StateVariableDefinitionStruct {
         out: &mut impl fmt::Write,
     ) -> Result<(), AbiNameError> {
         self.write_signature(getter_type, out, |out, type_id| {
-            self.semantic
+            self.semantic()
                 .write_type_abi_name(type_id, AbiTypeSpelling::Selector, out)
         })
     }
@@ -104,7 +104,7 @@ impl StateVariableDefinitionStruct {
         out: &mut W,
         write_type: impl Fn(&mut W, TypeId) -> Result<(), AbiNameError>,
     ) -> Result<(), AbiNameError> {
-        write!(out, "{}(", self.ir_node.name.unparse())?;
+        write!(out, "{}(", self.ir_node().name.unparse())?;
         for (index, type_id) in getter_type.parameter_types.iter().enumerate() {
             if index > 0 {
                 out.write_char(',')?;

@@ -2,6 +2,7 @@
 //! `Type::UserMetaType`) and their accessors, reached through
 //! `Expression::get_type()`.
 
+use crate::compilation::CompilationUnit;
 use crate::{ast, define_fixture};
 
 define_fixture!(
@@ -26,9 +27,7 @@ contract C {
 
 /// Returns the function call expressions of the statements in `C.f`, in source
 /// order.
-fn function_calls() -> Vec<ast::FunctionCallExpression> {
-    let unit = MetaTypes::build_compilation_unit();
-
+fn function_calls(unit: &CompilationUnit) -> Vec<ast::FunctionCallExpression<'_>> {
     let contract = unit
         .find_contract_by_name("C")
         .next()
@@ -65,7 +64,8 @@ fn function_calls() -> Vec<ast::FunctionCallExpression> {
 
 #[test]
 fn meta_type_ast_wrappers_are_reachable_via_get_type() {
-    let calls = function_calls();
+    let unit = MetaTypes::build_compilation_unit();
+    let calls = function_calls(&unit);
     assert_eq!(calls.len(), 5);
 
     // `S(x)`: a construction through a type name is a type conversion, and the

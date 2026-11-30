@@ -112,6 +112,28 @@ fn semantic(bencher: Bencher<'_, '_>, project_name: &str) {
         .bench_values(|input| black_box(tests::slang_v2::semantic::run(black_box(input))));
 }
 
+/// Visits every AST node of an already-built unit, without querying any of
+/// them.
+#[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
+fn ast_visitor(bencher: Bencher<'_, '_>, project_name: &str) {
+    let project = tests::slang_v2::full_compilation::setup(project_name);
+    let unit = tests::slang_v2::ast_visitor::setup(project_name);
+
+    with_throughput_counters(bencher, project)
+        .bench(|| black_box(tests::slang_v2::ast_visitor::walk(black_box(&unit))));
+}
+
+/// Visits every AST node of an already-built unit, resolving each identifier
+/// and typing each expression on the way.
+#[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
+fn ast_analysis(bencher: Bencher<'_, '_>, project_name: &str) {
+    let project = tests::slang_v2::full_compilation::setup(project_name);
+    let unit = tests::slang_v2::ast_analysis::setup(project_name);
+
+    with_throughput_counters(bencher, project)
+        .bench(|| black_box(tests::slang_v2::ast_analysis::walk(black_box(&unit))));
+}
+
 /// How the pipeline scales with the size of the thread pool it is given.
 ///
 /// The benchmarks above take every core; these pin one project to pools of
@@ -120,7 +142,7 @@ fn semantic(bencher: Bencher<'_, '_>, project_name: &str) {
 mod thread_scaling {
     use divan::{Bencher, black_box};
 
-    use super::{MAX_TIME_SECS, with_throughput_counters};
+    use super::{MAX_TIME_SECS, with_repeated_throughput_counters, with_throughput_counters};
     use crate::tests;
 
     /// One of the larger multi-file projects; a single-file one would have
@@ -137,14 +159,44 @@ mod thread_scaling {
     #[divan::bench(args = THREAD_COUNTS, max_time = MAX_TIME_SECS)]
     fn full_compilation(bencher: Bencher<'_, '_>, threads: usize) {
         let project = tests::slang_v2::full_compilation::setup(PROJECT);
-        let pool = rayon::ThreadPoolBuilder::new()
-            .num_threads(threads)
-            .build()
-            .expect("thread pool builds");
+        let pool = build_pool(threads);
 
         with_throughput_counters(bencher, project).bench(|| {
             pool.install(|| black_box(tests::slang_v2::full_compilation::run(black_box(project))))
         });
+    }
+
+    /// Every thread of the pool walks the whole AST of the same unit at once,
+    /// the way a consumer that lowers each contract on its own thread reads it.
+    #[divan::bench(args = THREAD_COUNTS, max_time = MAX_TIME_SECS)]
+    fn ast_visitor(bencher: Bencher<'_, '_>, threads: usize) {
+        let project = tests::slang_v2::full_compilation::setup(PROJECT);
+        let unit = tests::slang_v2::ast_visitor::setup(PROJECT);
+        let pool = build_pool(threads);
+
+        with_repeated_throughput_counters(bencher, project, threads).bench(|| {
+            pool.broadcast(|_| black_box(tests::slang_v2::ast_visitor::walk(black_box(&unit))))
+        });
+    }
+
+    /// Same as `ast_visitor` above, but every thread also resolves each
+    /// identifier and types each expression it walks over.
+    #[divan::bench(args = THREAD_COUNTS, max_time = MAX_TIME_SECS)]
+    fn ast_analysis(bencher: Bencher<'_, '_>, threads: usize) {
+        let project = tests::slang_v2::full_compilation::setup(PROJECT);
+        let unit = tests::slang_v2::ast_analysis::setup(PROJECT);
+        let pool = build_pool(threads);
+
+        with_repeated_throughput_counters(bencher, project, threads).bench(|| {
+            pool.broadcast(|_| black_box(tests::slang_v2::ast_analysis::walk(black_box(&unit))))
+        });
+    }
+
+    fn build_pool(threads: usize) -> rayon::ThreadPool {
+        rayon::ThreadPoolBuilder::new()
+            .num_threads(threads)
+            .build()
+            .expect("thread pool builds")
     }
 }
 
@@ -154,9 +206,19 @@ fn with_throughput_counters<'a, 'b>(
     bencher: Bencher<'a, 'b>,
     project: &SolidityProject,
 ) -> Bencher<'a, 'b> {
+    with_repeated_throughput_counters(bencher, project, 1)
+}
+
+/// Same as `with_throughput_counters` above, for a benchmark that processes
+/// the project `repetitions` times in each iteration.
+fn with_repeated_throughput_counters<'a, 'b>(
+    bencher: Bencher<'a, 'b>,
+    project: &SolidityProject,
+    repetitions: usize,
+) -> Bencher<'a, 'b> {
     let total_bytes: usize = project.sources.values().map(String::len).sum();
 
     bencher
-        .counter(BytesCount::new(total_bytes))
-        .counter(ItemsCount::new(project.sources.len()))
+        .counter(BytesCount::new(total_bytes * repetitions))
+        .counter(ItemsCount::new(project.sources.len() * repetitions))
 }

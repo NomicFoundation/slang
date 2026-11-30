@@ -1,7 +1,7 @@
 {%- set target = model.ir_language_model.target -%}
+
 #![allow(unused)]
 use std::ops::Range;
-use std::sync::Arc;
 
 use slang_solidity_v2_common::files::FileId;
 use slang_solidity_v2_common::nodes::NodeId;
@@ -14,25 +14,27 @@ use super::types::Type;
 //
 
 {% for parent_type, sequence in target.sequences %}
-  pub type {{ parent_type }} = {{ parent_type }}Struct;
+  pub type {{ parent_type }}<'a> = {{ parent_type }}Struct<'a>;
 
-  #[derive(Clone)]
-  pub struct {{ parent_type }}Struct {
-    pub(crate) ir_node: ir::{{ parent_type }},
-    pub(crate) semantic: Arc<SemanticContext>,
+  #[derive(Clone, Copy)]
+  pub struct {{ parent_type }}Struct<'a> {
+    ir_node: &'a ir::{{ parent_type }},
+    semantic: &'a SemanticContext,
   }
 
-  pub fn create_{{ parent_type | snake_case }}(
-    ir_node: &ir::{{ parent_type }},
-    semantic: &Arc<SemanticContext>,
-  ) -> {{ parent_type }} {
-    {{ parent_type }}Struct {
-      ir_node: Arc::clone(ir_node),
-      semantic: Arc::clone(semantic),
+  impl<'a> {{ parent_type }}Struct<'a> {
+    pub fn create(ir_node: &'a ir::{{ parent_type }}, semantic: &'a SemanticContext) -> Self {
+      Self { ir_node, semantic }
     }
-  }
 
-  impl {{ parent_type }}Struct {
+    pub(crate) fn ir_node(&self) -> &'a ir::{{ parent_type }} {
+      self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+      self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
       self.ir_node.id()
     }
@@ -42,27 +44,27 @@ use super::types::Type;
           self.ir_node.{{ field.label }}
         }
       {% elif field.is_optional %}
-        pub fn {{ field.label }}(&self) -> Option<{{ field.field_type.name }}> {
+        pub fn {{ field.label }}(&self) -> Option<{{<v2.ast.full_type_name kind={field.field_type.kind} name={field.field_type.name} choices={target.choices} />}}> {
           self.ir_node.{{ field.label }}.as_ref().map(|ir_node| {
-            create_{{ field.field_type.name | snake_case }}(ir_node, &self.semantic)
+            {{ field.field_type.name }}::create(ir_node, self.semantic)
           })
         }
       {% else %} {# not field.is_optional #}
-        pub fn {{ field.label }}(&self) -> {{ field.field_type.name }} {
-          create_{{ field.field_type.name | snake_case }}(&self.ir_node.{{ field.label }}, &self.semantic)
+        pub fn {{ field.label }}(&self) -> {{<v2.ast.full_type_name kind={field.field_type.kind} name={field.field_type.name} choices={target.choices} />}} {
+          {{ field.field_type.name }}::create(&self.ir_node.{{ field.label }}, self.semantic)
         }
       {% endif %}
     {% endfor %}
 
-    pub fn get_type(&self) -> Option<Type> {
-      Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+      Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
   }
@@ -74,41 +76,41 @@ use super::types::Type;
 //
 
 {% for parent_type, choice in target.choices %}
-  #[derive(Clone)]
-  pub enum {{ parent_type }} {
+  #[derive(Clone, Copy)]
+  pub enum {{<v2.ast.full_type_name kind="Choice" name={parent_type} choices={target.choices} />}} {
     {% for variant in choice.variants -%}
       {{ variant.name }}
       {%- if not variant.is_unit -%}
-        ({{ variant.type_name }})
+        ({{<v2.ast.full_type_name kind={variant.kind} name={variant.type_name} choices={target.choices} />}})
       {%- endif -%}
       ,
     {%- endfor -%}
   }
 
-  #[allow(clippy::clone_on_copy)]
-  #[allow(clippy::too_many_lines)]
-  #[allow(clippy::trivially_copy_pass_by_ref)]
-  pub(crate) fn create_{{ parent_type | snake_case }}(
-    ir_node: &ir::{{ parent_type }},
-    semantic: &Arc<SemanticContext>,
-  ) -> {{ parent_type }}{
-    match ir_node {
-      {% for variant in choice.variants -%}
-        ir::{{ parent_type }}::{{ variant.name }}
-        {%- if variant.kind == "Collection" -%}
-          (nodes) => {{ parent_type }}::{{ variant.name }}(
-            create_{{ variant.type_name | snake_case }}(nodes, semantic)
-          ),
-        {%- elif variant.is_external -%}
-          (variant) => {{ parent_type }}::{{ variant.name }}(variant.clone()),
-        {%- elif not variant.is_unit -%}
-          (variant) => {{ parent_type }}::{{ variant.name }}(
-            create_{{ variant.type_name | snake_case }}(variant, semantic)
-          ),
-        {%- else -%}
-          => {{ parent_type }}::{{ variant.name }},
-        {%- endif -%}
-      {%- endfor %}
+  {% if choice.has_node_variants -%}
+    impl<'a> {{ parent_type }}<'a> {
+      #[allow(clippy::too_many_lines)]
+      pub(crate) fn create(ir_node: &'a ir::{{ parent_type }}, semantic: &'a SemanticContext) -> Self {
+  {%- else -%}
+    impl {{ parent_type }} {
+      #[allow(clippy::clone_on_copy)]
+      #[allow(clippy::trivially_copy_pass_by_ref)]
+      pub(crate) fn create(ir_node: &ir::{{ parent_type }}, semantic: &SemanticContext) -> Self {
+  {%- endif %}
+      match ir_node {
+        {% for variant in choice.variants -%}
+          ir::{{ parent_type }}::{{ variant.name }}
+          {%- if variant.is_external -%}
+            (variant) => Self::{{ variant.name }}(variant.clone()),
+          {%- elif not variant.is_unit -%}
+            (variant) => Self::{{ variant.name }}(
+              {{ variant.type_name }}::create(variant, semantic)
+            ),
+          {%- else -%}
+            => Self::{{ variant.name }},
+          {%- endif -%}
+        {%- endfor %}
+      }
     }
   }
 
@@ -119,29 +121,32 @@ use super::types::Type;
 //
 
 {% for parent_type, collection in target.collections -%}
-  pub type {{ parent_type }} = {{ parent_type }}Struct;
+  pub type {{ parent_type }}<'a> = {{ parent_type }}Struct<'a>;
 
-  pub(crate) fn create_{{ parent_type | snake_case }}(
-    nodes: &ir::{{ parent_type }},
-    semantic: &Arc<SemanticContext>,
-  ) -> {{ parent_type }} {
-    {{ parent_type }}Struct {
-      ir_nodes: Arc::clone(nodes),
-      semantic: Arc::clone(semantic),
+  #[derive(Clone, Copy)]
+  pub struct {{ parent_type }}Struct<'a> {
+    ir_nodes: &'a ir::{{ parent_type }},
+    semantic: &'a SemanticContext,
+  }
+
+  impl<'a> {{ parent_type }}Struct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::{{ parent_type }}, semantic: &'a SemanticContext) -> Self {
+      Self { ir_nodes, semantic }
     }
-  }
 
-  #[derive(Clone)]
-  pub struct {{ parent_type }}Struct {
-    pub(crate) ir_nodes: ir::{{ parent_type }},
-    pub(crate) semantic: Arc<SemanticContext>,
-  }
+    pub(crate) fn ir_nodes(&self) -> &'a ir::{{ parent_type }} {
+      self.ir_nodes
+    }
 
-  impl {{ parent_type }}Struct {
-    pub fn iter(&self) -> impl Iterator<Item = {{ collection.item_type.name }}> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+      self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = {{<v2.ast.full_type_name kind={collection.item_type.kind} name={collection.item_type.name} choices={target.choices} />}}> + use<'a> {
+      let semantic = self.semantic;
       self.ir_nodes
           .iter()
-          .map(|ir_node| create_{{ collection.item_type.name | snake_case }}(ir_node, &self.semantic))
+          .map(move |ir_node| {{ collection.item_type.name }}::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -159,42 +164,44 @@ use super::types::Type;
 //
 
 {% for terminal_type, terminal in target.terminals %}
-  pub type {{ terminal_type }} = {{ terminal_type }}Struct;
+  pub type {{ terminal_type }}<'a> = {{ terminal_type }}Struct<'a>;
 
-  #[derive(Clone)]
-  pub struct {{ terminal_type }}Struct {
-    pub(crate) ir_node: ir::{{ terminal_type }},
-    pub(crate) semantic: Arc<SemanticContext>,
+  #[derive(Clone, Copy)]
+  pub struct {{ terminal_type }}Struct<'a> {
+    ir_node: &'a ir::{{ terminal_type }},
+    semantic: &'a SemanticContext,
   }
 
-  pub(crate) fn create_{{ terminal_type | snake_case }}(
-    ir_node: &ir::{{ terminal_type }},
-    semantic: &Arc<SemanticContext>,
-  ) -> {{ terminal_type }} {
-    {{ terminal_type }}Struct {
-      ir_node: Arc::clone(ir_node),
-      semantic: Arc::clone(semantic),
+  impl<'a> {{ terminal_type }}Struct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::{{ terminal_type }}, semantic: &'a SemanticContext) -> Self {
+      Self { ir_node, semantic }
     }
-  }
 
-  impl {{ terminal_type }}Struct {
+    pub(crate) fn ir_node(&self) -> &'a ir::{{ terminal_type }} {
+      self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+      self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
       self.ir_node.id()
     }
 
-      pub fn unparse(&self) -> &str {
+      pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
       }
 
-    pub fn get_type(&self) -> Option<Type> {
-      Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+      Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
   }

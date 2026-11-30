@@ -25,8 +25,8 @@ struct YulLiteralValues {
     values: Vec<U256>,
 }
 
-impl ast::visitor::Visitor for YulLiteralValues {
-    fn enter_yul_literal(&mut self, node: &ast::YulLiteral) -> bool {
+impl ast::visitor::Visitor<'_> for YulLiteralValues {
+    fn enter_yul_literal(&mut self, node: &ast::YulLiteral<'_>) -> bool {
         self.values.push(node.integer_value());
         true
     }

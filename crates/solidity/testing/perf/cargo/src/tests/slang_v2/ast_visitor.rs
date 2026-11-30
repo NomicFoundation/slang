@@ -22,25 +22,31 @@ pub fn run(unit: Input) -> Output {
 }
 
 pub fn test(unit: Input) -> Output {
+    let NodeWalk { identifier_count } = walk(&unit);
+
+    Output {
+        unit,
+        identifier_count,
+    }
+}
+
+pub fn walk(unit: &CompilationUnit) -> NodeWalk {
     let mut walk = NodeWalk::default();
 
     for file in unit.files() {
         accept_source_unit(&file.ast(), &mut walk);
     }
 
-    Output {
-        unit,
-        identifier_count: walk.identifier_count,
-    }
+    walk
 }
 
 #[derive(Default)]
-struct NodeWalk {
+pub struct NodeWalk {
     identifier_count: usize,
 }
 
-impl Visitor for NodeWalk {
-    fn visit_identifier(&mut self, _node: &Identifier) {
+impl Visitor<'_> for NodeWalk {
+    fn visit_identifier(&mut self, _node: &Identifier<'_>) {
         self.identifier_count += 1;
     }
 }

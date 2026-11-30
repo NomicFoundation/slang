@@ -5,7 +5,7 @@ use crate::abi::ContractAbi;
 use crate::define_fixture;
 use crate::tests::fixtures;
 
-fn json(abi: &ContractAbi) -> String {
+fn json(abi: &ContractAbi<'_>) -> String {
     serde_json::to_string(abi).expect("the ABI serializes")
 }
 

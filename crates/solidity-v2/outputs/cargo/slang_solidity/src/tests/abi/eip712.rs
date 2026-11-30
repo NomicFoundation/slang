@@ -49,7 +49,7 @@ struct Person {
 /// struct's declared name; leaf members are spelled as their ABI types. Because
 /// EIP-712's type system is narrower than the ABI's, `function` and fixed-point
 /// types are rejected here.
-fn member_type_string(ty: &Type) -> Option<String> {
+fn member_type_string(ty: &Type<'_>) -> Option<String> {
     match ty {
         Type::Struct(struct_type) => {
             let Definition::Struct(def) = struct_type.definition() else {
@@ -83,7 +83,7 @@ fn member_type_string(ty: &Type) -> Option<String> {
 /// The struct definition (if any) reachable through a member's type, looking
 /// through array nesting. Returns the resolved definition — not a name — so
 /// dependencies stay identified by their `NodeId`.
-fn referenced_struct(ty: &Type) -> Option<StructDefinition> {
+fn referenced_struct<'a>(ty: &Type<'a>) -> Option<StructDefinition<'a>> {
     match ty {
         Type::Struct(struct_type) => {
             let Definition::Struct(def) = struct_type.definition() else {
@@ -99,7 +99,7 @@ fn referenced_struct(ty: &Type) -> Option<StructDefinition> {
 
 /// Encodes one struct as `Name(type₁ name₁,…)`, or `None` if any member has no
 /// EIP-712 representation.
-fn encode_one(def: &StructDefinition) -> Option<String> {
+fn encode_one(def: &StructDefinition<'_>) -> Option<String> {
     let mut members = Vec::new();
     for member in def.members().iter() {
         let type_string = member_type_string(&member.get_type()?)?;
@@ -109,20 +109,20 @@ fn encode_one(def: &StructDefinition) -> Option<String> {
 }
 
 /// Computes the full EIP-712 `encodeType(primary)` string.
-fn encode_type(primary: &StructDefinition) -> Option<String> {
+fn encode_type(primary: &StructDefinition<'_>) -> Option<String> {
     // Transitively collect the structs referenced by the primary type. Identity
     // is the definition's `NodeId`, so a struct is never visited (or emitted)
     // twice even when reached through several members.
     let mut seen = OrderedSet::default();
     seen.insert(primary.node_id());
-    let mut referenced: Vec<StructDefinition> = Vec::new();
-    let mut queue = vec![primary.clone()];
+    let mut referenced: Vec<StructDefinition<'_>> = Vec::new();
+    let mut queue = vec![*primary];
     while let Some(def) = queue.pop() {
         for member in def.members().iter() {
             if let Some(dependency) = referenced_struct(&member.get_type()?)
                 && seen.insert(dependency.node_id())
             {
-                referenced.push(dependency.clone());
+                referenced.push(dependency);
                 queue.push(dependency);
             }
         }

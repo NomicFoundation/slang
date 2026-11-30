@@ -40,8 +40,8 @@ struct BuiltInCollector {
     found: Vec<(String, BuiltIn)>,
 }
 
-impl ast::visitor::Visitor for BuiltInCollector {
-    fn visit_identifier(&mut self, node: &ast::Identifier) {
+impl ast::visitor::Visitor<'_> for BuiltInCollector {
+    fn visit_identifier(&mut self, node: &ast::Identifier<'_>) {
         if let Some(built_in) = node.resolve_to_built_in() {
             self.found.push((node.name().to_string(), built_in));
         }

@@ -34,7 +34,7 @@ contract Creator {
 "#,
 );
 
-fn names(definitions: Vec<Definition>) -> Vec<String> {
+fn names(definitions: Vec<Definition<'_>>) -> Vec<String> {
     definitions
         .into_iter()
         .map(|definition| definition.identifier().name().to_owned())

@@ -54,7 +54,7 @@ pub(super) fn build_compilation_unit_from_fixture(files: &[FixtureFile]) -> Arc<
     Arc::new(unit)
 }
 
-pub(super) fn find_interface(unit: &CompilationUnit, name: &str) -> InterfaceDefinition {
+pub(super) fn find_interface<'a>(unit: &'a CompilationUnit, name: &str) -> InterfaceDefinition<'a> {
     unit.all_definitions()
         .filter_map(|definition| match definition {
             Definition::Interface(interface) => Some(interface),
@@ -64,7 +64,7 @@ pub(super) fn find_interface(unit: &CompilationUnit, name: &str) -> InterfaceDef
         .unwrap_or_else(|| panic!("interface `{name}` is declared"))
 }
 
-pub(super) fn find_library(unit: &CompilationUnit, name: &str) -> LibraryDefinition {
+pub(super) fn find_library<'a>(unit: &'a CompilationUnit, name: &str) -> LibraryDefinition<'a> {
     unit.all_definitions()
         .filter_map(|definition| match definition {
             Definition::Library(library) => Some(library),
@@ -74,7 +74,7 @@ pub(super) fn find_library(unit: &CompilationUnit, name: &str) -> LibraryDefinit
         .unwrap_or_else(|| panic!("library `{name}` is declared"))
 }
 
-pub(super) fn find_struct(unit: &CompilationUnit, name: &str) -> StructDefinition {
+pub(super) fn find_struct<'a>(unit: &'a CompilationUnit, name: &str) -> StructDefinition<'a> {
     unit.all_definitions()
         .filter_map(|definition| match definition {
             Definition::Struct(struct_definition) => Some(struct_definition),

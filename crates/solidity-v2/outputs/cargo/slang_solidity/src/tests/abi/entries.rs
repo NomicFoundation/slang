@@ -4,7 +4,8 @@ use crate::ast::{Definition, Type};
 
 #[test]
 fn test_get_abi() {
-    let abis = fixtures::Counter::build_compilation_unit().compute_abi();
+    let unit = fixtures::Counter::build_compilation_unit();
+    let abis = unit.compute_abi();
 
     let [activatable, counter, ownable] = abis.as_slice() else {
         panic!("Expected 3 ABIs");
@@ -29,7 +30,8 @@ fn test_get_abi() {
 
 #[test]
 fn test_full_abi_with_events_and_errors() {
-    let abis = super::FullAbi::build_compilation_unit().compute_abi();
+    let unit = super::FullAbi::build_compilation_unit();
+    let abis = unit.compute_abi();
 
     let [itest, base, test, lib] = abis.as_slice() else {
         panic!("Expected 4 ABIs")
@@ -72,7 +74,8 @@ fn test_full_abi_with_events_and_errors() {
 
 #[test]
 fn test_abi_entries_with_tuples() {
-    let abis = super::AbiWithTuples::build_compilation_unit().compute_abi();
+    let unit = super::AbiWithTuples::build_compilation_unit();
+    let abis = unit.compute_abi();
 
     let [test] = abis.as_slice() else {
         panic!("Expected 1 ABI");
@@ -145,7 +148,8 @@ fn test_abi_entries_with_tuples() {
 /// struct's members as components, through any arrays.
 #[test]
 fn parameters_expose_type_names_and_components() {
-    let abis = super::AbiWithTuples::build_compilation_unit().compute_abi();
+    let unit = super::AbiWithTuples::build_compilation_unit();
+    let abis = unit.compute_abi();
     let [test] = abis.as_slice() else {
         panic!("Expected 1 ABI");
     };
@@ -257,7 +261,8 @@ fn abstract_contract_has_no_constructor_entry() {
 /// as functions with selectors, next to the real receive and fallback functions.
 #[test]
 fn functions_named_receive_and_fallback_are_regular_functions() {
-    let abis = super::FunctionsNamedReceiveAndFallback::build_compilation_unit().compute_abi();
+    let unit = super::FunctionsNamedReceiveAndFallback::build_compilation_unit();
+    let abis = unit.compute_abi();
     let [c] = abis.as_slice() else {
         panic!("Expected 1 ABI");
     };

@@ -3,577 +3,599 @@
 #[allow(clippy::wildcard_imports)]
 use super::nodes::*;
 
-pub trait Visitor {
-    fn enter_abicoder_pragma(&mut self, _node: &AbicoderPragma) -> bool {
+pub trait Visitor<'a> {
+    fn enter_abicoder_pragma(&mut self, _node: &AbicoderPragma<'a>) -> bool {
         true
     }
-    fn leave_abicoder_pragma(&mut self, _node: &AbicoderPragma) {}
+    fn leave_abicoder_pragma(&mut self, _node: &AbicoderPragma<'a>) {}
 
-    fn enter_additive_expression(&mut self, _node: &AdditiveExpression) -> bool {
+    fn enter_additive_expression(&mut self, _node: &AdditiveExpression<'a>) -> bool {
         true
     }
-    fn leave_additive_expression(&mut self, _node: &AdditiveExpression) {}
+    fn leave_additive_expression(&mut self, _node: &AdditiveExpression<'a>) {}
 
-    fn enter_address_type(&mut self, _node: &AddressType) -> bool {
+    fn enter_address_type(&mut self, _node: &AddressType<'a>) -> bool {
         true
     }
-    fn leave_address_type(&mut self, _node: &AddressType) {}
+    fn leave_address_type(&mut self, _node: &AddressType<'a>) {}
 
-    fn enter_and_expression(&mut self, _node: &AndExpression) -> bool {
+    fn enter_and_expression(&mut self, _node: &AndExpression<'a>) -> bool {
         true
     }
-    fn leave_and_expression(&mut self, _node: &AndExpression) {}
+    fn leave_and_expression(&mut self, _node: &AndExpression<'a>) {}
 
-    fn enter_array_expression(&mut self, _node: &ArrayExpression) -> bool {
+    fn enter_array_expression(&mut self, _node: &ArrayExpression<'a>) -> bool {
         true
     }
-    fn leave_array_expression(&mut self, _node: &ArrayExpression) {}
+    fn leave_array_expression(&mut self, _node: &ArrayExpression<'a>) {}
 
-    fn enter_array_type_name(&mut self, _node: &ArrayTypeName) -> bool {
+    fn enter_array_type_name(&mut self, _node: &ArrayTypeName<'a>) -> bool {
         true
     }
-    fn leave_array_type_name(&mut self, _node: &ArrayTypeName) {}
+    fn leave_array_type_name(&mut self, _node: &ArrayTypeName<'a>) {}
 
-    fn enter_assembly_statement(&mut self, _node: &AssemblyStatement) -> bool {
+    fn enter_assembly_statement(&mut self, _node: &AssemblyStatement<'a>) -> bool {
         true
     }
-    fn leave_assembly_statement(&mut self, _node: &AssemblyStatement) {}
+    fn leave_assembly_statement(&mut self, _node: &AssemblyStatement<'a>) {}
 
-    fn enter_assignment_expression(&mut self, _node: &AssignmentExpression) -> bool {
+    fn enter_assignment_expression(&mut self, _node: &AssignmentExpression<'a>) -> bool {
         true
     }
-    fn leave_assignment_expression(&mut self, _node: &AssignmentExpression) {}
+    fn leave_assignment_expression(&mut self, _node: &AssignmentExpression<'a>) {}
 
-    fn enter_bitwise_and_expression(&mut self, _node: &BitwiseAndExpression) -> bool {
+    fn enter_bitwise_and_expression(&mut self, _node: &BitwiseAndExpression<'a>) -> bool {
         true
     }
-    fn leave_bitwise_and_expression(&mut self, _node: &BitwiseAndExpression) {}
+    fn leave_bitwise_and_expression(&mut self, _node: &BitwiseAndExpression<'a>) {}
 
-    fn enter_bitwise_or_expression(&mut self, _node: &BitwiseOrExpression) -> bool {
+    fn enter_bitwise_or_expression(&mut self, _node: &BitwiseOrExpression<'a>) -> bool {
         true
     }
-    fn leave_bitwise_or_expression(&mut self, _node: &BitwiseOrExpression) {}
+    fn leave_bitwise_or_expression(&mut self, _node: &BitwiseOrExpression<'a>) {}
 
-    fn enter_bitwise_xor_expression(&mut self, _node: &BitwiseXorExpression) -> bool {
+    fn enter_bitwise_xor_expression(&mut self, _node: &BitwiseXorExpression<'a>) -> bool {
         true
     }
-    fn leave_bitwise_xor_expression(&mut self, _node: &BitwiseXorExpression) {}
+    fn leave_bitwise_xor_expression(&mut self, _node: &BitwiseXorExpression<'a>) {}
 
-    fn enter_block(&mut self, _node: &Block) -> bool {
+    fn enter_block(&mut self, _node: &Block<'a>) -> bool {
         true
     }
-    fn leave_block(&mut self, _node: &Block) {}
+    fn leave_block(&mut self, _node: &Block<'a>) {}
 
-    fn enter_break_statement(&mut self, _node: &BreakStatement) -> bool {
+    fn enter_break_statement(&mut self, _node: &BreakStatement<'a>) -> bool {
         true
     }
-    fn leave_break_statement(&mut self, _node: &BreakStatement) {}
+    fn leave_break_statement(&mut self, _node: &BreakStatement<'a>) {}
 
-    fn enter_call_options_expression(&mut self, _node: &CallOptionsExpression) -> bool {
+    fn enter_call_options_expression(&mut self, _node: &CallOptionsExpression<'a>) -> bool {
         true
     }
-    fn leave_call_options_expression(&mut self, _node: &CallOptionsExpression) {}
+    fn leave_call_options_expression(&mut self, _node: &CallOptionsExpression<'a>) {}
 
-    fn enter_catch_clause(&mut self, _node: &CatchClause) -> bool {
+    fn enter_catch_clause(&mut self, _node: &CatchClause<'a>) -> bool {
         true
     }
-    fn leave_catch_clause(&mut self, _node: &CatchClause) {}
+    fn leave_catch_clause(&mut self, _node: &CatchClause<'a>) {}
 
-    fn enter_conditional_expression(&mut self, _node: &ConditionalExpression) -> bool {
+    fn enter_conditional_expression(&mut self, _node: &ConditionalExpression<'a>) -> bool {
         true
     }
-    fn leave_conditional_expression(&mut self, _node: &ConditionalExpression) {}
+    fn leave_conditional_expression(&mut self, _node: &ConditionalExpression<'a>) {}
 
-    fn enter_constant_definition(&mut self, _node: &ConstantDefinition) -> bool {
+    fn enter_constant_definition(&mut self, _node: &ConstantDefinition<'a>) -> bool {
         true
     }
-    fn leave_constant_definition(&mut self, _node: &ConstantDefinition) {}
+    fn leave_constant_definition(&mut self, _node: &ConstantDefinition<'a>) {}
 
-    fn enter_continue_statement(&mut self, _node: &ContinueStatement) -> bool {
+    fn enter_continue_statement(&mut self, _node: &ContinueStatement<'a>) -> bool {
         true
     }
-    fn leave_continue_statement(&mut self, _node: &ContinueStatement) {}
+    fn leave_continue_statement(&mut self, _node: &ContinueStatement<'a>) {}
 
-    fn enter_contract_definition(&mut self, _node: &ContractDefinition) -> bool {
+    fn enter_contract_definition(&mut self, _node: &ContractDefinition<'a>) -> bool {
         true
     }
-    fn leave_contract_definition(&mut self, _node: &ContractDefinition) {}
+    fn leave_contract_definition(&mut self, _node: &ContractDefinition<'a>) {}
 
-    fn enter_decimal_number_expression(&mut self, _node: &DecimalNumberExpression) -> bool {
+    fn enter_decimal_number_expression(&mut self, _node: &DecimalNumberExpression<'a>) -> bool {
         true
     }
-    fn leave_decimal_number_expression(&mut self, _node: &DecimalNumberExpression) {}
+    fn leave_decimal_number_expression(&mut self, _node: &DecimalNumberExpression<'a>) {}
 
-    fn enter_do_while_statement(&mut self, _node: &DoWhileStatement) -> bool {
+    fn enter_do_while_statement(&mut self, _node: &DoWhileStatement<'a>) -> bool {
         true
     }
-    fn leave_do_while_statement(&mut self, _node: &DoWhileStatement) {}
+    fn leave_do_while_statement(&mut self, _node: &DoWhileStatement<'a>) {}
 
-    fn enter_emit_statement(&mut self, _node: &EmitStatement) -> bool {
+    fn enter_emit_statement(&mut self, _node: &EmitStatement<'a>) -> bool {
         true
     }
-    fn leave_emit_statement(&mut self, _node: &EmitStatement) {}
+    fn leave_emit_statement(&mut self, _node: &EmitStatement<'a>) {}
 
-    fn enter_enum_definition(&mut self, _node: &EnumDefinition) -> bool {
+    fn enter_enum_definition(&mut self, _node: &EnumDefinition<'a>) -> bool {
         true
     }
-    fn leave_enum_definition(&mut self, _node: &EnumDefinition) {}
+    fn leave_enum_definition(&mut self, _node: &EnumDefinition<'a>) {}
 
-    fn enter_equality_expression(&mut self, _node: &EqualityExpression) -> bool {
+    fn enter_equality_expression(&mut self, _node: &EqualityExpression<'a>) -> bool {
         true
     }
-    fn leave_equality_expression(&mut self, _node: &EqualityExpression) {}
+    fn leave_equality_expression(&mut self, _node: &EqualityExpression<'a>) {}
 
-    fn enter_error_definition(&mut self, _node: &ErrorDefinition) -> bool {
+    fn enter_error_definition(&mut self, _node: &ErrorDefinition<'a>) -> bool {
         true
     }
-    fn leave_error_definition(&mut self, _node: &ErrorDefinition) {}
+    fn leave_error_definition(&mut self, _node: &ErrorDefinition<'a>) {}
 
-    fn enter_event_definition(&mut self, _node: &EventDefinition) -> bool {
+    fn enter_event_definition(&mut self, _node: &EventDefinition<'a>) -> bool {
         true
     }
-    fn leave_event_definition(&mut self, _node: &EventDefinition) {}
+    fn leave_event_definition(&mut self, _node: &EventDefinition<'a>) {}
 
-    fn enter_experimental_pragma(&mut self, _node: &ExperimentalPragma) -> bool {
+    fn enter_experimental_pragma(&mut self, _node: &ExperimentalPragma<'a>) -> bool {
         true
     }
-    fn leave_experimental_pragma(&mut self, _node: &ExperimentalPragma) {}
+    fn leave_experimental_pragma(&mut self, _node: &ExperimentalPragma<'a>) {}
 
-    fn enter_exponentiation_expression(&mut self, _node: &ExponentiationExpression) -> bool {
+    fn enter_exponentiation_expression(&mut self, _node: &ExponentiationExpression<'a>) -> bool {
         true
     }
-    fn leave_exponentiation_expression(&mut self, _node: &ExponentiationExpression) {}
+    fn leave_exponentiation_expression(&mut self, _node: &ExponentiationExpression<'a>) {}
 
-    fn enter_expression_statement(&mut self, _node: &ExpressionStatement) -> bool {
+    fn enter_expression_statement(&mut self, _node: &ExpressionStatement<'a>) -> bool {
         true
     }
-    fn leave_expression_statement(&mut self, _node: &ExpressionStatement) {}
+    fn leave_expression_statement(&mut self, _node: &ExpressionStatement<'a>) {}
 
-    fn enter_for_statement(&mut self, _node: &ForStatement) -> bool {
+    fn enter_for_statement(&mut self, _node: &ForStatement<'a>) -> bool {
         true
     }
-    fn leave_for_statement(&mut self, _node: &ForStatement) {}
+    fn leave_for_statement(&mut self, _node: &ForStatement<'a>) {}
 
-    fn enter_function_attributes(&mut self, _node: &FunctionAttributes) -> bool {
+    fn enter_function_attributes(&mut self, _node: &FunctionAttributes<'a>) -> bool {
         true
     }
-    fn leave_function_attributes(&mut self, _node: &FunctionAttributes) {}
+    fn leave_function_attributes(&mut self, _node: &FunctionAttributes<'a>) {}
 
-    fn enter_function_call_expression(&mut self, _node: &FunctionCallExpression) -> bool {
+    fn enter_function_call_expression(&mut self, _node: &FunctionCallExpression<'a>) -> bool {
         true
     }
-    fn leave_function_call_expression(&mut self, _node: &FunctionCallExpression) {}
+    fn leave_function_call_expression(&mut self, _node: &FunctionCallExpression<'a>) {}
 
-    fn enter_function_definition(&mut self, _node: &FunctionDefinition) -> bool {
+    fn enter_function_definition(&mut self, _node: &FunctionDefinition<'a>) -> bool {
         true
     }
-    fn leave_function_definition(&mut self, _node: &FunctionDefinition) {}
+    fn leave_function_definition(&mut self, _node: &FunctionDefinition<'a>) {}
 
-    fn enter_function_type(&mut self, _node: &FunctionType) -> bool {
+    fn enter_function_type(&mut self, _node: &FunctionType<'a>) -> bool {
         true
     }
-    fn leave_function_type(&mut self, _node: &FunctionType) {}
+    fn leave_function_type(&mut self, _node: &FunctionType<'a>) {}
 
-    fn enter_function_type_attributes(&mut self, _node: &FunctionTypeAttributes) -> bool {
+    fn enter_function_type_attributes(&mut self, _node: &FunctionTypeAttributes<'a>) -> bool {
         true
     }
-    fn leave_function_type_attributes(&mut self, _node: &FunctionTypeAttributes) {}
+    fn leave_function_type_attributes(&mut self, _node: &FunctionTypeAttributes<'a>) {}
 
-    fn enter_hex_number_expression(&mut self, _node: &HexNumberExpression) -> bool {
+    fn enter_hex_number_expression(&mut self, _node: &HexNumberExpression<'a>) -> bool {
         true
     }
-    fn leave_hex_number_expression(&mut self, _node: &HexNumberExpression) {}
+    fn leave_hex_number_expression(&mut self, _node: &HexNumberExpression<'a>) {}
 
-    fn enter_if_statement(&mut self, _node: &IfStatement) -> bool {
+    fn enter_if_statement(&mut self, _node: &IfStatement<'a>) -> bool {
         true
     }
-    fn leave_if_statement(&mut self, _node: &IfStatement) {}
+    fn leave_if_statement(&mut self, _node: &IfStatement<'a>) {}
 
-    fn enter_import_deconstruction(&mut self, _node: &ImportDeconstruction) -> bool {
+    fn enter_import_deconstruction(&mut self, _node: &ImportDeconstruction<'a>) -> bool {
         true
     }
-    fn leave_import_deconstruction(&mut self, _node: &ImportDeconstruction) {}
+    fn leave_import_deconstruction(&mut self, _node: &ImportDeconstruction<'a>) {}
 
-    fn enter_import_deconstruction_symbol(&mut self, _node: &ImportDeconstructionSymbol) -> bool {
+    fn enter_import_deconstruction_symbol(
+        &mut self,
+        _node: &ImportDeconstructionSymbol<'a>,
+    ) -> bool {
         true
     }
-    fn leave_import_deconstruction_symbol(&mut self, _node: &ImportDeconstructionSymbol) {}
+    fn leave_import_deconstruction_symbol(&mut self, _node: &ImportDeconstructionSymbol<'a>) {}
 
-    fn enter_index_access_expression(&mut self, _node: &IndexAccessExpression) -> bool {
+    fn enter_index_access_expression(&mut self, _node: &IndexAccessExpression<'a>) -> bool {
         true
     }
-    fn leave_index_access_expression(&mut self, _node: &IndexAccessExpression) {}
+    fn leave_index_access_expression(&mut self, _node: &IndexAccessExpression<'a>) {}
 
-    fn enter_inequality_expression(&mut self, _node: &InequalityExpression) -> bool {
+    fn enter_inequality_expression(&mut self, _node: &InequalityExpression<'a>) -> bool {
         true
     }
-    fn leave_inequality_expression(&mut self, _node: &InequalityExpression) {}
+    fn leave_inequality_expression(&mut self, _node: &InequalityExpression<'a>) {}
 
-    fn enter_inheritance_type(&mut self, _node: &InheritanceType) -> bool {
+    fn enter_inheritance_type(&mut self, _node: &InheritanceType<'a>) -> bool {
         true
     }
-    fn leave_inheritance_type(&mut self, _node: &InheritanceType) {}
+    fn leave_inheritance_type(&mut self, _node: &InheritanceType<'a>) {}
 
-    fn enter_interface_definition(&mut self, _node: &InterfaceDefinition) -> bool {
+    fn enter_interface_definition(&mut self, _node: &InterfaceDefinition<'a>) -> bool {
         true
     }
-    fn leave_interface_definition(&mut self, _node: &InterfaceDefinition) {}
+    fn leave_interface_definition(&mut self, _node: &InterfaceDefinition<'a>) {}
 
-    fn enter_library_definition(&mut self, _node: &LibraryDefinition) -> bool {
+    fn enter_library_definition(&mut self, _node: &LibraryDefinition<'a>) -> bool {
         true
     }
-    fn leave_library_definition(&mut self, _node: &LibraryDefinition) {}
+    fn leave_library_definition(&mut self, _node: &LibraryDefinition<'a>) {}
 
-    fn enter_mapping_type(&mut self, _node: &MappingType) -> bool {
+    fn enter_mapping_type(&mut self, _node: &MappingType<'a>) -> bool {
         true
     }
-    fn leave_mapping_type(&mut self, _node: &MappingType) {}
+    fn leave_mapping_type(&mut self, _node: &MappingType<'a>) {}
 
-    fn enter_member_access_expression(&mut self, _node: &MemberAccessExpression) -> bool {
+    fn enter_member_access_expression(&mut self, _node: &MemberAccessExpression<'a>) -> bool {
         true
     }
-    fn leave_member_access_expression(&mut self, _node: &MemberAccessExpression) {}
+    fn leave_member_access_expression(&mut self, _node: &MemberAccessExpression<'a>) {}
 
-    fn enter_modifier_attributes(&mut self, _node: &ModifierAttributes) -> bool {
+    fn enter_modifier_attributes(&mut self, _node: &ModifierAttributes<'a>) -> bool {
         true
     }
-    fn leave_modifier_attributes(&mut self, _node: &ModifierAttributes) {}
+    fn leave_modifier_attributes(&mut self, _node: &ModifierAttributes<'a>) {}
 
-    fn enter_modifier_definition(&mut self, _node: &ModifierDefinition) -> bool {
+    fn enter_modifier_definition(&mut self, _node: &ModifierDefinition<'a>) -> bool {
         true
     }
-    fn leave_modifier_definition(&mut self, _node: &ModifierDefinition) {}
+    fn leave_modifier_definition(&mut self, _node: &ModifierDefinition<'a>) {}
 
-    fn enter_modifier_invocation(&mut self, _node: &ModifierInvocation) -> bool {
+    fn enter_modifier_invocation(&mut self, _node: &ModifierInvocation<'a>) -> bool {
         true
     }
-    fn leave_modifier_invocation(&mut self, _node: &ModifierInvocation) {}
+    fn leave_modifier_invocation(&mut self, _node: &ModifierInvocation<'a>) {}
 
-    fn enter_multi_typed_declaration(&mut self, _node: &MultiTypedDeclaration) -> bool {
+    fn enter_multi_typed_declaration(&mut self, _node: &MultiTypedDeclaration<'a>) -> bool {
         true
     }
-    fn leave_multi_typed_declaration(&mut self, _node: &MultiTypedDeclaration) {}
+    fn leave_multi_typed_declaration(&mut self, _node: &MultiTypedDeclaration<'a>) {}
 
     fn enter_multi_typed_declaration_element(
         &mut self,
-        _node: &MultiTypedDeclarationElement,
+        _node: &MultiTypedDeclarationElement<'a>,
     ) -> bool {
         true
     }
-    fn leave_multi_typed_declaration_element(&mut self, _node: &MultiTypedDeclarationElement) {}
+    fn leave_multi_typed_declaration_element(&mut self, _node: &MultiTypedDeclarationElement<'a>) {}
 
-    fn enter_multiplicative_expression(&mut self, _node: &MultiplicativeExpression) -> bool {
+    fn enter_multiplicative_expression(&mut self, _node: &MultiplicativeExpression<'a>) -> bool {
         true
     }
-    fn leave_multiplicative_expression(&mut self, _node: &MultiplicativeExpression) {}
+    fn leave_multiplicative_expression(&mut self, _node: &MultiplicativeExpression<'a>) {}
 
-    fn enter_named_argument(&mut self, _node: &NamedArgument) -> bool {
+    fn enter_named_argument(&mut self, _node: &NamedArgument<'a>) -> bool {
         true
     }
-    fn leave_named_argument(&mut self, _node: &NamedArgument) {}
+    fn leave_named_argument(&mut self, _node: &NamedArgument<'a>) {}
 
-    fn enter_new_expression(&mut self, _node: &NewExpression) -> bool {
+    fn enter_new_expression(&mut self, _node: &NewExpression<'a>) -> bool {
         true
     }
-    fn leave_new_expression(&mut self, _node: &NewExpression) {}
+    fn leave_new_expression(&mut self, _node: &NewExpression<'a>) {}
 
-    fn enter_or_expression(&mut self, _node: &OrExpression) -> bool {
+    fn enter_or_expression(&mut self, _node: &OrExpression<'a>) -> bool {
         true
     }
-    fn leave_or_expression(&mut self, _node: &OrExpression) {}
+    fn leave_or_expression(&mut self, _node: &OrExpression<'a>) {}
 
-    fn enter_parameter(&mut self, _node: &Parameter) -> bool {
+    fn enter_parameter(&mut self, _node: &Parameter<'a>) -> bool {
         true
     }
-    fn leave_parameter(&mut self, _node: &Parameter) {}
+    fn leave_parameter(&mut self, _node: &Parameter<'a>) {}
 
-    fn enter_path_import(&mut self, _node: &PathImport) -> bool {
+    fn enter_path_import(&mut self, _node: &PathImport<'a>) -> bool {
         true
     }
-    fn leave_path_import(&mut self, _node: &PathImport) {}
+    fn leave_path_import(&mut self, _node: &PathImport<'a>) {}
 
-    fn enter_postfix_expression(&mut self, _node: &PostfixExpression) -> bool {
+    fn enter_postfix_expression(&mut self, _node: &PostfixExpression<'a>) -> bool {
         true
     }
-    fn leave_postfix_expression(&mut self, _node: &PostfixExpression) {}
+    fn leave_postfix_expression(&mut self, _node: &PostfixExpression<'a>) {}
 
-    fn enter_pragma_directive(&mut self, _node: &PragmaDirective) -> bool {
+    fn enter_pragma_directive(&mut self, _node: &PragmaDirective<'a>) -> bool {
         true
     }
-    fn leave_pragma_directive(&mut self, _node: &PragmaDirective) {}
+    fn leave_pragma_directive(&mut self, _node: &PragmaDirective<'a>) {}
 
-    fn enter_prefix_expression(&mut self, _node: &PrefixExpression) -> bool {
+    fn enter_prefix_expression(&mut self, _node: &PrefixExpression<'a>) -> bool {
         true
     }
-    fn leave_prefix_expression(&mut self, _node: &PrefixExpression) {}
+    fn leave_prefix_expression(&mut self, _node: &PrefixExpression<'a>) {}
 
-    fn enter_return_statement(&mut self, _node: &ReturnStatement) -> bool {
+    fn enter_return_statement(&mut self, _node: &ReturnStatement<'a>) -> bool {
         true
     }
-    fn leave_return_statement(&mut self, _node: &ReturnStatement) {}
+    fn leave_return_statement(&mut self, _node: &ReturnStatement<'a>) {}
 
-    fn enter_revert_statement(&mut self, _node: &RevertStatement) -> bool {
+    fn enter_revert_statement(&mut self, _node: &RevertStatement<'a>) -> bool {
         true
     }
-    fn leave_revert_statement(&mut self, _node: &RevertStatement) {}
+    fn leave_revert_statement(&mut self, _node: &RevertStatement<'a>) {}
 
-    fn enter_shift_expression(&mut self, _node: &ShiftExpression) -> bool {
+    fn enter_shift_expression(&mut self, _node: &ShiftExpression<'a>) -> bool {
         true
     }
-    fn leave_shift_expression(&mut self, _node: &ShiftExpression) {}
+    fn leave_shift_expression(&mut self, _node: &ShiftExpression<'a>) {}
 
-    fn enter_single_typed_declaration(&mut self, _node: &SingleTypedDeclaration) -> bool {
+    fn enter_single_typed_declaration(&mut self, _node: &SingleTypedDeclaration<'a>) -> bool {
         true
     }
-    fn leave_single_typed_declaration(&mut self, _node: &SingleTypedDeclaration) {}
+    fn leave_single_typed_declaration(&mut self, _node: &SingleTypedDeclaration<'a>) {}
 
-    fn enter_source_unit(&mut self, _node: &SourceUnit) -> bool {
+    fn enter_source_unit(&mut self, _node: &SourceUnit<'a>) -> bool {
         true
     }
-    fn leave_source_unit(&mut self, _node: &SourceUnit) {}
+    fn leave_source_unit(&mut self, _node: &SourceUnit<'a>) {}
 
-    fn enter_state_variable_attributes(&mut self, _node: &StateVariableAttributes) -> bool {
+    fn enter_state_variable_attributes(&mut self, _node: &StateVariableAttributes<'a>) -> bool {
         true
     }
-    fn leave_state_variable_attributes(&mut self, _node: &StateVariableAttributes) {}
+    fn leave_state_variable_attributes(&mut self, _node: &StateVariableAttributes<'a>) {}
 
-    fn enter_state_variable_definition(&mut self, _node: &StateVariableDefinition) -> bool {
+    fn enter_state_variable_definition(&mut self, _node: &StateVariableDefinition<'a>) -> bool {
         true
     }
-    fn leave_state_variable_definition(&mut self, _node: &StateVariableDefinition) {}
+    fn leave_state_variable_definition(&mut self, _node: &StateVariableDefinition<'a>) {}
 
-    fn enter_struct_definition(&mut self, _node: &StructDefinition) -> bool {
+    fn enter_struct_definition(&mut self, _node: &StructDefinition<'a>) -> bool {
         true
     }
-    fn leave_struct_definition(&mut self, _node: &StructDefinition) {}
+    fn leave_struct_definition(&mut self, _node: &StructDefinition<'a>) {}
 
-    fn enter_struct_member(&mut self, _node: &StructMember) -> bool {
+    fn enter_struct_member(&mut self, _node: &StructMember<'a>) -> bool {
         true
     }
-    fn leave_struct_member(&mut self, _node: &StructMember) {}
+    fn leave_struct_member(&mut self, _node: &StructMember<'a>) {}
 
-    fn enter_try_statement(&mut self, _node: &TryStatement) -> bool {
+    fn enter_try_statement(&mut self, _node: &TryStatement<'a>) -> bool {
         true
     }
-    fn leave_try_statement(&mut self, _node: &TryStatement) {}
+    fn leave_try_statement(&mut self, _node: &TryStatement<'a>) {}
 
-    fn enter_tuple_expression(&mut self, _node: &TupleExpression) -> bool {
+    fn enter_tuple_expression(&mut self, _node: &TupleExpression<'a>) -> bool {
         true
     }
-    fn leave_tuple_expression(&mut self, _node: &TupleExpression) {}
+    fn leave_tuple_expression(&mut self, _node: &TupleExpression<'a>) {}
 
-    fn enter_tuple_value(&mut self, _node: &TupleValue) -> bool {
+    fn enter_tuple_value(&mut self, _node: &TupleValue<'a>) -> bool {
         true
     }
-    fn leave_tuple_value(&mut self, _node: &TupleValue) {}
+    fn leave_tuple_value(&mut self, _node: &TupleValue<'a>) {}
 
-    fn enter_type_expression(&mut self, _node: &TypeExpression) -> bool {
+    fn enter_type_expression(&mut self, _node: &TypeExpression<'a>) -> bool {
         true
     }
-    fn leave_type_expression(&mut self, _node: &TypeExpression) {}
+    fn leave_type_expression(&mut self, _node: &TypeExpression<'a>) {}
 
-    fn enter_unchecked_block(&mut self, _node: &UncheckedBlock) -> bool {
+    fn enter_unchecked_block(&mut self, _node: &UncheckedBlock<'a>) -> bool {
         true
     }
-    fn leave_unchecked_block(&mut self, _node: &UncheckedBlock) {}
+    fn leave_unchecked_block(&mut self, _node: &UncheckedBlock<'a>) {}
 
     fn enter_user_defined_value_type_definition(
         &mut self,
-        _node: &UserDefinedValueTypeDefinition,
+        _node: &UserDefinedValueTypeDefinition<'a>,
     ) -> bool {
         true
     }
-    fn leave_user_defined_value_type_definition(&mut self, _node: &UserDefinedValueTypeDefinition) {
+    fn leave_user_defined_value_type_definition(
+        &mut self,
+        _node: &UserDefinedValueTypeDefinition<'a>,
+    ) {
     }
 
-    fn enter_using_deconstruction(&mut self, _node: &UsingDeconstruction) -> bool {
+    fn enter_using_deconstruction(&mut self, _node: &UsingDeconstruction<'a>) -> bool {
         true
     }
-    fn leave_using_deconstruction(&mut self, _node: &UsingDeconstruction) {}
+    fn leave_using_deconstruction(&mut self, _node: &UsingDeconstruction<'a>) {}
 
-    fn enter_using_deconstruction_symbol(&mut self, _node: &UsingDeconstructionSymbol) -> bool {
+    fn enter_using_deconstruction_symbol(&mut self, _node: &UsingDeconstructionSymbol<'a>) -> bool {
         true
     }
-    fn leave_using_deconstruction_symbol(&mut self, _node: &UsingDeconstructionSymbol) {}
+    fn leave_using_deconstruction_symbol(&mut self, _node: &UsingDeconstructionSymbol<'a>) {}
 
-    fn enter_using_directive(&mut self, _node: &UsingDirective) -> bool {
+    fn enter_using_directive(&mut self, _node: &UsingDirective<'a>) -> bool {
         true
     }
-    fn leave_using_directive(&mut self, _node: &UsingDirective) {}
+    fn leave_using_directive(&mut self, _node: &UsingDirective<'a>) {}
 
-    fn enter_variable_declaration(&mut self, _node: &VariableDeclaration) -> bool {
+    fn enter_variable_declaration(&mut self, _node: &VariableDeclaration<'a>) -> bool {
         true
     }
-    fn leave_variable_declaration(&mut self, _node: &VariableDeclaration) {}
+    fn leave_variable_declaration(&mut self, _node: &VariableDeclaration<'a>) {}
 
     fn enter_variable_declaration_statement(
         &mut self,
-        _node: &VariableDeclarationStatement,
+        _node: &VariableDeclarationStatement<'a>,
     ) -> bool {
         true
     }
-    fn leave_variable_declaration_statement(&mut self, _node: &VariableDeclarationStatement) {}
+    fn leave_variable_declaration_statement(&mut self, _node: &VariableDeclarationStatement<'a>) {}
 
-    fn enter_version_pragma(&mut self, _node: &VersionPragma) -> bool {
+    fn enter_version_pragma(&mut self, _node: &VersionPragma<'a>) -> bool {
         true
     }
-    fn leave_version_pragma(&mut self, _node: &VersionPragma) {}
+    fn leave_version_pragma(&mut self, _node: &VersionPragma<'a>) {}
 
-    fn enter_version_pragma_comparator(&mut self, _node: &VersionPragmaComparator) -> bool {
+    fn enter_version_pragma_comparator(&mut self, _node: &VersionPragmaComparator<'a>) -> bool {
         true
     }
-    fn leave_version_pragma_comparator(&mut self, _node: &VersionPragmaComparator) {}
+    fn leave_version_pragma_comparator(&mut self, _node: &VersionPragmaComparator<'a>) {}
 
-    fn enter_while_statement(&mut self, _node: &WhileStatement) -> bool {
+    fn enter_while_statement(&mut self, _node: &WhileStatement<'a>) -> bool {
         true
     }
-    fn leave_while_statement(&mut self, _node: &WhileStatement) {}
+    fn leave_while_statement(&mut self, _node: &WhileStatement<'a>) {}
 
-    fn enter_yul_block(&mut self, _node: &YulBlock) -> bool {
+    fn enter_yul_block(&mut self, _node: &YulBlock<'a>) -> bool {
         true
     }
-    fn leave_yul_block(&mut self, _node: &YulBlock) {}
+    fn leave_yul_block(&mut self, _node: &YulBlock<'a>) {}
 
-    fn enter_yul_break_statement(&mut self, _node: &YulBreakStatement) -> bool {
+    fn enter_yul_break_statement(&mut self, _node: &YulBreakStatement<'a>) -> bool {
         true
     }
-    fn leave_yul_break_statement(&mut self, _node: &YulBreakStatement) {}
+    fn leave_yul_break_statement(&mut self, _node: &YulBreakStatement<'a>) {}
 
-    fn enter_yul_continue_statement(&mut self, _node: &YulContinueStatement) -> bool {
+    fn enter_yul_continue_statement(&mut self, _node: &YulContinueStatement<'a>) -> bool {
         true
     }
-    fn leave_yul_continue_statement(&mut self, _node: &YulContinueStatement) {}
+    fn leave_yul_continue_statement(&mut self, _node: &YulContinueStatement<'a>) {}
 
-    fn enter_yul_default_case(&mut self, _node: &YulDefaultCase) -> bool {
+    fn enter_yul_default_case(&mut self, _node: &YulDefaultCase<'a>) -> bool {
         true
     }
-    fn leave_yul_default_case(&mut self, _node: &YulDefaultCase) {}
+    fn leave_yul_default_case(&mut self, _node: &YulDefaultCase<'a>) {}
 
-    fn enter_yul_for_statement(&mut self, _node: &YulForStatement) -> bool {
+    fn enter_yul_for_statement(&mut self, _node: &YulForStatement<'a>) -> bool {
         true
     }
-    fn leave_yul_for_statement(&mut self, _node: &YulForStatement) {}
+    fn leave_yul_for_statement(&mut self, _node: &YulForStatement<'a>) {}
 
-    fn enter_yul_function_call_expression(&mut self, _node: &YulFunctionCallExpression) -> bool {
+    fn enter_yul_function_call_expression(
+        &mut self,
+        _node: &YulFunctionCallExpression<'a>,
+    ) -> bool {
         true
     }
-    fn leave_yul_function_call_expression(&mut self, _node: &YulFunctionCallExpression) {}
+    fn leave_yul_function_call_expression(&mut self, _node: &YulFunctionCallExpression<'a>) {}
 
-    fn enter_yul_function_definition(&mut self, _node: &YulFunctionDefinition) -> bool {
+    fn enter_yul_function_definition(&mut self, _node: &YulFunctionDefinition<'a>) -> bool {
         true
     }
-    fn leave_yul_function_definition(&mut self, _node: &YulFunctionDefinition) {}
+    fn leave_yul_function_definition(&mut self, _node: &YulFunctionDefinition<'a>) {}
 
-    fn enter_yul_if_statement(&mut self, _node: &YulIfStatement) -> bool {
+    fn enter_yul_if_statement(&mut self, _node: &YulIfStatement<'a>) -> bool {
         true
     }
-    fn leave_yul_if_statement(&mut self, _node: &YulIfStatement) {}
+    fn leave_yul_if_statement(&mut self, _node: &YulIfStatement<'a>) {}
 
-    fn enter_yul_leave_statement(&mut self, _node: &YulLeaveStatement) -> bool {
+    fn enter_yul_leave_statement(&mut self, _node: &YulLeaveStatement<'a>) -> bool {
         true
     }
-    fn leave_yul_leave_statement(&mut self, _node: &YulLeaveStatement) {}
+    fn leave_yul_leave_statement(&mut self, _node: &YulLeaveStatement<'a>) {}
 
-    fn enter_yul_switch_statement(&mut self, _node: &YulSwitchStatement) -> bool {
+    fn enter_yul_switch_statement(&mut self, _node: &YulSwitchStatement<'a>) -> bool {
         true
     }
-    fn leave_yul_switch_statement(&mut self, _node: &YulSwitchStatement) {}
+    fn leave_yul_switch_statement(&mut self, _node: &YulSwitchStatement<'a>) {}
 
-    fn enter_yul_value_case(&mut self, _node: &YulValueCase) -> bool {
+    fn enter_yul_value_case(&mut self, _node: &YulValueCase<'a>) -> bool {
         true
     }
-    fn leave_yul_value_case(&mut self, _node: &YulValueCase) {}
+    fn leave_yul_value_case(&mut self, _node: &YulValueCase<'a>) {}
 
     fn enter_yul_variable_assignment_statement(
         &mut self,
-        _node: &YulVariableAssignmentStatement,
+        _node: &YulVariableAssignmentStatement<'a>,
     ) -> bool {
         true
     }
-    fn leave_yul_variable_assignment_statement(&mut self, _node: &YulVariableAssignmentStatement) {}
+    fn leave_yul_variable_assignment_statement(
+        &mut self,
+        _node: &YulVariableAssignmentStatement<'a>,
+    ) {
+    }
 
     fn enter_yul_variable_declaration_statement(
         &mut self,
-        _node: &YulVariableDeclarationStatement,
+        _node: &YulVariableDeclarationStatement<'a>,
     ) -> bool {
         true
     }
     fn leave_yul_variable_declaration_statement(
         &mut self,
-        _node: &YulVariableDeclarationStatement,
+        _node: &YulVariableDeclarationStatement<'a>,
     ) {
     }
 
     fn enter_yul_variable_declaration_value(
         &mut self,
-        _node: &YulVariableDeclarationValue,
+        _node: &YulVariableDeclarationValue<'a>,
     ) -> bool {
         true
     }
-    fn leave_yul_variable_declaration_value(&mut self, _node: &YulVariableDeclarationValue) {}
+    fn leave_yul_variable_declaration_value(&mut self, _node: &YulVariableDeclarationValue<'a>) {}
 
     fn enter_abicoder_version(&mut self, _node: &AbicoderVersion) -> bool {
         true
     }
     fn leave_abicoder_version(&mut self, _node: &AbicoderVersion) {}
 
-    fn enter_additive_expression_operator(&mut self, _node: &AdditiveExpressionOperator) -> bool {
-        true
-    }
-    fn leave_additive_expression_operator(&mut self, _node: &AdditiveExpressionOperator) {}
-
-    fn enter_arguments_declaration(&mut self, _node: &ArgumentsDeclaration) -> bool {
-        true
-    }
-    fn leave_arguments_declaration(&mut self, _node: &ArgumentsDeclaration) {}
-
-    fn enter_assignment_expression_operator(
+    fn enter_additive_expression_operator(
         &mut self,
-        _node: &AssignmentExpressionOperator,
+        _node: &AdditiveExpressionOperator<'a>,
     ) -> bool {
         true
     }
-    fn leave_assignment_expression_operator(&mut self, _node: &AssignmentExpressionOperator) {}
+    fn leave_additive_expression_operator(&mut self, _node: &AdditiveExpressionOperator<'a>) {}
+
+    fn enter_arguments_declaration(&mut self, _node: &ArgumentsDeclaration<'a>) -> bool {
+        true
+    }
+    fn leave_arguments_declaration(&mut self, _node: &ArgumentsDeclaration<'a>) {}
+
+    fn enter_assignment_expression_operator(
+        &mut self,
+        _node: &AssignmentExpressionOperator<'a>,
+    ) -> bool {
+        true
+    }
+    fn leave_assignment_expression_operator(&mut self, _node: &AssignmentExpressionOperator<'a>) {}
 
     fn enter_catch_clause_kind(&mut self, _node: &CatchClauseKind) -> bool {
         true
     }
     fn leave_catch_clause_kind(&mut self, _node: &CatchClauseKind) {}
 
-    fn enter_contract_member(&mut self, _node: &ContractMember) -> bool {
+    fn enter_contract_member(&mut self, _node: &ContractMember<'a>) -> bool {
         true
     }
-    fn leave_contract_member(&mut self, _node: &ContractMember) {}
+    fn leave_contract_member(&mut self, _node: &ContractMember<'a>) {}
 
-    fn enter_elementary_type(&mut self, _node: &ElementaryType) -> bool {
+    fn enter_elementary_type(&mut self, _node: &ElementaryType<'a>) -> bool {
         true
     }
-    fn leave_elementary_type(&mut self, _node: &ElementaryType) {}
+    fn leave_elementary_type(&mut self, _node: &ElementaryType<'a>) {}
 
-    fn enter_equality_expression_operator(&mut self, _node: &EqualityExpressionOperator) -> bool {
+    fn enter_equality_expression_operator(
+        &mut self,
+        _node: &EqualityExpressionOperator<'a>,
+    ) -> bool {
         true
     }
-    fn leave_equality_expression_operator(&mut self, _node: &EqualityExpressionOperator) {}
+    fn leave_equality_expression_operator(&mut self, _node: &EqualityExpressionOperator<'a>) {}
 
     fn enter_experimental_feature(&mut self, _node: &ExperimentalFeature) -> bool {
         true
     }
     fn leave_experimental_feature(&mut self, _node: &ExperimentalFeature) {}
 
-    fn enter_expression(&mut self, _node: &Expression) -> bool {
+    fn enter_expression(&mut self, _node: &Expression<'a>) -> bool {
         true
     }
-    fn leave_expression(&mut self, _node: &Expression) {}
+    fn leave_expression(&mut self, _node: &Expression<'a>) {}
 
-    fn enter_for_statement_condition(&mut self, _node: &ForStatementCondition) -> bool {
+    fn enter_for_statement_condition(&mut self, _node: &ForStatementCondition<'a>) -> bool {
         true
     }
-    fn leave_for_statement_condition(&mut self, _node: &ForStatementCondition) {}
+    fn leave_for_statement_condition(&mut self, _node: &ForStatementCondition<'a>) {}
 
-    fn enter_for_statement_initialization(&mut self, _node: &ForStatementInitialization) -> bool {
+    fn enter_for_statement_initialization(
+        &mut self,
+        _node: &ForStatementInitialization<'a>,
+    ) -> bool {
         true
     }
-    fn leave_for_statement_initialization(&mut self, _node: &ForStatementInitialization) {}
+    fn leave_for_statement_initialization(&mut self, _node: &ForStatementInitialization<'a>) {}
 
     fn enter_function_kind(&mut self, _node: &FunctionKind) -> bool {
         true
@@ -590,60 +612,60 @@ pub trait Visitor {
     }
     fn leave_function_visibility(&mut self, _node: &FunctionVisibility) {}
 
-    fn enter_import_clause(&mut self, _node: &ImportClause) -> bool {
+    fn enter_import_clause(&mut self, _node: &ImportClause<'a>) -> bool {
         true
     }
-    fn leave_import_clause(&mut self, _node: &ImportClause) {}
+    fn leave_import_clause(&mut self, _node: &ImportClause<'a>) {}
 
     fn enter_inequality_expression_operator(
         &mut self,
-        _node: &InequalityExpressionOperator,
+        _node: &InequalityExpressionOperator<'a>,
     ) -> bool {
         true
     }
-    fn leave_inequality_expression_operator(&mut self, _node: &InequalityExpressionOperator) {}
+    fn leave_inequality_expression_operator(&mut self, _node: &InequalityExpressionOperator<'a>) {}
 
     fn enter_multiplicative_expression_operator(
         &mut self,
-        _node: &MultiplicativeExpressionOperator,
+        _node: &MultiplicativeExpressionOperator<'a>,
     ) -> bool {
         true
     }
     fn leave_multiplicative_expression_operator(
         &mut self,
-        _node: &MultiplicativeExpressionOperator,
+        _node: &MultiplicativeExpressionOperator<'a>,
     ) {
     }
 
-    fn enter_number_unit(&mut self, _node: &NumberUnit) -> bool {
+    fn enter_number_unit(&mut self, _node: &NumberUnit<'a>) -> bool {
         true
     }
-    fn leave_number_unit(&mut self, _node: &NumberUnit) {}
+    fn leave_number_unit(&mut self, _node: &NumberUnit<'a>) {}
 
-    fn enter_postfix_expression_operator(&mut self, _node: &PostfixExpressionOperator) -> bool {
+    fn enter_postfix_expression_operator(&mut self, _node: &PostfixExpressionOperator<'a>) -> bool {
         true
     }
-    fn leave_postfix_expression_operator(&mut self, _node: &PostfixExpressionOperator) {}
+    fn leave_postfix_expression_operator(&mut self, _node: &PostfixExpressionOperator<'a>) {}
 
-    fn enter_pragma(&mut self, _node: &Pragma) -> bool {
+    fn enter_pragma(&mut self, _node: &Pragma<'a>) -> bool {
         true
     }
-    fn leave_pragma(&mut self, _node: &Pragma) {}
+    fn leave_pragma(&mut self, _node: &Pragma<'a>) {}
 
-    fn enter_prefix_expression_operator(&mut self, _node: &PrefixExpressionOperator) -> bool {
+    fn enter_prefix_expression_operator(&mut self, _node: &PrefixExpressionOperator<'a>) -> bool {
         true
     }
-    fn leave_prefix_expression_operator(&mut self, _node: &PrefixExpressionOperator) {}
+    fn leave_prefix_expression_operator(&mut self, _node: &PrefixExpressionOperator<'a>) {}
 
-    fn enter_shift_expression_operator(&mut self, _node: &ShiftExpressionOperator) -> bool {
+    fn enter_shift_expression_operator(&mut self, _node: &ShiftExpressionOperator<'a>) -> bool {
         true
     }
-    fn leave_shift_expression_operator(&mut self, _node: &ShiftExpressionOperator) {}
+    fn leave_shift_expression_operator(&mut self, _node: &ShiftExpressionOperator<'a>) {}
 
-    fn enter_source_unit_member(&mut self, _node: &SourceUnitMember) -> bool {
+    fn enter_source_unit_member(&mut self, _node: &SourceUnitMember<'a>) -> bool {
         true
     }
-    fn leave_source_unit_member(&mut self, _node: &SourceUnitMember) {}
+    fn leave_source_unit_member(&mut self, _node: &SourceUnitMember<'a>) {}
 
     fn enter_state_variable_mutability(&mut self, _node: &StateVariableMutability) -> bool {
         true
@@ -655,45 +677,45 @@ pub trait Visitor {
     }
     fn leave_state_variable_visibility(&mut self, _node: &StateVariableVisibility) {}
 
-    fn enter_statement(&mut self, _node: &Statement) -> bool {
+    fn enter_statement(&mut self, _node: &Statement<'a>) -> bool {
         true
     }
-    fn leave_statement(&mut self, _node: &Statement) {}
+    fn leave_statement(&mut self, _node: &Statement<'a>) {}
 
-    fn enter_storage_location(&mut self, _node: &StorageLocation) -> bool {
+    fn enter_storage_location(&mut self, _node: &StorageLocation<'a>) -> bool {
         true
     }
-    fn leave_storage_location(&mut self, _node: &StorageLocation) {}
+    fn leave_storage_location(&mut self, _node: &StorageLocation<'a>) {}
 
-    fn enter_string_expression(&mut self, _node: &StringExpression) -> bool {
+    fn enter_string_expression(&mut self, _node: &StringExpression<'a>) -> bool {
         true
     }
-    fn leave_string_expression(&mut self, _node: &StringExpression) {}
+    fn leave_string_expression(&mut self, _node: &StringExpression<'a>) {}
 
-    fn enter_type_name(&mut self, _node: &TypeName) -> bool {
+    fn enter_type_name(&mut self, _node: &TypeName<'a>) -> bool {
         true
     }
-    fn leave_type_name(&mut self, _node: &TypeName) {}
+    fn leave_type_name(&mut self, _node: &TypeName<'a>) {}
 
-    fn enter_using_clause(&mut self, _node: &UsingClause) -> bool {
+    fn enter_using_clause(&mut self, _node: &UsingClause<'a>) -> bool {
         true
     }
-    fn leave_using_clause(&mut self, _node: &UsingClause) {}
+    fn leave_using_clause(&mut self, _node: &UsingClause<'a>) {}
 
-    fn enter_using_operator(&mut self, _node: &UsingOperator) -> bool {
+    fn enter_using_operator(&mut self, _node: &UsingOperator<'a>) -> bool {
         true
     }
-    fn leave_using_operator(&mut self, _node: &UsingOperator) {}
+    fn leave_using_operator(&mut self, _node: &UsingOperator<'a>) {}
 
-    fn enter_using_target(&mut self, _node: &UsingTarget) -> bool {
+    fn enter_using_target(&mut self, _node: &UsingTarget<'a>) -> bool {
         true
     }
-    fn leave_using_target(&mut self, _node: &UsingTarget) {}
+    fn leave_using_target(&mut self, _node: &UsingTarget<'a>) {}
 
-    fn enter_variable_declaration_target(&mut self, _node: &VariableDeclarationTarget) -> bool {
+    fn enter_variable_declaration_target(&mut self, _node: &VariableDeclarationTarget<'a>) -> bool {
         true
     }
-    fn leave_variable_declaration_target(&mut self, _node: &VariableDeclarationTarget) {}
+    fn leave_variable_declaration_target(&mut self, _node: &VariableDeclarationTarget<'a>) {}
 
     fn enter_version_pragma_component(&mut self, _node: &VersionPragmaComponent) -> bool {
         true
@@ -705,221 +727,231 @@ pub trait Visitor {
     }
     fn leave_version_pragma_operator(&mut self, _node: &VersionPragmaOperator) {}
 
-    fn enter_yul_expression(&mut self, _node: &YulExpression) -> bool {
+    fn enter_yul_expression(&mut self, _node: &YulExpression<'a>) -> bool {
         true
     }
-    fn leave_yul_expression(&mut self, _node: &YulExpression) {}
+    fn leave_yul_expression(&mut self, _node: &YulExpression<'a>) {}
 
-    fn enter_yul_literal(&mut self, _node: &YulLiteral) -> bool {
+    fn enter_yul_literal(&mut self, _node: &YulLiteral<'a>) -> bool {
         true
     }
-    fn leave_yul_literal(&mut self, _node: &YulLiteral) {}
+    fn leave_yul_literal(&mut self, _node: &YulLiteral<'a>) {}
 
-    fn enter_yul_statement(&mut self, _node: &YulStatement) -> bool {
+    fn enter_yul_statement(&mut self, _node: &YulStatement<'a>) -> bool {
         true
     }
-    fn leave_yul_statement(&mut self, _node: &YulStatement) {}
+    fn leave_yul_statement(&mut self, _node: &YulStatement<'a>) {}
 
-    fn enter_array_values(&mut self, _items: &ArrayValues) -> bool {
+    fn enter_array_values(&mut self, _items: &ArrayValues<'a>) -> bool {
         true
     }
-    fn leave_array_values(&mut self, _items: &ArrayValues) {}
+    fn leave_array_values(&mut self, _items: &ArrayValues<'a>) {}
 
-    fn enter_call_options(&mut self, _items: &CallOptions) -> bool {
+    fn enter_call_options(&mut self, _items: &CallOptions<'a>) -> bool {
         true
     }
-    fn leave_call_options(&mut self, _items: &CallOptions) {}
+    fn leave_call_options(&mut self, _items: &CallOptions<'a>) {}
 
-    fn enter_catch_clauses(&mut self, _items: &CatchClauses) -> bool {
+    fn enter_catch_clauses(&mut self, _items: &CatchClauses<'a>) -> bool {
         true
     }
-    fn leave_catch_clauses(&mut self, _items: &CatchClauses) {}
+    fn leave_catch_clauses(&mut self, _items: &CatchClauses<'a>) {}
 
-    fn enter_contract_members(&mut self, _items: &ContractMembers) -> bool {
+    fn enter_contract_members(&mut self, _items: &ContractMembers<'a>) -> bool {
         true
     }
-    fn leave_contract_members(&mut self, _items: &ContractMembers) {}
+    fn leave_contract_members(&mut self, _items: &ContractMembers<'a>) {}
 
-    fn enter_enum_members(&mut self, _items: &EnumMembers) -> bool {
+    fn enter_enum_members(&mut self, _items: &EnumMembers<'a>) -> bool {
         true
     }
-    fn leave_enum_members(&mut self, _items: &EnumMembers) {}
+    fn leave_enum_members(&mut self, _items: &EnumMembers<'a>) {}
 
-    fn enter_hex_string_literals(&mut self, _items: &HexStringLiterals) -> bool {
+    fn enter_hex_string_literals(&mut self, _items: &HexStringLiterals<'a>) -> bool {
         true
     }
-    fn leave_hex_string_literals(&mut self, _items: &HexStringLiterals) {}
+    fn leave_hex_string_literals(&mut self, _items: &HexStringLiterals<'a>) {}
 
-    fn enter_identifier_path(&mut self, _items: &IdentifierPath) -> bool {
+    fn enter_identifier_path(&mut self, _items: &IdentifierPath<'a>) -> bool {
         true
     }
-    fn leave_identifier_path(&mut self, _items: &IdentifierPath) {}
+    fn leave_identifier_path(&mut self, _items: &IdentifierPath<'a>) {}
 
     fn enter_import_deconstruction_symbols(
         &mut self,
-        _items: &ImportDeconstructionSymbols,
+        _items: &ImportDeconstructionSymbols<'a>,
     ) -> bool {
         true
     }
-    fn leave_import_deconstruction_symbols(&mut self, _items: &ImportDeconstructionSymbols) {}
+    fn leave_import_deconstruction_symbols(&mut self, _items: &ImportDeconstructionSymbols<'a>) {}
 
-    fn enter_inheritance_types(&mut self, _items: &InheritanceTypes) -> bool {
+    fn enter_inheritance_types(&mut self, _items: &InheritanceTypes<'a>) -> bool {
         true
     }
-    fn leave_inheritance_types(&mut self, _items: &InheritanceTypes) {}
+    fn leave_inheritance_types(&mut self, _items: &InheritanceTypes<'a>) {}
 
-    fn enter_interface_members(&mut self, _items: &InterfaceMembers) -> bool {
+    fn enter_interface_members(&mut self, _items: &InterfaceMembers<'a>) -> bool {
         true
     }
-    fn leave_interface_members(&mut self, _items: &InterfaceMembers) {}
+    fn leave_interface_members(&mut self, _items: &InterfaceMembers<'a>) {}
 
-    fn enter_library_members(&mut self, _items: &LibraryMembers) -> bool {
+    fn enter_library_members(&mut self, _items: &LibraryMembers<'a>) -> bool {
         true
     }
-    fn leave_library_members(&mut self, _items: &LibraryMembers) {}
+    fn leave_library_members(&mut self, _items: &LibraryMembers<'a>) {}
 
-    fn enter_modifier_invocations(&mut self, _items: &ModifierInvocations) -> bool {
+    fn enter_modifier_invocations(&mut self, _items: &ModifierInvocations<'a>) -> bool {
         true
     }
-    fn leave_modifier_invocations(&mut self, _items: &ModifierInvocations) {}
+    fn leave_modifier_invocations(&mut self, _items: &ModifierInvocations<'a>) {}
 
     fn enter_multi_typed_declaration_elements(
         &mut self,
-        _items: &MultiTypedDeclarationElements,
+        _items: &MultiTypedDeclarationElements<'a>,
     ) -> bool {
         true
     }
-    fn leave_multi_typed_declaration_elements(&mut self, _items: &MultiTypedDeclarationElements) {}
+    fn leave_multi_typed_declaration_elements(
+        &mut self,
+        _items: &MultiTypedDeclarationElements<'a>,
+    ) {
+    }
 
-    fn enter_named_arguments(&mut self, _items: &NamedArguments) -> bool {
+    fn enter_named_arguments(&mut self, _items: &NamedArguments<'a>) -> bool {
         true
     }
-    fn leave_named_arguments(&mut self, _items: &NamedArguments) {}
+    fn leave_named_arguments(&mut self, _items: &NamedArguments<'a>) {}
 
-    fn enter_override_paths(&mut self, _items: &OverridePaths) -> bool {
+    fn enter_override_paths(&mut self, _items: &OverridePaths<'a>) -> bool {
         true
     }
-    fn leave_override_paths(&mut self, _items: &OverridePaths) {}
+    fn leave_override_paths(&mut self, _items: &OverridePaths<'a>) {}
 
-    fn enter_parameters(&mut self, _items: &Parameters) -> bool {
+    fn enter_parameters(&mut self, _items: &Parameters<'a>) -> bool {
         true
     }
-    fn leave_parameters(&mut self, _items: &Parameters) {}
+    fn leave_parameters(&mut self, _items: &Parameters<'a>) {}
 
-    fn enter_positional_arguments(&mut self, _items: &PositionalArguments) -> bool {
+    fn enter_positional_arguments(&mut self, _items: &PositionalArguments<'a>) -> bool {
         true
     }
-    fn leave_positional_arguments(&mut self, _items: &PositionalArguments) {}
+    fn leave_positional_arguments(&mut self, _items: &PositionalArguments<'a>) {}
 
-    fn enter_source_unit_members(&mut self, _items: &SourceUnitMembers) -> bool {
+    fn enter_source_unit_members(&mut self, _items: &SourceUnitMembers<'a>) -> bool {
         true
     }
-    fn leave_source_unit_members(&mut self, _items: &SourceUnitMembers) {}
+    fn leave_source_unit_members(&mut self, _items: &SourceUnitMembers<'a>) {}
 
-    fn enter_statements(&mut self, _items: &Statements) -> bool {
+    fn enter_statements(&mut self, _items: &Statements<'a>) -> bool {
         true
     }
-    fn leave_statements(&mut self, _items: &Statements) {}
+    fn leave_statements(&mut self, _items: &Statements<'a>) {}
 
-    fn enter_string_literals(&mut self, _items: &StringLiterals) -> bool {
+    fn enter_string_literals(&mut self, _items: &StringLiterals<'a>) -> bool {
         true
     }
-    fn leave_string_literals(&mut self, _items: &StringLiterals) {}
+    fn leave_string_literals(&mut self, _items: &StringLiterals<'a>) {}
 
-    fn enter_struct_members(&mut self, _items: &StructMembers) -> bool {
+    fn enter_struct_members(&mut self, _items: &StructMembers<'a>) -> bool {
         true
     }
-    fn leave_struct_members(&mut self, _items: &StructMembers) {}
+    fn leave_struct_members(&mut self, _items: &StructMembers<'a>) {}
 
-    fn enter_tuple_values(&mut self, _items: &TupleValues) -> bool {
+    fn enter_tuple_values(&mut self, _items: &TupleValues<'a>) -> bool {
         true
     }
-    fn leave_tuple_values(&mut self, _items: &TupleValues) {}
+    fn leave_tuple_values(&mut self, _items: &TupleValues<'a>) {}
 
-    fn enter_unicode_string_literals(&mut self, _items: &UnicodeStringLiterals) -> bool {
+    fn enter_unicode_string_literals(&mut self, _items: &UnicodeStringLiterals<'a>) -> bool {
         true
     }
-    fn leave_unicode_string_literals(&mut self, _items: &UnicodeStringLiterals) {}
+    fn leave_unicode_string_literals(&mut self, _items: &UnicodeStringLiterals<'a>) {}
 
-    fn enter_using_deconstruction_symbols(&mut self, _items: &UsingDeconstructionSymbols) -> bool {
+    fn enter_using_deconstruction_symbols(
+        &mut self,
+        _items: &UsingDeconstructionSymbols<'a>,
+    ) -> bool {
         true
     }
-    fn leave_using_deconstruction_symbols(&mut self, _items: &UsingDeconstructionSymbols) {}
+    fn leave_using_deconstruction_symbols(&mut self, _items: &UsingDeconstructionSymbols<'a>) {}
 
-    fn enter_version_pragma_expression_set(&mut self, _items: &VersionPragmaExpressionSet) -> bool {
+    fn enter_version_pragma_expression_set(
+        &mut self,
+        _items: &VersionPragmaExpressionSet<'a>,
+    ) -> bool {
         true
     }
-    fn leave_version_pragma_expression_set(&mut self, _items: &VersionPragmaExpressionSet) {}
+    fn leave_version_pragma_expression_set(&mut self, _items: &VersionPragmaExpressionSet<'a>) {}
 
     fn enter_version_pragma_expression_sets(
         &mut self,
-        _items: &VersionPragmaExpressionSets,
+        _items: &VersionPragmaExpressionSets<'a>,
     ) -> bool {
         true
     }
-    fn leave_version_pragma_expression_sets(&mut self, _items: &VersionPragmaExpressionSets) {}
+    fn leave_version_pragma_expression_sets(&mut self, _items: &VersionPragmaExpressionSets<'a>) {}
 
-    fn enter_version_pragma_specifier(&mut self, _items: &VersionPragmaSpecifier) -> bool {
+    fn enter_version_pragma_specifier(&mut self, _items: &VersionPragmaSpecifier<'a>) -> bool {
         true
     }
-    fn leave_version_pragma_specifier(&mut self, _items: &VersionPragmaSpecifier) {}
+    fn leave_version_pragma_specifier(&mut self, _items: &VersionPragmaSpecifier<'a>) {}
 
-    fn enter_yul_arguments(&mut self, _items: &YulArguments) -> bool {
+    fn enter_yul_arguments(&mut self, _items: &YulArguments<'a>) -> bool {
         true
     }
-    fn leave_yul_arguments(&mut self, _items: &YulArguments) {}
+    fn leave_yul_arguments(&mut self, _items: &YulArguments<'a>) {}
 
-    fn enter_yul_parameters(&mut self, _items: &YulParameters) -> bool {
+    fn enter_yul_parameters(&mut self, _items: &YulParameters<'a>) -> bool {
         true
     }
-    fn leave_yul_parameters(&mut self, _items: &YulParameters) {}
+    fn leave_yul_parameters(&mut self, _items: &YulParameters<'a>) {}
 
-    fn enter_yul_path(&mut self, _items: &YulPath) -> bool {
+    fn enter_yul_path(&mut self, _items: &YulPath<'a>) -> bool {
         true
     }
-    fn leave_yul_path(&mut self, _items: &YulPath) {}
+    fn leave_yul_path(&mut self, _items: &YulPath<'a>) {}
 
-    fn enter_yul_paths(&mut self, _items: &YulPaths) -> bool {
+    fn enter_yul_paths(&mut self, _items: &YulPaths<'a>) -> bool {
         true
     }
-    fn leave_yul_paths(&mut self, _items: &YulPaths) {}
+    fn leave_yul_paths(&mut self, _items: &YulPaths<'a>) {}
 
-    fn enter_yul_statements(&mut self, _items: &YulStatements) -> bool {
+    fn enter_yul_statements(&mut self, _items: &YulStatements<'a>) -> bool {
         true
     }
-    fn leave_yul_statements(&mut self, _items: &YulStatements) {}
+    fn leave_yul_statements(&mut self, _items: &YulStatements<'a>) {}
 
-    fn enter_yul_value_cases(&mut self, _items: &YulValueCases) -> bool {
+    fn enter_yul_value_cases(&mut self, _items: &YulValueCases<'a>) -> bool {
         true
     }
-    fn leave_yul_value_cases(&mut self, _items: &YulValueCases) {}
+    fn leave_yul_value_cases(&mut self, _items: &YulValueCases<'a>) {}
 
-    fn enter_yul_variable_names(&mut self, _items: &YulVariableNames) -> bool {
+    fn enter_yul_variable_names(&mut self, _items: &YulVariableNames<'a>) -> bool {
         true
     }
-    fn leave_yul_variable_names(&mut self, _items: &YulVariableNames) {}
+    fn leave_yul_variable_names(&mut self, _items: &YulVariableNames<'a>) {}
 
-    fn visit_bytes_keyword(&mut self, _node: &BytesKeyword) {}
+    fn visit_bytes_keyword(&mut self, _node: &BytesKeyword<'a>) {}
 
-    fn visit_decimal_literal(&mut self, _node: &DecimalLiteral) {}
+    fn visit_decimal_literal(&mut self, _node: &DecimalLiteral<'a>) {}
 
-    fn visit_fixed_keyword(&mut self, _node: &FixedKeyword) {}
+    fn visit_fixed_keyword(&mut self, _node: &FixedKeyword<'a>) {}
 
-    fn visit_hex_literal(&mut self, _node: &HexLiteral) {}
+    fn visit_hex_literal(&mut self, _node: &HexLiteral<'a>) {}
 
-    fn visit_hex_string_literal(&mut self, _node: &HexStringLiteral) {}
+    fn visit_hex_string_literal(&mut self, _node: &HexStringLiteral<'a>) {}
 
-    fn visit_identifier(&mut self, _node: &Identifier) {}
+    fn visit_identifier(&mut self, _node: &Identifier<'a>) {}
 
-    fn visit_int_keyword(&mut self, _node: &IntKeyword) {}
+    fn visit_int_keyword(&mut self, _node: &IntKeyword<'a>) {}
 
-    fn visit_string_literal(&mut self, _node: &StringLiteral) {}
+    fn visit_string_literal(&mut self, _node: &StringLiteral<'a>) {}
 
-    fn visit_ufixed_keyword(&mut self, _node: &UfixedKeyword) {}
+    fn visit_ufixed_keyword(&mut self, _node: &UfixedKeyword<'a>) {}
 
-    fn visit_uint_keyword(&mut self, _node: &UintKeyword) {}
+    fn visit_uint_keyword(&mut self, _node: &UintKeyword<'a>) {}
 
-    fn visit_unicode_string_literal(&mut self, _node: &UnicodeStringLiteral) {}
+    fn visit_unicode_string_literal(&mut self, _node: &UnicodeStringLiteral<'a>) {}
 }
 
 /// Implements the `enter_*` and `leave_*` methods of [`Visitor`] for every sequence and collection
@@ -928,398 +960,398 @@ pub trait Visitor {
 #[macro_export]
 macro_rules! impl_nonterminal_visitor_hooks {
     (enter = $enter:ident $(, leave = $leave:ident)?) => {
-        fn enter_abicoder_pragma(&mut self, node: &$crate::ast::AbicoderPragmaStruct) -> bool { self.$enter(node) }
-        $(fn leave_abicoder_pragma(&mut self, node: &$crate::ast::AbicoderPragmaStruct) { self.$leave(node); })?
+        fn enter_abicoder_pragma(&mut self, node: &$crate::ast::AbicoderPragmaStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_abicoder_pragma(&mut self, node: &$crate::ast::AbicoderPragmaStruct<'a>) { self.$leave(node); })?
 
-        fn enter_additive_expression(&mut self, node: &$crate::ast::AdditiveExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_additive_expression(&mut self, node: &$crate::ast::AdditiveExpressionStruct) { self.$leave(node); })?
+        fn enter_additive_expression(&mut self, node: &$crate::ast::AdditiveExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_additive_expression(&mut self, node: &$crate::ast::AdditiveExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_address_type(&mut self, node: &$crate::ast::AddressTypeStruct) -> bool { self.$enter(node) }
-        $(fn leave_address_type(&mut self, node: &$crate::ast::AddressTypeStruct) { self.$leave(node); })?
+        fn enter_address_type(&mut self, node: &$crate::ast::AddressTypeStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_address_type(&mut self, node: &$crate::ast::AddressTypeStruct<'a>) { self.$leave(node); })?
 
-        fn enter_and_expression(&mut self, node: &$crate::ast::AndExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_and_expression(&mut self, node: &$crate::ast::AndExpressionStruct) { self.$leave(node); })?
+        fn enter_and_expression(&mut self, node: &$crate::ast::AndExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_and_expression(&mut self, node: &$crate::ast::AndExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_array_expression(&mut self, node: &$crate::ast::ArrayExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_array_expression(&mut self, node: &$crate::ast::ArrayExpressionStruct) { self.$leave(node); })?
+        fn enter_array_expression(&mut self, node: &$crate::ast::ArrayExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_array_expression(&mut self, node: &$crate::ast::ArrayExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_array_type_name(&mut self, node: &$crate::ast::ArrayTypeNameStruct) -> bool { self.$enter(node) }
-        $(fn leave_array_type_name(&mut self, node: &$crate::ast::ArrayTypeNameStruct) { self.$leave(node); })?
+        fn enter_array_type_name(&mut self, node: &$crate::ast::ArrayTypeNameStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_array_type_name(&mut self, node: &$crate::ast::ArrayTypeNameStruct<'a>) { self.$leave(node); })?
 
-        fn enter_assembly_statement(&mut self, node: &$crate::ast::AssemblyStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_assembly_statement(&mut self, node: &$crate::ast::AssemblyStatementStruct) { self.$leave(node); })?
+        fn enter_assembly_statement(&mut self, node: &$crate::ast::AssemblyStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_assembly_statement(&mut self, node: &$crate::ast::AssemblyStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_assignment_expression(&mut self, node: &$crate::ast::AssignmentExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_assignment_expression(&mut self, node: &$crate::ast::AssignmentExpressionStruct) { self.$leave(node); })?
+        fn enter_assignment_expression(&mut self, node: &$crate::ast::AssignmentExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_assignment_expression(&mut self, node: &$crate::ast::AssignmentExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_bitwise_and_expression(&mut self, node: &$crate::ast::BitwiseAndExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_bitwise_and_expression(&mut self, node: &$crate::ast::BitwiseAndExpressionStruct) { self.$leave(node); })?
+        fn enter_bitwise_and_expression(&mut self, node: &$crate::ast::BitwiseAndExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_bitwise_and_expression(&mut self, node: &$crate::ast::BitwiseAndExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_bitwise_or_expression(&mut self, node: &$crate::ast::BitwiseOrExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_bitwise_or_expression(&mut self, node: &$crate::ast::BitwiseOrExpressionStruct) { self.$leave(node); })?
+        fn enter_bitwise_or_expression(&mut self, node: &$crate::ast::BitwiseOrExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_bitwise_or_expression(&mut self, node: &$crate::ast::BitwiseOrExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_bitwise_xor_expression(&mut self, node: &$crate::ast::BitwiseXorExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_bitwise_xor_expression(&mut self, node: &$crate::ast::BitwiseXorExpressionStruct) { self.$leave(node); })?
+        fn enter_bitwise_xor_expression(&mut self, node: &$crate::ast::BitwiseXorExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_bitwise_xor_expression(&mut self, node: &$crate::ast::BitwiseXorExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_block(&mut self, node: &$crate::ast::BlockStruct) -> bool { self.$enter(node) }
-        $(fn leave_block(&mut self, node: &$crate::ast::BlockStruct) { self.$leave(node); })?
+        fn enter_block(&mut self, node: &$crate::ast::BlockStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_block(&mut self, node: &$crate::ast::BlockStruct<'a>) { self.$leave(node); })?
 
-        fn enter_break_statement(&mut self, node: &$crate::ast::BreakStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_break_statement(&mut self, node: &$crate::ast::BreakStatementStruct) { self.$leave(node); })?
+        fn enter_break_statement(&mut self, node: &$crate::ast::BreakStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_break_statement(&mut self, node: &$crate::ast::BreakStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_call_options_expression(&mut self, node: &$crate::ast::CallOptionsExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_call_options_expression(&mut self, node: &$crate::ast::CallOptionsExpressionStruct) { self.$leave(node); })?
+        fn enter_call_options_expression(&mut self, node: &$crate::ast::CallOptionsExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_call_options_expression(&mut self, node: &$crate::ast::CallOptionsExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_catch_clause(&mut self, node: &$crate::ast::CatchClauseStruct) -> bool { self.$enter(node) }
-        $(fn leave_catch_clause(&mut self, node: &$crate::ast::CatchClauseStruct) { self.$leave(node); })?
+        fn enter_catch_clause(&mut self, node: &$crate::ast::CatchClauseStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_catch_clause(&mut self, node: &$crate::ast::CatchClauseStruct<'a>) { self.$leave(node); })?
 
-        fn enter_conditional_expression(&mut self, node: &$crate::ast::ConditionalExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_conditional_expression(&mut self, node: &$crate::ast::ConditionalExpressionStruct) { self.$leave(node); })?
+        fn enter_conditional_expression(&mut self, node: &$crate::ast::ConditionalExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_conditional_expression(&mut self, node: &$crate::ast::ConditionalExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_constant_definition(&mut self, node: &$crate::ast::ConstantDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_constant_definition(&mut self, node: &$crate::ast::ConstantDefinitionStruct) { self.$leave(node); })?
+        fn enter_constant_definition(&mut self, node: &$crate::ast::ConstantDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_constant_definition(&mut self, node: &$crate::ast::ConstantDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_continue_statement(&mut self, node: &$crate::ast::ContinueStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_continue_statement(&mut self, node: &$crate::ast::ContinueStatementStruct) { self.$leave(node); })?
+        fn enter_continue_statement(&mut self, node: &$crate::ast::ContinueStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_continue_statement(&mut self, node: &$crate::ast::ContinueStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_contract_definition(&mut self, node: &$crate::ast::ContractDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_contract_definition(&mut self, node: &$crate::ast::ContractDefinitionStruct) { self.$leave(node); })?
+        fn enter_contract_definition(&mut self, node: &$crate::ast::ContractDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_contract_definition(&mut self, node: &$crate::ast::ContractDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_decimal_number_expression(&mut self, node: &$crate::ast::DecimalNumberExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_decimal_number_expression(&mut self, node: &$crate::ast::DecimalNumberExpressionStruct) { self.$leave(node); })?
+        fn enter_decimal_number_expression(&mut self, node: &$crate::ast::DecimalNumberExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_decimal_number_expression(&mut self, node: &$crate::ast::DecimalNumberExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_do_while_statement(&mut self, node: &$crate::ast::DoWhileStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_do_while_statement(&mut self, node: &$crate::ast::DoWhileStatementStruct) { self.$leave(node); })?
+        fn enter_do_while_statement(&mut self, node: &$crate::ast::DoWhileStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_do_while_statement(&mut self, node: &$crate::ast::DoWhileStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_emit_statement(&mut self, node: &$crate::ast::EmitStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_emit_statement(&mut self, node: &$crate::ast::EmitStatementStruct) { self.$leave(node); })?
+        fn enter_emit_statement(&mut self, node: &$crate::ast::EmitStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_emit_statement(&mut self, node: &$crate::ast::EmitStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_enum_definition(&mut self, node: &$crate::ast::EnumDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_enum_definition(&mut self, node: &$crate::ast::EnumDefinitionStruct) { self.$leave(node); })?
+        fn enter_enum_definition(&mut self, node: &$crate::ast::EnumDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_enum_definition(&mut self, node: &$crate::ast::EnumDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_equality_expression(&mut self, node: &$crate::ast::EqualityExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_equality_expression(&mut self, node: &$crate::ast::EqualityExpressionStruct) { self.$leave(node); })?
+        fn enter_equality_expression(&mut self, node: &$crate::ast::EqualityExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_equality_expression(&mut self, node: &$crate::ast::EqualityExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_error_definition(&mut self, node: &$crate::ast::ErrorDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_error_definition(&mut self, node: &$crate::ast::ErrorDefinitionStruct) { self.$leave(node); })?
+        fn enter_error_definition(&mut self, node: &$crate::ast::ErrorDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_error_definition(&mut self, node: &$crate::ast::ErrorDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_event_definition(&mut self, node: &$crate::ast::EventDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_event_definition(&mut self, node: &$crate::ast::EventDefinitionStruct) { self.$leave(node); })?
+        fn enter_event_definition(&mut self, node: &$crate::ast::EventDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_event_definition(&mut self, node: &$crate::ast::EventDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_experimental_pragma(&mut self, node: &$crate::ast::ExperimentalPragmaStruct) -> bool { self.$enter(node) }
-        $(fn leave_experimental_pragma(&mut self, node: &$crate::ast::ExperimentalPragmaStruct) { self.$leave(node); })?
+        fn enter_experimental_pragma(&mut self, node: &$crate::ast::ExperimentalPragmaStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_experimental_pragma(&mut self, node: &$crate::ast::ExperimentalPragmaStruct<'a>) { self.$leave(node); })?
 
-        fn enter_exponentiation_expression(&mut self, node: &$crate::ast::ExponentiationExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_exponentiation_expression(&mut self, node: &$crate::ast::ExponentiationExpressionStruct) { self.$leave(node); })?
+        fn enter_exponentiation_expression(&mut self, node: &$crate::ast::ExponentiationExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_exponentiation_expression(&mut self, node: &$crate::ast::ExponentiationExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_expression_statement(&mut self, node: &$crate::ast::ExpressionStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_expression_statement(&mut self, node: &$crate::ast::ExpressionStatementStruct) { self.$leave(node); })?
+        fn enter_expression_statement(&mut self, node: &$crate::ast::ExpressionStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_expression_statement(&mut self, node: &$crate::ast::ExpressionStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_for_statement(&mut self, node: &$crate::ast::ForStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_for_statement(&mut self, node: &$crate::ast::ForStatementStruct) { self.$leave(node); })?
+        fn enter_for_statement(&mut self, node: &$crate::ast::ForStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_for_statement(&mut self, node: &$crate::ast::ForStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_function_attributes(&mut self, node: &$crate::ast::FunctionAttributesStruct) -> bool { self.$enter(node) }
-        $(fn leave_function_attributes(&mut self, node: &$crate::ast::FunctionAttributesStruct) { self.$leave(node); })?
+        fn enter_function_attributes(&mut self, node: &$crate::ast::FunctionAttributesStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_function_attributes(&mut self, node: &$crate::ast::FunctionAttributesStruct<'a>) { self.$leave(node); })?
 
-        fn enter_function_call_expression(&mut self, node: &$crate::ast::FunctionCallExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_function_call_expression(&mut self, node: &$crate::ast::FunctionCallExpressionStruct) { self.$leave(node); })?
+        fn enter_function_call_expression(&mut self, node: &$crate::ast::FunctionCallExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_function_call_expression(&mut self, node: &$crate::ast::FunctionCallExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_function_definition(&mut self, node: &$crate::ast::FunctionDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_function_definition(&mut self, node: &$crate::ast::FunctionDefinitionStruct) { self.$leave(node); })?
+        fn enter_function_definition(&mut self, node: &$crate::ast::FunctionDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_function_definition(&mut self, node: &$crate::ast::FunctionDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_function_type(&mut self, node: &$crate::ast::FunctionTypeStruct) -> bool { self.$enter(node) }
-        $(fn leave_function_type(&mut self, node: &$crate::ast::FunctionTypeStruct) { self.$leave(node); })?
+        fn enter_function_type(&mut self, node: &$crate::ast::FunctionTypeStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_function_type(&mut self, node: &$crate::ast::FunctionTypeStruct<'a>) { self.$leave(node); })?
 
-        fn enter_function_type_attributes(&mut self, node: &$crate::ast::FunctionTypeAttributesStruct) -> bool { self.$enter(node) }
-        $(fn leave_function_type_attributes(&mut self, node: &$crate::ast::FunctionTypeAttributesStruct) { self.$leave(node); })?
+        fn enter_function_type_attributes(&mut self, node: &$crate::ast::FunctionTypeAttributesStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_function_type_attributes(&mut self, node: &$crate::ast::FunctionTypeAttributesStruct<'a>) { self.$leave(node); })?
 
-        fn enter_hex_number_expression(&mut self, node: &$crate::ast::HexNumberExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_hex_number_expression(&mut self, node: &$crate::ast::HexNumberExpressionStruct) { self.$leave(node); })?
+        fn enter_hex_number_expression(&mut self, node: &$crate::ast::HexNumberExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_hex_number_expression(&mut self, node: &$crate::ast::HexNumberExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_if_statement(&mut self, node: &$crate::ast::IfStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_if_statement(&mut self, node: &$crate::ast::IfStatementStruct) { self.$leave(node); })?
+        fn enter_if_statement(&mut self, node: &$crate::ast::IfStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_if_statement(&mut self, node: &$crate::ast::IfStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_import_deconstruction(&mut self, node: &$crate::ast::ImportDeconstructionStruct) -> bool { self.$enter(node) }
-        $(fn leave_import_deconstruction(&mut self, node: &$crate::ast::ImportDeconstructionStruct) { self.$leave(node); })?
+        fn enter_import_deconstruction(&mut self, node: &$crate::ast::ImportDeconstructionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_import_deconstruction(&mut self, node: &$crate::ast::ImportDeconstructionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_import_deconstruction_symbol(&mut self, node: &$crate::ast::ImportDeconstructionSymbolStruct) -> bool { self.$enter(node) }
-        $(fn leave_import_deconstruction_symbol(&mut self, node: &$crate::ast::ImportDeconstructionSymbolStruct) { self.$leave(node); })?
+        fn enter_import_deconstruction_symbol(&mut self, node: &$crate::ast::ImportDeconstructionSymbolStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_import_deconstruction_symbol(&mut self, node: &$crate::ast::ImportDeconstructionSymbolStruct<'a>) { self.$leave(node); })?
 
-        fn enter_index_access_expression(&mut self, node: &$crate::ast::IndexAccessExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_index_access_expression(&mut self, node: &$crate::ast::IndexAccessExpressionStruct) { self.$leave(node); })?
+        fn enter_index_access_expression(&mut self, node: &$crate::ast::IndexAccessExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_index_access_expression(&mut self, node: &$crate::ast::IndexAccessExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_inequality_expression(&mut self, node: &$crate::ast::InequalityExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_inequality_expression(&mut self, node: &$crate::ast::InequalityExpressionStruct) { self.$leave(node); })?
+        fn enter_inequality_expression(&mut self, node: &$crate::ast::InequalityExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_inequality_expression(&mut self, node: &$crate::ast::InequalityExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_inheritance_type(&mut self, node: &$crate::ast::InheritanceTypeStruct) -> bool { self.$enter(node) }
-        $(fn leave_inheritance_type(&mut self, node: &$crate::ast::InheritanceTypeStruct) { self.$leave(node); })?
+        fn enter_inheritance_type(&mut self, node: &$crate::ast::InheritanceTypeStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_inheritance_type(&mut self, node: &$crate::ast::InheritanceTypeStruct<'a>) { self.$leave(node); })?
 
-        fn enter_interface_definition(&mut self, node: &$crate::ast::InterfaceDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_interface_definition(&mut self, node: &$crate::ast::InterfaceDefinitionStruct) { self.$leave(node); })?
+        fn enter_interface_definition(&mut self, node: &$crate::ast::InterfaceDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_interface_definition(&mut self, node: &$crate::ast::InterfaceDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_library_definition(&mut self, node: &$crate::ast::LibraryDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_library_definition(&mut self, node: &$crate::ast::LibraryDefinitionStruct) { self.$leave(node); })?
+        fn enter_library_definition(&mut self, node: &$crate::ast::LibraryDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_library_definition(&mut self, node: &$crate::ast::LibraryDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_mapping_type(&mut self, node: &$crate::ast::MappingTypeStruct) -> bool { self.$enter(node) }
-        $(fn leave_mapping_type(&mut self, node: &$crate::ast::MappingTypeStruct) { self.$leave(node); })?
+        fn enter_mapping_type(&mut self, node: &$crate::ast::MappingTypeStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_mapping_type(&mut self, node: &$crate::ast::MappingTypeStruct<'a>) { self.$leave(node); })?
 
-        fn enter_member_access_expression(&mut self, node: &$crate::ast::MemberAccessExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_member_access_expression(&mut self, node: &$crate::ast::MemberAccessExpressionStruct) { self.$leave(node); })?
+        fn enter_member_access_expression(&mut self, node: &$crate::ast::MemberAccessExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_member_access_expression(&mut self, node: &$crate::ast::MemberAccessExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_modifier_attributes(&mut self, node: &$crate::ast::ModifierAttributesStruct) -> bool { self.$enter(node) }
-        $(fn leave_modifier_attributes(&mut self, node: &$crate::ast::ModifierAttributesStruct) { self.$leave(node); })?
+        fn enter_modifier_attributes(&mut self, node: &$crate::ast::ModifierAttributesStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_modifier_attributes(&mut self, node: &$crate::ast::ModifierAttributesStruct<'a>) { self.$leave(node); })?
 
-        fn enter_modifier_definition(&mut self, node: &$crate::ast::ModifierDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_modifier_definition(&mut self, node: &$crate::ast::ModifierDefinitionStruct) { self.$leave(node); })?
+        fn enter_modifier_definition(&mut self, node: &$crate::ast::ModifierDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_modifier_definition(&mut self, node: &$crate::ast::ModifierDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_modifier_invocation(&mut self, node: &$crate::ast::ModifierInvocationStruct) -> bool { self.$enter(node) }
-        $(fn leave_modifier_invocation(&mut self, node: &$crate::ast::ModifierInvocationStruct) { self.$leave(node); })?
+        fn enter_modifier_invocation(&mut self, node: &$crate::ast::ModifierInvocationStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_modifier_invocation(&mut self, node: &$crate::ast::ModifierInvocationStruct<'a>) { self.$leave(node); })?
 
-        fn enter_multi_typed_declaration(&mut self, node: &$crate::ast::MultiTypedDeclarationStruct) -> bool { self.$enter(node) }
-        $(fn leave_multi_typed_declaration(&mut self, node: &$crate::ast::MultiTypedDeclarationStruct) { self.$leave(node); })?
+        fn enter_multi_typed_declaration(&mut self, node: &$crate::ast::MultiTypedDeclarationStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_multi_typed_declaration(&mut self, node: &$crate::ast::MultiTypedDeclarationStruct<'a>) { self.$leave(node); })?
 
-        fn enter_multi_typed_declaration_element(&mut self, node: &$crate::ast::MultiTypedDeclarationElementStruct) -> bool { self.$enter(node) }
-        $(fn leave_multi_typed_declaration_element(&mut self, node: &$crate::ast::MultiTypedDeclarationElementStruct) { self.$leave(node); })?
+        fn enter_multi_typed_declaration_element(&mut self, node: &$crate::ast::MultiTypedDeclarationElementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_multi_typed_declaration_element(&mut self, node: &$crate::ast::MultiTypedDeclarationElementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_multiplicative_expression(&mut self, node: &$crate::ast::MultiplicativeExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_multiplicative_expression(&mut self, node: &$crate::ast::MultiplicativeExpressionStruct) { self.$leave(node); })?
+        fn enter_multiplicative_expression(&mut self, node: &$crate::ast::MultiplicativeExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_multiplicative_expression(&mut self, node: &$crate::ast::MultiplicativeExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_named_argument(&mut self, node: &$crate::ast::NamedArgumentStruct) -> bool { self.$enter(node) }
-        $(fn leave_named_argument(&mut self, node: &$crate::ast::NamedArgumentStruct) { self.$leave(node); })?
+        fn enter_named_argument(&mut self, node: &$crate::ast::NamedArgumentStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_named_argument(&mut self, node: &$crate::ast::NamedArgumentStruct<'a>) { self.$leave(node); })?
 
-        fn enter_new_expression(&mut self, node: &$crate::ast::NewExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_new_expression(&mut self, node: &$crate::ast::NewExpressionStruct) { self.$leave(node); })?
+        fn enter_new_expression(&mut self, node: &$crate::ast::NewExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_new_expression(&mut self, node: &$crate::ast::NewExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_or_expression(&mut self, node: &$crate::ast::OrExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_or_expression(&mut self, node: &$crate::ast::OrExpressionStruct) { self.$leave(node); })?
+        fn enter_or_expression(&mut self, node: &$crate::ast::OrExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_or_expression(&mut self, node: &$crate::ast::OrExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_parameter(&mut self, node: &$crate::ast::ParameterStruct) -> bool { self.$enter(node) }
-        $(fn leave_parameter(&mut self, node: &$crate::ast::ParameterStruct) { self.$leave(node); })?
+        fn enter_parameter(&mut self, node: &$crate::ast::ParameterStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_parameter(&mut self, node: &$crate::ast::ParameterStruct<'a>) { self.$leave(node); })?
 
-        fn enter_path_import(&mut self, node: &$crate::ast::PathImportStruct) -> bool { self.$enter(node) }
-        $(fn leave_path_import(&mut self, node: &$crate::ast::PathImportStruct) { self.$leave(node); })?
+        fn enter_path_import(&mut self, node: &$crate::ast::PathImportStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_path_import(&mut self, node: &$crate::ast::PathImportStruct<'a>) { self.$leave(node); })?
 
-        fn enter_postfix_expression(&mut self, node: &$crate::ast::PostfixExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_postfix_expression(&mut self, node: &$crate::ast::PostfixExpressionStruct) { self.$leave(node); })?
+        fn enter_postfix_expression(&mut self, node: &$crate::ast::PostfixExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_postfix_expression(&mut self, node: &$crate::ast::PostfixExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_pragma_directive(&mut self, node: &$crate::ast::PragmaDirectiveStruct) -> bool { self.$enter(node) }
-        $(fn leave_pragma_directive(&mut self, node: &$crate::ast::PragmaDirectiveStruct) { self.$leave(node); })?
+        fn enter_pragma_directive(&mut self, node: &$crate::ast::PragmaDirectiveStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_pragma_directive(&mut self, node: &$crate::ast::PragmaDirectiveStruct<'a>) { self.$leave(node); })?
 
-        fn enter_prefix_expression(&mut self, node: &$crate::ast::PrefixExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_prefix_expression(&mut self, node: &$crate::ast::PrefixExpressionStruct) { self.$leave(node); })?
+        fn enter_prefix_expression(&mut self, node: &$crate::ast::PrefixExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_prefix_expression(&mut self, node: &$crate::ast::PrefixExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_return_statement(&mut self, node: &$crate::ast::ReturnStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_return_statement(&mut self, node: &$crate::ast::ReturnStatementStruct) { self.$leave(node); })?
+        fn enter_return_statement(&mut self, node: &$crate::ast::ReturnStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_return_statement(&mut self, node: &$crate::ast::ReturnStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_revert_statement(&mut self, node: &$crate::ast::RevertStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_revert_statement(&mut self, node: &$crate::ast::RevertStatementStruct) { self.$leave(node); })?
+        fn enter_revert_statement(&mut self, node: &$crate::ast::RevertStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_revert_statement(&mut self, node: &$crate::ast::RevertStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_shift_expression(&mut self, node: &$crate::ast::ShiftExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_shift_expression(&mut self, node: &$crate::ast::ShiftExpressionStruct) { self.$leave(node); })?
+        fn enter_shift_expression(&mut self, node: &$crate::ast::ShiftExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_shift_expression(&mut self, node: &$crate::ast::ShiftExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_single_typed_declaration(&mut self, node: &$crate::ast::SingleTypedDeclarationStruct) -> bool { self.$enter(node) }
-        $(fn leave_single_typed_declaration(&mut self, node: &$crate::ast::SingleTypedDeclarationStruct) { self.$leave(node); })?
+        fn enter_single_typed_declaration(&mut self, node: &$crate::ast::SingleTypedDeclarationStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_single_typed_declaration(&mut self, node: &$crate::ast::SingleTypedDeclarationStruct<'a>) { self.$leave(node); })?
 
-        fn enter_source_unit(&mut self, node: &$crate::ast::SourceUnitStruct) -> bool { self.$enter(node) }
-        $(fn leave_source_unit(&mut self, node: &$crate::ast::SourceUnitStruct) { self.$leave(node); })?
+        fn enter_source_unit(&mut self, node: &$crate::ast::SourceUnitStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_source_unit(&mut self, node: &$crate::ast::SourceUnitStruct<'a>) { self.$leave(node); })?
 
-        fn enter_state_variable_attributes(&mut self, node: &$crate::ast::StateVariableAttributesStruct) -> bool { self.$enter(node) }
-        $(fn leave_state_variable_attributes(&mut self, node: &$crate::ast::StateVariableAttributesStruct) { self.$leave(node); })?
+        fn enter_state_variable_attributes(&mut self, node: &$crate::ast::StateVariableAttributesStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_state_variable_attributes(&mut self, node: &$crate::ast::StateVariableAttributesStruct<'a>) { self.$leave(node); })?
 
-        fn enter_state_variable_definition(&mut self, node: &$crate::ast::StateVariableDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_state_variable_definition(&mut self, node: &$crate::ast::StateVariableDefinitionStruct) { self.$leave(node); })?
+        fn enter_state_variable_definition(&mut self, node: &$crate::ast::StateVariableDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_state_variable_definition(&mut self, node: &$crate::ast::StateVariableDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_struct_definition(&mut self, node: &$crate::ast::StructDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_struct_definition(&mut self, node: &$crate::ast::StructDefinitionStruct) { self.$leave(node); })?
+        fn enter_struct_definition(&mut self, node: &$crate::ast::StructDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_struct_definition(&mut self, node: &$crate::ast::StructDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_struct_member(&mut self, node: &$crate::ast::StructMemberStruct) -> bool { self.$enter(node) }
-        $(fn leave_struct_member(&mut self, node: &$crate::ast::StructMemberStruct) { self.$leave(node); })?
+        fn enter_struct_member(&mut self, node: &$crate::ast::StructMemberStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_struct_member(&mut self, node: &$crate::ast::StructMemberStruct<'a>) { self.$leave(node); })?
 
-        fn enter_try_statement(&mut self, node: &$crate::ast::TryStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_try_statement(&mut self, node: &$crate::ast::TryStatementStruct) { self.$leave(node); })?
+        fn enter_try_statement(&mut self, node: &$crate::ast::TryStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_try_statement(&mut self, node: &$crate::ast::TryStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_tuple_expression(&mut self, node: &$crate::ast::TupleExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_tuple_expression(&mut self, node: &$crate::ast::TupleExpressionStruct) { self.$leave(node); })?
+        fn enter_tuple_expression(&mut self, node: &$crate::ast::TupleExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_tuple_expression(&mut self, node: &$crate::ast::TupleExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_tuple_value(&mut self, node: &$crate::ast::TupleValueStruct) -> bool { self.$enter(node) }
-        $(fn leave_tuple_value(&mut self, node: &$crate::ast::TupleValueStruct) { self.$leave(node); })?
+        fn enter_tuple_value(&mut self, node: &$crate::ast::TupleValueStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_tuple_value(&mut self, node: &$crate::ast::TupleValueStruct<'a>) { self.$leave(node); })?
 
-        fn enter_type_expression(&mut self, node: &$crate::ast::TypeExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_type_expression(&mut self, node: &$crate::ast::TypeExpressionStruct) { self.$leave(node); })?
+        fn enter_type_expression(&mut self, node: &$crate::ast::TypeExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_type_expression(&mut self, node: &$crate::ast::TypeExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_unchecked_block(&mut self, node: &$crate::ast::UncheckedBlockStruct) -> bool { self.$enter(node) }
-        $(fn leave_unchecked_block(&mut self, node: &$crate::ast::UncheckedBlockStruct) { self.$leave(node); })?
+        fn enter_unchecked_block(&mut self, node: &$crate::ast::UncheckedBlockStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_unchecked_block(&mut self, node: &$crate::ast::UncheckedBlockStruct<'a>) { self.$leave(node); })?
 
-        fn enter_user_defined_value_type_definition(&mut self, node: &$crate::ast::UserDefinedValueTypeDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_user_defined_value_type_definition(&mut self, node: &$crate::ast::UserDefinedValueTypeDefinitionStruct) { self.$leave(node); })?
+        fn enter_user_defined_value_type_definition(&mut self, node: &$crate::ast::UserDefinedValueTypeDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_user_defined_value_type_definition(&mut self, node: &$crate::ast::UserDefinedValueTypeDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_using_deconstruction(&mut self, node: &$crate::ast::UsingDeconstructionStruct) -> bool { self.$enter(node) }
-        $(fn leave_using_deconstruction(&mut self, node: &$crate::ast::UsingDeconstructionStruct) { self.$leave(node); })?
+        fn enter_using_deconstruction(&mut self, node: &$crate::ast::UsingDeconstructionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_using_deconstruction(&mut self, node: &$crate::ast::UsingDeconstructionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_using_deconstruction_symbol(&mut self, node: &$crate::ast::UsingDeconstructionSymbolStruct) -> bool { self.$enter(node) }
-        $(fn leave_using_deconstruction_symbol(&mut self, node: &$crate::ast::UsingDeconstructionSymbolStruct) { self.$leave(node); })?
+        fn enter_using_deconstruction_symbol(&mut self, node: &$crate::ast::UsingDeconstructionSymbolStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_using_deconstruction_symbol(&mut self, node: &$crate::ast::UsingDeconstructionSymbolStruct<'a>) { self.$leave(node); })?
 
-        fn enter_using_directive(&mut self, node: &$crate::ast::UsingDirectiveStruct) -> bool { self.$enter(node) }
-        $(fn leave_using_directive(&mut self, node: &$crate::ast::UsingDirectiveStruct) { self.$leave(node); })?
+        fn enter_using_directive(&mut self, node: &$crate::ast::UsingDirectiveStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_using_directive(&mut self, node: &$crate::ast::UsingDirectiveStruct<'a>) { self.$leave(node); })?
 
-        fn enter_variable_declaration(&mut self, node: &$crate::ast::VariableDeclarationStruct) -> bool { self.$enter(node) }
-        $(fn leave_variable_declaration(&mut self, node: &$crate::ast::VariableDeclarationStruct) { self.$leave(node); })?
+        fn enter_variable_declaration(&mut self, node: &$crate::ast::VariableDeclarationStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_variable_declaration(&mut self, node: &$crate::ast::VariableDeclarationStruct<'a>) { self.$leave(node); })?
 
-        fn enter_variable_declaration_statement(&mut self, node: &$crate::ast::VariableDeclarationStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_variable_declaration_statement(&mut self, node: &$crate::ast::VariableDeclarationStatementStruct) { self.$leave(node); })?
+        fn enter_variable_declaration_statement(&mut self, node: &$crate::ast::VariableDeclarationStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_variable_declaration_statement(&mut self, node: &$crate::ast::VariableDeclarationStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_version_pragma(&mut self, node: &$crate::ast::VersionPragmaStruct) -> bool { self.$enter(node) }
-        $(fn leave_version_pragma(&mut self, node: &$crate::ast::VersionPragmaStruct) { self.$leave(node); })?
+        fn enter_version_pragma(&mut self, node: &$crate::ast::VersionPragmaStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_version_pragma(&mut self, node: &$crate::ast::VersionPragmaStruct<'a>) { self.$leave(node); })?
 
-        fn enter_version_pragma_comparator(&mut self, node: &$crate::ast::VersionPragmaComparatorStruct) -> bool { self.$enter(node) }
-        $(fn leave_version_pragma_comparator(&mut self, node: &$crate::ast::VersionPragmaComparatorStruct) { self.$leave(node); })?
+        fn enter_version_pragma_comparator(&mut self, node: &$crate::ast::VersionPragmaComparatorStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_version_pragma_comparator(&mut self, node: &$crate::ast::VersionPragmaComparatorStruct<'a>) { self.$leave(node); })?
 
-        fn enter_while_statement(&mut self, node: &$crate::ast::WhileStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_while_statement(&mut self, node: &$crate::ast::WhileStatementStruct) { self.$leave(node); })?
+        fn enter_while_statement(&mut self, node: &$crate::ast::WhileStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_while_statement(&mut self, node: &$crate::ast::WhileStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_block(&mut self, node: &$crate::ast::YulBlockStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_block(&mut self, node: &$crate::ast::YulBlockStruct) { self.$leave(node); })?
+        fn enter_yul_block(&mut self, node: &$crate::ast::YulBlockStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_block(&mut self, node: &$crate::ast::YulBlockStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_break_statement(&mut self, node: &$crate::ast::YulBreakStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_break_statement(&mut self, node: &$crate::ast::YulBreakStatementStruct) { self.$leave(node); })?
+        fn enter_yul_break_statement(&mut self, node: &$crate::ast::YulBreakStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_break_statement(&mut self, node: &$crate::ast::YulBreakStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_continue_statement(&mut self, node: &$crate::ast::YulContinueStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_continue_statement(&mut self, node: &$crate::ast::YulContinueStatementStruct) { self.$leave(node); })?
+        fn enter_yul_continue_statement(&mut self, node: &$crate::ast::YulContinueStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_continue_statement(&mut self, node: &$crate::ast::YulContinueStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_default_case(&mut self, node: &$crate::ast::YulDefaultCaseStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_default_case(&mut self, node: &$crate::ast::YulDefaultCaseStruct) { self.$leave(node); })?
+        fn enter_yul_default_case(&mut self, node: &$crate::ast::YulDefaultCaseStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_default_case(&mut self, node: &$crate::ast::YulDefaultCaseStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_for_statement(&mut self, node: &$crate::ast::YulForStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_for_statement(&mut self, node: &$crate::ast::YulForStatementStruct) { self.$leave(node); })?
+        fn enter_yul_for_statement(&mut self, node: &$crate::ast::YulForStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_for_statement(&mut self, node: &$crate::ast::YulForStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_function_call_expression(&mut self, node: &$crate::ast::YulFunctionCallExpressionStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_function_call_expression(&mut self, node: &$crate::ast::YulFunctionCallExpressionStruct) { self.$leave(node); })?
+        fn enter_yul_function_call_expression(&mut self, node: &$crate::ast::YulFunctionCallExpressionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_function_call_expression(&mut self, node: &$crate::ast::YulFunctionCallExpressionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_function_definition(&mut self, node: &$crate::ast::YulFunctionDefinitionStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_function_definition(&mut self, node: &$crate::ast::YulFunctionDefinitionStruct) { self.$leave(node); })?
+        fn enter_yul_function_definition(&mut self, node: &$crate::ast::YulFunctionDefinitionStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_function_definition(&mut self, node: &$crate::ast::YulFunctionDefinitionStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_if_statement(&mut self, node: &$crate::ast::YulIfStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_if_statement(&mut self, node: &$crate::ast::YulIfStatementStruct) { self.$leave(node); })?
+        fn enter_yul_if_statement(&mut self, node: &$crate::ast::YulIfStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_if_statement(&mut self, node: &$crate::ast::YulIfStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_leave_statement(&mut self, node: &$crate::ast::YulLeaveStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_leave_statement(&mut self, node: &$crate::ast::YulLeaveStatementStruct) { self.$leave(node); })?
+        fn enter_yul_leave_statement(&mut self, node: &$crate::ast::YulLeaveStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_leave_statement(&mut self, node: &$crate::ast::YulLeaveStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_switch_statement(&mut self, node: &$crate::ast::YulSwitchStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_switch_statement(&mut self, node: &$crate::ast::YulSwitchStatementStruct) { self.$leave(node); })?
+        fn enter_yul_switch_statement(&mut self, node: &$crate::ast::YulSwitchStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_switch_statement(&mut self, node: &$crate::ast::YulSwitchStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_value_case(&mut self, node: &$crate::ast::YulValueCaseStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_value_case(&mut self, node: &$crate::ast::YulValueCaseStruct) { self.$leave(node); })?
+        fn enter_yul_value_case(&mut self, node: &$crate::ast::YulValueCaseStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_value_case(&mut self, node: &$crate::ast::YulValueCaseStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_variable_assignment_statement(&mut self, node: &$crate::ast::YulVariableAssignmentStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_variable_assignment_statement(&mut self, node: &$crate::ast::YulVariableAssignmentStatementStruct) { self.$leave(node); })?
+        fn enter_yul_variable_assignment_statement(&mut self, node: &$crate::ast::YulVariableAssignmentStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_variable_assignment_statement(&mut self, node: &$crate::ast::YulVariableAssignmentStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_variable_declaration_statement(&mut self, node: &$crate::ast::YulVariableDeclarationStatementStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_variable_declaration_statement(&mut self, node: &$crate::ast::YulVariableDeclarationStatementStruct) { self.$leave(node); })?
+        fn enter_yul_variable_declaration_statement(&mut self, node: &$crate::ast::YulVariableDeclarationStatementStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_variable_declaration_statement(&mut self, node: &$crate::ast::YulVariableDeclarationStatementStruct<'a>) { self.$leave(node); })?
 
-        fn enter_yul_variable_declaration_value(&mut self, node: &$crate::ast::YulVariableDeclarationValueStruct) -> bool { self.$enter(node) }
-        $(fn leave_yul_variable_declaration_value(&mut self, node: &$crate::ast::YulVariableDeclarationValueStruct) { self.$leave(node); })?
+        fn enter_yul_variable_declaration_value(&mut self, node: &$crate::ast::YulVariableDeclarationValueStruct<'a>) -> bool { self.$enter(node) }
+        $(fn leave_yul_variable_declaration_value(&mut self, node: &$crate::ast::YulVariableDeclarationValueStruct<'a>) { self.$leave(node); })?
 
-        fn enter_array_values(&mut self, items: &$crate::ast::ArrayValuesStruct) -> bool { self.$enter(items) }
-        $(fn leave_array_values(&mut self, items: &$crate::ast::ArrayValuesStruct) { self.$leave(items); })?
+        fn enter_array_values(&mut self, items: &$crate::ast::ArrayValuesStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_array_values(&mut self, items: &$crate::ast::ArrayValuesStruct<'a>) { self.$leave(items); })?
 
-        fn enter_call_options(&mut self, items: &$crate::ast::CallOptionsStruct) -> bool { self.$enter(items) }
-        $(fn leave_call_options(&mut self, items: &$crate::ast::CallOptionsStruct) { self.$leave(items); })?
+        fn enter_call_options(&mut self, items: &$crate::ast::CallOptionsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_call_options(&mut self, items: &$crate::ast::CallOptionsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_catch_clauses(&mut self, items: &$crate::ast::CatchClausesStruct) -> bool { self.$enter(items) }
-        $(fn leave_catch_clauses(&mut self, items: &$crate::ast::CatchClausesStruct) { self.$leave(items); })?
+        fn enter_catch_clauses(&mut self, items: &$crate::ast::CatchClausesStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_catch_clauses(&mut self, items: &$crate::ast::CatchClausesStruct<'a>) { self.$leave(items); })?
 
-        fn enter_contract_members(&mut self, items: &$crate::ast::ContractMembersStruct) -> bool { self.$enter(items) }
-        $(fn leave_contract_members(&mut self, items: &$crate::ast::ContractMembersStruct) { self.$leave(items); })?
+        fn enter_contract_members(&mut self, items: &$crate::ast::ContractMembersStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_contract_members(&mut self, items: &$crate::ast::ContractMembersStruct<'a>) { self.$leave(items); })?
 
-        fn enter_enum_members(&mut self, items: &$crate::ast::EnumMembersStruct) -> bool { self.$enter(items) }
-        $(fn leave_enum_members(&mut self, items: &$crate::ast::EnumMembersStruct) { self.$leave(items); })?
+        fn enter_enum_members(&mut self, items: &$crate::ast::EnumMembersStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_enum_members(&mut self, items: &$crate::ast::EnumMembersStruct<'a>) { self.$leave(items); })?
 
-        fn enter_hex_string_literals(&mut self, items: &$crate::ast::HexStringLiteralsStruct) -> bool { self.$enter(items) }
-        $(fn leave_hex_string_literals(&mut self, items: &$crate::ast::HexStringLiteralsStruct) { self.$leave(items); })?
+        fn enter_hex_string_literals(&mut self, items: &$crate::ast::HexStringLiteralsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_hex_string_literals(&mut self, items: &$crate::ast::HexStringLiteralsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_identifier_path(&mut self, items: &$crate::ast::IdentifierPathStruct) -> bool { self.$enter(items) }
-        $(fn leave_identifier_path(&mut self, items: &$crate::ast::IdentifierPathStruct) { self.$leave(items); })?
+        fn enter_identifier_path(&mut self, items: &$crate::ast::IdentifierPathStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_identifier_path(&mut self, items: &$crate::ast::IdentifierPathStruct<'a>) { self.$leave(items); })?
 
-        fn enter_import_deconstruction_symbols(&mut self, items: &$crate::ast::ImportDeconstructionSymbolsStruct) -> bool { self.$enter(items) }
-        $(fn leave_import_deconstruction_symbols(&mut self, items: &$crate::ast::ImportDeconstructionSymbolsStruct) { self.$leave(items); })?
+        fn enter_import_deconstruction_symbols(&mut self, items: &$crate::ast::ImportDeconstructionSymbolsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_import_deconstruction_symbols(&mut self, items: &$crate::ast::ImportDeconstructionSymbolsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_inheritance_types(&mut self, items: &$crate::ast::InheritanceTypesStruct) -> bool { self.$enter(items) }
-        $(fn leave_inheritance_types(&mut self, items: &$crate::ast::InheritanceTypesStruct) { self.$leave(items); })?
+        fn enter_inheritance_types(&mut self, items: &$crate::ast::InheritanceTypesStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_inheritance_types(&mut self, items: &$crate::ast::InheritanceTypesStruct<'a>) { self.$leave(items); })?
 
-        fn enter_interface_members(&mut self, items: &$crate::ast::InterfaceMembersStruct) -> bool { self.$enter(items) }
-        $(fn leave_interface_members(&mut self, items: &$crate::ast::InterfaceMembersStruct) { self.$leave(items); })?
+        fn enter_interface_members(&mut self, items: &$crate::ast::InterfaceMembersStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_interface_members(&mut self, items: &$crate::ast::InterfaceMembersStruct<'a>) { self.$leave(items); })?
 
-        fn enter_library_members(&mut self, items: &$crate::ast::LibraryMembersStruct) -> bool { self.$enter(items) }
-        $(fn leave_library_members(&mut self, items: &$crate::ast::LibraryMembersStruct) { self.$leave(items); })?
+        fn enter_library_members(&mut self, items: &$crate::ast::LibraryMembersStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_library_members(&mut self, items: &$crate::ast::LibraryMembersStruct<'a>) { self.$leave(items); })?
 
-        fn enter_modifier_invocations(&mut self, items: &$crate::ast::ModifierInvocationsStruct) -> bool { self.$enter(items) }
-        $(fn leave_modifier_invocations(&mut self, items: &$crate::ast::ModifierInvocationsStruct) { self.$leave(items); })?
+        fn enter_modifier_invocations(&mut self, items: &$crate::ast::ModifierInvocationsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_modifier_invocations(&mut self, items: &$crate::ast::ModifierInvocationsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_multi_typed_declaration_elements(&mut self, items: &$crate::ast::MultiTypedDeclarationElementsStruct) -> bool { self.$enter(items) }
-        $(fn leave_multi_typed_declaration_elements(&mut self, items: &$crate::ast::MultiTypedDeclarationElementsStruct) { self.$leave(items); })?
+        fn enter_multi_typed_declaration_elements(&mut self, items: &$crate::ast::MultiTypedDeclarationElementsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_multi_typed_declaration_elements(&mut self, items: &$crate::ast::MultiTypedDeclarationElementsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_named_arguments(&mut self, items: &$crate::ast::NamedArgumentsStruct) -> bool { self.$enter(items) }
-        $(fn leave_named_arguments(&mut self, items: &$crate::ast::NamedArgumentsStruct) { self.$leave(items); })?
+        fn enter_named_arguments(&mut self, items: &$crate::ast::NamedArgumentsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_named_arguments(&mut self, items: &$crate::ast::NamedArgumentsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_override_paths(&mut self, items: &$crate::ast::OverridePathsStruct) -> bool { self.$enter(items) }
-        $(fn leave_override_paths(&mut self, items: &$crate::ast::OverridePathsStruct) { self.$leave(items); })?
+        fn enter_override_paths(&mut self, items: &$crate::ast::OverridePathsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_override_paths(&mut self, items: &$crate::ast::OverridePathsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_parameters(&mut self, items: &$crate::ast::ParametersStruct) -> bool { self.$enter(items) }
-        $(fn leave_parameters(&mut self, items: &$crate::ast::ParametersStruct) { self.$leave(items); })?
+        fn enter_parameters(&mut self, items: &$crate::ast::ParametersStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_parameters(&mut self, items: &$crate::ast::ParametersStruct<'a>) { self.$leave(items); })?
 
-        fn enter_positional_arguments(&mut self, items: &$crate::ast::PositionalArgumentsStruct) -> bool { self.$enter(items) }
-        $(fn leave_positional_arguments(&mut self, items: &$crate::ast::PositionalArgumentsStruct) { self.$leave(items); })?
+        fn enter_positional_arguments(&mut self, items: &$crate::ast::PositionalArgumentsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_positional_arguments(&mut self, items: &$crate::ast::PositionalArgumentsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_source_unit_members(&mut self, items: &$crate::ast::SourceUnitMembersStruct) -> bool { self.$enter(items) }
-        $(fn leave_source_unit_members(&mut self, items: &$crate::ast::SourceUnitMembersStruct) { self.$leave(items); })?
+        fn enter_source_unit_members(&mut self, items: &$crate::ast::SourceUnitMembersStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_source_unit_members(&mut self, items: &$crate::ast::SourceUnitMembersStruct<'a>) { self.$leave(items); })?
 
-        fn enter_statements(&mut self, items: &$crate::ast::StatementsStruct) -> bool { self.$enter(items) }
-        $(fn leave_statements(&mut self, items: &$crate::ast::StatementsStruct) { self.$leave(items); })?
+        fn enter_statements(&mut self, items: &$crate::ast::StatementsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_statements(&mut self, items: &$crate::ast::StatementsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_string_literals(&mut self, items: &$crate::ast::StringLiteralsStruct) -> bool { self.$enter(items) }
-        $(fn leave_string_literals(&mut self, items: &$crate::ast::StringLiteralsStruct) { self.$leave(items); })?
+        fn enter_string_literals(&mut self, items: &$crate::ast::StringLiteralsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_string_literals(&mut self, items: &$crate::ast::StringLiteralsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_struct_members(&mut self, items: &$crate::ast::StructMembersStruct) -> bool { self.$enter(items) }
-        $(fn leave_struct_members(&mut self, items: &$crate::ast::StructMembersStruct) { self.$leave(items); })?
+        fn enter_struct_members(&mut self, items: &$crate::ast::StructMembersStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_struct_members(&mut self, items: &$crate::ast::StructMembersStruct<'a>) { self.$leave(items); })?
 
-        fn enter_tuple_values(&mut self, items: &$crate::ast::TupleValuesStruct) -> bool { self.$enter(items) }
-        $(fn leave_tuple_values(&mut self, items: &$crate::ast::TupleValuesStruct) { self.$leave(items); })?
+        fn enter_tuple_values(&mut self, items: &$crate::ast::TupleValuesStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_tuple_values(&mut self, items: &$crate::ast::TupleValuesStruct<'a>) { self.$leave(items); })?
 
-        fn enter_unicode_string_literals(&mut self, items: &$crate::ast::UnicodeStringLiteralsStruct) -> bool { self.$enter(items) }
-        $(fn leave_unicode_string_literals(&mut self, items: &$crate::ast::UnicodeStringLiteralsStruct) { self.$leave(items); })?
+        fn enter_unicode_string_literals(&mut self, items: &$crate::ast::UnicodeStringLiteralsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_unicode_string_literals(&mut self, items: &$crate::ast::UnicodeStringLiteralsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_using_deconstruction_symbols(&mut self, items: &$crate::ast::UsingDeconstructionSymbolsStruct) -> bool { self.$enter(items) }
-        $(fn leave_using_deconstruction_symbols(&mut self, items: &$crate::ast::UsingDeconstructionSymbolsStruct) { self.$leave(items); })?
+        fn enter_using_deconstruction_symbols(&mut self, items: &$crate::ast::UsingDeconstructionSymbolsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_using_deconstruction_symbols(&mut self, items: &$crate::ast::UsingDeconstructionSymbolsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_version_pragma_expression_set(&mut self, items: &$crate::ast::VersionPragmaExpressionSetStruct) -> bool { self.$enter(items) }
-        $(fn leave_version_pragma_expression_set(&mut self, items: &$crate::ast::VersionPragmaExpressionSetStruct) { self.$leave(items); })?
+        fn enter_version_pragma_expression_set(&mut self, items: &$crate::ast::VersionPragmaExpressionSetStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_version_pragma_expression_set(&mut self, items: &$crate::ast::VersionPragmaExpressionSetStruct<'a>) { self.$leave(items); })?
 
-        fn enter_version_pragma_expression_sets(&mut self, items: &$crate::ast::VersionPragmaExpressionSetsStruct) -> bool { self.$enter(items) }
-        $(fn leave_version_pragma_expression_sets(&mut self, items: &$crate::ast::VersionPragmaExpressionSetsStruct) { self.$leave(items); })?
+        fn enter_version_pragma_expression_sets(&mut self, items: &$crate::ast::VersionPragmaExpressionSetsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_version_pragma_expression_sets(&mut self, items: &$crate::ast::VersionPragmaExpressionSetsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_version_pragma_specifier(&mut self, items: &$crate::ast::VersionPragmaSpecifierStruct) -> bool { self.$enter(items) }
-        $(fn leave_version_pragma_specifier(&mut self, items: &$crate::ast::VersionPragmaSpecifierStruct) { self.$leave(items); })?
+        fn enter_version_pragma_specifier(&mut self, items: &$crate::ast::VersionPragmaSpecifierStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_version_pragma_specifier(&mut self, items: &$crate::ast::VersionPragmaSpecifierStruct<'a>) { self.$leave(items); })?
 
-        fn enter_yul_arguments(&mut self, items: &$crate::ast::YulArgumentsStruct) -> bool { self.$enter(items) }
-        $(fn leave_yul_arguments(&mut self, items: &$crate::ast::YulArgumentsStruct) { self.$leave(items); })?
+        fn enter_yul_arguments(&mut self, items: &$crate::ast::YulArgumentsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_yul_arguments(&mut self, items: &$crate::ast::YulArgumentsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_yul_parameters(&mut self, items: &$crate::ast::YulParametersStruct) -> bool { self.$enter(items) }
-        $(fn leave_yul_parameters(&mut self, items: &$crate::ast::YulParametersStruct) { self.$leave(items); })?
+        fn enter_yul_parameters(&mut self, items: &$crate::ast::YulParametersStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_yul_parameters(&mut self, items: &$crate::ast::YulParametersStruct<'a>) { self.$leave(items); })?
 
-        fn enter_yul_path(&mut self, items: &$crate::ast::YulPathStruct) -> bool { self.$enter(items) }
-        $(fn leave_yul_path(&mut self, items: &$crate::ast::YulPathStruct) { self.$leave(items); })?
+        fn enter_yul_path(&mut self, items: &$crate::ast::YulPathStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_yul_path(&mut self, items: &$crate::ast::YulPathStruct<'a>) { self.$leave(items); })?
 
-        fn enter_yul_paths(&mut self, items: &$crate::ast::YulPathsStruct) -> bool { self.$enter(items) }
-        $(fn leave_yul_paths(&mut self, items: &$crate::ast::YulPathsStruct) { self.$leave(items); })?
+        fn enter_yul_paths(&mut self, items: &$crate::ast::YulPathsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_yul_paths(&mut self, items: &$crate::ast::YulPathsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_yul_statements(&mut self, items: &$crate::ast::YulStatementsStruct) -> bool { self.$enter(items) }
-        $(fn leave_yul_statements(&mut self, items: &$crate::ast::YulStatementsStruct) { self.$leave(items); })?
+        fn enter_yul_statements(&mut self, items: &$crate::ast::YulStatementsStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_yul_statements(&mut self, items: &$crate::ast::YulStatementsStruct<'a>) { self.$leave(items); })?
 
-        fn enter_yul_value_cases(&mut self, items: &$crate::ast::YulValueCasesStruct) -> bool { self.$enter(items) }
-        $(fn leave_yul_value_cases(&mut self, items: &$crate::ast::YulValueCasesStruct) { self.$leave(items); })?
+        fn enter_yul_value_cases(&mut self, items: &$crate::ast::YulValueCasesStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_yul_value_cases(&mut self, items: &$crate::ast::YulValueCasesStruct<'a>) { self.$leave(items); })?
 
-        fn enter_yul_variable_names(&mut self, items: &$crate::ast::YulVariableNamesStruct) -> bool { self.$enter(items) }
-        $(fn leave_yul_variable_names(&mut self, items: &$crate::ast::YulVariableNamesStruct) { self.$leave(items); })?
+        fn enter_yul_variable_names(&mut self, items: &$crate::ast::YulVariableNamesStruct<'a>) -> bool { self.$enter(items) }
+        $(fn leave_yul_variable_names(&mut self, items: &$crate::ast::YulVariableNamesStruct<'a>) { self.$leave(items); })?
       };
 }
 
@@ -1329,7 +1361,7 @@ pub use crate::impl_nonterminal_visitor_hooks;
 // Sequences
 //
 
-pub fn accept_abicoder_pragma(node: &AbicoderPragma, visitor: &mut impl Visitor) {
+pub fn accept_abicoder_pragma<'a>(node: &AbicoderPragma<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_abicoder_pragma(node) {
         return;
     }
@@ -1337,7 +1369,10 @@ pub fn accept_abicoder_pragma(node: &AbicoderPragma, visitor: &mut impl Visitor)
     visitor.leave_abicoder_pragma(node);
 }
 
-pub fn accept_additive_expression(node: &AdditiveExpression, visitor: &mut impl Visitor) {
+pub fn accept_additive_expression<'a>(
+    node: &AdditiveExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_additive_expression(node) {
         return;
     }
@@ -1347,14 +1382,14 @@ pub fn accept_additive_expression(node: &AdditiveExpression, visitor: &mut impl 
     visitor.leave_additive_expression(node);
 }
 
-pub fn accept_address_type(node: &AddressType, visitor: &mut impl Visitor) {
+pub fn accept_address_type<'a>(node: &AddressType<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_address_type(node) {
         return;
     }
     visitor.leave_address_type(node);
 }
 
-pub fn accept_and_expression(node: &AndExpression, visitor: &mut impl Visitor) {
+pub fn accept_and_expression<'a>(node: &AndExpression<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_and_expression(node) {
         return;
     }
@@ -1363,7 +1398,7 @@ pub fn accept_and_expression(node: &AndExpression, visitor: &mut impl Visitor) {
     visitor.leave_and_expression(node);
 }
 
-pub fn accept_array_expression(node: &ArrayExpression, visitor: &mut impl Visitor) {
+pub fn accept_array_expression<'a>(node: &ArrayExpression<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_array_expression(node) {
         return;
     }
@@ -1371,7 +1406,7 @@ pub fn accept_array_expression(node: &ArrayExpression, visitor: &mut impl Visito
     visitor.leave_array_expression(node);
 }
 
-pub fn accept_array_type_name(node: &ArrayTypeName, visitor: &mut impl Visitor) {
+pub fn accept_array_type_name<'a>(node: &ArrayTypeName<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_array_type_name(node) {
         return;
     }
@@ -1382,7 +1417,7 @@ pub fn accept_array_type_name(node: &ArrayTypeName, visitor: &mut impl Visitor) 
     visitor.leave_array_type_name(node);
 }
 
-pub fn accept_assembly_statement(node: &AssemblyStatement, visitor: &mut impl Visitor) {
+pub fn accept_assembly_statement<'a>(node: &AssemblyStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_assembly_statement(node) {
         return;
     }
@@ -1390,7 +1425,10 @@ pub fn accept_assembly_statement(node: &AssemblyStatement, visitor: &mut impl Vi
     visitor.leave_assembly_statement(node);
 }
 
-pub fn accept_assignment_expression(node: &AssignmentExpression, visitor: &mut impl Visitor) {
+pub fn accept_assignment_expression<'a>(
+    node: &AssignmentExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_assignment_expression(node) {
         return;
     }
@@ -1400,7 +1438,10 @@ pub fn accept_assignment_expression(node: &AssignmentExpression, visitor: &mut i
     visitor.leave_assignment_expression(node);
 }
 
-pub fn accept_bitwise_and_expression(node: &BitwiseAndExpression, visitor: &mut impl Visitor) {
+pub fn accept_bitwise_and_expression<'a>(
+    node: &BitwiseAndExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_bitwise_and_expression(node) {
         return;
     }
@@ -1409,7 +1450,10 @@ pub fn accept_bitwise_and_expression(node: &BitwiseAndExpression, visitor: &mut 
     visitor.leave_bitwise_and_expression(node);
 }
 
-pub fn accept_bitwise_or_expression(node: &BitwiseOrExpression, visitor: &mut impl Visitor) {
+pub fn accept_bitwise_or_expression<'a>(
+    node: &BitwiseOrExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_bitwise_or_expression(node) {
         return;
     }
@@ -1418,7 +1462,10 @@ pub fn accept_bitwise_or_expression(node: &BitwiseOrExpression, visitor: &mut im
     visitor.leave_bitwise_or_expression(node);
 }
 
-pub fn accept_bitwise_xor_expression(node: &BitwiseXorExpression, visitor: &mut impl Visitor) {
+pub fn accept_bitwise_xor_expression<'a>(
+    node: &BitwiseXorExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_bitwise_xor_expression(node) {
         return;
     }
@@ -1427,7 +1474,7 @@ pub fn accept_bitwise_xor_expression(node: &BitwiseXorExpression, visitor: &mut 
     visitor.leave_bitwise_xor_expression(node);
 }
 
-pub fn accept_block(node: &Block, visitor: &mut impl Visitor) {
+pub fn accept_block<'a>(node: &Block<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_block(node) {
         return;
     }
@@ -1435,14 +1482,17 @@ pub fn accept_block(node: &Block, visitor: &mut impl Visitor) {
     visitor.leave_block(node);
 }
 
-pub fn accept_break_statement(node: &BreakStatement, visitor: &mut impl Visitor) {
+pub fn accept_break_statement<'a>(node: &BreakStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_break_statement(node) {
         return;
     }
     visitor.leave_break_statement(node);
 }
 
-pub fn accept_call_options_expression(node: &CallOptionsExpression, visitor: &mut impl Visitor) {
+pub fn accept_call_options_expression<'a>(
+    node: &CallOptionsExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_call_options_expression(node) {
         return;
     }
@@ -1451,7 +1501,7 @@ pub fn accept_call_options_expression(node: &CallOptionsExpression, visitor: &mu
     visitor.leave_call_options_expression(node);
 }
 
-pub fn accept_catch_clause(node: &CatchClause, visitor: &mut impl Visitor) {
+pub fn accept_catch_clause<'a>(node: &CatchClause<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_catch_clause(node) {
         return;
     }
@@ -1463,7 +1513,10 @@ pub fn accept_catch_clause(node: &CatchClause, visitor: &mut impl Visitor) {
     visitor.leave_catch_clause(node);
 }
 
-pub fn accept_conditional_expression(node: &ConditionalExpression, visitor: &mut impl Visitor) {
+pub fn accept_conditional_expression<'a>(
+    node: &ConditionalExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_conditional_expression(node) {
         return;
     }
@@ -1473,7 +1526,10 @@ pub fn accept_conditional_expression(node: &ConditionalExpression, visitor: &mut
     visitor.leave_conditional_expression(node);
 }
 
-pub fn accept_constant_definition(node: &ConstantDefinition, visitor: &mut impl Visitor) {
+pub fn accept_constant_definition<'a>(
+    node: &ConstantDefinition<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_constant_definition(node) {
         return;
     }
@@ -1488,14 +1544,17 @@ pub fn accept_constant_definition(node: &ConstantDefinition, visitor: &mut impl 
     visitor.leave_constant_definition(node);
 }
 
-pub fn accept_continue_statement(node: &ContinueStatement, visitor: &mut impl Visitor) {
+pub fn accept_continue_statement<'a>(node: &ContinueStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_continue_statement(node) {
         return;
     }
     visitor.leave_continue_statement(node);
 }
 
-pub fn accept_contract_definition(node: &ContractDefinition, visitor: &mut impl Visitor) {
+pub fn accept_contract_definition<'a>(
+    node: &ContractDefinition<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_contract_definition(node) {
         return;
     }
@@ -1508,9 +1567,9 @@ pub fn accept_contract_definition(node: &ContractDefinition, visitor: &mut impl 
     visitor.leave_contract_definition(node);
 }
 
-pub fn accept_decimal_number_expression(
-    node: &DecimalNumberExpression,
-    visitor: &mut impl Visitor,
+pub fn accept_decimal_number_expression<'a>(
+    node: &DecimalNumberExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_decimal_number_expression(node) {
         return;
@@ -1522,7 +1581,7 @@ pub fn accept_decimal_number_expression(
     visitor.leave_decimal_number_expression(node);
 }
 
-pub fn accept_do_while_statement(node: &DoWhileStatement, visitor: &mut impl Visitor) {
+pub fn accept_do_while_statement<'a>(node: &DoWhileStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_do_while_statement(node) {
         return;
     }
@@ -1531,7 +1590,7 @@ pub fn accept_do_while_statement(node: &DoWhileStatement, visitor: &mut impl Vis
     visitor.leave_do_while_statement(node);
 }
 
-pub fn accept_emit_statement(node: &EmitStatement, visitor: &mut impl Visitor) {
+pub fn accept_emit_statement<'a>(node: &EmitStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_emit_statement(node) {
         return;
     }
@@ -1540,7 +1599,7 @@ pub fn accept_emit_statement(node: &EmitStatement, visitor: &mut impl Visitor) {
     visitor.leave_emit_statement(node);
 }
 
-pub fn accept_enum_definition(node: &EnumDefinition, visitor: &mut impl Visitor) {
+pub fn accept_enum_definition<'a>(node: &EnumDefinition<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_enum_definition(node) {
         return;
     }
@@ -1549,7 +1608,10 @@ pub fn accept_enum_definition(node: &EnumDefinition, visitor: &mut impl Visitor)
     visitor.leave_enum_definition(node);
 }
 
-pub fn accept_equality_expression(node: &EqualityExpression, visitor: &mut impl Visitor) {
+pub fn accept_equality_expression<'a>(
+    node: &EqualityExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_equality_expression(node) {
         return;
     }
@@ -1559,7 +1621,7 @@ pub fn accept_equality_expression(node: &EqualityExpression, visitor: &mut impl 
     visitor.leave_equality_expression(node);
 }
 
-pub fn accept_error_definition(node: &ErrorDefinition, visitor: &mut impl Visitor) {
+pub fn accept_error_definition<'a>(node: &ErrorDefinition<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_error_definition(node) {
         return;
     }
@@ -1568,7 +1630,7 @@ pub fn accept_error_definition(node: &ErrorDefinition, visitor: &mut impl Visito
     visitor.leave_error_definition(node);
 }
 
-pub fn accept_event_definition(node: &EventDefinition, visitor: &mut impl Visitor) {
+pub fn accept_event_definition<'a>(node: &EventDefinition<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_event_definition(node) {
         return;
     }
@@ -1577,7 +1639,10 @@ pub fn accept_event_definition(node: &EventDefinition, visitor: &mut impl Visito
     visitor.leave_event_definition(node);
 }
 
-pub fn accept_experimental_pragma(node: &ExperimentalPragma, visitor: &mut impl Visitor) {
+pub fn accept_experimental_pragma<'a>(
+    node: &ExperimentalPragma<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_experimental_pragma(node) {
         return;
     }
@@ -1585,9 +1650,9 @@ pub fn accept_experimental_pragma(node: &ExperimentalPragma, visitor: &mut impl 
     visitor.leave_experimental_pragma(node);
 }
 
-pub fn accept_exponentiation_expression(
-    node: &ExponentiationExpression,
-    visitor: &mut impl Visitor,
+pub fn accept_exponentiation_expression<'a>(
+    node: &ExponentiationExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_exponentiation_expression(node) {
         return;
@@ -1597,7 +1662,10 @@ pub fn accept_exponentiation_expression(
     visitor.leave_exponentiation_expression(node);
 }
 
-pub fn accept_expression_statement(node: &ExpressionStatement, visitor: &mut impl Visitor) {
+pub fn accept_expression_statement<'a>(
+    node: &ExpressionStatement<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_expression_statement(node) {
         return;
     }
@@ -1605,7 +1673,7 @@ pub fn accept_expression_statement(node: &ExpressionStatement, visitor: &mut imp
     visitor.leave_expression_statement(node);
 }
 
-pub fn accept_for_statement(node: &ForStatement, visitor: &mut impl Visitor) {
+pub fn accept_for_statement<'a>(node: &ForStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_for_statement(node) {
         return;
     }
@@ -1618,7 +1686,10 @@ pub fn accept_for_statement(node: &ForStatement, visitor: &mut impl Visitor) {
     visitor.leave_for_statement(node);
 }
 
-pub fn accept_function_attributes(node: &FunctionAttributes, visitor: &mut impl Visitor) {
+pub fn accept_function_attributes<'a>(
+    node: &FunctionAttributes<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_function_attributes(node) {
         return;
     }
@@ -1631,7 +1702,10 @@ pub fn accept_function_attributes(node: &FunctionAttributes, visitor: &mut impl 
     visitor.leave_function_attributes(node);
 }
 
-pub fn accept_function_call_expression(node: &FunctionCallExpression, visitor: &mut impl Visitor) {
+pub fn accept_function_call_expression<'a>(
+    node: &FunctionCallExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_function_call_expression(node) {
         return;
     }
@@ -1640,7 +1714,10 @@ pub fn accept_function_call_expression(node: &FunctionCallExpression, visitor: &
     visitor.leave_function_call_expression(node);
 }
 
-pub fn accept_function_definition(node: &FunctionDefinition, visitor: &mut impl Visitor) {
+pub fn accept_function_definition<'a>(
+    node: &FunctionDefinition<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_function_definition(node) {
         return;
     }
@@ -1659,7 +1736,7 @@ pub fn accept_function_definition(node: &FunctionDefinition, visitor: &mut impl 
     visitor.leave_function_definition(node);
 }
 
-pub fn accept_function_type(node: &FunctionType, visitor: &mut impl Visitor) {
+pub fn accept_function_type<'a>(node: &FunctionType<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_function_type(node) {
         return;
     }
@@ -1671,7 +1748,10 @@ pub fn accept_function_type(node: &FunctionType, visitor: &mut impl Visitor) {
     visitor.leave_function_type(node);
 }
 
-pub fn accept_function_type_attributes(node: &FunctionTypeAttributes, visitor: &mut impl Visitor) {
+pub fn accept_function_type_attributes<'a>(
+    node: &FunctionTypeAttributes<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_function_type_attributes(node) {
         return;
     }
@@ -1680,7 +1760,10 @@ pub fn accept_function_type_attributes(node: &FunctionTypeAttributes, visitor: &
     visitor.leave_function_type_attributes(node);
 }
 
-pub fn accept_hex_number_expression(node: &HexNumberExpression, visitor: &mut impl Visitor) {
+pub fn accept_hex_number_expression<'a>(
+    node: &HexNumberExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_hex_number_expression(node) {
         return;
     }
@@ -1688,7 +1771,7 @@ pub fn accept_hex_number_expression(node: &HexNumberExpression, visitor: &mut im
     visitor.leave_hex_number_expression(node);
 }
 
-pub fn accept_if_statement(node: &IfStatement, visitor: &mut impl Visitor) {
+pub fn accept_if_statement<'a>(node: &IfStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_if_statement(node) {
         return;
     }
@@ -1700,7 +1783,10 @@ pub fn accept_if_statement(node: &IfStatement, visitor: &mut impl Visitor) {
     visitor.leave_if_statement(node);
 }
 
-pub fn accept_import_deconstruction(node: &ImportDeconstruction, visitor: &mut impl Visitor) {
+pub fn accept_import_deconstruction<'a>(
+    node: &ImportDeconstruction<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_import_deconstruction(node) {
         return;
     }
@@ -1709,9 +1795,9 @@ pub fn accept_import_deconstruction(node: &ImportDeconstruction, visitor: &mut i
     visitor.leave_import_deconstruction(node);
 }
 
-pub fn accept_import_deconstruction_symbol(
-    node: &ImportDeconstructionSymbol,
-    visitor: &mut impl Visitor,
+pub fn accept_import_deconstruction_symbol<'a>(
+    node: &ImportDeconstructionSymbol<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_import_deconstruction_symbol(node) {
         return;
@@ -1723,7 +1809,10 @@ pub fn accept_import_deconstruction_symbol(
     visitor.leave_import_deconstruction_symbol(node);
 }
 
-pub fn accept_index_access_expression(node: &IndexAccessExpression, visitor: &mut impl Visitor) {
+pub fn accept_index_access_expression<'a>(
+    node: &IndexAccessExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_index_access_expression(node) {
         return;
     }
@@ -1737,7 +1826,10 @@ pub fn accept_index_access_expression(node: &IndexAccessExpression, visitor: &mu
     visitor.leave_index_access_expression(node);
 }
 
-pub fn accept_inequality_expression(node: &InequalityExpression, visitor: &mut impl Visitor) {
+pub fn accept_inequality_expression<'a>(
+    node: &InequalityExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_inequality_expression(node) {
         return;
     }
@@ -1747,7 +1839,7 @@ pub fn accept_inequality_expression(node: &InequalityExpression, visitor: &mut i
     visitor.leave_inequality_expression(node);
 }
 
-pub fn accept_inheritance_type(node: &InheritanceType, visitor: &mut impl Visitor) {
+pub fn accept_inheritance_type<'a>(node: &InheritanceType<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_inheritance_type(node) {
         return;
     }
@@ -1758,7 +1850,10 @@ pub fn accept_inheritance_type(node: &InheritanceType, visitor: &mut impl Visito
     visitor.leave_inheritance_type(node);
 }
 
-pub fn accept_interface_definition(node: &InterfaceDefinition, visitor: &mut impl Visitor) {
+pub fn accept_interface_definition<'a>(
+    node: &InterfaceDefinition<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_interface_definition(node) {
         return;
     }
@@ -1770,7 +1865,7 @@ pub fn accept_interface_definition(node: &InterfaceDefinition, visitor: &mut imp
     visitor.leave_interface_definition(node);
 }
 
-pub fn accept_library_definition(node: &LibraryDefinition, visitor: &mut impl Visitor) {
+pub fn accept_library_definition<'a>(node: &LibraryDefinition<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_library_definition(node) {
         return;
     }
@@ -1779,7 +1874,7 @@ pub fn accept_library_definition(node: &LibraryDefinition, visitor: &mut impl Vi
     visitor.leave_library_definition(node);
 }
 
-pub fn accept_mapping_type(node: &MappingType, visitor: &mut impl Visitor) {
+pub fn accept_mapping_type<'a>(node: &MappingType<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_mapping_type(node) {
         return;
     }
@@ -1788,7 +1883,10 @@ pub fn accept_mapping_type(node: &MappingType, visitor: &mut impl Visitor) {
     visitor.leave_mapping_type(node);
 }
 
-pub fn accept_member_access_expression(node: &MemberAccessExpression, visitor: &mut impl Visitor) {
+pub fn accept_member_access_expression<'a>(
+    node: &MemberAccessExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_member_access_expression(node) {
         return;
     }
@@ -1797,7 +1895,10 @@ pub fn accept_member_access_expression(node: &MemberAccessExpression, visitor: &
     visitor.leave_member_access_expression(node);
 }
 
-pub fn accept_modifier_attributes(node: &ModifierAttributes, visitor: &mut impl Visitor) {
+pub fn accept_modifier_attributes<'a>(
+    node: &ModifierAttributes<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_modifier_attributes(node) {
         return;
     }
@@ -1807,7 +1908,10 @@ pub fn accept_modifier_attributes(node: &ModifierAttributes, visitor: &mut impl 
     visitor.leave_modifier_attributes(node);
 }
 
-pub fn accept_modifier_definition(node: &ModifierDefinition, visitor: &mut impl Visitor) {
+pub fn accept_modifier_definition<'a>(
+    node: &ModifierDefinition<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_modifier_definition(node) {
         return;
     }
@@ -1820,7 +1924,10 @@ pub fn accept_modifier_definition(node: &ModifierDefinition, visitor: &mut impl 
     visitor.leave_modifier_definition(node);
 }
 
-pub fn accept_modifier_invocation(node: &ModifierInvocation, visitor: &mut impl Visitor) {
+pub fn accept_modifier_invocation<'a>(
+    node: &ModifierInvocation<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_modifier_invocation(node) {
         return;
     }
@@ -1831,7 +1938,10 @@ pub fn accept_modifier_invocation(node: &ModifierInvocation, visitor: &mut impl 
     visitor.leave_modifier_invocation(node);
 }
 
-pub fn accept_multi_typed_declaration(node: &MultiTypedDeclaration, visitor: &mut impl Visitor) {
+pub fn accept_multi_typed_declaration<'a>(
+    node: &MultiTypedDeclaration<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_multi_typed_declaration(node) {
         return;
     }
@@ -1840,9 +1950,9 @@ pub fn accept_multi_typed_declaration(node: &MultiTypedDeclaration, visitor: &mu
     visitor.leave_multi_typed_declaration(node);
 }
 
-pub fn accept_multi_typed_declaration_element(
-    node: &MultiTypedDeclarationElement,
-    visitor: &mut impl Visitor,
+pub fn accept_multi_typed_declaration_element<'a>(
+    node: &MultiTypedDeclarationElement<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_multi_typed_declaration_element(node) {
         return;
@@ -1853,9 +1963,9 @@ pub fn accept_multi_typed_declaration_element(
     visitor.leave_multi_typed_declaration_element(node);
 }
 
-pub fn accept_multiplicative_expression(
-    node: &MultiplicativeExpression,
-    visitor: &mut impl Visitor,
+pub fn accept_multiplicative_expression<'a>(
+    node: &MultiplicativeExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_multiplicative_expression(node) {
         return;
@@ -1866,7 +1976,7 @@ pub fn accept_multiplicative_expression(
     visitor.leave_multiplicative_expression(node);
 }
 
-pub fn accept_named_argument(node: &NamedArgument, visitor: &mut impl Visitor) {
+pub fn accept_named_argument<'a>(node: &NamedArgument<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_named_argument(node) {
         return;
     }
@@ -1875,7 +1985,7 @@ pub fn accept_named_argument(node: &NamedArgument, visitor: &mut impl Visitor) {
     visitor.leave_named_argument(node);
 }
 
-pub fn accept_new_expression(node: &NewExpression, visitor: &mut impl Visitor) {
+pub fn accept_new_expression<'a>(node: &NewExpression<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_new_expression(node) {
         return;
     }
@@ -1883,7 +1993,7 @@ pub fn accept_new_expression(node: &NewExpression, visitor: &mut impl Visitor) {
     visitor.leave_new_expression(node);
 }
 
-pub fn accept_or_expression(node: &OrExpression, visitor: &mut impl Visitor) {
+pub fn accept_or_expression<'a>(node: &OrExpression<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_or_expression(node) {
         return;
     }
@@ -1892,7 +2002,7 @@ pub fn accept_or_expression(node: &OrExpression, visitor: &mut impl Visitor) {
     visitor.leave_or_expression(node);
 }
 
-pub fn accept_parameter(node: &Parameter, visitor: &mut impl Visitor) {
+pub fn accept_parameter<'a>(node: &Parameter<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_parameter(node) {
         return;
     }
@@ -1906,7 +2016,7 @@ pub fn accept_parameter(node: &Parameter, visitor: &mut impl Visitor) {
     visitor.leave_parameter(node);
 }
 
-pub fn accept_path_import(node: &PathImport, visitor: &mut impl Visitor) {
+pub fn accept_path_import<'a>(node: &PathImport<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_path_import(node) {
         return;
     }
@@ -1917,7 +2027,7 @@ pub fn accept_path_import(node: &PathImport, visitor: &mut impl Visitor) {
     visitor.leave_path_import(node);
 }
 
-pub fn accept_postfix_expression(node: &PostfixExpression, visitor: &mut impl Visitor) {
+pub fn accept_postfix_expression<'a>(node: &PostfixExpression<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_postfix_expression(node) {
         return;
     }
@@ -1926,7 +2036,7 @@ pub fn accept_postfix_expression(node: &PostfixExpression, visitor: &mut impl Vi
     visitor.leave_postfix_expression(node);
 }
 
-pub fn accept_pragma_directive(node: &PragmaDirective, visitor: &mut impl Visitor) {
+pub fn accept_pragma_directive<'a>(node: &PragmaDirective<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_pragma_directive(node) {
         return;
     }
@@ -1934,7 +2044,7 @@ pub fn accept_pragma_directive(node: &PragmaDirective, visitor: &mut impl Visito
     visitor.leave_pragma_directive(node);
 }
 
-pub fn accept_prefix_expression(node: &PrefixExpression, visitor: &mut impl Visitor) {
+pub fn accept_prefix_expression<'a>(node: &PrefixExpression<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_prefix_expression(node) {
         return;
     }
@@ -1943,7 +2053,7 @@ pub fn accept_prefix_expression(node: &PrefixExpression, visitor: &mut impl Visi
     visitor.leave_prefix_expression(node);
 }
 
-pub fn accept_return_statement(node: &ReturnStatement, visitor: &mut impl Visitor) {
+pub fn accept_return_statement<'a>(node: &ReturnStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_return_statement(node) {
         return;
     }
@@ -1953,7 +2063,7 @@ pub fn accept_return_statement(node: &ReturnStatement, visitor: &mut impl Visito
     visitor.leave_return_statement(node);
 }
 
-pub fn accept_revert_statement(node: &RevertStatement, visitor: &mut impl Visitor) {
+pub fn accept_revert_statement<'a>(node: &RevertStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_revert_statement(node) {
         return;
     }
@@ -1962,7 +2072,7 @@ pub fn accept_revert_statement(node: &RevertStatement, visitor: &mut impl Visito
     visitor.leave_revert_statement(node);
 }
 
-pub fn accept_shift_expression(node: &ShiftExpression, visitor: &mut impl Visitor) {
+pub fn accept_shift_expression<'a>(node: &ShiftExpression<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_shift_expression(node) {
         return;
     }
@@ -1972,7 +2082,10 @@ pub fn accept_shift_expression(node: &ShiftExpression, visitor: &mut impl Visito
     visitor.leave_shift_expression(node);
 }
 
-pub fn accept_single_typed_declaration(node: &SingleTypedDeclaration, visitor: &mut impl Visitor) {
+pub fn accept_single_typed_declaration<'a>(
+    node: &SingleTypedDeclaration<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_single_typed_declaration(node) {
         return;
     }
@@ -1983,7 +2096,7 @@ pub fn accept_single_typed_declaration(node: &SingleTypedDeclaration, visitor: &
     visitor.leave_single_typed_declaration(node);
 }
 
-pub fn accept_source_unit(node: &SourceUnit, visitor: &mut impl Visitor) {
+pub fn accept_source_unit<'a>(node: &SourceUnit<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_source_unit(node) {
         return;
     }
@@ -1991,9 +2104,9 @@ pub fn accept_source_unit(node: &SourceUnit, visitor: &mut impl Visitor) {
     visitor.leave_source_unit(node);
 }
 
-pub fn accept_state_variable_attributes(
-    node: &StateVariableAttributes,
-    visitor: &mut impl Visitor,
+pub fn accept_state_variable_attributes<'a>(
+    node: &StateVariableAttributes<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_state_variable_attributes(node) {
         return;
@@ -2006,9 +2119,9 @@ pub fn accept_state_variable_attributes(
     visitor.leave_state_variable_attributes(node);
 }
 
-pub fn accept_state_variable_definition(
-    node: &StateVariableDefinition,
-    visitor: &mut impl Visitor,
+pub fn accept_state_variable_definition<'a>(
+    node: &StateVariableDefinition<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_state_variable_definition(node) {
         return;
@@ -2022,7 +2135,7 @@ pub fn accept_state_variable_definition(
     visitor.leave_state_variable_definition(node);
 }
 
-pub fn accept_struct_definition(node: &StructDefinition, visitor: &mut impl Visitor) {
+pub fn accept_struct_definition<'a>(node: &StructDefinition<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_struct_definition(node) {
         return;
     }
@@ -2031,7 +2144,7 @@ pub fn accept_struct_definition(node: &StructDefinition, visitor: &mut impl Visi
     visitor.leave_struct_definition(node);
 }
 
-pub fn accept_struct_member(node: &StructMember, visitor: &mut impl Visitor) {
+pub fn accept_struct_member<'a>(node: &StructMember<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_struct_member(node) {
         return;
     }
@@ -2040,7 +2153,7 @@ pub fn accept_struct_member(node: &StructMember, visitor: &mut impl Visitor) {
     visitor.leave_struct_member(node);
 }
 
-pub fn accept_try_statement(node: &TryStatement, visitor: &mut impl Visitor) {
+pub fn accept_try_statement<'a>(node: &TryStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_try_statement(node) {
         return;
     }
@@ -2053,7 +2166,7 @@ pub fn accept_try_statement(node: &TryStatement, visitor: &mut impl Visitor) {
     visitor.leave_try_statement(node);
 }
 
-pub fn accept_tuple_expression(node: &TupleExpression, visitor: &mut impl Visitor) {
+pub fn accept_tuple_expression<'a>(node: &TupleExpression<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_tuple_expression(node) {
         return;
     }
@@ -2061,7 +2174,7 @@ pub fn accept_tuple_expression(node: &TupleExpression, visitor: &mut impl Visito
     visitor.leave_tuple_expression(node);
 }
 
-pub fn accept_tuple_value(node: &TupleValue, visitor: &mut impl Visitor) {
+pub fn accept_tuple_value<'a>(node: &TupleValue<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_tuple_value(node) {
         return;
     }
@@ -2071,7 +2184,7 @@ pub fn accept_tuple_value(node: &TupleValue, visitor: &mut impl Visitor) {
     visitor.leave_tuple_value(node);
 }
 
-pub fn accept_type_expression(node: &TypeExpression, visitor: &mut impl Visitor) {
+pub fn accept_type_expression<'a>(node: &TypeExpression<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_type_expression(node) {
         return;
     }
@@ -2079,7 +2192,7 @@ pub fn accept_type_expression(node: &TypeExpression, visitor: &mut impl Visitor)
     visitor.leave_type_expression(node);
 }
 
-pub fn accept_unchecked_block(node: &UncheckedBlock, visitor: &mut impl Visitor) {
+pub fn accept_unchecked_block<'a>(node: &UncheckedBlock<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_unchecked_block(node) {
         return;
     }
@@ -2087,9 +2200,9 @@ pub fn accept_unchecked_block(node: &UncheckedBlock, visitor: &mut impl Visitor)
     visitor.leave_unchecked_block(node);
 }
 
-pub fn accept_user_defined_value_type_definition(
-    node: &UserDefinedValueTypeDefinition,
-    visitor: &mut impl Visitor,
+pub fn accept_user_defined_value_type_definition<'a>(
+    node: &UserDefinedValueTypeDefinition<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_user_defined_value_type_definition(node) {
         return;
@@ -2099,7 +2212,10 @@ pub fn accept_user_defined_value_type_definition(
     visitor.leave_user_defined_value_type_definition(node);
 }
 
-pub fn accept_using_deconstruction(node: &UsingDeconstruction, visitor: &mut impl Visitor) {
+pub fn accept_using_deconstruction<'a>(
+    node: &UsingDeconstruction<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_using_deconstruction(node) {
         return;
     }
@@ -2107,9 +2223,9 @@ pub fn accept_using_deconstruction(node: &UsingDeconstruction, visitor: &mut imp
     visitor.leave_using_deconstruction(node);
 }
 
-pub fn accept_using_deconstruction_symbol(
-    node: &UsingDeconstructionSymbol,
-    visitor: &mut impl Visitor,
+pub fn accept_using_deconstruction_symbol<'a>(
+    node: &UsingDeconstructionSymbol<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_using_deconstruction_symbol(node) {
         return;
@@ -2121,7 +2237,7 @@ pub fn accept_using_deconstruction_symbol(
     visitor.leave_using_deconstruction_symbol(node);
 }
 
-pub fn accept_using_directive(node: &UsingDirective, visitor: &mut impl Visitor) {
+pub fn accept_using_directive<'a>(node: &UsingDirective<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_using_directive(node) {
         return;
     }
@@ -2130,7 +2246,10 @@ pub fn accept_using_directive(node: &UsingDirective, visitor: &mut impl Visitor)
     visitor.leave_using_directive(node);
 }
 
-pub fn accept_variable_declaration(node: &VariableDeclaration, visitor: &mut impl Visitor) {
+pub fn accept_variable_declaration<'a>(
+    node: &VariableDeclaration<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_variable_declaration(node) {
         return;
     }
@@ -2142,9 +2261,9 @@ pub fn accept_variable_declaration(node: &VariableDeclaration, visitor: &mut imp
     visitor.leave_variable_declaration(node);
 }
 
-pub fn accept_variable_declaration_statement(
-    node: &VariableDeclarationStatement,
-    visitor: &mut impl Visitor,
+pub fn accept_variable_declaration_statement<'a>(
+    node: &VariableDeclarationStatement<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_variable_declaration_statement(node) {
         return;
@@ -2153,7 +2272,7 @@ pub fn accept_variable_declaration_statement(
     visitor.leave_variable_declaration_statement(node);
 }
 
-pub fn accept_version_pragma(node: &VersionPragma, visitor: &mut impl Visitor) {
+pub fn accept_version_pragma<'a>(node: &VersionPragma<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_version_pragma(node) {
         return;
     }
@@ -2161,9 +2280,9 @@ pub fn accept_version_pragma(node: &VersionPragma, visitor: &mut impl Visitor) {
     visitor.leave_version_pragma(node);
 }
 
-pub fn accept_version_pragma_comparator(
-    node: &VersionPragmaComparator,
-    visitor: &mut impl Visitor,
+pub fn accept_version_pragma_comparator<'a>(
+    node: &VersionPragmaComparator<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_version_pragma_comparator(node) {
         return;
@@ -2173,7 +2292,7 @@ pub fn accept_version_pragma_comparator(
     visitor.leave_version_pragma_comparator(node);
 }
 
-pub fn accept_while_statement(node: &WhileStatement, visitor: &mut impl Visitor) {
+pub fn accept_while_statement<'a>(node: &WhileStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_while_statement(node) {
         return;
     }
@@ -2182,7 +2301,7 @@ pub fn accept_while_statement(node: &WhileStatement, visitor: &mut impl Visitor)
     visitor.leave_while_statement(node);
 }
 
-pub fn accept_yul_block(node: &YulBlock, visitor: &mut impl Visitor) {
+pub fn accept_yul_block<'a>(node: &YulBlock<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_block(node) {
         return;
     }
@@ -2190,21 +2309,27 @@ pub fn accept_yul_block(node: &YulBlock, visitor: &mut impl Visitor) {
     visitor.leave_yul_block(node);
 }
 
-pub fn accept_yul_break_statement(node: &YulBreakStatement, visitor: &mut impl Visitor) {
+pub fn accept_yul_break_statement<'a>(
+    node: &YulBreakStatement<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_yul_break_statement(node) {
         return;
     }
     visitor.leave_yul_break_statement(node);
 }
 
-pub fn accept_yul_continue_statement(node: &YulContinueStatement, visitor: &mut impl Visitor) {
+pub fn accept_yul_continue_statement<'a>(
+    node: &YulContinueStatement<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_yul_continue_statement(node) {
         return;
     }
     visitor.leave_yul_continue_statement(node);
 }
 
-pub fn accept_yul_default_case(node: &YulDefaultCase, visitor: &mut impl Visitor) {
+pub fn accept_yul_default_case<'a>(node: &YulDefaultCase<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_default_case(node) {
         return;
     }
@@ -2212,7 +2337,7 @@ pub fn accept_yul_default_case(node: &YulDefaultCase, visitor: &mut impl Visitor
     visitor.leave_yul_default_case(node);
 }
 
-pub fn accept_yul_for_statement(node: &YulForStatement, visitor: &mut impl Visitor) {
+pub fn accept_yul_for_statement<'a>(node: &YulForStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_for_statement(node) {
         return;
     }
@@ -2223,9 +2348,9 @@ pub fn accept_yul_for_statement(node: &YulForStatement, visitor: &mut impl Visit
     visitor.leave_yul_for_statement(node);
 }
 
-pub fn accept_yul_function_call_expression(
-    node: &YulFunctionCallExpression,
-    visitor: &mut impl Visitor,
+pub fn accept_yul_function_call_expression<'a>(
+    node: &YulFunctionCallExpression<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_yul_function_call_expression(node) {
         return;
@@ -2235,7 +2360,10 @@ pub fn accept_yul_function_call_expression(
     visitor.leave_yul_function_call_expression(node);
 }
 
-pub fn accept_yul_function_definition(node: &YulFunctionDefinition, visitor: &mut impl Visitor) {
+pub fn accept_yul_function_definition<'a>(
+    node: &YulFunctionDefinition<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_yul_function_definition(node) {
         return;
     }
@@ -2248,7 +2376,7 @@ pub fn accept_yul_function_definition(node: &YulFunctionDefinition, visitor: &mu
     visitor.leave_yul_function_definition(node);
 }
 
-pub fn accept_yul_if_statement(node: &YulIfStatement, visitor: &mut impl Visitor) {
+pub fn accept_yul_if_statement<'a>(node: &YulIfStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_if_statement(node) {
         return;
     }
@@ -2257,14 +2385,20 @@ pub fn accept_yul_if_statement(node: &YulIfStatement, visitor: &mut impl Visitor
     visitor.leave_yul_if_statement(node);
 }
 
-pub fn accept_yul_leave_statement(node: &YulLeaveStatement, visitor: &mut impl Visitor) {
+pub fn accept_yul_leave_statement<'a>(
+    node: &YulLeaveStatement<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_yul_leave_statement(node) {
         return;
     }
     visitor.leave_yul_leave_statement(node);
 }
 
-pub fn accept_yul_switch_statement(node: &YulSwitchStatement, visitor: &mut impl Visitor) {
+pub fn accept_yul_switch_statement<'a>(
+    node: &YulSwitchStatement<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_yul_switch_statement(node) {
         return;
     }
@@ -2276,7 +2410,7 @@ pub fn accept_yul_switch_statement(node: &YulSwitchStatement, visitor: &mut impl
     visitor.leave_yul_switch_statement(node);
 }
 
-pub fn accept_yul_value_case(node: &YulValueCase, visitor: &mut impl Visitor) {
+pub fn accept_yul_value_case<'a>(node: &YulValueCase<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_value_case(node) {
         return;
     }
@@ -2285,9 +2419,9 @@ pub fn accept_yul_value_case(node: &YulValueCase, visitor: &mut impl Visitor) {
     visitor.leave_yul_value_case(node);
 }
 
-pub fn accept_yul_variable_assignment_statement(
-    node: &YulVariableAssignmentStatement,
-    visitor: &mut impl Visitor,
+pub fn accept_yul_variable_assignment_statement<'a>(
+    node: &YulVariableAssignmentStatement<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_yul_variable_assignment_statement(node) {
         return;
@@ -2297,9 +2431,9 @@ pub fn accept_yul_variable_assignment_statement(
     visitor.leave_yul_variable_assignment_statement(node);
 }
 
-pub fn accept_yul_variable_declaration_statement(
-    node: &YulVariableDeclarationStatement,
-    visitor: &mut impl Visitor,
+pub fn accept_yul_variable_declaration_statement<'a>(
+    node: &YulVariableDeclarationStatement<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_yul_variable_declaration_statement(node) {
         return;
@@ -2311,9 +2445,9 @@ pub fn accept_yul_variable_declaration_statement(
     visitor.leave_yul_variable_declaration_statement(node);
 }
 
-pub fn accept_yul_variable_declaration_value(
-    node: &YulVariableDeclarationValue,
-    visitor: &mut impl Visitor,
+pub fn accept_yul_variable_declaration_value<'a>(
+    node: &YulVariableDeclarationValue<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_yul_variable_declaration_value(node) {
         return;
@@ -2326,7 +2460,7 @@ pub fn accept_yul_variable_declaration_value(
 // Choices
 //
 
-pub fn accept_abicoder_version(node: &AbicoderVersion, visitor: &mut impl Visitor) {
+pub fn accept_abicoder_version<'a>(node: &AbicoderVersion, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_abicoder_version(node) {
         return;
     }
@@ -2337,9 +2471,9 @@ pub fn accept_abicoder_version(node: &AbicoderVersion, visitor: &mut impl Visito
     visitor.leave_abicoder_version(node);
 }
 
-pub fn accept_additive_expression_operator(
-    node: &AdditiveExpressionOperator,
-    visitor: &mut impl Visitor,
+pub fn accept_additive_expression_operator<'a>(
+    node: &AdditiveExpressionOperator<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_additive_expression_operator(node) {
         return;
@@ -2351,7 +2485,10 @@ pub fn accept_additive_expression_operator(
     visitor.leave_additive_expression_operator(node);
 }
 
-pub fn accept_arguments_declaration(node: &ArgumentsDeclaration, visitor: &mut impl Visitor) {
+pub fn accept_arguments_declaration<'a>(
+    node: &ArgumentsDeclaration<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_arguments_declaration(node) {
         return;
     }
@@ -2366,9 +2503,9 @@ pub fn accept_arguments_declaration(node: &ArgumentsDeclaration, visitor: &mut i
     visitor.leave_arguments_declaration(node);
 }
 
-pub fn accept_assignment_expression_operator(
-    node: &AssignmentExpressionOperator,
-    visitor: &mut impl Visitor,
+pub fn accept_assignment_expression_operator<'a>(
+    node: &AssignmentExpressionOperator<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_assignment_expression_operator(node) {
         return;
@@ -2390,7 +2527,7 @@ pub fn accept_assignment_expression_operator(
     visitor.leave_assignment_expression_operator(node);
 }
 
-pub fn accept_catch_clause_kind(node: &CatchClauseKind, visitor: &mut impl Visitor) {
+pub fn accept_catch_clause_kind<'a>(node: &CatchClauseKind, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_catch_clause_kind(node) {
         return;
     }
@@ -2402,7 +2539,7 @@ pub fn accept_catch_clause_kind(node: &CatchClauseKind, visitor: &mut impl Visit
     visitor.leave_catch_clause_kind(node);
 }
 
-pub fn accept_contract_member(node: &ContractMember, visitor: &mut impl Visitor) {
+pub fn accept_contract_member<'a>(node: &ContractMember<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_contract_member(node) {
         return;
     }
@@ -2441,7 +2578,7 @@ pub fn accept_contract_member(node: &ContractMember, visitor: &mut impl Visitor)
     visitor.leave_contract_member(node);
 }
 
-pub fn accept_elementary_type(node: &ElementaryType, visitor: &mut impl Visitor) {
+pub fn accept_elementary_type<'a>(node: &ElementaryType<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_elementary_type(node) {
         return;
     }
@@ -2470,9 +2607,9 @@ pub fn accept_elementary_type(node: &ElementaryType, visitor: &mut impl Visitor)
     visitor.leave_elementary_type(node);
 }
 
-pub fn accept_equality_expression_operator(
-    node: &EqualityExpressionOperator,
-    visitor: &mut impl Visitor,
+pub fn accept_equality_expression_operator<'a>(
+    node: &EqualityExpressionOperator<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_equality_expression_operator(node) {
         return;
@@ -2484,7 +2621,7 @@ pub fn accept_equality_expression_operator(
     visitor.leave_equality_expression_operator(node);
 }
 
-pub fn accept_experimental_feature(node: &ExperimentalFeature, visitor: &mut impl Visitor) {
+pub fn accept_experimental_feature<'a>(node: &ExperimentalFeature, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_experimental_feature(node) {
         return;
     }
@@ -2497,7 +2634,7 @@ pub fn accept_experimental_feature(node: &ExperimentalFeature, visitor: &mut imp
     visitor.leave_experimental_feature(node);
 }
 
-pub fn accept_expression(node: &Expression, visitor: &mut impl Visitor) {
+pub fn accept_expression<'a>(node: &Expression<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_expression(node) {
         return;
     }
@@ -2595,7 +2732,10 @@ pub fn accept_expression(node: &Expression, visitor: &mut impl Visitor) {
     visitor.leave_expression(node);
 }
 
-pub fn accept_for_statement_condition(node: &ForStatementCondition, visitor: &mut impl Visitor) {
+pub fn accept_for_statement_condition<'a>(
+    node: &ForStatementCondition<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_for_statement_condition(node) {
         return;
     }
@@ -2608,9 +2748,9 @@ pub fn accept_for_statement_condition(node: &ForStatementCondition, visitor: &mu
     visitor.leave_for_statement_condition(node);
 }
 
-pub fn accept_for_statement_initialization(
-    node: &ForStatementInitialization,
-    visitor: &mut impl Visitor,
+pub fn accept_for_statement_initialization<'a>(
+    node: &ForStatementInitialization<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_for_statement_initialization(node) {
         return;
@@ -2629,7 +2769,7 @@ pub fn accept_for_statement_initialization(
     visitor.leave_for_statement_initialization(node);
 }
 
-pub fn accept_function_kind(node: &FunctionKind, visitor: &mut impl Visitor) {
+pub fn accept_function_kind<'a>(node: &FunctionKind, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_function_kind(node) {
         return;
     }
@@ -2642,7 +2782,7 @@ pub fn accept_function_kind(node: &FunctionKind, visitor: &mut impl Visitor) {
     visitor.leave_function_kind(node);
 }
 
-pub fn accept_function_mutability(node: &FunctionMutability, visitor: &mut impl Visitor) {
+pub fn accept_function_mutability<'a>(node: &FunctionMutability, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_function_mutability(node) {
         return;
     }
@@ -2655,7 +2795,7 @@ pub fn accept_function_mutability(node: &FunctionMutability, visitor: &mut impl 
     visitor.leave_function_mutability(node);
 }
 
-pub fn accept_function_visibility(node: &FunctionVisibility, visitor: &mut impl Visitor) {
+pub fn accept_function_visibility<'a>(node: &FunctionVisibility, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_function_visibility(node) {
         return;
     }
@@ -2668,7 +2808,7 @@ pub fn accept_function_visibility(node: &FunctionVisibility, visitor: &mut impl 
     visitor.leave_function_visibility(node);
 }
 
-pub fn accept_import_clause(node: &ImportClause, visitor: &mut impl Visitor) {
+pub fn accept_import_clause<'a>(node: &ImportClause<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_import_clause(node) {
         return;
     }
@@ -2683,9 +2823,9 @@ pub fn accept_import_clause(node: &ImportClause, visitor: &mut impl Visitor) {
     visitor.leave_import_clause(node);
 }
 
-pub fn accept_inequality_expression_operator(
-    node: &InequalityExpressionOperator,
-    visitor: &mut impl Visitor,
+pub fn accept_inequality_expression_operator<'a>(
+    node: &InequalityExpressionOperator<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_inequality_expression_operator(node) {
         return;
@@ -2699,9 +2839,9 @@ pub fn accept_inequality_expression_operator(
     visitor.leave_inequality_expression_operator(node);
 }
 
-pub fn accept_multiplicative_expression_operator(
-    node: &MultiplicativeExpressionOperator,
-    visitor: &mut impl Visitor,
+pub fn accept_multiplicative_expression_operator<'a>(
+    node: &MultiplicativeExpressionOperator<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_multiplicative_expression_operator(node) {
         return;
@@ -2714,7 +2854,7 @@ pub fn accept_multiplicative_expression_operator(
     visitor.leave_multiplicative_expression_operator(node);
 }
 
-pub fn accept_number_unit(node: &NumberUnit, visitor: &mut impl Visitor) {
+pub fn accept_number_unit<'a>(node: &NumberUnit<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_number_unit(node) {
         return;
     }
@@ -2731,9 +2871,9 @@ pub fn accept_number_unit(node: &NumberUnit, visitor: &mut impl Visitor) {
     visitor.leave_number_unit(node);
 }
 
-pub fn accept_postfix_expression_operator(
-    node: &PostfixExpressionOperator,
-    visitor: &mut impl Visitor,
+pub fn accept_postfix_expression_operator<'a>(
+    node: &PostfixExpressionOperator<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_postfix_expression_operator(node) {
         return;
@@ -2745,7 +2885,7 @@ pub fn accept_postfix_expression_operator(
     visitor.leave_postfix_expression_operator(node);
 }
 
-pub fn accept_pragma(node: &Pragma, visitor: &mut impl Visitor) {
+pub fn accept_pragma<'a>(node: &Pragma<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_pragma(node) {
         return;
     }
@@ -2763,9 +2903,9 @@ pub fn accept_pragma(node: &Pragma, visitor: &mut impl Visitor) {
     visitor.leave_pragma(node);
 }
 
-pub fn accept_prefix_expression_operator(
-    node: &PrefixExpressionOperator,
-    visitor: &mut impl Visitor,
+pub fn accept_prefix_expression_operator<'a>(
+    node: &PrefixExpressionOperator<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_prefix_expression_operator(node) {
         return;
@@ -2781,9 +2921,9 @@ pub fn accept_prefix_expression_operator(
     visitor.leave_prefix_expression_operator(node);
 }
 
-pub fn accept_shift_expression_operator(
-    node: &ShiftExpressionOperator,
-    visitor: &mut impl Visitor,
+pub fn accept_shift_expression_operator<'a>(
+    node: &ShiftExpressionOperator<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_shift_expression_operator(node) {
         return;
@@ -2796,7 +2936,7 @@ pub fn accept_shift_expression_operator(
     visitor.leave_shift_expression_operator(node);
 }
 
-pub fn accept_source_unit_member(node: &SourceUnitMember, visitor: &mut impl Visitor) {
+pub fn accept_source_unit_member<'a>(node: &SourceUnitMember<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_source_unit_member(node) {
         return;
     }
@@ -2844,9 +2984,9 @@ pub fn accept_source_unit_member(node: &SourceUnitMember, visitor: &mut impl Vis
     visitor.leave_source_unit_member(node);
 }
 
-pub fn accept_state_variable_mutability(
+pub fn accept_state_variable_mutability<'a>(
     node: &StateVariableMutability,
-    visitor: &mut impl Visitor,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_state_variable_mutability(node) {
         return;
@@ -2860,9 +3000,9 @@ pub fn accept_state_variable_mutability(
     visitor.leave_state_variable_mutability(node);
 }
 
-pub fn accept_state_variable_visibility(
+pub fn accept_state_variable_visibility<'a>(
     node: &StateVariableVisibility,
-    visitor: &mut impl Visitor,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_state_variable_visibility(node) {
         return;
@@ -2875,7 +3015,7 @@ pub fn accept_state_variable_visibility(
     visitor.leave_state_variable_visibility(node);
 }
 
-pub fn accept_statement(node: &Statement, visitor: &mut impl Visitor) {
+pub fn accept_statement<'a>(node: &Statement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_statement(node) {
         return;
     }
@@ -2929,7 +3069,7 @@ pub fn accept_statement(node: &Statement, visitor: &mut impl Visitor) {
     visitor.leave_statement(node);
 }
 
-pub fn accept_storage_location(node: &StorageLocation, visitor: &mut impl Visitor) {
+pub fn accept_storage_location<'a>(node: &StorageLocation<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_storage_location(node) {
         return;
     }
@@ -2941,7 +3081,7 @@ pub fn accept_storage_location(node: &StorageLocation, visitor: &mut impl Visito
     visitor.leave_storage_location(node);
 }
 
-pub fn accept_string_expression(node: &StringExpression, visitor: &mut impl Visitor) {
+pub fn accept_string_expression<'a>(node: &StringExpression<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_string_expression(node) {
         return;
     }
@@ -2959,7 +3099,7 @@ pub fn accept_string_expression(node: &StringExpression, visitor: &mut impl Visi
     visitor.leave_string_expression(node);
 }
 
-pub fn accept_type_name(node: &TypeName, visitor: &mut impl Visitor) {
+pub fn accept_type_name<'a>(node: &TypeName<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_type_name(node) {
         return;
     }
@@ -2983,7 +3123,7 @@ pub fn accept_type_name(node: &TypeName, visitor: &mut impl Visitor) {
     visitor.leave_type_name(node);
 }
 
-pub fn accept_using_clause(node: &UsingClause, visitor: &mut impl Visitor) {
+pub fn accept_using_clause<'a>(node: &UsingClause<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_using_clause(node) {
         return;
     }
@@ -2998,7 +3138,7 @@ pub fn accept_using_clause(node: &UsingClause, visitor: &mut impl Visitor) {
     visitor.leave_using_clause(node);
 }
 
-pub fn accept_using_operator(node: &UsingOperator, visitor: &mut impl Visitor) {
+pub fn accept_using_operator<'a>(node: &UsingOperator<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_using_operator(node) {
         return;
     }
@@ -3022,7 +3162,7 @@ pub fn accept_using_operator(node: &UsingOperator, visitor: &mut impl Visitor) {
     visitor.leave_using_operator(node);
 }
 
-pub fn accept_using_target(node: &UsingTarget, visitor: &mut impl Visitor) {
+pub fn accept_using_target<'a>(node: &UsingTarget<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_using_target(node) {
         return;
     }
@@ -3035,9 +3175,9 @@ pub fn accept_using_target(node: &UsingTarget, visitor: &mut impl Visitor) {
     visitor.leave_using_target(node);
 }
 
-pub fn accept_variable_declaration_target(
-    node: &VariableDeclarationTarget,
-    visitor: &mut impl Visitor,
+pub fn accept_variable_declaration_target<'a>(
+    node: &VariableDeclarationTarget<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_variable_declaration_target(node) {
         return;
@@ -3053,7 +3193,10 @@ pub fn accept_variable_declaration_target(
     visitor.leave_variable_declaration_target(node);
 }
 
-pub fn accept_version_pragma_component(node: &VersionPragmaComponent, visitor: &mut impl Visitor) {
+pub fn accept_version_pragma_component<'a>(
+    node: &VersionPragmaComponent,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_version_pragma_component(node) {
         return;
     }
@@ -3065,7 +3208,10 @@ pub fn accept_version_pragma_component(node: &VersionPragmaComponent, visitor: &
     visitor.leave_version_pragma_component(node);
 }
 
-pub fn accept_version_pragma_operator(node: &VersionPragmaOperator, visitor: &mut impl Visitor) {
+pub fn accept_version_pragma_operator<'a>(
+    node: &VersionPragmaOperator,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_version_pragma_operator(node) {
         return;
     }
@@ -3081,7 +3227,7 @@ pub fn accept_version_pragma_operator(node: &VersionPragmaOperator, visitor: &mu
     visitor.leave_version_pragma_operator(node);
 }
 
-pub fn accept_yul_expression(node: &YulExpression, visitor: &mut impl Visitor) {
+pub fn accept_yul_expression<'a>(node: &YulExpression<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_expression(node) {
         return;
     }
@@ -3099,7 +3245,7 @@ pub fn accept_yul_expression(node: &YulExpression, visitor: &mut impl Visitor) {
     visitor.leave_yul_expression(node);
 }
 
-pub fn accept_yul_literal(node: &YulLiteral, visitor: &mut impl Visitor) {
+pub fn accept_yul_literal<'a>(node: &YulLiteral<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_literal(node) {
         return;
     }
@@ -3122,7 +3268,7 @@ pub fn accept_yul_literal(node: &YulLiteral, visitor: &mut impl Visitor) {
     visitor.leave_yul_literal(node);
 }
 
-pub fn accept_yul_statement(node: &YulStatement, visitor: &mut impl Visitor) {
+pub fn accept_yul_statement<'a>(node: &YulStatement<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_statement(node) {
         return;
     }
@@ -3169,7 +3315,7 @@ pub fn accept_yul_statement(node: &YulStatement, visitor: &mut impl Visitor) {
 //
 
 #[inline]
-fn accept_array_values(items: &ArrayValues, visitor: &mut impl Visitor) {
+fn accept_array_values<'a>(items: &ArrayValues<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_array_values(items) {
         return;
     }
@@ -3180,7 +3326,7 @@ fn accept_array_values(items: &ArrayValues, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_call_options(items: &CallOptions, visitor: &mut impl Visitor) {
+fn accept_call_options<'a>(items: &CallOptions<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_call_options(items) {
         return;
     }
@@ -3191,7 +3337,7 @@ fn accept_call_options(items: &CallOptions, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_catch_clauses(items: &CatchClauses, visitor: &mut impl Visitor) {
+fn accept_catch_clauses<'a>(items: &CatchClauses<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_catch_clauses(items) {
         return;
     }
@@ -3202,7 +3348,7 @@ fn accept_catch_clauses(items: &CatchClauses, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_contract_members(items: &ContractMembers, visitor: &mut impl Visitor) {
+fn accept_contract_members<'a>(items: &ContractMembers<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_contract_members(items) {
         return;
     }
@@ -3213,7 +3359,7 @@ fn accept_contract_members(items: &ContractMembers, visitor: &mut impl Visitor) 
 }
 
 #[inline]
-fn accept_enum_members(items: &EnumMembers, visitor: &mut impl Visitor) {
+fn accept_enum_members<'a>(items: &EnumMembers<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_enum_members(items) {
         return;
     }
@@ -3224,7 +3370,7 @@ fn accept_enum_members(items: &EnumMembers, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_hex_string_literals(items: &HexStringLiterals, visitor: &mut impl Visitor) {
+fn accept_hex_string_literals<'a>(items: &HexStringLiterals<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_hex_string_literals(items) {
         return;
     }
@@ -3235,7 +3381,7 @@ fn accept_hex_string_literals(items: &HexStringLiterals, visitor: &mut impl Visi
 }
 
 #[inline]
-fn accept_identifier_path(items: &IdentifierPath, visitor: &mut impl Visitor) {
+fn accept_identifier_path<'a>(items: &IdentifierPath<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_identifier_path(items) {
         return;
     }
@@ -3246,9 +3392,9 @@ fn accept_identifier_path(items: &IdentifierPath, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_import_deconstruction_symbols(
-    items: &ImportDeconstructionSymbols,
-    visitor: &mut impl Visitor,
+fn accept_import_deconstruction_symbols<'a>(
+    items: &ImportDeconstructionSymbols<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_import_deconstruction_symbols(items) {
         return;
@@ -3260,7 +3406,7 @@ fn accept_import_deconstruction_symbols(
 }
 
 #[inline]
-fn accept_inheritance_types(items: &InheritanceTypes, visitor: &mut impl Visitor) {
+fn accept_inheritance_types<'a>(items: &InheritanceTypes<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_inheritance_types(items) {
         return;
     }
@@ -3271,7 +3417,7 @@ fn accept_inheritance_types(items: &InheritanceTypes, visitor: &mut impl Visitor
 }
 
 #[inline]
-fn accept_interface_members(items: &InterfaceMembers, visitor: &mut impl Visitor) {
+fn accept_interface_members<'a>(items: &InterfaceMembers<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_interface_members(items) {
         return;
     }
@@ -3282,7 +3428,7 @@ fn accept_interface_members(items: &InterfaceMembers, visitor: &mut impl Visitor
 }
 
 #[inline]
-fn accept_library_members(items: &LibraryMembers, visitor: &mut impl Visitor) {
+fn accept_library_members<'a>(items: &LibraryMembers<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_library_members(items) {
         return;
     }
@@ -3293,7 +3439,10 @@ fn accept_library_members(items: &LibraryMembers, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_modifier_invocations(items: &ModifierInvocations, visitor: &mut impl Visitor) {
+fn accept_modifier_invocations<'a>(
+    items: &ModifierInvocations<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_modifier_invocations(items) {
         return;
     }
@@ -3304,9 +3453,9 @@ fn accept_modifier_invocations(items: &ModifierInvocations, visitor: &mut impl V
 }
 
 #[inline]
-fn accept_multi_typed_declaration_elements(
-    items: &MultiTypedDeclarationElements,
-    visitor: &mut impl Visitor,
+fn accept_multi_typed_declaration_elements<'a>(
+    items: &MultiTypedDeclarationElements<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_multi_typed_declaration_elements(items) {
         return;
@@ -3318,7 +3467,7 @@ fn accept_multi_typed_declaration_elements(
 }
 
 #[inline]
-fn accept_named_arguments(items: &NamedArguments, visitor: &mut impl Visitor) {
+fn accept_named_arguments<'a>(items: &NamedArguments<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_named_arguments(items) {
         return;
     }
@@ -3329,7 +3478,7 @@ fn accept_named_arguments(items: &NamedArguments, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_override_paths(items: &OverridePaths, visitor: &mut impl Visitor) {
+fn accept_override_paths<'a>(items: &OverridePaths<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_override_paths(items) {
         return;
     }
@@ -3340,7 +3489,7 @@ fn accept_override_paths(items: &OverridePaths, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_parameters(items: &Parameters, visitor: &mut impl Visitor) {
+fn accept_parameters<'a>(items: &Parameters<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_parameters(items) {
         return;
     }
@@ -3351,7 +3500,10 @@ fn accept_parameters(items: &Parameters, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_positional_arguments(items: &PositionalArguments, visitor: &mut impl Visitor) {
+fn accept_positional_arguments<'a>(
+    items: &PositionalArguments<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_positional_arguments(items) {
         return;
     }
@@ -3362,7 +3514,7 @@ fn accept_positional_arguments(items: &PositionalArguments, visitor: &mut impl V
 }
 
 #[inline]
-fn accept_source_unit_members(items: &SourceUnitMembers, visitor: &mut impl Visitor) {
+fn accept_source_unit_members<'a>(items: &SourceUnitMembers<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_source_unit_members(items) {
         return;
     }
@@ -3373,7 +3525,7 @@ fn accept_source_unit_members(items: &SourceUnitMembers, visitor: &mut impl Visi
 }
 
 #[inline]
-fn accept_statements(items: &Statements, visitor: &mut impl Visitor) {
+fn accept_statements<'a>(items: &Statements<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_statements(items) {
         return;
     }
@@ -3384,7 +3536,7 @@ fn accept_statements(items: &Statements, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_string_literals(items: &StringLiterals, visitor: &mut impl Visitor) {
+fn accept_string_literals<'a>(items: &StringLiterals<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_string_literals(items) {
         return;
     }
@@ -3395,7 +3547,7 @@ fn accept_string_literals(items: &StringLiterals, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_struct_members(items: &StructMembers, visitor: &mut impl Visitor) {
+fn accept_struct_members<'a>(items: &StructMembers<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_struct_members(items) {
         return;
     }
@@ -3406,7 +3558,7 @@ fn accept_struct_members(items: &StructMembers, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_tuple_values(items: &TupleValues, visitor: &mut impl Visitor) {
+fn accept_tuple_values<'a>(items: &TupleValues<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_tuple_values(items) {
         return;
     }
@@ -3417,7 +3569,10 @@ fn accept_tuple_values(items: &TupleValues, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_unicode_string_literals(items: &UnicodeStringLiterals, visitor: &mut impl Visitor) {
+fn accept_unicode_string_literals<'a>(
+    items: &UnicodeStringLiterals<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_unicode_string_literals(items) {
         return;
     }
@@ -3428,9 +3583,9 @@ fn accept_unicode_string_literals(items: &UnicodeStringLiterals, visitor: &mut i
 }
 
 #[inline]
-fn accept_using_deconstruction_symbols(
-    items: &UsingDeconstructionSymbols,
-    visitor: &mut impl Visitor,
+fn accept_using_deconstruction_symbols<'a>(
+    items: &UsingDeconstructionSymbols<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_using_deconstruction_symbols(items) {
         return;
@@ -3442,9 +3597,9 @@ fn accept_using_deconstruction_symbols(
 }
 
 #[inline]
-fn accept_version_pragma_expression_set(
-    items: &VersionPragmaExpressionSet,
-    visitor: &mut impl Visitor,
+fn accept_version_pragma_expression_set<'a>(
+    items: &VersionPragmaExpressionSet<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_version_pragma_expression_set(items) {
         return;
@@ -3456,9 +3611,9 @@ fn accept_version_pragma_expression_set(
 }
 
 #[inline]
-fn accept_version_pragma_expression_sets(
-    items: &VersionPragmaExpressionSets,
-    visitor: &mut impl Visitor,
+fn accept_version_pragma_expression_sets<'a>(
+    items: &VersionPragmaExpressionSets<'a>,
+    visitor: &mut impl Visitor<'a>,
 ) {
     if !visitor.enter_version_pragma_expression_sets(items) {
         return;
@@ -3470,7 +3625,10 @@ fn accept_version_pragma_expression_sets(
 }
 
 #[inline]
-fn accept_version_pragma_specifier(items: &VersionPragmaSpecifier, visitor: &mut impl Visitor) {
+fn accept_version_pragma_specifier<'a>(
+    items: &VersionPragmaSpecifier<'a>,
+    visitor: &mut impl Visitor<'a>,
+) {
     if !visitor.enter_version_pragma_specifier(items) {
         return;
     }
@@ -3481,7 +3639,7 @@ fn accept_version_pragma_specifier(items: &VersionPragmaSpecifier, visitor: &mut
 }
 
 #[inline]
-fn accept_yul_arguments(items: &YulArguments, visitor: &mut impl Visitor) {
+fn accept_yul_arguments<'a>(items: &YulArguments<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_arguments(items) {
         return;
     }
@@ -3492,7 +3650,7 @@ fn accept_yul_arguments(items: &YulArguments, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_yul_parameters(items: &YulParameters, visitor: &mut impl Visitor) {
+fn accept_yul_parameters<'a>(items: &YulParameters<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_parameters(items) {
         return;
     }
@@ -3503,7 +3661,7 @@ fn accept_yul_parameters(items: &YulParameters, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_yul_path(items: &YulPath, visitor: &mut impl Visitor) {
+fn accept_yul_path<'a>(items: &YulPath<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_path(items) {
         return;
     }
@@ -3514,7 +3672,7 @@ fn accept_yul_path(items: &YulPath, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_yul_paths(items: &YulPaths, visitor: &mut impl Visitor) {
+fn accept_yul_paths<'a>(items: &YulPaths<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_paths(items) {
         return;
     }
@@ -3525,7 +3683,7 @@ fn accept_yul_paths(items: &YulPaths, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_yul_statements(items: &YulStatements, visitor: &mut impl Visitor) {
+fn accept_yul_statements<'a>(items: &YulStatements<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_statements(items) {
         return;
     }
@@ -3536,7 +3694,7 @@ fn accept_yul_statements(items: &YulStatements, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_yul_value_cases(items: &YulValueCases, visitor: &mut impl Visitor) {
+fn accept_yul_value_cases<'a>(items: &YulValueCases<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_value_cases(items) {
         return;
     }
@@ -3547,7 +3705,7 @@ fn accept_yul_value_cases(items: &YulValueCases, visitor: &mut impl Visitor) {
 }
 
 #[inline]
-fn accept_yul_variable_names(items: &YulVariableNames, visitor: &mut impl Visitor) {
+fn accept_yul_variable_names<'a>(items: &YulVariableNames<'a>, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_yul_variable_names(items) {
         return;
     }

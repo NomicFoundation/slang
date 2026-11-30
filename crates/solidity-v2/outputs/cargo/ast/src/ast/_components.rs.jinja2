@@ -1,0 +1,11 @@
+{#- Renders the AST type that stands for an IR node type, with its lifetime argument: the types
+    that hold a node borrow it from the compilation unit, while external types and choices with no
+    node variants are plain values, and take none. -#}
+{%- component v2.ast.full_type_name(kind, name, choices, lifetime="'a") -%}
+    {{ name }}
+    {%- if kind == "Sequence" or kind == "Collection" or kind == "Terminal" or kind == "UniqueTerminal" -%}
+        <{{ lifetime }}>
+    {%- elif kind == "Choice" and choices[name].has_node_variants -%}
+        <{{ lifetime }}>
+    {%- endif -%}
+{%- endcomponent v2.ast.full_type_name -%}

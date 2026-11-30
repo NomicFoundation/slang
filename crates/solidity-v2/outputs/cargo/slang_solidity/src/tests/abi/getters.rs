@@ -4,7 +4,7 @@
 
 use crate::abi::{AbiEntry, AbiFunction, AbiParameters, ContractAbi};
 
-fn getter<'a>(abi: &'a ContractAbi, name: &str) -> AbiFunction<'a> {
+fn getter<'a>(abi: &'a ContractAbi<'_>, name: &str) -> AbiFunction<'a> {
     abi.entries()
         .iter()
         .find_map(|entry| match entry {

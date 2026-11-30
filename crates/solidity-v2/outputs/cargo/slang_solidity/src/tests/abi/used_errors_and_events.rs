@@ -7,7 +7,7 @@ use crate::ast::Definition;
 use crate::compilation::CompilationUnit;
 use crate::tests::fixtures;
 
-fn errors_and_events(abi: &ContractAbi) -> Vec<String> {
+fn errors_and_events(abi: &ContractAbi<'_>) -> Vec<String> {
     abi.entries()
         .iter()
         .filter_map(|entry| match entry {
@@ -18,7 +18,7 @@ fn errors_and_events(abi: &ContractAbi) -> Vec<String> {
         .collect()
 }
 
-fn contract_abi(unit: &CompilationUnit, name: &str) -> ContractAbi {
+fn contract_abi<'a>(unit: &'a CompilationUnit, name: &str) -> ContractAbi<'a> {
     unit.all_definitions()
         .find_map(|definition| match definition {
             Definition::Contract(contract) if contract.name().name() == name => Some(contract),

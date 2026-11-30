@@ -7,8 +7,8 @@ use crate::abi::{
 };
 use crate::ast::ContractDefinitionStruct;
 
-impl ContractDefinitionStruct {
-    pub fn compute_abi(&self) -> Option<ContractAbi> {
+impl<'a> ContractDefinitionStruct<'a> {
+    pub fn compute_abi(&self) -> Option<ContractAbi<'a>> {
         let mut entries = Vec::new();
         // An abstract contract cannot be deployed, so leave its constructor out.
         if let Some(constructor) = self.constructor()
@@ -40,11 +40,11 @@ impl ContractDefinitionStruct {
             }
         }
         Some(ContractAbi::new(
-            self.ir_node.id(),
-            self.ir_node.name.unparse().to_string(),
-            self.get_file_id().clone(),
+            self.ir_node().id(),
+            self.ir_node().name.unparse(),
+            self.get_file_id(),
             entries,
-            &self.semantic,
+            self.semantic(),
         ))
     }
 
@@ -56,7 +56,7 @@ impl ContractDefinitionStruct {
         }
         let mut interface_id = 0u32;
         for function in self.members().iter_function_definitions() {
-            if function.ir_node.kind != ir::FunctionKind::Regular
+            if function.ir_node().kind != ir::FunctionKind::Regular
                 || !function.is_externally_visible()
             {
                 continue;
@@ -75,8 +75,8 @@ impl ContractDefinitionStruct {
     /// The items of [`Self::compute_storage_layout`], without describing their
     /// types, for callers that only need each variable's slot and offset.
     pub fn compute_storage_items(&self) -> Option<Vec<StorageVariable>> {
-        self.semantic
-            .storage_layout(self.ir_node.id())
+        self.semantic()
+            .storage_layout(self.ir_node().id())
             .map(Self::storage_items)
     }
 
@@ -91,8 +91,8 @@ impl ContractDefinitionStruct {
     /// describing their types, for callers that only need each variable's slot
     /// and offset.
     pub fn compute_transient_storage_items(&self) -> Option<Vec<StorageVariable>> {
-        self.semantic
-            .transient_storage_layout(self.ir_node.id())
+        self.semantic()
+            .transient_storage_layout(self.ir_node().id())
             .map(Self::storage_items)
     }
 
@@ -120,12 +120,12 @@ impl ContractDefinitionStruct {
 
     /// Completes `items` into a layout with the table of their types.
     fn describe_storage_layout(&self, items: Vec<StorageVariable>) -> Option<StorageLayout> {
-        let types = self.semantic.storage_type_table(
+        let types = self.semantic().storage_type_table(
             items.iter().map(StorageVariable::type_id),
             |type_id, layout| StorageType {
                 type_id,
-                type_identifier: storage_type_identifier(&self.semantic, type_id),
-                label: self.semantic.type_abi_internal_name(type_id),
+                type_identifier: storage_type_identifier(self.semantic(), type_id),
+                label: self.semantic().type_abi_internal_name(type_id),
                 size: layout.size,
                 kind: layout.kind,
             },
@@ -133,7 +133,7 @@ impl ContractDefinitionStruct {
         let contract = format!(
             "{file_id}:{name}",
             file_id = self.get_file_id(),
-            name = self.ir_node.name.unparse(),
+            name = self.ir_node().name.unparse(),
         );
         Some(StorageLayout::new(contract, items, types))
     }

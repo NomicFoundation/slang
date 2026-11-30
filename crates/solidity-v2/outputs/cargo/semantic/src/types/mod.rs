@@ -54,7 +54,7 @@ pub enum Type {
     UserMetaType(UserMetaType),
 }
 
-#[derive(Clone, Debug, Eq, Hash, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct AddressType {
     pub is_payable: bool,
 }
@@ -72,12 +72,12 @@ pub struct ArraySliceType {
     pub array_type_id: TypeId,
 }
 
-#[derive(Clone, Debug, Eq, Hash, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct ByteArrayType {
     pub width: u32,
 }
 
-#[derive(Clone, Debug, Eq, Hash, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct BytesType {
     pub location: DataLocation,
 }
@@ -102,7 +102,7 @@ pub struct EventType {
     pub definition_id: NodeId,
 }
 
-#[derive(Clone, Debug, Eq, Hash, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct FixedPointNumberType {
     pub is_signed: bool,
     pub bits: u32,
@@ -116,7 +116,7 @@ pub struct FixedSizeArrayType {
     pub size: U256,
 }
 
-#[derive(Clone, Debug, Eq, Hash, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct IntegerType {
     pub is_signed: bool,
     pub bits: u32,
@@ -138,7 +138,7 @@ pub struct MappingType {
     pub value_type_id: TypeId,
 }
 
-#[derive(Clone, Debug, Eq, Hash, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct StringType {
     pub location: DataLocation,
 }

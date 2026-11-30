@@ -6,22 +6,22 @@ use slang_solidity_v2_semantic::types::TypeId;
 use crate::abi::entries::Parameter;
 use crate::ast::ParametersStruct;
 
-impl ParametersStruct {
+impl ParametersStruct<'_> {
     pub(crate) fn compute_abi_parameters(&self) -> Option<Vec<Parameter>> {
-        let mut result = Vec::with_capacity(self.ir_nodes.len());
-        for parameter in self.ir_nodes.iter() {
+        let mut result = Vec::with_capacity(self.ir_nodes().len());
+        for parameter in self.ir_nodes().iter() {
             let node_id = parameter.id();
             let name = parameter
                 .name
                 .as_ref()
                 .map(|name| name.unparse().to_string());
             // Bail out with `None` if any of the parameters fails typing
-            let type_id = self.semantic.binder().node_typing(node_id).as_type_id()?;
+            let type_id = self.semantic().binder().node_typing(node_id).as_type_id()?;
             result.push(Parameter::new(
                 name,
                 type_id,
                 parameter.is_indexed,
-                &self.semantic,
+                self.semantic(),
             )?);
         }
         Some(result)
@@ -36,7 +36,7 @@ impl ParametersStruct {
     pub(crate) fn compute_internal_signature(&self) -> Option<String> {
         let mut signature = String::new();
         self.write_parameter_names(&mut signature, |out, type_id| {
-            Ok(self.semantic.write_type_internal_name(type_id, out)?)
+            Ok(self.semantic().write_type_internal_name(type_id, out)?)
         })
         .ok()?;
         Some(signature)
@@ -62,7 +62,7 @@ impl ParametersStruct {
         out: &mut W,
     ) -> Result<(), AbiNameError> {
         self.write_parameter_names(out, |out, type_id| {
-            self.semantic.write_type_abi_name(type_id, spelling, out)
+            self.semantic().write_type_abi_name(type_id, spelling, out)
         })
     }
 
@@ -71,12 +71,12 @@ impl ParametersStruct {
         out: &mut W,
         write_type: impl Fn(&mut W, TypeId) -> Result<(), AbiNameError>,
     ) -> Result<(), AbiNameError> {
-        for (index, parameter) in self.ir_nodes.iter().enumerate() {
+        for (index, parameter) in self.ir_nodes().iter().enumerate() {
             if index > 0 {
                 out.write_char(',')?;
             }
             let type_id = self
-                .semantic
+                .semantic()
                 .binder()
                 .node_typing(parameter.id())
                 .as_type_id()

@@ -53,8 +53,8 @@ fn parallel_access_via_arc_consistent_with_serial_baseline() {
                     "worker {worker_id} ABI count diverged"
                 );
 
-                // Walk the AST root for every file and exercise some accessors
-                // so the AST node `Arc<…Struct>` handles are cloned across threads.
+                // Walk the AST root for every file and exercise some accessors,
+                // so every thread reads the same nodes at once.
                 for file_id in &expected_file_ids {
                     let root = unit
                         .file(file_id)
