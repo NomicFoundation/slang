@@ -1329,6 +1329,22 @@ mod resolution {
         }
 
         #[test]
+        fn library_in_type_expression() -> Result<()> {
+            run(
+                "resolution/identifier_not_type_name",
+                "library_in_type_expression",
+            )
+        }
+
+        #[test]
+        fn library_state_variable() -> Result<()> {
+            run(
+                "resolution/identifier_not_type_name",
+                "library_state_variable",
+            )
+        }
+
+        #[test]
         fn local_variable_shadows_struct() -> Result<()> {
             run(
                 "resolution/identifier_not_type_name",
@@ -1339,6 +1355,11 @@ mod resolution {
         #[test]
         fn modifier() -> Result<()> {
             run("resolution/identifier_not_type_name", "modifier")
+        }
+
+        #[test]
+        fn new_library() -> Result<()> {
+            run("resolution/identifier_not_type_name", "new_library")
         }
 
         #[test]
