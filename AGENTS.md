@@ -215,7 +215,8 @@ override the individual fields it cares about.
 ### Comments
 
 - A comment on a check states the rule of Solidity it enforces.
-- No Rust comment names solc. Agreement with solc is pinned by a diagnostics snapshot test instead.
+- No Rust comment names solc, except to explain code that looks unexpected only because it matches
+  solc. Agreement with solc is pinned by a diagnostics snapshot test instead.
 
 ### Missing checks
 
