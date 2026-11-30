@@ -4,7 +4,7 @@ use crate::diagnostics::extensions::DiagnosticExtensions;
 use crate::diagnostics::severity::DiagnosticSeverity;
 
 /// A type name resolved to a declaration that is not a type, like a variable, a
-/// function or an event.
+/// function, an event, or a library outside of `type(...)`.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
 pub struct IdentifierNotTypeName;
 

@@ -595,12 +595,25 @@ impl Visitor for Pass<'_> {
         self.binder.set_node_typing(node.id(), typing);
     }
 
-    fn leave_type_expression(&mut self, node: &ir::TypeExpression) {
+    fn enter_type_expression(&mut self, node: &ir::TypeExpression) -> bool {
+        // Unlike any other type name, the type of `type(L)` may be a library.
+        if let ir::TypeName::IdentifierPath(identifier_path) = &node.type_name {
+            self.resolve_and_check_identifier_path(
+                identifier_path,
+                IdentifierPathContext::TypeExpression,
+            );
+        } else {
+            ir::visitor::accept_type_name(&node.type_name, self);
+        }
+
         let type_id = self.resolve_type_name(&node.type_name, Some(DataLocation::Memory));
         let typing = type_id.map_or(Typing::Unresolved, |type_id| {
             Typing::BuiltIn(InternalBuiltIn::Type(type_id))
         });
         self.binder.set_node_typing(node.id(), typing);
+
+        // We've driven recursion into the children ourselves.
+        false
     }
 
     fn enter_yul_block(&mut self, _node: &ir::YulBlock) -> bool {

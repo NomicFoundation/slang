@@ -22,9 +22,11 @@ use crate::types::{FunctionType, Type, TypeId, TypeRegistry};
 /// declaration the path ends at is acceptable.
 #[derive(Clone, Copy)]
 pub(crate) enum IdentifierPathContext {
-    /// A type name: a contract, interface, library, struct, enum or
-    /// user-defined value type.
+    /// A type name: a contract, interface, struct, enum or user-defined value
+    /// type.
     Type,
+    /// The type of a `type(...)` expression, which may also name a library.
+    TypeExpression,
     /// A base in an inheritance list.
     Base,
     /// An entry of an `override` list.
@@ -54,6 +56,7 @@ impl IdentifierPathContext {
         match self {
             Self::Event | Self::Error => Binder::resolve_in_scope_as_expression_member,
             Self::Type
+            | Self::TypeExpression
             | Self::Base
             | Self::Override
             | Self::ModifierInvocation { .. }
@@ -72,6 +75,7 @@ impl IdentifierPathContext {
             Self::Event => true,
             Self::ModifierInvocation { .. } => matches!(set_kind, OverloadSetKind::Modifier),
             Self::Type
+            | Self::TypeExpression
             | Self::Base
             | Self::Override
             | Self::UsingLibrary
@@ -93,11 +97,14 @@ impl IdentifierPathContext {
             Self::Type => match definition {
                 Definition::Contract(_)
                 | Definition::Interface(_)
-                | Definition::Library(_)
                 | Definition::Struct(_)
                 | Definition::Enum(_)
                 | Definition::UserDefinedValueType(_) => Ok(()),
                 _ => Err(IdentifierNotTypeName.into()),
+            },
+            Self::TypeExpression => match definition {
+                Definition::Library(_) => Ok(()),
+                _ => Self::Type.check_definition(binder, definition_id),
             },
             Self::Base => match definition {
                 Definition::Contract(_) | Definition::Interface(_) => Ok(()),
