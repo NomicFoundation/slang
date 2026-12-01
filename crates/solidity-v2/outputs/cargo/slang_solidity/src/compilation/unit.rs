@@ -63,6 +63,7 @@ impl CompilationUnit {
             .map(|internal_file| FileStruct::create(internal_file, &self.semantic))
     }
 
+    /// Returns the file with the given ID, or `None` if it is not part of this compilation unit.
     pub fn file(&self, id: &FileId) -> Option<File> {
         self.files
             .get(id)
