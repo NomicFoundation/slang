@@ -57,6 +57,7 @@ impl CompilationUnit {
         self.evm_target
     }
 
+    /// Iterates over every file in this compilation unit, in the order of their IDs.
     pub fn files(&self) -> impl Iterator<Item = File> + '_ {
         self.files
             .values()
