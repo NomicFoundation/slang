@@ -9,13 +9,12 @@ Definitions (5):
 
 ------------------------------------------------------------------------
 
-References (6):
+References (5):
 - Ref: ["Utils" @ input.sol:4:11] -> #3
 - Ref: ["min" @ input.sol:7:20] -> built-in
 - Ref: ["nop" @ input.sol:7:24] -> #4
 - Ref: ["max" @ input.sol:8:20] -> built-in
 - Ref: ["nop" @ input.sol:8:24] -> #4
-- Ref: ["x" @ input.sol:14:16] -> #5
 
 ------------------------------------------------------------------------
 
@@ -50,12 +49,9 @@ Bindings:
  12 │ library Utils {
     │         ──┬──  
     │           ╰──── name: 3
- 13 │     function nop(uint x) internal {
+ 13 │     function nop(uint x) internal {}
     │              ─┬─      ┬  
     │               ╰────────── name: 4
     │                       │  
     │                       ╰── name: 5
- 14 │         return x;
-    │                ┬  
-    │                ╰── ref: 5
 ────╯
