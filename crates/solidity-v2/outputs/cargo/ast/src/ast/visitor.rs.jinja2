@@ -8,8 +8,8 @@ pub trait Visitor<'a> {
     fn leave_{{ parent_type | snake_case }}(&mut self, _node: &{{ parent_type }}<'a>) {}
   {% endfor -%}
   {%- for parent_type, choice in target.choices %}
-    fn enter_{{ parent_type | snake_case }}(&mut self, _node: &{{<v2.ast.full_type_name kind="Choice" name={parent_type} choices={target.choices} />}}) -> bool { true }
-    fn leave_{{ parent_type | snake_case }}(&mut self, _node: &{{<v2.ast.full_type_name kind="Choice" name={parent_type} choices={target.choices} />}}) {}
+    fn enter_{{ parent_type | snake_case }}(&mut self, _node: &{{<v2.ast.full_type_name kind="Choice" name={parent_type} target={target} />}}) -> bool { true }
+    fn leave_{{ parent_type | snake_case }}(&mut self, _node: &{{<v2.ast.full_type_name kind="Choice" name={parent_type} target={target} />}}) {}
   {% endfor -%}
   {%- for parent_type, collection in target.collections %}
     fn enter_{{ parent_type | snake_case }}(&mut self, _items: &{{ parent_type }}<'a>) -> bool { true }
@@ -79,7 +79,7 @@ pub use crate::impl_nonterminal_visitor_hooks;
 //
 
 {% for parent_type, choice in target.choices %}
-  pub fn accept_{{ parent_type | snake_case }}<'a>(node: &{{<v2.ast.full_type_name kind="Choice" name={parent_type} choices={target.choices} />}}, visitor: &mut impl Visitor<'a>) {
+  pub fn accept_{{ parent_type | snake_case }}<'a>(node: &{{<v2.ast.full_type_name kind="Choice" name={parent_type} target={target} />}}, visitor: &mut impl Visitor<'a>) {
     if !visitor.enter_{{ parent_type | snake_case }}(node) {
       return;
     }

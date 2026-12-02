@@ -45,7 +45,7 @@ impl Serialize for {{ parent_type }}Struct<'_> {
 //
 
 {% for parent_type, choice in target.choices %}
-impl Serialize for {{<v2.ast.full_type_name kind="Choice" name={parent_type} choices={target.choices} lifetime="'_" />}} {
+impl Serialize for {{<v2.ast.full_type_name kind="Choice" name={parent_type} target={target} lifetime="'_" />}} {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         match self {
             {%- for variant in choice.variants %}

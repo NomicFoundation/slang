@@ -40,7 +40,7 @@ pub trait NodeLocation<'a> {
 {% endfor %}
 
 {% for parent_type, choice in target.choices %}
-    impl<'a> NodeLocation<'a> for {{<v2.ast.full_type_name kind="Choice" name={parent_type} choices={target.choices} />}} {
+    impl<'a> NodeLocation<'a> for {{<v2.ast.full_type_name kind="Choice" name={parent_type} target={target} />}} {
         fn calculate_file_id(&self) -> Option<&'a FileId> {
             match self {
                 {% for variant in choice.variants -%}

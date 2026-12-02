@@ -44,13 +44,13 @@ use super::types::Type;
           self.ir_node.{{ field.label }}
         }
       {% elif field.is_optional %}
-        pub fn {{ field.label }}(&self) -> Option<{{<v2.ast.full_type_name kind={field.field_type.kind} name={field.field_type.name} choices={target.choices} />}}> {
+        pub fn {{ field.label }}(&self) -> Option<{{<v2.ast.full_type_name kind={field.field_type.kind} name={field.field_type.name} target={target} />}}> {
           self.ir_node.{{ field.label }}.as_ref().map(|ir_node| {
             {{ field.field_type.name }}::create(ir_node, self.semantic)
           })
         }
       {% else %} {# not field.is_optional #}
-        pub fn {{ field.label }}(&self) -> {{<v2.ast.full_type_name kind={field.field_type.kind} name={field.field_type.name} choices={target.choices} />}} {
+        pub fn {{ field.label }}(&self) -> {{<v2.ast.full_type_name kind={field.field_type.kind} name={field.field_type.name} target={target} />}} {
           {{ field.field_type.name }}::create(&self.ir_node.{{ field.label }}, self.semantic)
         }
       {% endif %}
@@ -77,11 +77,11 @@ use super::types::Type;
 
 {% for parent_type, choice in target.choices %}
   #[derive(Clone, Copy)]
-  pub enum {{<v2.ast.full_type_name kind="Choice" name={parent_type} choices={target.choices} />}} {
+  pub enum {{<v2.ast.full_type_name kind="Choice" name={parent_type} target={target} />}} {
     {% for variant in choice.variants -%}
       {{ variant.name }}
       {%- if not variant.is_unit -%}
-        ({{<v2.ast.full_type_name kind={variant.kind} name={variant.type_name} choices={target.choices} />}})
+        ({{<v2.ast.full_type_name kind={variant.kind} name={variant.type_name} target={target} />}})
       {%- endif -%}
       ,
     {%- endfor -%}
@@ -142,7 +142,7 @@ use super::types::Type;
       self.semantic
     }
 
-    pub fn iter(&self) -> impl Iterator<Item = {{<v2.ast.full_type_name kind={collection.item_type.kind} name={collection.item_type.name} choices={target.choices} />}}> + use<'a> {
+    pub fn iter(&self) -> impl Iterator<Item = {{<v2.ast.full_type_name kind={collection.item_type.kind} name={collection.item_type.name} target={target} />}}> + use<'a> {
       let semantic = self.semantic;
       self.ir_nodes
           .iter()

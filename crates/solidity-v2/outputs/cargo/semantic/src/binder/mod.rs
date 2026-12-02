@@ -888,9 +888,7 @@ impl Binder {
     }
 
     /// The one declaration `resolution` names once symbol aliases are
-    /// followed, or `None` when it names none or several. Borrows the
-    /// declaration instead of rebuilding the resolution, since this is what
-    /// every resolved reference read off the AST goes through.
+    /// followed, or `None` when it names none or several.
     pub(crate) fn find_resolved_definition(&self, resolution: &Resolution) -> Option<&Definition> {
         match resolution {
             Resolution::Definition(id) => match self.find_definition_by_id(*id)? {
