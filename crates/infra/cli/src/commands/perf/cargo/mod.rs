@@ -183,9 +183,19 @@ impl CargoController {
             Some(PrBenchmarkMode::Extras) => (Some(PrUpload::Extras), None),
         };
 
-        let thresholds = if matches!(pr_upload, Some(PrUpload::Base | PrUpload::Extras)) {
-            // The base arm is only a baseline for the head arm, and extras never alert.
+        let thresholds = if pr_upload == Some(PrUpload::Base) {
+            // The base arm is only a baseline for the head arm.
             vec![]
+        } else if pr_upload == Some(PrUpload::Extras) {
+            // Bencher only shows a measure's difference when it has a threshold. Extras are compared
+            // against `main` on a best-effort basis, so they show the difference but never alert: a
+            // 100,000% boundary. Only on measures that can't be 0, since bencher alerts on any value over
+            // a baseline of 0, whatever the boundary.
+            vec![
+                threshold("estimated-cycles", "1000"),
+                threshold("instructions", "1000"),
+                threshold("total-read-write", "1000"),
+            ]
         } else {
             vec![
                 // Most measures use a tight 1% threshold:
