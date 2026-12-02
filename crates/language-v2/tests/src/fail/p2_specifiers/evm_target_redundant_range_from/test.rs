@@ -22,7 +22,7 @@ language_v2_macros::compile!(Language(
         name = Globals,
         scopes = [BuiltInScope(
             name = Global,
-            definitions = [BuiltInDefinition(name = MyBuiltIn, evm_enabled = Range(from = Frontier, till = Cancun))]
+            definitions = [BuiltInDefinition(name = MyBuiltIn, spelling = "myBuiltIn", evm_enabled = Range(from = Frontier, till = Cancun))]
         )]
     )]
 ));

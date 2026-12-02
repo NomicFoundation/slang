@@ -10,7 +10,7 @@ use slang_solidity_v2_common::files::FileId;
 use slang_solidity_v2_ir::ir;
 
 use crate::binder::{Binder, Definition, Resolution, Scope, ScopeId};
-use crate::built_ins::{BuiltInsResolver, InternalBuiltIn};
+use crate::built_ins::InternalBuiltIn;
 use crate::types::literals::numbers::{integer_literal_fits_in, rational_literal_fits_in};
 use crate::types::{
     BinaryOperator, IntegerType, LiteralKind, Number, Type, TypeId, TypeRegistry, UnaryOperator,
@@ -686,7 +686,7 @@ impl ConstantIdentifierResolver<ScopeId> for ConstantResolver<'_> {
                     | Scope::Contract(_)
                     | Scope::File(_)
                     | Scope::Function(_)
-                    | Scope::Signature(_) => BuiltInsResolver::lookup_global(identifier),
+                    | Scope::Signature(_) => InternalBuiltIn::lookup_solidity_global(identifier),
 
                     Scope::Enum(_) | Scope::Parameters(_) | Scope::Struct(_) | Scope::Using(_) => {
                         None

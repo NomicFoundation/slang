@@ -10,7 +10,7 @@ use crate::binder::{
     Definition, DefinitionIds, Reference, Resolution, ResolveOptions, ScopeId, Typing,
     UsingDirective, UsingOperator,
 };
-use crate::built_ins::BuiltInsResolver;
+use crate::built_ins::InternalBuiltIn;
 use crate::passes::common::{
     IdentifierPathTarget, find_definition_namespace_scope_id, namespace_member_not_found,
     resolve_identifier_path_as_expression_in_scope, resolve_identifier_path_as_type_in_scope,
@@ -23,7 +23,7 @@ impl Pass<'_> {
     pub(super) fn resolve_symbol_in_scope(&self, scope_id: ScopeId, symbol: &str) -> Resolution {
         self.binder
             .resolve_in_scope(scope_id, symbol)
-            .or_else(|| BuiltInsResolver::lookup_global(symbol).into())
+            .or_else(|| InternalBuiltIn::lookup_solidity_global(symbol).into())
     }
 
     fn active_using_directives_for_type(
