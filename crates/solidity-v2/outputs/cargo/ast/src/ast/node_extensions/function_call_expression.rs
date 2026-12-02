@@ -3,7 +3,6 @@ use slang_solidity_v2_semantic::built_ins::InternalBuiltIn;
 use slang_solidity_v2_semantic::{binder, types};
 
 use super::super::{FunctionCallExpressionStruct, Type};
-use super::function_definition::externalized_type_id_of_function;
 
 impl<'a> FunctionCallExpressionStruct<'a> {
     /// Returns `true` if this call is a type conversion (e.g. `uint256(x)`,
@@ -45,9 +44,9 @@ impl<'a> FunctionCallExpressionStruct<'a> {
                     .externalized_function_type_id(callee_type_id)
             }
             // A declaration reached through a type name carries its externalized type.
-            types::Type::UserMetaType(types::UserMetaType { definition_id }) => {
-                externalized_type_id_of_function(semantic, *definition_id)
-            }
+            types::Type::UserMetaType(types::UserMetaType { definition_id }) => semantic
+                .binder()
+                .externalized_type_of_function(semantic.types(), *definition_id),
             _ => None,
         }?;
         Some(Type::create(type_id, semantic))
