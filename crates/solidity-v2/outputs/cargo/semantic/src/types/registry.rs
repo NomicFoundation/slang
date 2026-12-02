@@ -25,8 +25,6 @@ pub struct TypeRegistry {
     super_types: Map<NodeId, Vec<NodeId>>,
     // Each function type `externalize_function_type` was given, mapped to its
     // answer, identity included.
-    // TODO(v2): a bare reference to a `public` function should type as internal,
-    // as in solc.
     externalized_function_types: Map<TypeId, TypeId>,
     // Each `Inherited`-location struct member type, mapped to its `Storage` form,
     // so a storage layout names one type id whether it is reached through a

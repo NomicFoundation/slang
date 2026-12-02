@@ -43,7 +43,7 @@ impl<'a> FunctionCallExpressionStruct<'a> {
                     .types()
                     .externalized_function_type_id(callee_type_id)
             }
-            // A declaration reached through a type name carries its externalized type.
+            // A declaration reached through a type name is externalized by p3.
             types::Type::UserMetaType(types::UserMetaType { definition_id }) => semantic
                 .binder()
                 .externalized_type_of_function(semantic.types(), *definition_id),
