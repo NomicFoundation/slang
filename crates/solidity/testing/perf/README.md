@@ -64,7 +64,7 @@ Only the `slang_v2` PR benchmark above runs on every PR and alerts. The other su
 each `main` push. Any suite can also run on a PR on request, by adding its label: `ci:perf:v2`, `ci:perf:slang`, `ci:perf:cmp`,
 or `ci:perf:npm`, or all of them with `ci:perf` (handled by each suite's own workflow, through [`benchmark_suite.yml`](../../../../.github/workflows/benchmark_suite.yml)). That runs the whole suite as
 on `main` (`--pr-benchmark=extras`, without DHAT), and uploads it to the `<PR branch>@extras` bencher branch, which starts from
-`main`'s latest report. It has no thresholds, so it never alerts.
+`main`'s latest report. It shows the differences against that report, but its thresholds are 100,000%, so it never alerts.
 
 ### Callgrind vs DHAT
 

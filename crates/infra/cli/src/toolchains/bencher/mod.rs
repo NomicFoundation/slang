@@ -57,7 +57,8 @@ impl BencherThreshold {
 /// How a PR benchmark run is uploaded to bencher, and what it is compared against.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum PrUpload {
-    /// Opt-in extra benchmarks, run on the PR's (merge) commit, without thresholds, so they never alert.
+    /// Opt-in extra benchmarks, run on the PR's (merge) commit. Their thresholds should never alert, and only
+    /// make bencher show the differences.
     Extras,
     /// The first arm of a base-vs-head comparison, run on the PR's base commit (in the same job as `Head`).
     Base,

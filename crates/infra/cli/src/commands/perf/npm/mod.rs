@@ -3,7 +3,7 @@ use clap::{Parser, ValueEnum};
 use infra_utils::commands::Command;
 
 use crate::commands::perf::binaries;
-use crate::toolchains::bencher::{BencherProject, PrUpload, run_bench};
+use crate::toolchains::bencher::{BencherProject, BencherThreshold, PrUpload, run_bench};
 use crate::utils::DryRun;
 
 #[derive(Clone, Debug, Parser)]
@@ -54,8 +54,9 @@ impl NpmController {
                 .map(|PrBenchmarkMode::Extras| PrUpload::Extras),
             BencherProject::Npm,
             "json",
-            // Extras never alert.
-            &[],
+            // Bencher only shows a measure's difference when it has a threshold. Extras show the
+            // difference against `main`, but never alert: a 100,000% boundary.
+            &[BencherThreshold::new("duration", "1000")],
             &[],
             &test_runner,
         );
