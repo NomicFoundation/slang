@@ -600,8 +600,11 @@ impl TypeRegistry {
     // results normalized for that (ie. `calldata` location is changed to `memory`),
     // returning the interned result's id, which is the input itself when the
     // type already has that shape. Remembers the pair for
-    // `externalized_function_type_id`.
+    // `externalized_function_type_id`, and answers from it when asked again.
     pub(crate) fn externalize_function_type(&mut self, type_id: TypeId) -> TypeId {
+        if let Some(&externalized_type_id) = self.externalized_function_types.get(&type_id) {
+            return externalized_type_id;
+        }
         let Type::Function(function_type) = self.get_type_by_id(type_id) else {
             unreachable!("can only externalize a function type");
         };
