@@ -22,7 +22,7 @@ language_v2_macros::compile!(Language(
         name = Globals,
         scopes = [BuiltInScope(
             name = Global,
-            definitions = [BuiltInDefinition(name = MyBuiltIn, evm_enabled = Till(Frontier))]
+            definitions = [BuiltInSymbol(name = MyBuiltIn, symbol = "myBuiltIn", evm_enabled = Till(Frontier))]
         )]
     )]
 ));

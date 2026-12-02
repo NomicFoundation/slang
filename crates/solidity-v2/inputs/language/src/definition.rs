@@ -4757,152 +4757,353 @@ IdentifierPathTailElement: (Period, IdentifierPathElement) = {
                 BuiltInScope(
                     name = Global,
                     definitions = [
-                        BuiltInDefinition(name = Abi),
-                        BuiltInDefinition(name = Addmod),
-                        BuiltInDefinition(name = Assert),
-                        BuiltInDefinition(
-                            name = Blobhash,
-                            enabled = From("0.8.24"),
-                            evm_enabled = From(Cancun)
+                        BuiltInSymbol(name = Abi, symbol = "abi"),
+                        BuiltInFunction(
+                            name = Addmod,
+                            symbol = "addmod",
+                            arity = Fixed(parameters = 3, returns = 1)
                         ),
-                        BuiltInDefinition(name = Block),
-                        BuiltInDefinition(name = Blockhash),
-                        BuiltInDefinition(name = Ecrecover),
-                        BuiltInDefinition(name = Erc7201, enabled = From("0.8.35")),
-                        BuiltInDefinition(name = Gasleft),
-                        BuiltInDefinition(name = Keccak256),
-                        BuiltInDefinition(name = Msg),
-                        BuiltInDefinition(name = Mulmod),
-                        BuiltInDefinition(name = Now, enabled = Never),
-                        BuiltInDefinition(name = Require),
-                        BuiltInDefinition(name = Revert),
-                        BuiltInDefinition(name = Ripemd160),
-                        BuiltInDefinition(name = Selfdestruct),
-                        BuiltInDefinition(name = Sha256),
-                        BuiltInDefinition(name = Sha3, enabled = Never),
-                        BuiltInDefinition(name = Suicide, enabled = Never),
-                        BuiltInDefinition(name = Tx),
+                        BuiltInFunction(
+                            name = Assert,
+                            symbol = "assert",
+                            arity = Fixed(parameters = 1, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = Blobhash,
+                            symbol = "blobhash",
+                            enabled = From("0.8.24"),
+                            evm_enabled = From(Cancun),
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInSymbol(name = Block, symbol = "block"),
+                        BuiltInFunction(
+                            name = Blockhash,
+                            symbol = "blockhash",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = Ecrecover,
+                            symbol = "ecrecover",
+                            arity = Fixed(parameters = 4, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = Erc7201,
+                            symbol = "erc7201",
+                            enabled = From("0.8.35"),
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = Gasleft,
+                            symbol = "gasleft",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = Keccak256,
+                            symbol = "keccak256",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInSymbol(name = Msg, symbol = "msg"),
+                        BuiltInFunction(
+                            name = Mulmod,
+                            symbol = "mulmod",
+                            arity = Fixed(parameters = 3, returns = 1)
+                        ),
+                        BuiltInSymbol(name = Now, symbol = "now", enabled = Never),
+                        BuiltInFunction(name = Require, symbol = "require", arity = Overloaded),
+                        BuiltInFunction(name = Revert, symbol = "revert", arity = Overloaded),
+                        BuiltInFunction(
+                            name = Ripemd160,
+                            symbol = "ripemd160",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = Selfdestruct,
+                            symbol = "selfdestruct",
+                            arity = Fixed(parameters = 1, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = Sha256,
+                            symbol = "sha256",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = Sha3,
+                            symbol = "sha3",
+                            enabled = Never,
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = Suicide,
+                            symbol = "suicide",
+                            enabled = Never,
+                            arity = Fixed(parameters = 1, returns = 0)
+                        ),
+                        BuiltInSymbol(name = Tx, symbol = "tx"),
                         // In Solidity, 'type(...)' parses as a 'TypeExpression', so it never refers to the global 'type'.
                         // But a Yul declaration can still shadow a Solidity global with the same name.
-                        BuiltInDefinition(name = TypeGlobal, enabled = Never)
+                        BuiltInSymbol(name = TypeGlobal, symbol = "type", enabled = Never)
                     ]
                 ),
                 BuiltInScope(
                     name = Abi,
                     definitions = [
-                        BuiltInDefinition(name = AbiDecode),
-                        BuiltInDefinition(name = AbiEncode),
-                        BuiltInDefinition(name = AbiEncodeCall, enabled = From("0.8.11")),
-                        BuiltInDefinition(name = AbiEncodePacked),
-                        BuiltInDefinition(name = AbiEncodeWithSelector),
-                        BuiltInDefinition(name = AbiEncodeWithSignature)
+                        // Takes two arguments, the second of which lists the types
+                        // of the values to return.
+                        BuiltInFunction(name = AbiDecode, symbol = "decode", arity = Variadic),
+                        BuiltInFunction(name = AbiEncode, symbol = "encode", arity = Variadic),
+                        BuiltInFunction(
+                            name = AbiEncodeCall,
+                            symbol = "encodeCall",
+                            enabled = From("0.8.11"),
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = AbiEncodePacked,
+                            symbol = "encodePacked",
+                            arity = Variadic
+                        ),
+                        BuiltInFunction(
+                            name = AbiEncodeWithSelector,
+                            symbol = "encodeWithSelector",
+                            arity = Variadic
+                        ),
+                        BuiltInFunction(
+                            name = AbiEncodeWithSignature,
+                            symbol = "encodeWithSignature",
+                            arity = Variadic
+                        )
                     ]
                 ),
                 BuiltInScope(
                     name = Block,
                     definitions = [
-                        BuiltInDefinition(
+                        BuiltInSymbol(
                             name = BlockBasefee,
+                            symbol = "basefee",
                             enabled = From("0.8.7"),
                             evm_enabled = From(London)
                         ),
-                        BuiltInDefinition(
+                        BuiltInSymbol(
                             name = BlockBlobbasefee,
+                            symbol = "blobbasefee",
                             enabled = From("0.8.24"),
                             evm_enabled = From(Cancun)
                         ),
-                        BuiltInDefinition(name = BlockChainid, evm_enabled = From(Istanbul)),
-                        BuiltInDefinition(name = BlockCoinbase),
-                        BuiltInDefinition(name = BlockDifficulty),
-                        BuiltInDefinition(name = BlockGaslimit),
-                        BuiltInDefinition(name = BlockNumber),
-                        BuiltInDefinition(name = BlockPrevrandao, enabled = From("0.8.18")),
-                        BuiltInDefinition(
+                        BuiltInSymbol(
+                            name = BlockChainid,
+                            symbol = "chainid",
+                            evm_enabled = From(Istanbul)
+                        ),
+                        BuiltInSymbol(name = BlockCoinbase, symbol = "coinbase"),
+                        BuiltInSymbol(name = BlockDifficulty, symbol = "difficulty"),
+                        BuiltInSymbol(name = BlockGaslimit, symbol = "gaslimit"),
+                        BuiltInSymbol(name = BlockNumber, symbol = "number"),
+                        BuiltInSymbol(
+                            name = BlockPrevrandao,
+                            symbol = "prevrandao",
+                            enabled = From("0.8.18")
+                        ),
+                        BuiltInSymbol(
                             name = BlockSlotnum,
+                            symbol = "slotnum",
                             enabled = From("0.8.37"),
                             evm_enabled = From(Amsterdam)
                         ),
-                        BuiltInDefinition(name = BlockTimestamp)
+                        BuiltInSymbol(name = BlockTimestamp, symbol = "timestamp")
                     ]
                 ),
                 BuiltInScope(
                     name = Msg,
                     definitions = [
-                        BuiltInDefinition(name = MsgData),
-                        BuiltInDefinition(name = MsgSender),
-                        BuiltInDefinition(name = MsgSig),
-                        BuiltInDefinition(name = MsgValue)
+                        BuiltInSymbol(name = MsgData, symbol = "data"),
+                        BuiltInSymbol(name = MsgSender, symbol = "sender"),
+                        BuiltInSymbol(name = MsgSig, symbol = "sig"),
+                        BuiltInSymbol(name = MsgValue, symbol = "value")
                     ]
                 ),
                 BuiltInScope(
                     name = Tx,
                     definitions = [
-                        BuiltInDefinition(name = TxGasPrice),
-                        BuiltInDefinition(name = TxOrigin)
+                        BuiltInSymbol(name = TxGasPrice, symbol = "gasprice"),
+                        BuiltInSymbol(name = TxOrigin, symbol = "origin")
                     ]
                 ),
                 BuiltInScope(
                     name = Address,
                     definitions = [
-                        BuiltInDefinition(name = Address),
-                        BuiltInDefinition(name = AddressBalance),
-                        BuiltInDefinition(name = AddressCall),
-                        BuiltInDefinition(name = AddressCode),
-                        BuiltInDefinition(name = AddressCodehash, evm_enabled = From(Constantinople)),
-                        BuiltInDefinition(name = AddressDelegatecall, evm_enabled = From(Homestead)),
-                        BuiltInDefinition(name = AddressSend),
-                        BuiltInDefinition(name = AddressStaticcall, evm_enabled = From(Byzantium)),
-                        BuiltInDefinition(name = AddressTransfer)
+                        BuiltInSymbol(name = AddressBalance, symbol = "balance"),
+                        BuiltInFunction(
+                            name = AddressCall,
+                            symbol = "call",
+                            arity = Fixed(parameters = 1, returns = 2)
+                        ),
+                        BuiltInSymbol(name = AddressCode, symbol = "code"),
+                        BuiltInSymbol(
+                            name = AddressCodehash,
+                            symbol = "codehash",
+                            evm_enabled = From(Constantinople)
+                        ),
+                        BuiltInFunction(
+                            name = AddressDelegatecall,
+                            symbol = "delegatecall",
+                            evm_enabled = From(Homestead),
+                            arity = Fixed(parameters = 1, returns = 2)
+                        ),
+                        BuiltInFunction(
+                            name = AddressSend,
+                            symbol = "send",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = AddressStaticcall,
+                            symbol = "staticcall",
+                            evm_enabled = From(Byzantium),
+                            arity = Fixed(parameters = 1, returns = 2)
+                        ),
+                        BuiltInFunction(
+                            name = AddressTransfer,
+                            symbol = "transfer",
+                            arity = Fixed(parameters = 1, returns = 0)
+                        )
                     ]
                 ),
                 BuiltInScope(
-                    name = Type,
+                    name = Array,
                     definitions = [
-                        BuiltInDefinition(name = Type, internal_parameter = Code(TypeId)),
-                        BuiltInDefinition(name = TypeName),
-                        BuiltInDefinition(name = TypeCreationCode),
-                        BuiltInDefinition(name = TypeRuntimeCode),
-                        BuiltInDefinition(name = TypeInterfaceId),
-                        BuiltInDefinition(
-                            name = TypeEnumMin,
-                            enabled = From("0.8.8"),
-                            internal_parameter = Code(TypeId)
+                        BuiltInFunction(
+                            name = ArrayPop,
+                            symbol = "pop",
+                            arity = Fixed(parameters = 0, returns = 0)
                         ),
-                        BuiltInDefinition(
-                            name = TypeEnumMax,
-                            enabled = From("0.8.8"),
-                            internal_parameter = Code(TypeId)
+                        BuiltInFunction(
+                            name = ArrayPush,
+                            symbol = "push",
+                            internal_parameter = Code(TypeId),
+                            arity = Overloaded
                         ),
-                        BuiltInDefinition(name = TypeMin, internal_parameter = Code(TypeId)),
-                        BuiltInDefinition(name = TypeMax, internal_parameter = Code(TypeId))
+                        BuiltInSymbol(name = Length, symbol = "length")
                     ]
                 ),
+                BuiltInScope(
+                    name = ByteArray,
+                    definitions = [BuiltInSymbol(name = ByteArrayLength, symbol = "length")]
+                ),
+                BuiltInScope(
+                    name = BytesType,
+                    definitions = [
+                        BuiltInFunction(name = BytesConcat, symbol = "concat", arity = Variadic)
+                    ]
+                ),
+                BuiltInScope(
+                    name = StringType,
+                    definitions = [
+                        BuiltInFunction(name = StringConcat, symbol = "concat", arity = Variadic)
+                    ]
+                ),
+                BuiltInScope(
+                    name = Function,
+                    definitions = [
+                        BuiltInSymbol(name = FunctionAddress, symbol = "address"),
+                        BuiltInSymbol(name = FunctionSelector, symbol = "selector")
+                    ]
+                ),
+                BuiltInScope(
+                    name = Error,
+                    definitions = [
+                        BuiltInSymbol(
+                            name = ErrorSelector,
+                            symbol = "selector",
+                            enabled = From("0.8.4")
+                        )
+                    ]
+                ),
+                BuiltInScope(
+                    name = Event,
+                    definitions = [
+                        BuiltInSymbol(
+                            name = EventSelector,
+                            symbol = "selector",
+                            enabled = From("0.8.15")
+                        )
+                    ]
+                ),
+                BuiltInScope(
+                    name = UserDefinedValueType,
+                    definitions = [
+                        BuiltInFunction(
+                            name = Unwrap,
+                            symbol = "unwrap",
+                            enabled = From("0.8.8"),
+                            internal_parameter = Code(NodeId),
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = Wrap,
+                            symbol = "wrap",
+                            enabled = From("0.8.8"),
+                            internal_parameter = Code(NodeId),
+                            arity = Fixed(parameters = 1, returns = 1)
+                        )
+                    ]
+                ),
+                BuiltInScope(
+                    name = TypeContract,
+                    definitions = [
+                        BuiltInSymbol(name = TypeName, symbol = "name"),
+                        BuiltInSymbol(name = TypeCreationCode, symbol = "creationCode"),
+                        BuiltInSymbol(name = TypeRuntimeCode, symbol = "runtimeCode"),
+                        BuiltInSymbol(name = TypeInterfaceId, symbol = "interfaceId")
+                    ]
+                ),
+                BuiltInScope(
+                    name = TypeEnum,
+                    definitions = [
+                        BuiltInSymbol(
+                            name = TypeEnumMin,
+                            symbol = "min",
+                            enabled = From("0.8.8"),
+                            internal_parameter = Code(TypeId)
+                        ),
+                        BuiltInSymbol(
+                            name = TypeEnumMax,
+                            symbol = "max",
+                            enabled = From("0.8.8"),
+                            internal_parameter = Code(TypeId)
+                        )
+                    ]
+                ),
+                BuiltInScope(
+                    name = TypeInteger,
+                    definitions = [
+                        BuiltInSymbol(
+                            name = TypeMin,
+                            symbol = "min",
+                            internal_parameter = Code(TypeId)
+                        ),
+                        BuiltInSymbol(
+                            name = TypeMax,
+                            symbol = "max",
+                            internal_parameter = Code(TypeId)
+                        )
+                    ]
+                ),
+                BuiltInScope(
+                    name = CallOption,
+                    definitions = [
+                        BuiltInSymbol(name = CallOptionGas, symbol = "gas"),
+                        BuiltInSymbol(name = CallOptionSalt, symbol = "salt"),
+                        BuiltInSymbol(name = CallOptionValue, symbol = "value")
+                    ]
+                ),
+                // Recognised by the syntax around them, not looked up by symbol.
                 BuiltInScope(
                     name = Contextual,
                     definitions = [
-                        BuiltInDefinition(name = ArrayPop),
-                        BuiltInDefinition(name = ArrayPush, internal_parameter = Code(TypeId)),
-                        BuiltInDefinition(name = BytesConcat),
-                        BuiltInDefinition(name = CallOptionGas),
-                        BuiltInDefinition(name = CallOptionSalt),
-                        BuiltInDefinition(name = CallOptionValue),
-                        BuiltInDefinition(name = Length),
-                        BuiltInDefinition(name = ByteArrayLength),
-                        BuiltInDefinition(name = ModifierUnderscore),
-                        BuiltInDefinition(name = ErrorSelector, enabled = From("0.8.4")),
-                        BuiltInDefinition(name = EventSelector, enabled = From("0.8.15")),
-                        BuiltInDefinition(name = FunctionAddress),
-                        BuiltInDefinition(name = FunctionSelector),
-                        BuiltInDefinition(name = StringConcat),
-                        BuiltInDefinition(
-                            name = Unwrap,
-                            enabled = From("0.8.8"),
-                            internal_parameter = Code(NodeId)
-                        ),
-                        BuiltInDefinition(
-                            name = Wrap,
-                            enabled = From("0.8.8"),
-                            internal_parameter = Code(NodeId)
+                        BuiltInSymbol(name = ModifierUnderscore, symbol = "_"),
+                        BuiltInSymbol(
+                            name = Type,
+                            symbol = "type",
+                            internal_parameter = Code(TypeId)
                         )
                     ]
                 )
@@ -4914,131 +5115,468 @@ IdentifierPathTailElement: (Period, IdentifierPathElement) = {
                 BuiltInScope(
                     name = Global,
                     definitions = [
-                        BuiltInDefinition(name = YulAdd),
-                        BuiltInDefinition(name = YulAddmod),
-                        BuiltInDefinition(name = YulAddress),
-                        BuiltInDefinition(name = YulAnd),
-                        BuiltInDefinition(name = YulBalance),
-                        BuiltInDefinition(
+                        BuiltInFunction(
+                            name = YulAdd,
+                            symbol = "add",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulAddmod,
+                            symbol = "addmod",
+                            arity = Fixed(parameters = 3, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulAddress,
+                            symbol = "address",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulAnd,
+                            symbol = "and",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulBalance,
+                            symbol = "balance",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
                             name = YulBasefee,
+                            symbol = "basefee",
                             enabled = From("0.8.7"),
-                            evm_enabled = From(London)
+                            evm_enabled = From(London),
+                            arity = Fixed(parameters = 0, returns = 1)
                         ),
-                        BuiltInDefinition(
+                        BuiltInFunction(
                             name = YulBlobbasefee,
+                            symbol = "blobbasefee",
                             enabled = From("0.8.24"),
-                            evm_enabled = From(Cancun)
+                            evm_enabled = From(Cancun),
+                            arity = Fixed(parameters = 0, returns = 1)
                         ),
-                        BuiltInDefinition(
+                        BuiltInFunction(
                             name = YulBlobhash,
+                            symbol = "blobhash",
                             enabled = From("0.8.24"),
-                            evm_enabled = From(Cancun)
+                            evm_enabled = From(Cancun),
+                            arity = Fixed(parameters = 1, returns = 1)
                         ),
-                        BuiltInDefinition(name = YulBlockhash),
-                        BuiltInDefinition(name = YulByte),
-                        BuiltInDefinition(name = YulCall),
-                        BuiltInDefinition(name = YulCallcode),
-                        BuiltInDefinition(name = YulCalldatacopy),
-                        BuiltInDefinition(name = YulCalldataload),
-                        BuiltInDefinition(name = YulCalldatasize),
-                        BuiltInDefinition(name = YulCaller),
-                        BuiltInDefinition(name = YulCallvalue),
-                        BuiltInDefinition(name = YulChainid, evm_enabled = From(Istanbul)),
-                        BuiltInDefinition(
+                        BuiltInFunction(
+                            name = YulBlockhash,
+                            symbol = "blockhash",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulByte,
+                            symbol = "byte",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulCall,
+                            symbol = "call",
+                            arity = Fixed(parameters = 7, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulCallcode,
+                            symbol = "callcode",
+                            arity = Fixed(parameters = 7, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulCalldatacopy,
+                            symbol = "calldatacopy",
+                            arity = Fixed(parameters = 3, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulCalldataload,
+                            symbol = "calldataload",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulCalldatasize,
+                            symbol = "calldatasize",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulCaller,
+                            symbol = "caller",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulCallvalue,
+                            symbol = "callvalue",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulChainid,
+                            symbol = "chainid",
+                            evm_enabled = From(Istanbul),
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
                             name = YulClz,
+                            symbol = "clz",
                             enabled = From("0.8.31"),
-                            evm_enabled = From(Osaka)
+                            evm_enabled = From(Osaka),
+                            arity = Fixed(parameters = 1, returns = 1)
                         ),
-                        BuiltInDefinition(name = YulCodecopy),
-                        BuiltInDefinition(name = YulCodesize),
-                        BuiltInDefinition(name = YulCoinbase),
-                        BuiltInDefinition(name = YulCreate),
-                        BuiltInDefinition(name = YulCreate2, evm_enabled = From(Constantinople)),
-                        BuiltInDefinition(name = YulDelegatecall),
-                        BuiltInDefinition(name = YulDifficulty, evm_enabled = Till(Paris)),
-                        BuiltInDefinition(name = YulDiv),
-                        BuiltInDefinition(name = YulEq),
-                        BuiltInDefinition(name = YulExp),
-                        BuiltInDefinition(name = YulExtcodecopy),
-                        BuiltInDefinition(name = YulExtcodehash, evm_enabled = From(Constantinople)),
-                        BuiltInDefinition(name = YulExtcodesize),
-                        BuiltInDefinition(name = YulGas),
-                        BuiltInDefinition(name = YulGaslimit),
-                        BuiltInDefinition(name = YulGasprice),
-                        BuiltInDefinition(name = YulGt),
-                        BuiltInDefinition(name = YulInvalid),
-                        BuiltInDefinition(name = YulIszero),
-                        BuiltInDefinition(name = YulKeccak256),
-                        BuiltInDefinition(name = YulLog, internal_parameter = Code(u8)),
-                        BuiltInDefinition(name = YulLt),
-                        BuiltInDefinition(
+                        BuiltInFunction(
+                            name = YulCodecopy,
+                            symbol = "codecopy",
+                            arity = Fixed(parameters = 3, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulCodesize,
+                            symbol = "codesize",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulCoinbase,
+                            symbol = "coinbase",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulCreate,
+                            symbol = "create",
+                            arity = Fixed(parameters = 3, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulCreate2,
+                            symbol = "create2",
+                            evm_enabled = From(Constantinople),
+                            arity = Fixed(parameters = 4, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulDelegatecall,
+                            symbol = "delegatecall",
+                            arity = Fixed(parameters = 6, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulDifficulty,
+                            symbol = "difficulty",
+                            evm_enabled = Till(Paris),
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulDiv,
+                            symbol = "div",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulEq,
+                            symbol = "eq",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulExp,
+                            symbol = "exp",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulExtcodecopy,
+                            symbol = "extcodecopy",
+                            arity = Fixed(parameters = 4, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulExtcodehash,
+                            symbol = "extcodehash",
+                            evm_enabled = From(Constantinople),
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulExtcodesize,
+                            symbol = "extcodesize",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulGas,
+                            symbol = "gas",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulGaslimit,
+                            symbol = "gaslimit",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulGasprice,
+                            symbol = "gasprice",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulGt,
+                            symbol = "gt",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulInvalid,
+                            symbol = "invalid",
+                            arity = Fixed(parameters = 0, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulIszero,
+                            symbol = "iszero",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulKeccak256,
+                            symbol = "keccak256",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulLog0,
+                            symbol = "log0",
+                            arity = Fixed(parameters = 2, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulLog1,
+                            symbol = "log1",
+                            arity = Fixed(parameters = 3, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulLog2,
+                            symbol = "log2",
+                            arity = Fixed(parameters = 4, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulLog3,
+                            symbol = "log3",
+                            arity = Fixed(parameters = 5, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulLog4,
+                            symbol = "log4",
+                            arity = Fixed(parameters = 6, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulLt,
+                            symbol = "lt",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
                             name = YulMcopy,
+                            symbol = "mcopy",
                             enabled = From("0.8.24"),
-                            evm_enabled = From(Cancun)
+                            evm_enabled = From(Cancun),
+                            arity = Fixed(parameters = 3, returns = 0)
                         ),
-                        BuiltInDefinition(name = YulMload),
-                        BuiltInDefinition(name = YulMod),
-                        BuiltInDefinition(name = YulMsize),
-                        BuiltInDefinition(name = YulMstore),
-                        BuiltInDefinition(name = YulMstore8),
-                        BuiltInDefinition(name = YulMul),
-                        BuiltInDefinition(name = YulMulmod),
-                        BuiltInDefinition(name = YulNot),
-                        BuiltInDefinition(name = YulNumber),
-                        BuiltInDefinition(name = YulOr),
-                        BuiltInDefinition(name = YulOrigin),
-                        BuiltInDefinition(name = YulPop),
-                        BuiltInDefinition(
+                        BuiltInFunction(
+                            name = YulMload,
+                            symbol = "mload",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulMod,
+                            symbol = "mod",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulMsize,
+                            symbol = "msize",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulMstore,
+                            symbol = "mstore",
+                            arity = Fixed(parameters = 2, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulMstore8,
+                            symbol = "mstore8",
+                            arity = Fixed(parameters = 2, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulMul,
+                            symbol = "mul",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulMulmod,
+                            symbol = "mulmod",
+                            arity = Fixed(parameters = 3, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulNot,
+                            symbol = "not",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulNumber,
+                            symbol = "number",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulOr,
+                            symbol = "or",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulOrigin,
+                            symbol = "origin",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulPop,
+                            symbol = "pop",
+                            arity = Fixed(parameters = 1, returns = 0)
+                        ),
+                        BuiltInFunction(
                             name = YulPrevrandao,
+                            symbol = "prevrandao",
                             enabled = From("0.8.18"),
-                            evm_enabled = From(Paris)
+                            evm_enabled = From(Paris),
+                            arity = Fixed(parameters = 0, returns = 1)
                         ),
-                        BuiltInDefinition(name = YulReturn),
-                        BuiltInDefinition(name = YulReturndatacopy, evm_enabled = From(Byzantium)),
-                        BuiltInDefinition(name = YulReturndatasize, evm_enabled = From(Byzantium)),
-                        BuiltInDefinition(name = YulRevert),
-                        BuiltInDefinition(name = YulSar, evm_enabled = From(Constantinople)),
-                        BuiltInDefinition(name = YulSdiv),
-                        BuiltInDefinition(name = YulSelfbalance, evm_enabled = From(Istanbul)),
-                        BuiltInDefinition(name = YulSelfdestruct),
-                        BuiltInDefinition(name = YulSgt),
-                        BuiltInDefinition(name = YulShl, evm_enabled = From(Constantinople)),
-                        BuiltInDefinition(name = YulShr, evm_enabled = From(Constantinople)),
-                        BuiltInDefinition(name = YulSignextend),
-                        BuiltInDefinition(name = YulSload),
-                        BuiltInDefinition(name = YulSlt),
-                        BuiltInDefinition(
+                        BuiltInFunction(
+                            name = YulReturn,
+                            symbol = "return",
+                            arity = Fixed(parameters = 2, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulReturndatacopy,
+                            symbol = "returndatacopy",
+                            evm_enabled = From(Byzantium),
+                            arity = Fixed(parameters = 3, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulReturndatasize,
+                            symbol = "returndatasize",
+                            evm_enabled = From(Byzantium),
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulRevert,
+                            symbol = "revert",
+                            arity = Fixed(parameters = 2, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulSar,
+                            symbol = "sar",
+                            evm_enabled = From(Constantinople),
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulSdiv,
+                            symbol = "sdiv",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulSelfbalance,
+                            symbol = "selfbalance",
+                            evm_enabled = From(Istanbul),
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulSelfdestruct,
+                            symbol = "selfdestruct",
+                            arity = Fixed(parameters = 1, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulSgt,
+                            symbol = "sgt",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulShl,
+                            symbol = "shl",
+                            evm_enabled = From(Constantinople),
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulShr,
+                            symbol = "shr",
+                            evm_enabled = From(Constantinople),
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulSignextend,
+                            symbol = "signextend",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulSload,
+                            symbol = "sload",
+                            arity = Fixed(parameters = 1, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulSlt,
+                            symbol = "slt",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
                             name = YulSlotnum,
+                            symbol = "slotnum",
                             enabled = From("0.8.37"),
-                            evm_enabled = From(Amsterdam)
+                            evm_enabled = From(Amsterdam),
+                            arity = Fixed(parameters = 0, returns = 1)
                         ),
-                        BuiltInDefinition(name = YulSmod),
-                        BuiltInDefinition(name = YulSstore),
-                        BuiltInDefinition(name = YulStaticcall, evm_enabled = From(Byzantium)),
-                        BuiltInDefinition(name = YulStop),
-                        BuiltInDefinition(name = YulSub),
-                        BuiltInDefinition(name = YulTimestamp),
-                        BuiltInDefinition(
+                        BuiltInFunction(
+                            name = YulSmod,
+                            symbol = "smod",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulSstore,
+                            symbol = "sstore",
+                            arity = Fixed(parameters = 2, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulStaticcall,
+                            symbol = "staticcall",
+                            evm_enabled = From(Byzantium),
+                            arity = Fixed(parameters = 6, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulStop,
+                            symbol = "stop",
+                            arity = Fixed(parameters = 0, returns = 0)
+                        ),
+                        BuiltInFunction(
+                            name = YulSub,
+                            symbol = "sub",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        ),
+                        BuiltInFunction(
+                            name = YulTimestamp,
+                            symbol = "timestamp",
+                            arity = Fixed(parameters = 0, returns = 1)
+                        ),
+                        BuiltInFunction(
                             name = YulTload,
+                            symbol = "tload",
                             enabled = From("0.8.24"),
-                            evm_enabled = From(Cancun)
+                            evm_enabled = From(Cancun),
+                            arity = Fixed(parameters = 1, returns = 1)
                         ),
-                        BuiltInDefinition(
+                        BuiltInFunction(
                             name = YulTstore,
+                            symbol = "tstore",
                             enabled = From("0.8.24"),
-                            evm_enabled = From(Cancun)
+                            evm_enabled = From(Cancun),
+                            arity = Fixed(parameters = 2, returns = 0)
                         ),
-                        BuiltInDefinition(name = YulXor)
+                        BuiltInFunction(
+                            name = YulXor,
+                            symbol = "xor",
+                            arity = Fixed(parameters = 2, returns = 1)
+                        )
                     ]
                 ),
                 BuiltInScope(
                     name = Suffix,
                     definitions = [
-                        BuiltInDefinition(name = YulAddressField, enabled = From("0.8.10")),
-                        BuiltInDefinition(name = YulLengthField),
-                        BuiltInDefinition(name = YulOffset),
-                        BuiltInDefinition(name = YulSelector, enabled = From("0.8.10")),
-                        BuiltInDefinition(name = YulSlot)
+                        BuiltInSymbol(
+                            name = YulAddressField,
+                            symbol = "address",
+                            enabled = From("0.8.10")
+                        ),
+                        BuiltInSymbol(name = YulLengthField, symbol = "length"),
+                        BuiltInSymbol(name = YulOffset, symbol = "offset"),
+                        BuiltInSymbol(
+                            name = YulSelector,
+                            symbol = "selector",
+                            enabled = From("0.8.10")
+                        ),
+                        BuiltInSymbol(name = YulSlot, symbol = "slot")
                     ]
                 )
             ]

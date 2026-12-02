@@ -111,9 +111,12 @@ fn get_spanned_type(input: Type) -> Type {
         // These are model Types that have a derived 'SpannedXXX' type.
         // Let's use that instead:
         "BuiltIn"
+        | "BuiltInArity"
         | "BuiltInContext"
         | "BuiltInDefinition"
+        | "BuiltInFunction"
         | "BuiltInScope"
+        | "BuiltInSymbol"
         | "EnumItem"
         | "EnumVariant"
         | "Field"

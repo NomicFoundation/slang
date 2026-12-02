@@ -1,5 +1,6 @@
 use slang_solidity_v2_common::built_ins::BuiltIn;
 use slang_solidity_v2_common::nodes::NodeId;
+use crate::built_ins::BuiltInArity;
 use crate::types::TypeId;
 
 /// This is the internal representation of a built-in resolution and typing.
@@ -37,4 +38,76 @@ impl InternalBuiltIn {
             {% endfor %}
         }
     }
+
+    /// The arity of this built-in, `None` if it is not a function.
+    #[allow(clippy::too_many_lines)]
+    pub fn arity(&self) -> Option<BuiltInArity> {
+        match self {
+            {% for context in model.language.built_ins -%}
+            {% for scope in context.scopes -%}
+            {% for definition in scope.definitions -%}
+            {% if definition.kind == "Function" %}
+            Self::{{ definition.name }}{% if definition.internal_parameter %}(_){% endif %} =>
+              Some(BuiltInArity::{{ definition.arity.type }}
+              {%- if definition.arity.type == "Fixed" %} {
+                parameters: {{ definition.arity.parameters }},
+                returns: {{ definition.arity.returns }},
+              }
+              {%- endif %}),
+            {%- endif %}
+            {%- endfor %}
+            {% endfor -%}
+            {% endfor %}
+            _ => None,
+        }
+    }
+
+    {% for context in model.language.built_ins -%}
+    /// Every {{ context.name }} built-in.
+    {%- if context.internal_parameters %} One with an internal parameter carries the
+    /// argument of that type.
+    {%- endif %}
+    #[cfg(test)]
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn all_in_{{ context.name | snake_case }}_context(
+        {%- for parameter in context.internal_parameters %}
+        {{ parameter | snake_case }}: {{ parameter }},
+        {%- endfor %}
+    ) -> Vec<Self> {
+        vec![
+            {%- for scope in context.scopes %}
+            {%- for definition in scope.definitions %}
+            Self::{{ definition.name }}
+              {%- if definition.internal_parameter -%}
+                ({{ definition.internal_parameter | snake_case }})
+              {%- endif -%},
+            {%- endfor %}
+            {%- endfor %}
+        ]
+    }
+
+    {% endfor -%}
+
+    {% for context in model.language.built_ins -%}
+    {% for scope in context.scopes %}
+    /// Looks up `symbol` in the `{{ scope.name }}` scope of the {{ context.name }} built-ins.
+    {%- if scope.internal_parameter %}
+    /// The built-in found carries `parameter`, if it has an internal parameter.
+    {%- endif %}
+    #[allow(clippy::too_many_lines)]
+    pub fn lookup_in_{{ context.name | snake_case }}_{{ scope.name | snake_case }}_scope(
+        symbol: &str,
+        {%- if scope.internal_parameter %}
+        parameter: {{ scope.internal_parameter }},
+        {%- endif %}
+    ) -> Option<Self> {
+        match symbol {
+            {%- for definition in scope.definitions %}
+            "{{ definition.symbol }}" => Some(Self::{{ definition.name }}{% if definition.internal_parameter %}(parameter){% endif %}),
+            {%- endfor %}
+            _ => None,
+        }
+    }
+    {% endfor -%}
+    {% endfor %}
 }

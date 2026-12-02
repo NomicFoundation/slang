@@ -1,0 +1,5 @@
+error: A built-in with the symbol 'baz' already exists in this scope.
+  --> src/fail/p1_definitions/duplicate_builtin_symbol/test.rs:25:63
+   |
+25 |                     BuiltInFunction(name = BazAgain, symbol = "baz", arity = Variadic)
+   |                                                               ^^^^^

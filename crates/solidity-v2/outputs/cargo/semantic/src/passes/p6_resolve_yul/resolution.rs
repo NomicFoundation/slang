@@ -1,6 +1,6 @@
 use super::Pass;
 use crate::binder::{Definition, Resolution, ScopeId};
-use crate::built_ins::{BuiltInsResolver, is_built_in_available};
+use crate::built_ins::{BuiltInsResolver, InternalBuiltIn, is_built_in_available};
 use crate::passes::common::filter_overridden_definitions;
 
 impl Pass<'_> {
@@ -27,7 +27,9 @@ impl Pass<'_> {
         scope_id: ScopeId,
         symbol: &str,
     ) -> Resolution {
-        let built_in = BuiltInsResolver::lookup_yul_global(symbol);
+        // TODO(validation) SDR[18]: Yul built-in function names should be considered reserved words.
+        // They're currently parsed as Identifiers to facilitate their manipulation.
+        let built_in = InternalBuiltIn::lookup_in_yul_global_scope(symbol);
 
         // An *available* built-in resolves first, since strictly speaking its
         // name is a reserved keyword. Declaring it is reported as a built-in
@@ -65,7 +67,7 @@ impl Pass<'_> {
         symbol: &str,
     ) -> Resolution {
         let resolution = self.resolve_symbol_in_yul_scope(scope_id, symbol);
-        let Some(built_in) = BuiltInsResolver::lookup_yul_global(symbol) else {
+        let Some(built_in) = InternalBuiltIn::lookup_in_yul_global_scope(symbol) else {
             return resolution;
         };
 
@@ -89,7 +91,7 @@ impl Pass<'_> {
             self.binder
                 .resolve_in_scope(self.current_solidity_scope_id(), symbol),
         )
-        .or_else(|| BuiltInsResolver::lookup_global(symbol).into())
+        .or_else(|| InternalBuiltIn::lookup_in_solidity_global_scope(symbol).into())
     }
 
     pub(super) fn resolve_yul_suffix(

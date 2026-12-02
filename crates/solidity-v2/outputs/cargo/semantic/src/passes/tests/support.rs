@@ -338,9 +338,14 @@ impl Analysis {
     /// Panics under [`Analyse::Context`], which keeps its registry inside the
     /// context; use [`Self::types`] there.
     pub(super) fn into_type_registry(self) -> TypeRegistry {
+        self.into_binder_and_types().1
+    }
+
+    /// [`Self::into_type_registry`], along with the binder.
+    pub(super) fn into_binder_and_types(self) -> (Binder, TypeRegistry) {
         match self.output {
-            Output::Prefix { types, .. } => types,
-            Output::Context(_) => panic!("`Analyse::Context` owns its type registry"),
+            Output::Prefix { binder, types } => (binder, types),
+            Output::Context(_) => panic!("`Analyse::Context` owns its binder and type registry"),
         }
     }
 

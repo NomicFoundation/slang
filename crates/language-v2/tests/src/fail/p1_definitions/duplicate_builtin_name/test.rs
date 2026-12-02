@@ -20,11 +20,11 @@ language_v2_macros::compile!(Language(
         scopes = [
             BuiltInScope(
                 name = ScopeOne,
-                definitions = [BuiltInDefinition(name = Baz)]
+                definitions = [BuiltInSymbol(name = Baz, symbol = "baz")]
             ),
             BuiltInScope(
                 name = ScopeTwo,
-                definitions = [BuiltInDefinition(name = Baz)]
+                definitions = [BuiltInFunction(name = Baz, symbol = "baz", arity = Variadic)]
             )
         ]
     )]

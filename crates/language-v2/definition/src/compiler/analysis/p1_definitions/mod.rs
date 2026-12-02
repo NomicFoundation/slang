@@ -6,8 +6,8 @@ use crate::compiler::analysis::{Analysis, ItemMetadata};
 use crate::compiler::utils::version_set::VersionSet;
 use crate::internals::Spanned;
 use crate::model::{
-    Identifier, SpannedField, SpannedItem, SpannedOperatorModel, SpannedPrecedenceOperator,
-    SpannedVersionSpecifier,
+    Identifier, SpannedBuiltInDefinition, SpannedField, SpannedItem, SpannedOperatorModel,
+    SpannedPrecedenceOperator, SpannedVersionSpecifier,
 };
 
 pub(crate) fn run(analysis: &mut Analysis) {
@@ -126,12 +126,26 @@ fn check_built_in_definitions(analysis: &mut Analysis) {
 
     for built_in_context in &language.built_ins {
         for built_in_scope in &built_in_context.scopes {
+            let mut scope_symbols = HashSet::new();
+
             for built_in_definition in &built_in_scope.definitions {
-                let name = &built_in_definition.name;
+                let (name, symbol) = match built_in_definition {
+                    SpannedBuiltInDefinition::BuiltInFunction { item } => {
+                        (&item.name, &item.symbol)
+                    }
+                    SpannedBuiltInDefinition::BuiltInSymbol { item } => (&item.name, &item.symbol),
+                };
+
                 if !definition_names.insert(&**name) {
                     analysis
                         .errors
                         .add(name, &Errors::ExistingBuiltInDefinition(name));
+                }
+
+                if !scope_symbols.insert(&**symbol) {
+                    analysis
+                        .errors
+                        .add(symbol, &Errors::ExistingBuiltInSymbol(symbol));
                 }
             }
         }
@@ -277,6 +291,8 @@ enum Errors<'err> {
     ExistingExpression(&'err Identifier),
     #[error("A built-in definition with the name '{0}' already exists.")]
     ExistingBuiltInDefinition(&'err Identifier),
+    #[error("A built-in with the symbol '{0}' already exists in this scope.")]
+    ExistingBuiltInSymbol(&'err str),
     #[error("All operators under the same expression must have the same model and type.")]
     OperatorMismatch,
 }

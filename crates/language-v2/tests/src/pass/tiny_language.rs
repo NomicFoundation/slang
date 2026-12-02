@@ -1,7 +1,8 @@
 use indexmap::IndexSet;
 use language_v2_definition::model::{
-    BuiltInContext, BuiltInDefinition, BuiltInScope, Field, Item, Language, LexicalContext,
-    Section, StructItem, TokenDefinition, TokenItem, TokenScanner, Topic,
+    BuiltInArity, BuiltInContext, BuiltInDefinition, BuiltInFunction, BuiltInScope, BuiltInSymbol,
+    Field, Item, Language, LexicalContext, Section, StructItem, TokenDefinition, TokenItem,
+    TokenScanner, Topic,
 };
 use semver::Version;
 
@@ -44,7 +45,24 @@ language_v2_macros::compile!(Language(
         name = Globals,
         scopes = [BuiltInScope(
             name = Global,
-            definitions = [BuiltInDefinition(name = MyBuiltIn)]
+            definitions = [
+                BuiltInSymbol(name = MySymbol, symbol = "mySymbol"),
+                BuiltInFunction(
+                    name = MyFixedFunction,
+                    symbol = "myFixedFunction",
+                    arity = Fixed(parameters = 2, returns = 1)
+                ),
+                BuiltInFunction(
+                    name = MyVariadicFunction,
+                    symbol = "myVariadicFunction",
+                    arity = Variadic
+                ),
+                BuiltInFunction(
+                    name = MyOverloadedFunction,
+                    symbol = "myOverloadedFunction",
+                    arity = Overloaded
+                )
+            ]
         )]
     )]
 ));
@@ -144,12 +162,54 @@ fn definition() {
                 name: "Globals".into(),
                 scopes: vec![BuiltInScope {
                     name: "Global".into(),
-                    definitions: vec![BuiltInDefinition {
-                        name: "MyBuiltIn".into(),
-                        enabled: None,
-                        evm_enabled: None,
-                        internal_parameter: None,
-                    }],
+                    definitions: vec![
+                        BuiltInDefinition::BuiltInSymbol {
+                            item: BuiltInSymbol {
+                                name: "MySymbol".into(),
+                                symbol: "mySymbol".into(),
+                                enabled: None,
+                                evm_enabled: None,
+                                internal_parameter: None,
+                            }
+                            .into()
+                        },
+                        BuiltInDefinition::BuiltInFunction {
+                            item: BuiltInFunction {
+                                name: "MyFixedFunction".into(),
+                                symbol: "myFixedFunction".into(),
+                                enabled: None,
+                                evm_enabled: None,
+                                internal_parameter: None,
+                                arity: BuiltInArity::Fixed {
+                                    parameters: 2,
+                                    returns: 1,
+                                },
+                            }
+                            .into()
+                        },
+                        BuiltInDefinition::BuiltInFunction {
+                            item: BuiltInFunction {
+                                name: "MyVariadicFunction".into(),
+                                symbol: "myVariadicFunction".into(),
+                                enabled: None,
+                                evm_enabled: None,
+                                internal_parameter: None,
+                                arity: BuiltInArity::Variadic,
+                            }
+                            .into()
+                        },
+                        BuiltInDefinition::BuiltInFunction {
+                            item: BuiltInFunction {
+                                name: "MyOverloadedFunction".into(),
+                                symbol: "myOverloadedFunction".into(),
+                                enabled: None,
+                                evm_enabled: None,
+                                internal_parameter: None,
+                                arity: BuiltInArity::Overloaded,
+                            }
+                            .into()
+                        },
+                    ],
                 }],
             }],
         }
