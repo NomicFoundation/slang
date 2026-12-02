@@ -256,6 +256,14 @@ mod resolution {
         }
 
         #[test]
+        fn public_getter_and_attached_function() -> Result<()> {
+            run(
+                "resolution/ambiguous_reference",
+                "public_getter_and_attached_function",
+            )
+        }
+
+        #[test]
         fn public_variable_shadows_base_function() -> Result<()> {
             run(
                 "resolution/ambiguous_reference",
@@ -2352,6 +2360,14 @@ mod resolution {
             run(
                 "resolution/member_not_found",
                 "private_state_variable_via_base_contract_name",
+            )
+        }
+
+        #[test]
+        fn public_getter_and_attached_function_no_match() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "public_getter_and_attached_function_no_match",
             )
         }
 
