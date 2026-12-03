@@ -55,14 +55,22 @@ However, they don't work well when analyzing the full picture of a compilation u
 
 The [`slang_v2_wall_clock`](./cargo/benches/slang_v2_wall_clock/main.rs) suite covers that gap. It
 uses [`divan`](https://github.com/nvzqz/divan) to measure elapsed time while building a whole
-`CompilationUnit` (parsing, IR building, and semantic analysis behind the public API), plus parsing
-on its own. Alongside each timing it reports throughput (MB/s and files/s), so results stay
-comparable across [projects] of different sizes.
+`CompilationUnit` (parsing, IR building, and semantic analysis behind the public API), each of those
+stages on its own, and walking the AST of a unit that is already built. Alongside each timing it
+reports throughput (MB/s and files/s), so results stay comparable across [projects] of different
+sizes.
 
 The suite also has a `thread_scaling` group, which runs one project on `rayon` pools of 1, 2, 4, 8,
 and 16 threads. The `1` row is the single-thread baseline the others should be read against, so this is
 where to check whether a newly parallel stage pays off — and whether more threads eventually start
 costing more than they save.
+
+Its `ast_visitor` and `ast_analysis` rows read differently: every thread of the pool walks the whole
+AST of the same unit, so the work grows with the pool, and their throughput counts every walk. Up to
+the number of cores, throughput should grow with the pool. One that stays flat or falls as threads
+are added shows them contending over the unit they share. The time of a row says less: an iteration
+lasts as long as its slowest thread, so on a machine with other load it grows with the pool even
+when nothing contends.
 
 Run them with:
 

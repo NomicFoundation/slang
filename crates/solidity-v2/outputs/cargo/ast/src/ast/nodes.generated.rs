@@ -2,7 +2,6 @@
 
 #![allow(unused)]
 use std::ops::Range;
-use std::sync::Arc;
 
 use slang_solidity_v2_common::files::FileId;
 use slang_solidity_v2_common::nodes::NodeId;
@@ -15,113 +14,119 @@ use super::types::Type;
 // Sequences
 //
 
-pub type AbicoderPragma = AbicoderPragmaStruct;
+pub type AbicoderPragma<'a> = AbicoderPragmaStruct<'a>;
 
-#[derive(Clone)]
-pub struct AbicoderPragmaStruct {
-    pub(crate) ir_node: ir::AbicoderPragma,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct AbicoderPragmaStruct<'a> {
+    ir_node: &'a ir::AbicoderPragma,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_abicoder_pragma(
-    ir_node: &ir::AbicoderPragma,
-    semantic: &Arc<SemanticContext>,
-) -> AbicoderPragma {
-    AbicoderPragmaStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> AbicoderPragmaStruct<'a> {
+    pub fn create(ir_node: &'a ir::AbicoderPragma, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl AbicoderPragmaStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::AbicoderPragma {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
     pub fn version(&self) -> AbicoderVersion {
-        create_abicoder_version(&self.ir_node.version, &self.semantic)
+        AbicoderVersion::create(&self.ir_node.version, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type AdditiveExpression = AdditiveExpressionStruct;
+pub type AdditiveExpression<'a> = AdditiveExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct AdditiveExpressionStruct {
-    pub(crate) ir_node: ir::AdditiveExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct AdditiveExpressionStruct<'a> {
+    ir_node: &'a ir::AdditiveExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_additive_expression(
-    ir_node: &ir::AdditiveExpression,
-    semantic: &Arc<SemanticContext>,
-) -> AdditiveExpression {
-    AdditiveExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> AdditiveExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::AdditiveExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl AdditiveExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::AdditiveExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn left_operand(&self) -> Expression {
-        create_expression(&self.ir_node.left_operand, &self.semantic)
+    pub fn left_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.left_operand, self.semantic)
     }
 
-    pub fn operator(&self) -> AdditiveExpressionOperator {
-        create_additive_expression_operator(&self.ir_node.operator, &self.semantic)
+    pub fn operator(&self) -> AdditiveExpressionOperator<'a> {
+        AdditiveExpressionOperator::create(&self.ir_node.operator, self.semantic)
     }
 
-    pub fn right_operand(&self) -> Expression {
-        create_expression(&self.ir_node.right_operand, &self.semantic)
+    pub fn right_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.right_operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type AddressType = AddressTypeStruct;
+pub type AddressType<'a> = AddressTypeStruct<'a>;
 
-#[derive(Clone)]
-pub struct AddressTypeStruct {
-    pub(crate) ir_node: ir::AddressType,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct AddressTypeStruct<'a> {
+    ir_node: &'a ir::AddressType,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_address_type(
-    ir_node: &ir::AddressType,
-    semantic: &Arc<SemanticContext>,
-) -> AddressType {
-    AddressTypeStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> AddressTypeStruct<'a> {
+    pub fn create(ir_node: &'a ir::AddressType, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl AddressTypeStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::AddressType {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
@@ -130,169 +135,177 @@ impl AddressTypeStruct {
         self.ir_node.is_payable
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type AndExpression = AndExpressionStruct;
+pub type AndExpression<'a> = AndExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct AndExpressionStruct {
-    pub(crate) ir_node: ir::AndExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct AndExpressionStruct<'a> {
+    ir_node: &'a ir::AndExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_and_expression(
-    ir_node: &ir::AndExpression,
-    semantic: &Arc<SemanticContext>,
-) -> AndExpression {
-    AndExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> AndExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::AndExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl AndExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::AndExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn left_operand(&self) -> Expression {
-        create_expression(&self.ir_node.left_operand, &self.semantic)
+    pub fn left_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.left_operand, self.semantic)
     }
 
-    pub fn right_operand(&self) -> Expression {
-        create_expression(&self.ir_node.right_operand, &self.semantic)
+    pub fn right_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.right_operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ArrayExpression = ArrayExpressionStruct;
+pub type ArrayExpression<'a> = ArrayExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct ArrayExpressionStruct {
-    pub(crate) ir_node: ir::ArrayExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ArrayExpressionStruct<'a> {
+    ir_node: &'a ir::ArrayExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_array_expression(
-    ir_node: &ir::ArrayExpression,
-    semantic: &Arc<SemanticContext>,
-) -> ArrayExpression {
-    ArrayExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ArrayExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::ArrayExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ArrayExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ArrayExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn items(&self) -> ArrayValues {
-        create_array_values(&self.ir_node.items, &self.semantic)
+    pub fn items(&self) -> ArrayValues<'a> {
+        ArrayValues::create(&self.ir_node.items, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ArrayTypeName = ArrayTypeNameStruct;
+pub type ArrayTypeName<'a> = ArrayTypeNameStruct<'a>;
 
-#[derive(Clone)]
-pub struct ArrayTypeNameStruct {
-    pub(crate) ir_node: ir::ArrayTypeName,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ArrayTypeNameStruct<'a> {
+    ir_node: &'a ir::ArrayTypeName,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_array_type_name(
-    ir_node: &ir::ArrayTypeName,
-    semantic: &Arc<SemanticContext>,
-) -> ArrayTypeName {
-    ArrayTypeNameStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ArrayTypeNameStruct<'a> {
+    pub fn create(ir_node: &'a ir::ArrayTypeName, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ArrayTypeNameStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ArrayTypeName {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn operand(&self) -> TypeName {
-        create_type_name(&self.ir_node.operand, &self.semantic)
+    pub fn operand(&self) -> TypeName<'a> {
+        TypeName::create(&self.ir_node.operand, self.semantic)
     }
 
-    pub fn index(&self) -> Option<Expression> {
+    pub fn index(&self) -> Option<Expression<'a>> {
         self.ir_node
             .index
             .as_ref()
-            .map(|ir_node| create_expression(ir_node, &self.semantic))
+            .map(|ir_node| Expression::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type AssemblyStatement = AssemblyStatementStruct;
+pub type AssemblyStatement<'a> = AssemblyStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct AssemblyStatementStruct {
-    pub(crate) ir_node: ir::AssemblyStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct AssemblyStatementStruct<'a> {
+    ir_node: &'a ir::AssemblyStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_assembly_statement(
-    ir_node: &ir::AssemblyStatement,
-    semantic: &Arc<SemanticContext>,
-) -> AssemblyStatement {
-    AssemblyStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> AssemblyStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::AssemblyStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl AssemblyStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::AssemblyStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
@@ -301,532 +314,559 @@ impl AssemblyStatementStruct {
         self.ir_node.is_memory_safe
     }
 
-    pub fn body(&self) -> YulBlock {
-        create_yul_block(&self.ir_node.body, &self.semantic)
+    pub fn body(&self) -> YulBlock<'a> {
+        YulBlock::create(&self.ir_node.body, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type AssignmentExpression = AssignmentExpressionStruct;
+pub type AssignmentExpression<'a> = AssignmentExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct AssignmentExpressionStruct {
-    pub(crate) ir_node: ir::AssignmentExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct AssignmentExpressionStruct<'a> {
+    ir_node: &'a ir::AssignmentExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_assignment_expression(
-    ir_node: &ir::AssignmentExpression,
-    semantic: &Arc<SemanticContext>,
-) -> AssignmentExpression {
-    AssignmentExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> AssignmentExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::AssignmentExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl AssignmentExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::AssignmentExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn left_operand(&self) -> Expression {
-        create_expression(&self.ir_node.left_operand, &self.semantic)
+    pub fn left_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.left_operand, self.semantic)
     }
 
-    pub fn operator(&self) -> AssignmentExpressionOperator {
-        create_assignment_expression_operator(&self.ir_node.operator, &self.semantic)
+    pub fn operator(&self) -> AssignmentExpressionOperator<'a> {
+        AssignmentExpressionOperator::create(&self.ir_node.operator, self.semantic)
     }
 
-    pub fn right_operand(&self) -> Expression {
-        create_expression(&self.ir_node.right_operand, &self.semantic)
+    pub fn right_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.right_operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type BitwiseAndExpression = BitwiseAndExpressionStruct;
+pub type BitwiseAndExpression<'a> = BitwiseAndExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct BitwiseAndExpressionStruct {
-    pub(crate) ir_node: ir::BitwiseAndExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct BitwiseAndExpressionStruct<'a> {
+    ir_node: &'a ir::BitwiseAndExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_bitwise_and_expression(
-    ir_node: &ir::BitwiseAndExpression,
-    semantic: &Arc<SemanticContext>,
-) -> BitwiseAndExpression {
-    BitwiseAndExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> BitwiseAndExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::BitwiseAndExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl BitwiseAndExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::BitwiseAndExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn left_operand(&self) -> Expression {
-        create_expression(&self.ir_node.left_operand, &self.semantic)
+    pub fn left_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.left_operand, self.semantic)
     }
 
-    pub fn right_operand(&self) -> Expression {
-        create_expression(&self.ir_node.right_operand, &self.semantic)
+    pub fn right_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.right_operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type BitwiseOrExpression = BitwiseOrExpressionStruct;
+pub type BitwiseOrExpression<'a> = BitwiseOrExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct BitwiseOrExpressionStruct {
-    pub(crate) ir_node: ir::BitwiseOrExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct BitwiseOrExpressionStruct<'a> {
+    ir_node: &'a ir::BitwiseOrExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_bitwise_or_expression(
-    ir_node: &ir::BitwiseOrExpression,
-    semantic: &Arc<SemanticContext>,
-) -> BitwiseOrExpression {
-    BitwiseOrExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> BitwiseOrExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::BitwiseOrExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl BitwiseOrExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::BitwiseOrExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn left_operand(&self) -> Expression {
-        create_expression(&self.ir_node.left_operand, &self.semantic)
+    pub fn left_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.left_operand, self.semantic)
     }
 
-    pub fn right_operand(&self) -> Expression {
-        create_expression(&self.ir_node.right_operand, &self.semantic)
+    pub fn right_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.right_operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type BitwiseXorExpression = BitwiseXorExpressionStruct;
+pub type BitwiseXorExpression<'a> = BitwiseXorExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct BitwiseXorExpressionStruct {
-    pub(crate) ir_node: ir::BitwiseXorExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct BitwiseXorExpressionStruct<'a> {
+    ir_node: &'a ir::BitwiseXorExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_bitwise_xor_expression(
-    ir_node: &ir::BitwiseXorExpression,
-    semantic: &Arc<SemanticContext>,
-) -> BitwiseXorExpression {
-    BitwiseXorExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> BitwiseXorExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::BitwiseXorExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl BitwiseXorExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::BitwiseXorExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn left_operand(&self) -> Expression {
-        create_expression(&self.ir_node.left_operand, &self.semantic)
+    pub fn left_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.left_operand, self.semantic)
     }
 
-    pub fn right_operand(&self) -> Expression {
-        create_expression(&self.ir_node.right_operand, &self.semantic)
+    pub fn right_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.right_operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Block = BlockStruct;
+pub type Block<'a> = BlockStruct<'a>;
 
-#[derive(Clone)]
-pub struct BlockStruct {
-    pub(crate) ir_node: ir::Block,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct BlockStruct<'a> {
+    ir_node: &'a ir::Block,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_block(ir_node: &ir::Block, semantic: &Arc<SemanticContext>) -> Block {
-    BlockStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> BlockStruct<'a> {
+    pub fn create(ir_node: &'a ir::Block, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl BlockStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Block {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn statements(&self) -> Statements {
-        create_statements(&self.ir_node.statements, &self.semantic)
+    pub fn statements(&self) -> Statements<'a> {
+        Statements::create(&self.ir_node.statements, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type BreakStatement = BreakStatementStruct;
+pub type BreakStatement<'a> = BreakStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct BreakStatementStruct {
-    pub(crate) ir_node: ir::BreakStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct BreakStatementStruct<'a> {
+    ir_node: &'a ir::BreakStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_break_statement(
-    ir_node: &ir::BreakStatement,
-    semantic: &Arc<SemanticContext>,
-) -> BreakStatement {
-    BreakStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> BreakStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::BreakStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl BreakStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::BreakStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type CallOptionsExpression = CallOptionsExpressionStruct;
+pub type CallOptionsExpression<'a> = CallOptionsExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct CallOptionsExpressionStruct {
-    pub(crate) ir_node: ir::CallOptionsExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct CallOptionsExpressionStruct<'a> {
+    ir_node: &'a ir::CallOptionsExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_call_options_expression(
-    ir_node: &ir::CallOptionsExpression,
-    semantic: &Arc<SemanticContext>,
-) -> CallOptionsExpression {
-    CallOptionsExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> CallOptionsExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::CallOptionsExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl CallOptionsExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::CallOptionsExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn operand(&self) -> Expression {
-        create_expression(&self.ir_node.operand, &self.semantic)
+    pub fn operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.operand, self.semantic)
     }
 
-    pub fn options(&self) -> CallOptions {
-        create_call_options(&self.ir_node.options, &self.semantic)
+    pub fn options(&self) -> CallOptions<'a> {
+        CallOptions::create(&self.ir_node.options, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type CatchClause = CatchClauseStruct;
+pub type CatchClause<'a> = CatchClauseStruct<'a>;
 
-#[derive(Clone)]
-pub struct CatchClauseStruct {
-    pub(crate) ir_node: ir::CatchClause,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct CatchClauseStruct<'a> {
+    ir_node: &'a ir::CatchClause,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_catch_clause(
-    ir_node: &ir::CatchClause,
-    semantic: &Arc<SemanticContext>,
-) -> CatchClause {
-    CatchClauseStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> CatchClauseStruct<'a> {
+    pub fn create(ir_node: &'a ir::CatchClause, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl CatchClauseStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::CatchClause {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
     pub fn kind(&self) -> CatchClauseKind {
-        create_catch_clause_kind(&self.ir_node.kind, &self.semantic)
+        CatchClauseKind::create(&self.ir_node.kind, self.semantic)
     }
 
-    pub fn parameters(&self) -> Option<Parameters> {
+    pub fn parameters(&self) -> Option<Parameters<'a>> {
         self.ir_node
             .parameters
             .as_ref()
-            .map(|ir_node| create_parameters(ir_node, &self.semantic))
+            .map(|ir_node| Parameters::create(ir_node, self.semantic))
     }
 
-    pub fn body(&self) -> Block {
-        create_block(&self.ir_node.body, &self.semantic)
+    pub fn body(&self) -> Block<'a> {
+        Block::create(&self.ir_node.body, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ConditionalExpression = ConditionalExpressionStruct;
+pub type ConditionalExpression<'a> = ConditionalExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct ConditionalExpressionStruct {
-    pub(crate) ir_node: ir::ConditionalExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ConditionalExpressionStruct<'a> {
+    ir_node: &'a ir::ConditionalExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_conditional_expression(
-    ir_node: &ir::ConditionalExpression,
-    semantic: &Arc<SemanticContext>,
-) -> ConditionalExpression {
-    ConditionalExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ConditionalExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::ConditionalExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ConditionalExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ConditionalExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn operand(&self) -> Expression {
-        create_expression(&self.ir_node.operand, &self.semantic)
+    pub fn operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.operand, self.semantic)
     }
 
-    pub fn true_expression(&self) -> Expression {
-        create_expression(&self.ir_node.true_expression, &self.semantic)
+    pub fn true_expression(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.true_expression, self.semantic)
     }
 
-    pub fn false_expression(&self) -> Expression {
-        create_expression(&self.ir_node.false_expression, &self.semantic)
+    pub fn false_expression(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.false_expression, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ConstantDefinition = ConstantDefinitionStruct;
+pub type ConstantDefinition<'a> = ConstantDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct ConstantDefinitionStruct {
-    pub(crate) ir_node: ir::ConstantDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ConstantDefinitionStruct<'a> {
+    ir_node: &'a ir::ConstantDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_constant_definition(
-    ir_node: &ir::ConstantDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> ConstantDefinition {
-    ConstantDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ConstantDefinitionStruct<'a> {
+    pub fn create(ir_node: &'a ir::ConstantDefinition, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ConstantDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ConstantDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn type_name(&self) -> TypeName {
-        create_type_name(&self.ir_node.type_name, &self.semantic)
+    pub fn type_name(&self) -> TypeName<'a> {
+        TypeName::create(&self.ir_node.type_name, self.semantic)
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
     pub fn visibility(&self) -> Option<StateVariableVisibility> {
         self.ir_node
             .visibility
             .as_ref()
-            .map(|ir_node| create_state_variable_visibility(ir_node, &self.semantic))
+            .map(|ir_node| StateVariableVisibility::create(ir_node, self.semantic))
     }
 
-    pub fn value(&self) -> Option<Expression> {
+    pub fn value(&self) -> Option<Expression<'a>> {
         self.ir_node
             .value
             .as_ref()
-            .map(|ir_node| create_expression(ir_node, &self.semantic))
+            .map(|ir_node| Expression::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ContinueStatement = ContinueStatementStruct;
+pub type ContinueStatement<'a> = ContinueStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct ContinueStatementStruct {
-    pub(crate) ir_node: ir::ContinueStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ContinueStatementStruct<'a> {
+    ir_node: &'a ir::ContinueStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_continue_statement(
-    ir_node: &ir::ContinueStatement,
-    semantic: &Arc<SemanticContext>,
-) -> ContinueStatement {
-    ContinueStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ContinueStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::ContinueStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ContinueStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ContinueStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ContractDefinition = ContractDefinitionStruct;
+pub type ContractDefinition<'a> = ContractDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct ContractDefinitionStruct {
-    pub(crate) ir_node: ir::ContractDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ContractDefinitionStruct<'a> {
+    ir_node: &'a ir::ContractDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_contract_definition(
-    ir_node: &ir::ContractDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> ContractDefinition {
-    ContractDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ContractDefinitionStruct<'a> {
+    pub fn create(ir_node: &'a ir::ContractDefinition, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ContractDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ContractDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
@@ -835,561 +875,588 @@ impl ContractDefinitionStruct {
         self.ir_node.is_abstract
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn inheritance_types(&self) -> InheritanceTypes {
-        create_inheritance_types(&self.ir_node.inheritance_types, &self.semantic)
+    pub fn inheritance_types(&self) -> InheritanceTypes<'a> {
+        InheritanceTypes::create(&self.ir_node.inheritance_types, self.semantic)
     }
 
-    pub fn storage_layout(&self) -> Option<Expression> {
+    pub fn storage_layout(&self) -> Option<Expression<'a>> {
         self.ir_node
             .storage_layout
             .as_ref()
-            .map(|ir_node| create_expression(ir_node, &self.semantic))
+            .map(|ir_node| Expression::create(ir_node, self.semantic))
     }
 
-    pub fn members(&self) -> ContractMembers {
-        create_contract_members(&self.ir_node.members, &self.semantic)
+    pub fn members(&self) -> ContractMembers<'a> {
+        ContractMembers::create(&self.ir_node.members, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type DecimalNumberExpression = DecimalNumberExpressionStruct;
+pub type DecimalNumberExpression<'a> = DecimalNumberExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct DecimalNumberExpressionStruct {
-    pub(crate) ir_node: ir::DecimalNumberExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct DecimalNumberExpressionStruct<'a> {
+    ir_node: &'a ir::DecimalNumberExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_decimal_number_expression(
-    ir_node: &ir::DecimalNumberExpression,
-    semantic: &Arc<SemanticContext>,
-) -> DecimalNumberExpression {
-    DecimalNumberExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> DecimalNumberExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::DecimalNumberExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl DecimalNumberExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::DecimalNumberExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn literal(&self) -> DecimalLiteral {
-        create_decimal_literal(&self.ir_node.literal, &self.semantic)
+    pub fn literal(&self) -> DecimalLiteral<'a> {
+        DecimalLiteral::create(&self.ir_node.literal, self.semantic)
     }
 
-    pub fn unit(&self) -> Option<NumberUnit> {
+    pub fn unit(&self) -> Option<NumberUnit<'a>> {
         self.ir_node
             .unit
             .as_ref()
-            .map(|ir_node| create_number_unit(ir_node, &self.semantic))
+            .map(|ir_node| NumberUnit::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type DoWhileStatement = DoWhileStatementStruct;
+pub type DoWhileStatement<'a> = DoWhileStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct DoWhileStatementStruct {
-    pub(crate) ir_node: ir::DoWhileStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct DoWhileStatementStruct<'a> {
+    ir_node: &'a ir::DoWhileStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_do_while_statement(
-    ir_node: &ir::DoWhileStatement,
-    semantic: &Arc<SemanticContext>,
-) -> DoWhileStatement {
-    DoWhileStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> DoWhileStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::DoWhileStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl DoWhileStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::DoWhileStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn body(&self) -> Statement {
-        create_statement(&self.ir_node.body, &self.semantic)
+    pub fn body(&self) -> Statement<'a> {
+        Statement::create(&self.ir_node.body, self.semantic)
     }
 
-    pub fn condition(&self) -> Expression {
-        create_expression(&self.ir_node.condition, &self.semantic)
+    pub fn condition(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.condition, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type EmitStatement = EmitStatementStruct;
+pub type EmitStatement<'a> = EmitStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct EmitStatementStruct {
-    pub(crate) ir_node: ir::EmitStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct EmitStatementStruct<'a> {
+    ir_node: &'a ir::EmitStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_emit_statement(
-    ir_node: &ir::EmitStatement,
-    semantic: &Arc<SemanticContext>,
-) -> EmitStatement {
-    EmitStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> EmitStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::EmitStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl EmitStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::EmitStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn event(&self) -> IdentifierPath {
-        create_identifier_path(&self.ir_node.event, &self.semantic)
+    pub fn event(&self) -> IdentifierPath<'a> {
+        IdentifierPath::create(&self.ir_node.event, self.semantic)
     }
 
-    pub fn arguments(&self) -> ArgumentsDeclaration {
-        create_arguments_declaration(&self.ir_node.arguments, &self.semantic)
+    pub fn arguments(&self) -> ArgumentsDeclaration<'a> {
+        ArgumentsDeclaration::create(&self.ir_node.arguments, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type EnumDefinition = EnumDefinitionStruct;
+pub type EnumDefinition<'a> = EnumDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct EnumDefinitionStruct {
-    pub(crate) ir_node: ir::EnumDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct EnumDefinitionStruct<'a> {
+    ir_node: &'a ir::EnumDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_enum_definition(
-    ir_node: &ir::EnumDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> EnumDefinition {
-    EnumDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> EnumDefinitionStruct<'a> {
+    pub fn create(ir_node: &'a ir::EnumDefinition, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl EnumDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::EnumDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn members(&self) -> EnumMembers {
-        create_enum_members(&self.ir_node.members, &self.semantic)
+    pub fn members(&self) -> EnumMembers<'a> {
+        EnumMembers::create(&self.ir_node.members, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type EqualityExpression = EqualityExpressionStruct;
+pub type EqualityExpression<'a> = EqualityExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct EqualityExpressionStruct {
-    pub(crate) ir_node: ir::EqualityExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct EqualityExpressionStruct<'a> {
+    ir_node: &'a ir::EqualityExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_equality_expression(
-    ir_node: &ir::EqualityExpression,
-    semantic: &Arc<SemanticContext>,
-) -> EqualityExpression {
-    EqualityExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> EqualityExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::EqualityExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl EqualityExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::EqualityExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn left_operand(&self) -> Expression {
-        create_expression(&self.ir_node.left_operand, &self.semantic)
+    pub fn left_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.left_operand, self.semantic)
     }
 
-    pub fn operator(&self) -> EqualityExpressionOperator {
-        create_equality_expression_operator(&self.ir_node.operator, &self.semantic)
+    pub fn operator(&self) -> EqualityExpressionOperator<'a> {
+        EqualityExpressionOperator::create(&self.ir_node.operator, self.semantic)
     }
 
-    pub fn right_operand(&self) -> Expression {
-        create_expression(&self.ir_node.right_operand, &self.semantic)
+    pub fn right_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.right_operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ErrorDefinition = ErrorDefinitionStruct;
+pub type ErrorDefinition<'a> = ErrorDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct ErrorDefinitionStruct {
-    pub(crate) ir_node: ir::ErrorDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ErrorDefinitionStruct<'a> {
+    ir_node: &'a ir::ErrorDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_error_definition(
-    ir_node: &ir::ErrorDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> ErrorDefinition {
-    ErrorDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ErrorDefinitionStruct<'a> {
+    pub fn create(ir_node: &'a ir::ErrorDefinition, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ErrorDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ErrorDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn parameters(&self) -> Parameters {
-        create_parameters(&self.ir_node.parameters, &self.semantic)
+    pub fn parameters(&self) -> Parameters<'a> {
+        Parameters::create(&self.ir_node.parameters, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type EventDefinition = EventDefinitionStruct;
+pub type EventDefinition<'a> = EventDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct EventDefinitionStruct {
-    pub(crate) ir_node: ir::EventDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct EventDefinitionStruct<'a> {
+    ir_node: &'a ir::EventDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_event_definition(
-    ir_node: &ir::EventDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> EventDefinition {
-    EventDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> EventDefinitionStruct<'a> {
+    pub fn create(ir_node: &'a ir::EventDefinition, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl EventDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::EventDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
     pub fn is_anonymous(&self) -> bool {
         self.ir_node.is_anonymous
     }
 
-    pub fn parameters(&self) -> Parameters {
-        create_parameters(&self.ir_node.parameters, &self.semantic)
+    pub fn parameters(&self) -> Parameters<'a> {
+        Parameters::create(&self.ir_node.parameters, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ExperimentalPragma = ExperimentalPragmaStruct;
+pub type ExperimentalPragma<'a> = ExperimentalPragmaStruct<'a>;
 
-#[derive(Clone)]
-pub struct ExperimentalPragmaStruct {
-    pub(crate) ir_node: ir::ExperimentalPragma,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ExperimentalPragmaStruct<'a> {
+    ir_node: &'a ir::ExperimentalPragma,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_experimental_pragma(
-    ir_node: &ir::ExperimentalPragma,
-    semantic: &Arc<SemanticContext>,
-) -> ExperimentalPragma {
-    ExperimentalPragmaStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ExperimentalPragmaStruct<'a> {
+    pub fn create(ir_node: &'a ir::ExperimentalPragma, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ExperimentalPragmaStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ExperimentalPragma {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
     pub fn feature(&self) -> ExperimentalFeature {
-        create_experimental_feature(&self.ir_node.feature, &self.semantic)
+        ExperimentalFeature::create(&self.ir_node.feature, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ExponentiationExpression = ExponentiationExpressionStruct;
+pub type ExponentiationExpression<'a> = ExponentiationExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct ExponentiationExpressionStruct {
-    pub(crate) ir_node: ir::ExponentiationExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ExponentiationExpressionStruct<'a> {
+    ir_node: &'a ir::ExponentiationExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_exponentiation_expression(
-    ir_node: &ir::ExponentiationExpression,
-    semantic: &Arc<SemanticContext>,
-) -> ExponentiationExpression {
-    ExponentiationExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ExponentiationExpressionStruct<'a> {
+    pub fn create(
+        ir_node: &'a ir::ExponentiationExpression,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ExponentiationExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ExponentiationExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn left_operand(&self) -> Expression {
-        create_expression(&self.ir_node.left_operand, &self.semantic)
+    pub fn left_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.left_operand, self.semantic)
     }
 
-    pub fn right_operand(&self) -> Expression {
-        create_expression(&self.ir_node.right_operand, &self.semantic)
+    pub fn right_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.right_operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ExpressionStatement = ExpressionStatementStruct;
+pub type ExpressionStatement<'a> = ExpressionStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct ExpressionStatementStruct {
-    pub(crate) ir_node: ir::ExpressionStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ExpressionStatementStruct<'a> {
+    ir_node: &'a ir::ExpressionStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_expression_statement(
-    ir_node: &ir::ExpressionStatement,
-    semantic: &Arc<SemanticContext>,
-) -> ExpressionStatement {
-    ExpressionStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ExpressionStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::ExpressionStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ExpressionStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ExpressionStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn expression(&self) -> Expression {
-        create_expression(&self.ir_node.expression, &self.semantic)
+    pub fn expression(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.expression, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ForStatement = ForStatementStruct;
+pub type ForStatement<'a> = ForStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct ForStatementStruct {
-    pub(crate) ir_node: ir::ForStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ForStatementStruct<'a> {
+    ir_node: &'a ir::ForStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_for_statement(
-    ir_node: &ir::ForStatement,
-    semantic: &Arc<SemanticContext>,
-) -> ForStatement {
-    ForStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ForStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::ForStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ForStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ForStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn initialization(&self) -> ForStatementInitialization {
-        create_for_statement_initialization(&self.ir_node.initialization, &self.semantic)
+    pub fn initialization(&self) -> ForStatementInitialization<'a> {
+        ForStatementInitialization::create(&self.ir_node.initialization, self.semantic)
     }
 
-    pub fn condition(&self) -> ForStatementCondition {
-        create_for_statement_condition(&self.ir_node.condition, &self.semantic)
+    pub fn condition(&self) -> ForStatementCondition<'a> {
+        ForStatementCondition::create(&self.ir_node.condition, self.semantic)
     }
 
-    pub fn iterator(&self) -> Option<Expression> {
+    pub fn iterator(&self) -> Option<Expression<'a>> {
         self.ir_node
             .iterator
             .as_ref()
-            .map(|ir_node| create_expression(ir_node, &self.semantic))
+            .map(|ir_node| Expression::create(ir_node, self.semantic))
     }
 
-    pub fn body(&self) -> Statement {
-        create_statement(&self.ir_node.body, &self.semantic)
+    pub fn body(&self) -> Statement<'a> {
+        Statement::create(&self.ir_node.body, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type FunctionAttributes = FunctionAttributesStruct;
+pub type FunctionAttributes<'a> = FunctionAttributesStruct<'a>;
 
-#[derive(Clone)]
-pub struct FunctionAttributesStruct {
-    pub(crate) ir_node: ir::FunctionAttributes,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct FunctionAttributesStruct<'a> {
+    ir_node: &'a ir::FunctionAttributes,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_function_attributes(
-    ir_node: &ir::FunctionAttributes,
-    semantic: &Arc<SemanticContext>,
-) -> FunctionAttributes {
-    FunctionAttributesStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> FunctionAttributesStruct<'a> {
+    pub fn create(ir_node: &'a ir::FunctionAttributes, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl FunctionAttributesStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::FunctionAttributes {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
     pub fn visibility(&self) -> FunctionVisibility {
-        create_function_visibility(&self.ir_node.visibility, &self.semantic)
+        FunctionVisibility::create(&self.ir_node.visibility, self.semantic)
     }
 
     pub fn has_explicit_visibility(&self) -> bool {
@@ -1397,782 +1464,817 @@ impl FunctionAttributesStruct {
     }
 
     pub fn mutability(&self) -> FunctionMutability {
-        create_function_mutability(&self.ir_node.mutability, &self.semantic)
+        FunctionMutability::create(&self.ir_node.mutability, self.semantic)
     }
 
     pub fn is_virtual(&self) -> bool {
         self.ir_node.is_virtual
     }
 
-    pub fn override_specifier(&self) -> Option<OverridePaths> {
+    pub fn override_specifier(&self) -> Option<OverridePaths<'a>> {
         self.ir_node
             .override_specifier
             .as_ref()
-            .map(|ir_node| create_override_paths(ir_node, &self.semantic))
+            .map(|ir_node| OverridePaths::create(ir_node, self.semantic))
     }
 
-    pub fn modifier_invocations(&self) -> ModifierInvocations {
-        create_modifier_invocations(&self.ir_node.modifier_invocations, &self.semantic)
+    pub fn modifier_invocations(&self) -> ModifierInvocations<'a> {
+        ModifierInvocations::create(&self.ir_node.modifier_invocations, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type FunctionCallExpression = FunctionCallExpressionStruct;
+pub type FunctionCallExpression<'a> = FunctionCallExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct FunctionCallExpressionStruct {
-    pub(crate) ir_node: ir::FunctionCallExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct FunctionCallExpressionStruct<'a> {
+    ir_node: &'a ir::FunctionCallExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_function_call_expression(
-    ir_node: &ir::FunctionCallExpression,
-    semantic: &Arc<SemanticContext>,
-) -> FunctionCallExpression {
-    FunctionCallExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> FunctionCallExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::FunctionCallExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl FunctionCallExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::FunctionCallExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn operand(&self) -> Expression {
-        create_expression(&self.ir_node.operand, &self.semantic)
+    pub fn operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.operand, self.semantic)
     }
 
-    pub fn arguments(&self) -> ArgumentsDeclaration {
-        create_arguments_declaration(&self.ir_node.arguments, &self.semantic)
+    pub fn arguments(&self) -> ArgumentsDeclaration<'a> {
+        ArgumentsDeclaration::create(&self.ir_node.arguments, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type FunctionDefinition = FunctionDefinitionStruct;
+pub type FunctionDefinition<'a> = FunctionDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct FunctionDefinitionStruct {
-    pub(crate) ir_node: ir::FunctionDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct FunctionDefinitionStruct<'a> {
+    ir_node: &'a ir::FunctionDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_function_definition(
-    ir_node: &ir::FunctionDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> FunctionDefinition {
-    FunctionDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> FunctionDefinitionStruct<'a> {
+    pub fn create(ir_node: &'a ir::FunctionDefinition, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl FunctionDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::FunctionDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
     pub fn kind(&self) -> FunctionKind {
-        create_function_kind(&self.ir_node.kind, &self.semantic)
+        FunctionKind::create(&self.ir_node.kind, self.semantic)
     }
 
-    pub fn name(&self) -> Option<Identifier> {
+    pub fn name(&self) -> Option<Identifier<'a>> {
         self.ir_node
             .name
             .as_ref()
-            .map(|ir_node| create_identifier(ir_node, &self.semantic))
+            .map(|ir_node| Identifier::create(ir_node, self.semantic))
     }
 
-    pub fn parameters(&self) -> Parameters {
-        create_parameters(&self.ir_node.parameters, &self.semantic)
+    pub fn parameters(&self) -> Parameters<'a> {
+        Parameters::create(&self.ir_node.parameters, self.semantic)
     }
 
-    pub fn attributes(&self) -> FunctionAttributes {
-        create_function_attributes(&self.ir_node.attributes, &self.semantic)
+    pub fn attributes(&self) -> FunctionAttributes<'a> {
+        FunctionAttributes::create(&self.ir_node.attributes, self.semantic)
     }
 
-    pub fn returns(&self) -> Option<Parameters> {
+    pub fn returns(&self) -> Option<Parameters<'a>> {
         self.ir_node
             .returns
             .as_ref()
-            .map(|ir_node| create_parameters(ir_node, &self.semantic))
+            .map(|ir_node| Parameters::create(ir_node, self.semantic))
     }
 
-    pub fn body(&self) -> Option<Block> {
+    pub fn body(&self) -> Option<Block<'a>> {
         self.ir_node
             .body
             .as_ref()
-            .map(|ir_node| create_block(ir_node, &self.semantic))
+            .map(|ir_node| Block::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type FunctionType = FunctionTypeStruct;
+pub type FunctionType<'a> = FunctionTypeStruct<'a>;
 
-#[derive(Clone)]
-pub struct FunctionTypeStruct {
-    pub(crate) ir_node: ir::FunctionType,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct FunctionTypeStruct<'a> {
+    ir_node: &'a ir::FunctionType,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_function_type(
-    ir_node: &ir::FunctionType,
-    semantic: &Arc<SemanticContext>,
-) -> FunctionType {
-    FunctionTypeStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> FunctionTypeStruct<'a> {
+    pub fn create(ir_node: &'a ir::FunctionType, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl FunctionTypeStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::FunctionType {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn parameters(&self) -> Parameters {
-        create_parameters(&self.ir_node.parameters, &self.semantic)
+    pub fn parameters(&self) -> Parameters<'a> {
+        Parameters::create(&self.ir_node.parameters, self.semantic)
     }
 
-    pub fn attributes(&self) -> FunctionTypeAttributes {
-        create_function_type_attributes(&self.ir_node.attributes, &self.semantic)
+    pub fn attributes(&self) -> FunctionTypeAttributes<'a> {
+        FunctionTypeAttributes::create(&self.ir_node.attributes, self.semantic)
     }
 
-    pub fn returns(&self) -> Option<Parameters> {
+    pub fn returns(&self) -> Option<Parameters<'a>> {
         self.ir_node
             .returns
             .as_ref()
-            .map(|ir_node| create_parameters(ir_node, &self.semantic))
+            .map(|ir_node| Parameters::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type FunctionTypeAttributes = FunctionTypeAttributesStruct;
+pub type FunctionTypeAttributes<'a> = FunctionTypeAttributesStruct<'a>;
 
-#[derive(Clone)]
-pub struct FunctionTypeAttributesStruct {
-    pub(crate) ir_node: ir::FunctionTypeAttributes,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct FunctionTypeAttributesStruct<'a> {
+    ir_node: &'a ir::FunctionTypeAttributes,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_function_type_attributes(
-    ir_node: &ir::FunctionTypeAttributes,
-    semantic: &Arc<SemanticContext>,
-) -> FunctionTypeAttributes {
-    FunctionTypeAttributesStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> FunctionTypeAttributesStruct<'a> {
+    pub fn create(ir_node: &'a ir::FunctionTypeAttributes, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl FunctionTypeAttributesStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::FunctionTypeAttributes {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
     pub fn visibility(&self) -> FunctionVisibility {
-        create_function_visibility(&self.ir_node.visibility, &self.semantic)
+        FunctionVisibility::create(&self.ir_node.visibility, self.semantic)
     }
 
     pub fn mutability(&self) -> FunctionMutability {
-        create_function_mutability(&self.ir_node.mutability, &self.semantic)
+        FunctionMutability::create(&self.ir_node.mutability, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type HexNumberExpression = HexNumberExpressionStruct;
+pub type HexNumberExpression<'a> = HexNumberExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct HexNumberExpressionStruct {
-    pub(crate) ir_node: ir::HexNumberExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct HexNumberExpressionStruct<'a> {
+    ir_node: &'a ir::HexNumberExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_hex_number_expression(
-    ir_node: &ir::HexNumberExpression,
-    semantic: &Arc<SemanticContext>,
-) -> HexNumberExpression {
-    HexNumberExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> HexNumberExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::HexNumberExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl HexNumberExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::HexNumberExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn literal(&self) -> HexLiteral {
-        create_hex_literal(&self.ir_node.literal, &self.semantic)
+    pub fn literal(&self) -> HexLiteral<'a> {
+        HexLiteral::create(&self.ir_node.literal, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type IfStatement = IfStatementStruct;
+pub type IfStatement<'a> = IfStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct IfStatementStruct {
-    pub(crate) ir_node: ir::IfStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct IfStatementStruct<'a> {
+    ir_node: &'a ir::IfStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_if_statement(
-    ir_node: &ir::IfStatement,
-    semantic: &Arc<SemanticContext>,
-) -> IfStatement {
-    IfStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> IfStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::IfStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl IfStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::IfStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn condition(&self) -> Expression {
-        create_expression(&self.ir_node.condition, &self.semantic)
+    pub fn condition(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.condition, self.semantic)
     }
 
-    pub fn body(&self) -> Statement {
-        create_statement(&self.ir_node.body, &self.semantic)
+    pub fn body(&self) -> Statement<'a> {
+        Statement::create(&self.ir_node.body, self.semantic)
     }
 
-    pub fn else_branch(&self) -> Option<Statement> {
+    pub fn else_branch(&self) -> Option<Statement<'a>> {
         self.ir_node
             .else_branch
             .as_ref()
-            .map(|ir_node| create_statement(ir_node, &self.semantic))
+            .map(|ir_node| Statement::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ImportDeconstruction = ImportDeconstructionStruct;
+pub type ImportDeconstruction<'a> = ImportDeconstructionStruct<'a>;
 
-#[derive(Clone)]
-pub struct ImportDeconstructionStruct {
-    pub(crate) ir_node: ir::ImportDeconstruction,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ImportDeconstructionStruct<'a> {
+    ir_node: &'a ir::ImportDeconstruction,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_import_deconstruction(
-    ir_node: &ir::ImportDeconstruction,
-    semantic: &Arc<SemanticContext>,
-) -> ImportDeconstruction {
-    ImportDeconstructionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ImportDeconstructionStruct<'a> {
+    pub fn create(ir_node: &'a ir::ImportDeconstruction, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ImportDeconstructionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ImportDeconstruction {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn symbols(&self) -> ImportDeconstructionSymbols {
-        create_import_deconstruction_symbols(&self.ir_node.symbols, &self.semantic)
+    pub fn symbols(&self) -> ImportDeconstructionSymbols<'a> {
+        ImportDeconstructionSymbols::create(&self.ir_node.symbols, self.semantic)
     }
 
-    pub fn path(&self) -> StringLiteral {
-        create_string_literal(&self.ir_node.path, &self.semantic)
+    pub fn path(&self) -> StringLiteral<'a> {
+        StringLiteral::create(&self.ir_node.path, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ImportDeconstructionSymbol = ImportDeconstructionSymbolStruct;
+pub type ImportDeconstructionSymbol<'a> = ImportDeconstructionSymbolStruct<'a>;
 
-#[derive(Clone)]
-pub struct ImportDeconstructionSymbolStruct {
-    pub(crate) ir_node: ir::ImportDeconstructionSymbol,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ImportDeconstructionSymbolStruct<'a> {
+    ir_node: &'a ir::ImportDeconstructionSymbol,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_import_deconstruction_symbol(
-    ir_node: &ir::ImportDeconstructionSymbol,
-    semantic: &Arc<SemanticContext>,
-) -> ImportDeconstructionSymbol {
-    ImportDeconstructionSymbolStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ImportDeconstructionSymbolStruct<'a> {
+    pub fn create(
+        ir_node: &'a ir::ImportDeconstructionSymbol,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ImportDeconstructionSymbolStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ImportDeconstructionSymbol {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn alias(&self) -> Option<Identifier> {
+    pub fn alias(&self) -> Option<Identifier<'a>> {
         self.ir_node
             .alias
             .as_ref()
-            .map(|ir_node| create_identifier(ir_node, &self.semantic))
+            .map(|ir_node| Identifier::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type IndexAccessExpression = IndexAccessExpressionStruct;
+pub type IndexAccessExpression<'a> = IndexAccessExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct IndexAccessExpressionStruct {
-    pub(crate) ir_node: ir::IndexAccessExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct IndexAccessExpressionStruct<'a> {
+    ir_node: &'a ir::IndexAccessExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_index_access_expression(
-    ir_node: &ir::IndexAccessExpression,
-    semantic: &Arc<SemanticContext>,
-) -> IndexAccessExpression {
-    IndexAccessExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> IndexAccessExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::IndexAccessExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl IndexAccessExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::IndexAccessExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn operand(&self) -> Expression {
-        create_expression(&self.ir_node.operand, &self.semantic)
+    pub fn operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.operand, self.semantic)
     }
 
-    pub fn start(&self) -> Option<Expression> {
+    pub fn start(&self) -> Option<Expression<'a>> {
         self.ir_node
             .start
             .as_ref()
-            .map(|ir_node| create_expression(ir_node, &self.semantic))
+            .map(|ir_node| Expression::create(ir_node, self.semantic))
     }
 
-    pub fn end(&self) -> Option<Expression> {
+    pub fn end(&self) -> Option<Expression<'a>> {
         self.ir_node
             .end
             .as_ref()
-            .map(|ir_node| create_expression(ir_node, &self.semantic))
+            .map(|ir_node| Expression::create(ir_node, self.semantic))
     }
 
     pub fn is_slice(&self) -> bool {
         self.ir_node.is_slice
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type InequalityExpression = InequalityExpressionStruct;
+pub type InequalityExpression<'a> = InequalityExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct InequalityExpressionStruct {
-    pub(crate) ir_node: ir::InequalityExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct InequalityExpressionStruct<'a> {
+    ir_node: &'a ir::InequalityExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_inequality_expression(
-    ir_node: &ir::InequalityExpression,
-    semantic: &Arc<SemanticContext>,
-) -> InequalityExpression {
-    InequalityExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> InequalityExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::InequalityExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl InequalityExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::InequalityExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn left_operand(&self) -> Expression {
-        create_expression(&self.ir_node.left_operand, &self.semantic)
+    pub fn left_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.left_operand, self.semantic)
     }
 
-    pub fn operator(&self) -> InequalityExpressionOperator {
-        create_inequality_expression_operator(&self.ir_node.operator, &self.semantic)
+    pub fn operator(&self) -> InequalityExpressionOperator<'a> {
+        InequalityExpressionOperator::create(&self.ir_node.operator, self.semantic)
     }
 
-    pub fn right_operand(&self) -> Expression {
-        create_expression(&self.ir_node.right_operand, &self.semantic)
+    pub fn right_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.right_operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type InheritanceType = InheritanceTypeStruct;
+pub type InheritanceType<'a> = InheritanceTypeStruct<'a>;
 
-#[derive(Clone)]
-pub struct InheritanceTypeStruct {
-    pub(crate) ir_node: ir::InheritanceType,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct InheritanceTypeStruct<'a> {
+    ir_node: &'a ir::InheritanceType,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_inheritance_type(
-    ir_node: &ir::InheritanceType,
-    semantic: &Arc<SemanticContext>,
-) -> InheritanceType {
-    InheritanceTypeStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> InheritanceTypeStruct<'a> {
+    pub fn create(ir_node: &'a ir::InheritanceType, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl InheritanceTypeStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::InheritanceType {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn type_name(&self) -> IdentifierPath {
-        create_identifier_path(&self.ir_node.type_name, &self.semantic)
+    pub fn type_name(&self) -> IdentifierPath<'a> {
+        IdentifierPath::create(&self.ir_node.type_name, self.semantic)
     }
 
-    pub fn arguments(&self) -> Option<PositionalArguments> {
+    pub fn arguments(&self) -> Option<PositionalArguments<'a>> {
         self.ir_node
             .arguments
             .as_ref()
-            .map(|ir_node| create_positional_arguments(ir_node, &self.semantic))
+            .map(|ir_node| PositionalArguments::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type InterfaceDefinition = InterfaceDefinitionStruct;
+pub type InterfaceDefinition<'a> = InterfaceDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct InterfaceDefinitionStruct {
-    pub(crate) ir_node: ir::InterfaceDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct InterfaceDefinitionStruct<'a> {
+    ir_node: &'a ir::InterfaceDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_interface_definition(
-    ir_node: &ir::InterfaceDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> InterfaceDefinition {
-    InterfaceDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> InterfaceDefinitionStruct<'a> {
+    pub fn create(ir_node: &'a ir::InterfaceDefinition, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl InterfaceDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::InterfaceDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn inheritance(&self) -> Option<InheritanceTypes> {
+    pub fn inheritance(&self) -> Option<InheritanceTypes<'a>> {
         self.ir_node
             .inheritance
             .as_ref()
-            .map(|ir_node| create_inheritance_types(ir_node, &self.semantic))
+            .map(|ir_node| InheritanceTypes::create(ir_node, self.semantic))
     }
 
-    pub fn members(&self) -> InterfaceMembers {
-        create_interface_members(&self.ir_node.members, &self.semantic)
+    pub fn members(&self) -> InterfaceMembers<'a> {
+        InterfaceMembers::create(&self.ir_node.members, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type LibraryDefinition = LibraryDefinitionStruct;
+pub type LibraryDefinition<'a> = LibraryDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct LibraryDefinitionStruct {
-    pub(crate) ir_node: ir::LibraryDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct LibraryDefinitionStruct<'a> {
+    ir_node: &'a ir::LibraryDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_library_definition(
-    ir_node: &ir::LibraryDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> LibraryDefinition {
-    LibraryDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> LibraryDefinitionStruct<'a> {
+    pub fn create(ir_node: &'a ir::LibraryDefinition, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl LibraryDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::LibraryDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn members(&self) -> LibraryMembers {
-        create_library_members(&self.ir_node.members, &self.semantic)
+    pub fn members(&self) -> LibraryMembers<'a> {
+        LibraryMembers::create(&self.ir_node.members, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type MappingType = MappingTypeStruct;
+pub type MappingType<'a> = MappingTypeStruct<'a>;
 
-#[derive(Clone)]
-pub struct MappingTypeStruct {
-    pub(crate) ir_node: ir::MappingType,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct MappingTypeStruct<'a> {
+    ir_node: &'a ir::MappingType,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_mapping_type(
-    ir_node: &ir::MappingType,
-    semantic: &Arc<SemanticContext>,
-) -> MappingType {
-    MappingTypeStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> MappingTypeStruct<'a> {
+    pub fn create(ir_node: &'a ir::MappingType, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl MappingTypeStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::MappingType {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn key_type(&self) -> Parameter {
-        create_parameter(&self.ir_node.key_type, &self.semantic)
+    pub fn key_type(&self) -> Parameter<'a> {
+        Parameter::create(&self.ir_node.key_type, self.semantic)
     }
 
-    pub fn value_type(&self) -> Parameter {
-        create_parameter(&self.ir_node.value_type, &self.semantic)
+    pub fn value_type(&self) -> Parameter<'a> {
+        Parameter::create(&self.ir_node.value_type, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type MemberAccessExpression = MemberAccessExpressionStruct;
+pub type MemberAccessExpression<'a> = MemberAccessExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct MemberAccessExpressionStruct {
-    pub(crate) ir_node: ir::MemberAccessExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct MemberAccessExpressionStruct<'a> {
+    ir_node: &'a ir::MemberAccessExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_member_access_expression(
-    ir_node: &ir::MemberAccessExpression,
-    semantic: &Arc<SemanticContext>,
-) -> MemberAccessExpression {
-    MemberAccessExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> MemberAccessExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::MemberAccessExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl MemberAccessExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::MemberAccessExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn operand(&self) -> Expression {
-        create_expression(&self.ir_node.operand, &self.semantic)
+    pub fn operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.operand, self.semantic)
     }
 
-    pub fn member(&self) -> Identifier {
-        create_identifier(&self.ir_node.member, &self.semantic)
+    pub fn member(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.member, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ModifierAttributes = ModifierAttributesStruct;
+pub type ModifierAttributes<'a> = ModifierAttributesStruct<'a>;
 
-#[derive(Clone)]
-pub struct ModifierAttributesStruct {
-    pub(crate) ir_node: ir::ModifierAttributes,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ModifierAttributesStruct<'a> {
+    ir_node: &'a ir::ModifierAttributes,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_modifier_attributes(
-    ir_node: &ir::ModifierAttributes,
-    semantic: &Arc<SemanticContext>,
-) -> ModifierAttributes {
-    ModifierAttributesStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ModifierAttributesStruct<'a> {
+    pub fn create(ir_node: &'a ir::ModifierAttributes, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ModifierAttributesStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ModifierAttributes {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
@@ -2181,2246 +2283,2388 @@ impl ModifierAttributesStruct {
         self.ir_node.is_virtual
     }
 
-    pub fn override_specifier(&self) -> Option<OverridePaths> {
+    pub fn override_specifier(&self) -> Option<OverridePaths<'a>> {
         self.ir_node
             .override_specifier
             .as_ref()
-            .map(|ir_node| create_override_paths(ir_node, &self.semantic))
+            .map(|ir_node| OverridePaths::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ModifierDefinition = ModifierDefinitionStruct;
+pub type ModifierDefinition<'a> = ModifierDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct ModifierDefinitionStruct {
-    pub(crate) ir_node: ir::ModifierDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ModifierDefinitionStruct<'a> {
+    ir_node: &'a ir::ModifierDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_modifier_definition(
-    ir_node: &ir::ModifierDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> ModifierDefinition {
-    ModifierDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ModifierDefinitionStruct<'a> {
+    pub fn create(ir_node: &'a ir::ModifierDefinition, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ModifierDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ModifierDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn parameters(&self) -> Parameters {
-        create_parameters(&self.ir_node.parameters, &self.semantic)
+    pub fn parameters(&self) -> Parameters<'a> {
+        Parameters::create(&self.ir_node.parameters, self.semantic)
     }
 
-    pub fn attributes(&self) -> ModifierAttributes {
-        create_modifier_attributes(&self.ir_node.attributes, &self.semantic)
+    pub fn attributes(&self) -> ModifierAttributes<'a> {
+        ModifierAttributes::create(&self.ir_node.attributes, self.semantic)
     }
 
-    pub fn body(&self) -> Option<Block> {
+    pub fn body(&self) -> Option<Block<'a>> {
         self.ir_node
             .body
             .as_ref()
-            .map(|ir_node| create_block(ir_node, &self.semantic))
+            .map(|ir_node| Block::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ModifierInvocation = ModifierInvocationStruct;
+pub type ModifierInvocation<'a> = ModifierInvocationStruct<'a>;
 
-#[derive(Clone)]
-pub struct ModifierInvocationStruct {
-    pub(crate) ir_node: ir::ModifierInvocation,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ModifierInvocationStruct<'a> {
+    ir_node: &'a ir::ModifierInvocation,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_modifier_invocation(
-    ir_node: &ir::ModifierInvocation,
-    semantic: &Arc<SemanticContext>,
-) -> ModifierInvocation {
-    ModifierInvocationStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ModifierInvocationStruct<'a> {
+    pub fn create(ir_node: &'a ir::ModifierInvocation, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ModifierInvocationStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ModifierInvocation {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> IdentifierPath {
-        create_identifier_path(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> IdentifierPath<'a> {
+        IdentifierPath::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn arguments(&self) -> Option<PositionalArguments> {
+    pub fn arguments(&self) -> Option<PositionalArguments<'a>> {
         self.ir_node
             .arguments
             .as_ref()
-            .map(|ir_node| create_positional_arguments(ir_node, &self.semantic))
+            .map(|ir_node| PositionalArguments::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type MultiTypedDeclaration = MultiTypedDeclarationStruct;
+pub type MultiTypedDeclaration<'a> = MultiTypedDeclarationStruct<'a>;
 
-#[derive(Clone)]
-pub struct MultiTypedDeclarationStruct {
-    pub(crate) ir_node: ir::MultiTypedDeclaration,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct MultiTypedDeclarationStruct<'a> {
+    ir_node: &'a ir::MultiTypedDeclaration,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_multi_typed_declaration(
-    ir_node: &ir::MultiTypedDeclaration,
-    semantic: &Arc<SemanticContext>,
-) -> MultiTypedDeclaration {
-    MultiTypedDeclarationStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> MultiTypedDeclarationStruct<'a> {
+    pub fn create(ir_node: &'a ir::MultiTypedDeclaration, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl MultiTypedDeclarationStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::MultiTypedDeclaration {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn elements(&self) -> MultiTypedDeclarationElements {
-        create_multi_typed_declaration_elements(&self.ir_node.elements, &self.semantic)
+    pub fn elements(&self) -> MultiTypedDeclarationElements<'a> {
+        MultiTypedDeclarationElements::create(&self.ir_node.elements, self.semantic)
     }
 
-    pub fn value(&self) -> Expression {
-        create_expression(&self.ir_node.value, &self.semantic)
+    pub fn value(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.value, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type MultiTypedDeclarationElement = MultiTypedDeclarationElementStruct;
+pub type MultiTypedDeclarationElement<'a> = MultiTypedDeclarationElementStruct<'a>;
 
-#[derive(Clone)]
-pub struct MultiTypedDeclarationElementStruct {
-    pub(crate) ir_node: ir::MultiTypedDeclarationElement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct MultiTypedDeclarationElementStruct<'a> {
+    ir_node: &'a ir::MultiTypedDeclarationElement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_multi_typed_declaration_element(
-    ir_node: &ir::MultiTypedDeclarationElement,
-    semantic: &Arc<SemanticContext>,
-) -> MultiTypedDeclarationElement {
-    MultiTypedDeclarationElementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> MultiTypedDeclarationElementStruct<'a> {
+    pub fn create(
+        ir_node: &'a ir::MultiTypedDeclarationElement,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl MultiTypedDeclarationElementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::MultiTypedDeclarationElement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn member(&self) -> Option<VariableDeclaration> {
+    pub fn member(&self) -> Option<VariableDeclaration<'a>> {
         self.ir_node
             .member
             .as_ref()
-            .map(|ir_node| create_variable_declaration(ir_node, &self.semantic))
+            .map(|ir_node| VariableDeclaration::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type MultiplicativeExpression = MultiplicativeExpressionStruct;
+pub type MultiplicativeExpression<'a> = MultiplicativeExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct MultiplicativeExpressionStruct {
-    pub(crate) ir_node: ir::MultiplicativeExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct MultiplicativeExpressionStruct<'a> {
+    ir_node: &'a ir::MultiplicativeExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_multiplicative_expression(
-    ir_node: &ir::MultiplicativeExpression,
-    semantic: &Arc<SemanticContext>,
-) -> MultiplicativeExpression {
-    MultiplicativeExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> MultiplicativeExpressionStruct<'a> {
+    pub fn create(
+        ir_node: &'a ir::MultiplicativeExpression,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl MultiplicativeExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::MultiplicativeExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn left_operand(&self) -> Expression {
-        create_expression(&self.ir_node.left_operand, &self.semantic)
+    pub fn left_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.left_operand, self.semantic)
     }
 
-    pub fn operator(&self) -> MultiplicativeExpressionOperator {
-        create_multiplicative_expression_operator(&self.ir_node.operator, &self.semantic)
+    pub fn operator(&self) -> MultiplicativeExpressionOperator<'a> {
+        MultiplicativeExpressionOperator::create(&self.ir_node.operator, self.semantic)
     }
 
-    pub fn right_operand(&self) -> Expression {
-        create_expression(&self.ir_node.right_operand, &self.semantic)
+    pub fn right_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.right_operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type NamedArgument = NamedArgumentStruct;
+pub type NamedArgument<'a> = NamedArgumentStruct<'a>;
 
-#[derive(Clone)]
-pub struct NamedArgumentStruct {
-    pub(crate) ir_node: ir::NamedArgument,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct NamedArgumentStruct<'a> {
+    ir_node: &'a ir::NamedArgument,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_named_argument(
-    ir_node: &ir::NamedArgument,
-    semantic: &Arc<SemanticContext>,
-) -> NamedArgument {
-    NamedArgumentStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> NamedArgumentStruct<'a> {
+    pub fn create(ir_node: &'a ir::NamedArgument, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl NamedArgumentStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::NamedArgument {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn value(&self) -> Expression {
-        create_expression(&self.ir_node.value, &self.semantic)
+    pub fn value(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.value, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type NewExpression = NewExpressionStruct;
+pub type NewExpression<'a> = NewExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct NewExpressionStruct {
-    pub(crate) ir_node: ir::NewExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct NewExpressionStruct<'a> {
+    ir_node: &'a ir::NewExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_new_expression(
-    ir_node: &ir::NewExpression,
-    semantic: &Arc<SemanticContext>,
-) -> NewExpression {
-    NewExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> NewExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::NewExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl NewExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::NewExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn type_name(&self) -> TypeName {
-        create_type_name(&self.ir_node.type_name, &self.semantic)
+    pub fn type_name(&self) -> TypeName<'a> {
+        TypeName::create(&self.ir_node.type_name, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type OrExpression = OrExpressionStruct;
+pub type OrExpression<'a> = OrExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct OrExpressionStruct {
-    pub(crate) ir_node: ir::OrExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct OrExpressionStruct<'a> {
+    ir_node: &'a ir::OrExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_or_expression(
-    ir_node: &ir::OrExpression,
-    semantic: &Arc<SemanticContext>,
-) -> OrExpression {
-    OrExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> OrExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::OrExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl OrExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::OrExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn left_operand(&self) -> Expression {
-        create_expression(&self.ir_node.left_operand, &self.semantic)
+    pub fn left_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.left_operand, self.semantic)
     }
 
-    pub fn right_operand(&self) -> Expression {
-        create_expression(&self.ir_node.right_operand, &self.semantic)
+    pub fn right_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.right_operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Parameter = ParameterStruct;
+pub type Parameter<'a> = ParameterStruct<'a>;
 
-#[derive(Clone)]
-pub struct ParameterStruct {
-    pub(crate) ir_node: ir::Parameter,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ParameterStruct<'a> {
+    ir_node: &'a ir::Parameter,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_parameter(ir_node: &ir::Parameter, semantic: &Arc<SemanticContext>) -> Parameter {
-    ParameterStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ParameterStruct<'a> {
+    pub fn create(ir_node: &'a ir::Parameter, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ParameterStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Parameter {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn type_name(&self) -> TypeName {
-        create_type_name(&self.ir_node.type_name, &self.semantic)
+    pub fn type_name(&self) -> TypeName<'a> {
+        TypeName::create(&self.ir_node.type_name, self.semantic)
     }
 
-    pub fn storage_location(&self) -> Option<StorageLocation> {
+    pub fn storage_location(&self) -> Option<StorageLocation<'a>> {
         self.ir_node
             .storage_location
             .as_ref()
-            .map(|ir_node| create_storage_location(ir_node, &self.semantic))
+            .map(|ir_node| StorageLocation::create(ir_node, self.semantic))
     }
 
-    pub fn name(&self) -> Option<Identifier> {
+    pub fn name(&self) -> Option<Identifier<'a>> {
         self.ir_node
             .name
             .as_ref()
-            .map(|ir_node| create_identifier(ir_node, &self.semantic))
+            .map(|ir_node| Identifier::create(ir_node, self.semantic))
     }
 
     pub fn is_indexed(&self) -> bool {
         self.ir_node.is_indexed
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type PathImport = PathImportStruct;
+pub type PathImport<'a> = PathImportStruct<'a>;
 
-#[derive(Clone)]
-pub struct PathImportStruct {
-    pub(crate) ir_node: ir::PathImport,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct PathImportStruct<'a> {
+    ir_node: &'a ir::PathImport,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_path_import(ir_node: &ir::PathImport, semantic: &Arc<SemanticContext>) -> PathImport {
-    PathImportStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> PathImportStruct<'a> {
+    pub fn create(ir_node: &'a ir::PathImport, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl PathImportStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::PathImport {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn path(&self) -> StringLiteral {
-        create_string_literal(&self.ir_node.path, &self.semantic)
+    pub fn path(&self) -> StringLiteral<'a> {
+        StringLiteral::create(&self.ir_node.path, self.semantic)
     }
 
-    pub fn alias(&self) -> Option<Identifier> {
+    pub fn alias(&self) -> Option<Identifier<'a>> {
         self.ir_node
             .alias
             .as_ref()
-            .map(|ir_node| create_identifier(ir_node, &self.semantic))
+            .map(|ir_node| Identifier::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type PostfixExpression = PostfixExpressionStruct;
+pub type PostfixExpression<'a> = PostfixExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct PostfixExpressionStruct {
-    pub(crate) ir_node: ir::PostfixExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct PostfixExpressionStruct<'a> {
+    ir_node: &'a ir::PostfixExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_postfix_expression(
-    ir_node: &ir::PostfixExpression,
-    semantic: &Arc<SemanticContext>,
-) -> PostfixExpression {
-    PostfixExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> PostfixExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::PostfixExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl PostfixExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::PostfixExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn operand(&self) -> Expression {
-        create_expression(&self.ir_node.operand, &self.semantic)
+    pub fn operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.operand, self.semantic)
     }
 
-    pub fn operator(&self) -> PostfixExpressionOperator {
-        create_postfix_expression_operator(&self.ir_node.operator, &self.semantic)
+    pub fn operator(&self) -> PostfixExpressionOperator<'a> {
+        PostfixExpressionOperator::create(&self.ir_node.operator, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type PragmaDirective = PragmaDirectiveStruct;
+pub type PragmaDirective<'a> = PragmaDirectiveStruct<'a>;
 
-#[derive(Clone)]
-pub struct PragmaDirectiveStruct {
-    pub(crate) ir_node: ir::PragmaDirective,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct PragmaDirectiveStruct<'a> {
+    ir_node: &'a ir::PragmaDirective,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_pragma_directive(
-    ir_node: &ir::PragmaDirective,
-    semantic: &Arc<SemanticContext>,
-) -> PragmaDirective {
-    PragmaDirectiveStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> PragmaDirectiveStruct<'a> {
+    pub fn create(ir_node: &'a ir::PragmaDirective, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl PragmaDirectiveStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::PragmaDirective {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn pragma(&self) -> Pragma {
-        create_pragma(&self.ir_node.pragma, &self.semantic)
+    pub fn pragma(&self) -> Pragma<'a> {
+        Pragma::create(&self.ir_node.pragma, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type PrefixExpression = PrefixExpressionStruct;
+pub type PrefixExpression<'a> = PrefixExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct PrefixExpressionStruct {
-    pub(crate) ir_node: ir::PrefixExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct PrefixExpressionStruct<'a> {
+    ir_node: &'a ir::PrefixExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_prefix_expression(
-    ir_node: &ir::PrefixExpression,
-    semantic: &Arc<SemanticContext>,
-) -> PrefixExpression {
-    PrefixExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> PrefixExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::PrefixExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl PrefixExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::PrefixExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn operator(&self) -> PrefixExpressionOperator {
-        create_prefix_expression_operator(&self.ir_node.operator, &self.semantic)
+    pub fn operator(&self) -> PrefixExpressionOperator<'a> {
+        PrefixExpressionOperator::create(&self.ir_node.operator, self.semantic)
     }
 
-    pub fn operand(&self) -> Expression {
-        create_expression(&self.ir_node.operand, &self.semantic)
+    pub fn operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ReturnStatement = ReturnStatementStruct;
+pub type ReturnStatement<'a> = ReturnStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct ReturnStatementStruct {
-    pub(crate) ir_node: ir::ReturnStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ReturnStatementStruct<'a> {
+    ir_node: &'a ir::ReturnStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_return_statement(
-    ir_node: &ir::ReturnStatement,
-    semantic: &Arc<SemanticContext>,
-) -> ReturnStatement {
-    ReturnStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ReturnStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::ReturnStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ReturnStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ReturnStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn expression(&self) -> Option<Expression> {
+    pub fn expression(&self) -> Option<Expression<'a>> {
         self.ir_node
             .expression
             .as_ref()
-            .map(|ir_node| create_expression(ir_node, &self.semantic))
+            .map(|ir_node| Expression::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type RevertStatement = RevertStatementStruct;
+pub type RevertStatement<'a> = RevertStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct RevertStatementStruct {
-    pub(crate) ir_node: ir::RevertStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct RevertStatementStruct<'a> {
+    ir_node: &'a ir::RevertStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_revert_statement(
-    ir_node: &ir::RevertStatement,
-    semantic: &Arc<SemanticContext>,
-) -> RevertStatement {
-    RevertStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> RevertStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::RevertStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl RevertStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::RevertStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn error(&self) -> IdentifierPath {
-        create_identifier_path(&self.ir_node.error, &self.semantic)
+    pub fn error(&self) -> IdentifierPath<'a> {
+        IdentifierPath::create(&self.ir_node.error, self.semantic)
     }
 
-    pub fn arguments(&self) -> ArgumentsDeclaration {
-        create_arguments_declaration(&self.ir_node.arguments, &self.semantic)
+    pub fn arguments(&self) -> ArgumentsDeclaration<'a> {
+        ArgumentsDeclaration::create(&self.ir_node.arguments, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ShiftExpression = ShiftExpressionStruct;
+pub type ShiftExpression<'a> = ShiftExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct ShiftExpressionStruct {
-    pub(crate) ir_node: ir::ShiftExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ShiftExpressionStruct<'a> {
+    ir_node: &'a ir::ShiftExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_shift_expression(
-    ir_node: &ir::ShiftExpression,
-    semantic: &Arc<SemanticContext>,
-) -> ShiftExpression {
-    ShiftExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ShiftExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::ShiftExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ShiftExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ShiftExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn left_operand(&self) -> Expression {
-        create_expression(&self.ir_node.left_operand, &self.semantic)
+    pub fn left_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.left_operand, self.semantic)
     }
 
-    pub fn operator(&self) -> ShiftExpressionOperator {
-        create_shift_expression_operator(&self.ir_node.operator, &self.semantic)
+    pub fn operator(&self) -> ShiftExpressionOperator<'a> {
+        ShiftExpressionOperator::create(&self.ir_node.operator, self.semantic)
     }
 
-    pub fn right_operand(&self) -> Expression {
-        create_expression(&self.ir_node.right_operand, &self.semantic)
+    pub fn right_operand(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.right_operand, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type SingleTypedDeclaration = SingleTypedDeclarationStruct;
+pub type SingleTypedDeclaration<'a> = SingleTypedDeclarationStruct<'a>;
 
-#[derive(Clone)]
-pub struct SingleTypedDeclarationStruct {
-    pub(crate) ir_node: ir::SingleTypedDeclaration,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct SingleTypedDeclarationStruct<'a> {
+    ir_node: &'a ir::SingleTypedDeclaration,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_single_typed_declaration(
-    ir_node: &ir::SingleTypedDeclaration,
-    semantic: &Arc<SemanticContext>,
-) -> SingleTypedDeclaration {
-    SingleTypedDeclarationStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> SingleTypedDeclarationStruct<'a> {
+    pub fn create(ir_node: &'a ir::SingleTypedDeclaration, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl SingleTypedDeclarationStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::SingleTypedDeclaration {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn declaration(&self) -> VariableDeclaration {
-        create_variable_declaration(&self.ir_node.declaration, &self.semantic)
+    pub fn declaration(&self) -> VariableDeclaration<'a> {
+        VariableDeclaration::create(&self.ir_node.declaration, self.semantic)
     }
 
-    pub fn value(&self) -> Option<Expression> {
+    pub fn value(&self) -> Option<Expression<'a>> {
         self.ir_node
             .value
             .as_ref()
-            .map(|ir_node| create_expression(ir_node, &self.semantic))
+            .map(|ir_node| Expression::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type SourceUnit = SourceUnitStruct;
+pub type SourceUnit<'a> = SourceUnitStruct<'a>;
 
-#[derive(Clone)]
-pub struct SourceUnitStruct {
-    pub(crate) ir_node: ir::SourceUnit,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct SourceUnitStruct<'a> {
+    ir_node: &'a ir::SourceUnit,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_source_unit(ir_node: &ir::SourceUnit, semantic: &Arc<SemanticContext>) -> SourceUnit {
-    SourceUnitStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> SourceUnitStruct<'a> {
+    pub fn create(ir_node: &'a ir::SourceUnit, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl SourceUnitStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::SourceUnit {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn members(&self) -> SourceUnitMembers {
-        create_source_unit_members(&self.ir_node.members, &self.semantic)
+    pub fn members(&self) -> SourceUnitMembers<'a> {
+        SourceUnitMembers::create(&self.ir_node.members, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type StateVariableAttributes = StateVariableAttributesStruct;
+pub type StateVariableAttributes<'a> = StateVariableAttributesStruct<'a>;
 
-#[derive(Clone)]
-pub struct StateVariableAttributesStruct {
-    pub(crate) ir_node: ir::StateVariableAttributes,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct StateVariableAttributesStruct<'a> {
+    ir_node: &'a ir::StateVariableAttributes,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_state_variable_attributes(
-    ir_node: &ir::StateVariableAttributes,
-    semantic: &Arc<SemanticContext>,
-) -> StateVariableAttributes {
-    StateVariableAttributesStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> StateVariableAttributesStruct<'a> {
+    pub fn create(ir_node: &'a ir::StateVariableAttributes, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl StateVariableAttributesStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::StateVariableAttributes {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
     pub fn visibility(&self) -> StateVariableVisibility {
-        create_state_variable_visibility(&self.ir_node.visibility, &self.semantic)
+        StateVariableVisibility::create(&self.ir_node.visibility, self.semantic)
     }
 
     pub fn mutability(&self) -> StateVariableMutability {
-        create_state_variable_mutability(&self.ir_node.mutability, &self.semantic)
+        StateVariableMutability::create(&self.ir_node.mutability, self.semantic)
     }
 
-    pub fn override_specifier(&self) -> Option<OverridePaths> {
+    pub fn override_specifier(&self) -> Option<OverridePaths<'a>> {
         self.ir_node
             .override_specifier
             .as_ref()
-            .map(|ir_node| create_override_paths(ir_node, &self.semantic))
+            .map(|ir_node| OverridePaths::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type StateVariableDefinition = StateVariableDefinitionStruct;
+pub type StateVariableDefinition<'a> = StateVariableDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct StateVariableDefinitionStruct {
-    pub(crate) ir_node: ir::StateVariableDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct StateVariableDefinitionStruct<'a> {
+    ir_node: &'a ir::StateVariableDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_state_variable_definition(
-    ir_node: &ir::StateVariableDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> StateVariableDefinition {
-    StateVariableDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> StateVariableDefinitionStruct<'a> {
+    pub fn create(ir_node: &'a ir::StateVariableDefinition, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl StateVariableDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::StateVariableDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn type_name(&self) -> TypeName {
-        create_type_name(&self.ir_node.type_name, &self.semantic)
+    pub fn type_name(&self) -> TypeName<'a> {
+        TypeName::create(&self.ir_node.type_name, self.semantic)
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn value(&self) -> Option<Expression> {
+    pub fn value(&self) -> Option<Expression<'a>> {
         self.ir_node
             .value
             .as_ref()
-            .map(|ir_node| create_expression(ir_node, &self.semantic))
+            .map(|ir_node| Expression::create(ir_node, self.semantic))
     }
 
-    pub fn attributes(&self) -> StateVariableAttributes {
-        create_state_variable_attributes(&self.ir_node.attributes, &self.semantic)
+    pub fn attributes(&self) -> StateVariableAttributes<'a> {
+        StateVariableAttributes::create(&self.ir_node.attributes, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type StructDefinition = StructDefinitionStruct;
+pub type StructDefinition<'a> = StructDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct StructDefinitionStruct {
-    pub(crate) ir_node: ir::StructDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct StructDefinitionStruct<'a> {
+    ir_node: &'a ir::StructDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_struct_definition(
-    ir_node: &ir::StructDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> StructDefinition {
-    StructDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> StructDefinitionStruct<'a> {
+    pub fn create(ir_node: &'a ir::StructDefinition, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl StructDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::StructDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn members(&self) -> StructMembers {
-        create_struct_members(&self.ir_node.members, &self.semantic)
+    pub fn members(&self) -> StructMembers<'a> {
+        StructMembers::create(&self.ir_node.members, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type StructMember = StructMemberStruct;
+pub type StructMember<'a> = StructMemberStruct<'a>;
 
-#[derive(Clone)]
-pub struct StructMemberStruct {
-    pub(crate) ir_node: ir::StructMember,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct StructMemberStruct<'a> {
+    ir_node: &'a ir::StructMember,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_struct_member(
-    ir_node: &ir::StructMember,
-    semantic: &Arc<SemanticContext>,
-) -> StructMember {
-    StructMemberStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> StructMemberStruct<'a> {
+    pub fn create(ir_node: &'a ir::StructMember, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl StructMemberStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::StructMember {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn type_name(&self) -> TypeName {
-        create_type_name(&self.ir_node.type_name, &self.semantic)
+    pub fn type_name(&self) -> TypeName<'a> {
+        TypeName::create(&self.ir_node.type_name, self.semantic)
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type TryStatement = TryStatementStruct;
+pub type TryStatement<'a> = TryStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct TryStatementStruct {
-    pub(crate) ir_node: ir::TryStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct TryStatementStruct<'a> {
+    ir_node: &'a ir::TryStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_try_statement(
-    ir_node: &ir::TryStatement,
-    semantic: &Arc<SemanticContext>,
-) -> TryStatement {
-    TryStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> TryStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::TryStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl TryStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::TryStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn expression(&self) -> Expression {
-        create_expression(&self.ir_node.expression, &self.semantic)
+    pub fn expression(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.expression, self.semantic)
     }
 
-    pub fn returns(&self) -> Option<Parameters> {
+    pub fn returns(&self) -> Option<Parameters<'a>> {
         self.ir_node
             .returns
             .as_ref()
-            .map(|ir_node| create_parameters(ir_node, &self.semantic))
+            .map(|ir_node| Parameters::create(ir_node, self.semantic))
     }
 
-    pub fn body(&self) -> Block {
-        create_block(&self.ir_node.body, &self.semantic)
+    pub fn body(&self) -> Block<'a> {
+        Block::create(&self.ir_node.body, self.semantic)
     }
 
-    pub fn catch_clauses(&self) -> CatchClauses {
-        create_catch_clauses(&self.ir_node.catch_clauses, &self.semantic)
+    pub fn catch_clauses(&self) -> CatchClauses<'a> {
+        CatchClauses::create(&self.ir_node.catch_clauses, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type TupleExpression = TupleExpressionStruct;
+pub type TupleExpression<'a> = TupleExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct TupleExpressionStruct {
-    pub(crate) ir_node: ir::TupleExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct TupleExpressionStruct<'a> {
+    ir_node: &'a ir::TupleExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_tuple_expression(
-    ir_node: &ir::TupleExpression,
-    semantic: &Arc<SemanticContext>,
-) -> TupleExpression {
-    TupleExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> TupleExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::TupleExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl TupleExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::TupleExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn items(&self) -> TupleValues {
-        create_tuple_values(&self.ir_node.items, &self.semantic)
+    pub fn items(&self) -> TupleValues<'a> {
+        TupleValues::create(&self.ir_node.items, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type TupleValue = TupleValueStruct;
+pub type TupleValue<'a> = TupleValueStruct<'a>;
 
-#[derive(Clone)]
-pub struct TupleValueStruct {
-    pub(crate) ir_node: ir::TupleValue,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct TupleValueStruct<'a> {
+    ir_node: &'a ir::TupleValue,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_tuple_value(ir_node: &ir::TupleValue, semantic: &Arc<SemanticContext>) -> TupleValue {
-    TupleValueStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> TupleValueStruct<'a> {
+    pub fn create(ir_node: &'a ir::TupleValue, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl TupleValueStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::TupleValue {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn expression(&self) -> Option<Expression> {
+    pub fn expression(&self) -> Option<Expression<'a>> {
         self.ir_node
             .expression
             .as_ref()
-            .map(|ir_node| create_expression(ir_node, &self.semantic))
+            .map(|ir_node| Expression::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type TypeExpression = TypeExpressionStruct;
+pub type TypeExpression<'a> = TypeExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct TypeExpressionStruct {
-    pub(crate) ir_node: ir::TypeExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct TypeExpressionStruct<'a> {
+    ir_node: &'a ir::TypeExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_type_expression(
-    ir_node: &ir::TypeExpression,
-    semantic: &Arc<SemanticContext>,
-) -> TypeExpression {
-    TypeExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> TypeExpressionStruct<'a> {
+    pub fn create(ir_node: &'a ir::TypeExpression, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl TypeExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::TypeExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn type_name(&self) -> TypeName {
-        create_type_name(&self.ir_node.type_name, &self.semantic)
+    pub fn type_name(&self) -> TypeName<'a> {
+        TypeName::create(&self.ir_node.type_name, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type UncheckedBlock = UncheckedBlockStruct;
+pub type UncheckedBlock<'a> = UncheckedBlockStruct<'a>;
 
-#[derive(Clone)]
-pub struct UncheckedBlockStruct {
-    pub(crate) ir_node: ir::UncheckedBlock,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct UncheckedBlockStruct<'a> {
+    ir_node: &'a ir::UncheckedBlock,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_unchecked_block(
-    ir_node: &ir::UncheckedBlock,
-    semantic: &Arc<SemanticContext>,
-) -> UncheckedBlock {
-    UncheckedBlockStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> UncheckedBlockStruct<'a> {
+    pub fn create(ir_node: &'a ir::UncheckedBlock, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl UncheckedBlockStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::UncheckedBlock {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn block(&self) -> Block {
-        create_block(&self.ir_node.block, &self.semantic)
+    pub fn block(&self) -> Block<'a> {
+        Block::create(&self.ir_node.block, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type UserDefinedValueTypeDefinition = UserDefinedValueTypeDefinitionStruct;
+pub type UserDefinedValueTypeDefinition<'a> = UserDefinedValueTypeDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct UserDefinedValueTypeDefinitionStruct {
-    pub(crate) ir_node: ir::UserDefinedValueTypeDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct UserDefinedValueTypeDefinitionStruct<'a> {
+    ir_node: &'a ir::UserDefinedValueTypeDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_user_defined_value_type_definition(
-    ir_node: &ir::UserDefinedValueTypeDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> UserDefinedValueTypeDefinition {
-    UserDefinedValueTypeDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> UserDefinedValueTypeDefinitionStruct<'a> {
+    pub fn create(
+        ir_node: &'a ir::UserDefinedValueTypeDefinition,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl UserDefinedValueTypeDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::UserDefinedValueTypeDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn value_type(&self) -> ElementaryType {
-        create_elementary_type(&self.ir_node.value_type, &self.semantic)
+    pub fn value_type(&self) -> ElementaryType<'a> {
+        ElementaryType::create(&self.ir_node.value_type, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type UsingDeconstruction = UsingDeconstructionStruct;
+pub type UsingDeconstruction<'a> = UsingDeconstructionStruct<'a>;
 
-#[derive(Clone)]
-pub struct UsingDeconstructionStruct {
-    pub(crate) ir_node: ir::UsingDeconstruction,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct UsingDeconstructionStruct<'a> {
+    ir_node: &'a ir::UsingDeconstruction,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_using_deconstruction(
-    ir_node: &ir::UsingDeconstruction,
-    semantic: &Arc<SemanticContext>,
-) -> UsingDeconstruction {
-    UsingDeconstructionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> UsingDeconstructionStruct<'a> {
+    pub fn create(ir_node: &'a ir::UsingDeconstruction, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl UsingDeconstructionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::UsingDeconstruction {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn symbols(&self) -> UsingDeconstructionSymbols {
-        create_using_deconstruction_symbols(&self.ir_node.symbols, &self.semantic)
+    pub fn symbols(&self) -> UsingDeconstructionSymbols<'a> {
+        UsingDeconstructionSymbols::create(&self.ir_node.symbols, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type UsingDeconstructionSymbol = UsingDeconstructionSymbolStruct;
+pub type UsingDeconstructionSymbol<'a> = UsingDeconstructionSymbolStruct<'a>;
 
-#[derive(Clone)]
-pub struct UsingDeconstructionSymbolStruct {
-    pub(crate) ir_node: ir::UsingDeconstructionSymbol,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct UsingDeconstructionSymbolStruct<'a> {
+    ir_node: &'a ir::UsingDeconstructionSymbol,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_using_deconstruction_symbol(
-    ir_node: &ir::UsingDeconstructionSymbol,
-    semantic: &Arc<SemanticContext>,
-) -> UsingDeconstructionSymbol {
-    UsingDeconstructionSymbolStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> UsingDeconstructionSymbolStruct<'a> {
+    pub fn create(
+        ir_node: &'a ir::UsingDeconstructionSymbol,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl UsingDeconstructionSymbolStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::UsingDeconstructionSymbol {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> IdentifierPath {
-        create_identifier_path(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> IdentifierPath<'a> {
+        IdentifierPath::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn alias(&self) -> Option<UsingOperator> {
+    pub fn alias(&self) -> Option<UsingOperator<'a>> {
         self.ir_node
             .alias
             .as_ref()
-            .map(|ir_node| create_using_operator(ir_node, &self.semantic))
+            .map(|ir_node| UsingOperator::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type UsingDirective = UsingDirectiveStruct;
+pub type UsingDirective<'a> = UsingDirectiveStruct<'a>;
 
-#[derive(Clone)]
-pub struct UsingDirectiveStruct {
-    pub(crate) ir_node: ir::UsingDirective,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct UsingDirectiveStruct<'a> {
+    ir_node: &'a ir::UsingDirective,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_using_directive(
-    ir_node: &ir::UsingDirective,
-    semantic: &Arc<SemanticContext>,
-) -> UsingDirective {
-    UsingDirectiveStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> UsingDirectiveStruct<'a> {
+    pub fn create(ir_node: &'a ir::UsingDirective, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl UsingDirectiveStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::UsingDirective {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn clause(&self) -> UsingClause {
-        create_using_clause(&self.ir_node.clause, &self.semantic)
+    pub fn clause(&self) -> UsingClause<'a> {
+        UsingClause::create(&self.ir_node.clause, self.semantic)
     }
 
-    pub fn target(&self) -> UsingTarget {
-        create_using_target(&self.ir_node.target, &self.semantic)
+    pub fn target(&self) -> UsingTarget<'a> {
+        UsingTarget::create(&self.ir_node.target, self.semantic)
     }
 
     pub fn is_global(&self) -> bool {
         self.ir_node.is_global
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type VariableDeclaration = VariableDeclarationStruct;
+pub type VariableDeclaration<'a> = VariableDeclarationStruct<'a>;
 
-#[derive(Clone)]
-pub struct VariableDeclarationStruct {
-    pub(crate) ir_node: ir::VariableDeclaration,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct VariableDeclarationStruct<'a> {
+    ir_node: &'a ir::VariableDeclaration,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_variable_declaration(
-    ir_node: &ir::VariableDeclaration,
-    semantic: &Arc<SemanticContext>,
-) -> VariableDeclaration {
-    VariableDeclarationStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> VariableDeclarationStruct<'a> {
+    pub fn create(ir_node: &'a ir::VariableDeclaration, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl VariableDeclarationStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::VariableDeclaration {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn type_name(&self) -> TypeName {
-        create_type_name(&self.ir_node.type_name, &self.semantic)
+    pub fn type_name(&self) -> TypeName<'a> {
+        TypeName::create(&self.ir_node.type_name, self.semantic)
     }
 
-    pub fn storage_location(&self) -> Option<StorageLocation> {
+    pub fn storage_location(&self) -> Option<StorageLocation<'a>> {
         self.ir_node
             .storage_location
             .as_ref()
-            .map(|ir_node| create_storage_location(ir_node, &self.semantic))
+            .map(|ir_node| StorageLocation::create(ir_node, self.semantic))
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type VariableDeclarationStatement = VariableDeclarationStatementStruct;
+pub type VariableDeclarationStatement<'a> = VariableDeclarationStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct VariableDeclarationStatementStruct {
-    pub(crate) ir_node: ir::VariableDeclarationStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct VariableDeclarationStatementStruct<'a> {
+    ir_node: &'a ir::VariableDeclarationStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_variable_declaration_statement(
-    ir_node: &ir::VariableDeclarationStatement,
-    semantic: &Arc<SemanticContext>,
-) -> VariableDeclarationStatement {
-    VariableDeclarationStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> VariableDeclarationStatementStruct<'a> {
+    pub fn create(
+        ir_node: &'a ir::VariableDeclarationStatement,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl VariableDeclarationStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::VariableDeclarationStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn target(&self) -> VariableDeclarationTarget {
-        create_variable_declaration_target(&self.ir_node.target, &self.semantic)
+    pub fn target(&self) -> VariableDeclarationTarget<'a> {
+        VariableDeclarationTarget::create(&self.ir_node.target, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type VersionPragma = VersionPragmaStruct;
+pub type VersionPragma<'a> = VersionPragmaStruct<'a>;
 
-#[derive(Clone)]
-pub struct VersionPragmaStruct {
-    pub(crate) ir_node: ir::VersionPragma,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct VersionPragmaStruct<'a> {
+    ir_node: &'a ir::VersionPragma,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_version_pragma(
-    ir_node: &ir::VersionPragma,
-    semantic: &Arc<SemanticContext>,
-) -> VersionPragma {
-    VersionPragmaStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> VersionPragmaStruct<'a> {
+    pub fn create(ir_node: &'a ir::VersionPragma, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl VersionPragmaStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::VersionPragma {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn sets(&self) -> VersionPragmaExpressionSets {
-        create_version_pragma_expression_sets(&self.ir_node.sets, &self.semantic)
+    pub fn sets(&self) -> VersionPragmaExpressionSets<'a> {
+        VersionPragmaExpressionSets::create(&self.ir_node.sets, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type VersionPragmaComparator = VersionPragmaComparatorStruct;
+pub type VersionPragmaComparator<'a> = VersionPragmaComparatorStruct<'a>;
 
-#[derive(Clone)]
-pub struct VersionPragmaComparatorStruct {
-    pub(crate) ir_node: ir::VersionPragmaComparator,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct VersionPragmaComparatorStruct<'a> {
+    ir_node: &'a ir::VersionPragmaComparator,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_version_pragma_comparator(
-    ir_node: &ir::VersionPragmaComparator,
-    semantic: &Arc<SemanticContext>,
-) -> VersionPragmaComparator {
-    VersionPragmaComparatorStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> VersionPragmaComparatorStruct<'a> {
+    pub fn create(ir_node: &'a ir::VersionPragmaComparator, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl VersionPragmaComparatorStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::VersionPragmaComparator {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
     pub fn operator(&self) -> VersionPragmaOperator {
-        create_version_pragma_operator(&self.ir_node.operator, &self.semantic)
+        VersionPragmaOperator::create(&self.ir_node.operator, self.semantic)
     }
 
-    pub fn specifier(&self) -> VersionPragmaSpecifier {
-        create_version_pragma_specifier(&self.ir_node.specifier, &self.semantic)
+    pub fn specifier(&self) -> VersionPragmaSpecifier<'a> {
+        VersionPragmaSpecifier::create(&self.ir_node.specifier, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type WhileStatement = WhileStatementStruct;
+pub type WhileStatement<'a> = WhileStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct WhileStatementStruct {
-    pub(crate) ir_node: ir::WhileStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct WhileStatementStruct<'a> {
+    ir_node: &'a ir::WhileStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_while_statement(
-    ir_node: &ir::WhileStatement,
-    semantic: &Arc<SemanticContext>,
-) -> WhileStatement {
-    WhileStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> WhileStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::WhileStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl WhileStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::WhileStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn condition(&self) -> Expression {
-        create_expression(&self.ir_node.condition, &self.semantic)
+    pub fn condition(&self) -> Expression<'a> {
+        Expression::create(&self.ir_node.condition, self.semantic)
     }
 
-    pub fn body(&self) -> Statement {
-        create_statement(&self.ir_node.body, &self.semantic)
+    pub fn body(&self) -> Statement<'a> {
+        Statement::create(&self.ir_node.body, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulBlock = YulBlockStruct;
+pub type YulBlock<'a> = YulBlockStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulBlockStruct {
-    pub(crate) ir_node: ir::YulBlock,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulBlockStruct<'a> {
+    ir_node: &'a ir::YulBlock,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_block(ir_node: &ir::YulBlock, semantic: &Arc<SemanticContext>) -> YulBlock {
-    YulBlockStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulBlockStruct<'a> {
+    pub fn create(ir_node: &'a ir::YulBlock, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulBlockStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulBlock {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn statements(&self) -> YulStatements {
-        create_yul_statements(&self.ir_node.statements, &self.semantic)
+    pub fn statements(&self) -> YulStatements<'a> {
+        YulStatements::create(&self.ir_node.statements, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulBreakStatement = YulBreakStatementStruct;
+pub type YulBreakStatement<'a> = YulBreakStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulBreakStatementStruct {
-    pub(crate) ir_node: ir::YulBreakStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulBreakStatementStruct<'a> {
+    ir_node: &'a ir::YulBreakStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_break_statement(
-    ir_node: &ir::YulBreakStatement,
-    semantic: &Arc<SemanticContext>,
-) -> YulBreakStatement {
-    YulBreakStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulBreakStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::YulBreakStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulBreakStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulBreakStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulContinueStatement = YulContinueStatementStruct;
+pub type YulContinueStatement<'a> = YulContinueStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulContinueStatementStruct {
-    pub(crate) ir_node: ir::YulContinueStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulContinueStatementStruct<'a> {
+    ir_node: &'a ir::YulContinueStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_continue_statement(
-    ir_node: &ir::YulContinueStatement,
-    semantic: &Arc<SemanticContext>,
-) -> YulContinueStatement {
-    YulContinueStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulContinueStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::YulContinueStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulContinueStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulContinueStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulDefaultCase = YulDefaultCaseStruct;
+pub type YulDefaultCase<'a> = YulDefaultCaseStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulDefaultCaseStruct {
-    pub(crate) ir_node: ir::YulDefaultCase,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulDefaultCaseStruct<'a> {
+    ir_node: &'a ir::YulDefaultCase,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_default_case(
-    ir_node: &ir::YulDefaultCase,
-    semantic: &Arc<SemanticContext>,
-) -> YulDefaultCase {
-    YulDefaultCaseStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulDefaultCaseStruct<'a> {
+    pub fn create(ir_node: &'a ir::YulDefaultCase, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulDefaultCaseStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulDefaultCase {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn body(&self) -> YulBlock {
-        create_yul_block(&self.ir_node.body, &self.semantic)
+    pub fn body(&self) -> YulBlock<'a> {
+        YulBlock::create(&self.ir_node.body, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulForStatement = YulForStatementStruct;
+pub type YulForStatement<'a> = YulForStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulForStatementStruct {
-    pub(crate) ir_node: ir::YulForStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulForStatementStruct<'a> {
+    ir_node: &'a ir::YulForStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_for_statement(
-    ir_node: &ir::YulForStatement,
-    semantic: &Arc<SemanticContext>,
-) -> YulForStatement {
-    YulForStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulForStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::YulForStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulForStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulForStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn initialization(&self) -> YulBlock {
-        create_yul_block(&self.ir_node.initialization, &self.semantic)
+    pub fn initialization(&self) -> YulBlock<'a> {
+        YulBlock::create(&self.ir_node.initialization, self.semantic)
     }
 
-    pub fn condition(&self) -> YulExpression {
-        create_yul_expression(&self.ir_node.condition, &self.semantic)
+    pub fn condition(&self) -> YulExpression<'a> {
+        YulExpression::create(&self.ir_node.condition, self.semantic)
     }
 
-    pub fn iterator(&self) -> YulBlock {
-        create_yul_block(&self.ir_node.iterator, &self.semantic)
+    pub fn iterator(&self) -> YulBlock<'a> {
+        YulBlock::create(&self.ir_node.iterator, self.semantic)
     }
 
-    pub fn body(&self) -> YulBlock {
-        create_yul_block(&self.ir_node.body, &self.semantic)
+    pub fn body(&self) -> YulBlock<'a> {
+        YulBlock::create(&self.ir_node.body, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulFunctionCallExpression = YulFunctionCallExpressionStruct;
+pub type YulFunctionCallExpression<'a> = YulFunctionCallExpressionStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulFunctionCallExpressionStruct {
-    pub(crate) ir_node: ir::YulFunctionCallExpression,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulFunctionCallExpressionStruct<'a> {
+    ir_node: &'a ir::YulFunctionCallExpression,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_function_call_expression(
-    ir_node: &ir::YulFunctionCallExpression,
-    semantic: &Arc<SemanticContext>,
-) -> YulFunctionCallExpression {
-    YulFunctionCallExpressionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulFunctionCallExpressionStruct<'a> {
+    pub fn create(
+        ir_node: &'a ir::YulFunctionCallExpression,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulFunctionCallExpressionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulFunctionCallExpression {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn operand(&self) -> YulExpression {
-        create_yul_expression(&self.ir_node.operand, &self.semantic)
+    pub fn operand(&self) -> YulExpression<'a> {
+        YulExpression::create(&self.ir_node.operand, self.semantic)
     }
 
-    pub fn arguments(&self) -> YulArguments {
-        create_yul_arguments(&self.ir_node.arguments, &self.semantic)
+    pub fn arguments(&self) -> YulArguments<'a> {
+        YulArguments::create(&self.ir_node.arguments, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulFunctionDefinition = YulFunctionDefinitionStruct;
+pub type YulFunctionDefinition<'a> = YulFunctionDefinitionStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulFunctionDefinitionStruct {
-    pub(crate) ir_node: ir::YulFunctionDefinition,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulFunctionDefinitionStruct<'a> {
+    ir_node: &'a ir::YulFunctionDefinition,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_function_definition(
-    ir_node: &ir::YulFunctionDefinition,
-    semantic: &Arc<SemanticContext>,
-) -> YulFunctionDefinition {
-    YulFunctionDefinitionStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulFunctionDefinitionStruct<'a> {
+    pub fn create(ir_node: &'a ir::YulFunctionDefinition, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulFunctionDefinitionStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulFunctionDefinition {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn name(&self) -> Identifier {
-        create_identifier(&self.ir_node.name, &self.semantic)
+    pub fn name(&self) -> Identifier<'a> {
+        Identifier::create(&self.ir_node.name, self.semantic)
     }
 
-    pub fn parameters(&self) -> YulParameters {
-        create_yul_parameters(&self.ir_node.parameters, &self.semantic)
+    pub fn parameters(&self) -> YulParameters<'a> {
+        YulParameters::create(&self.ir_node.parameters, self.semantic)
     }
 
-    pub fn returns(&self) -> Option<YulVariableNames> {
+    pub fn returns(&self) -> Option<YulVariableNames<'a>> {
         self.ir_node
             .returns
             .as_ref()
-            .map(|ir_node| create_yul_variable_names(ir_node, &self.semantic))
+            .map(|ir_node| YulVariableNames::create(ir_node, self.semantic))
     }
 
-    pub fn body(&self) -> YulBlock {
-        create_yul_block(&self.ir_node.body, &self.semantic)
+    pub fn body(&self) -> YulBlock<'a> {
+        YulBlock::create(&self.ir_node.body, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulIfStatement = YulIfStatementStruct;
+pub type YulIfStatement<'a> = YulIfStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulIfStatementStruct {
-    pub(crate) ir_node: ir::YulIfStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulIfStatementStruct<'a> {
+    ir_node: &'a ir::YulIfStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_if_statement(
-    ir_node: &ir::YulIfStatement,
-    semantic: &Arc<SemanticContext>,
-) -> YulIfStatement {
-    YulIfStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulIfStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::YulIfStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulIfStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulIfStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn condition(&self) -> YulExpression {
-        create_yul_expression(&self.ir_node.condition, &self.semantic)
+    pub fn condition(&self) -> YulExpression<'a> {
+        YulExpression::create(&self.ir_node.condition, self.semantic)
     }
 
-    pub fn body(&self) -> YulBlock {
-        create_yul_block(&self.ir_node.body, &self.semantic)
+    pub fn body(&self) -> YulBlock<'a> {
+        YulBlock::create(&self.ir_node.body, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulLeaveStatement = YulLeaveStatementStruct;
+pub type YulLeaveStatement<'a> = YulLeaveStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulLeaveStatementStruct {
-    pub(crate) ir_node: ir::YulLeaveStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulLeaveStatementStruct<'a> {
+    ir_node: &'a ir::YulLeaveStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_leave_statement(
-    ir_node: &ir::YulLeaveStatement,
-    semantic: &Arc<SemanticContext>,
-) -> YulLeaveStatement {
-    YulLeaveStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulLeaveStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::YulLeaveStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulLeaveStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulLeaveStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulSwitchStatement = YulSwitchStatementStruct;
+pub type YulSwitchStatement<'a> = YulSwitchStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulSwitchStatementStruct {
-    pub(crate) ir_node: ir::YulSwitchStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulSwitchStatementStruct<'a> {
+    ir_node: &'a ir::YulSwitchStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_switch_statement(
-    ir_node: &ir::YulSwitchStatement,
-    semantic: &Arc<SemanticContext>,
-) -> YulSwitchStatement {
-    YulSwitchStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulSwitchStatementStruct<'a> {
+    pub fn create(ir_node: &'a ir::YulSwitchStatement, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulSwitchStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulSwitchStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn expression(&self) -> YulExpression {
-        create_yul_expression(&self.ir_node.expression, &self.semantic)
+    pub fn expression(&self) -> YulExpression<'a> {
+        YulExpression::create(&self.ir_node.expression, self.semantic)
     }
 
-    pub fn value_cases(&self) -> YulValueCases {
-        create_yul_value_cases(&self.ir_node.value_cases, &self.semantic)
+    pub fn value_cases(&self) -> YulValueCases<'a> {
+        YulValueCases::create(&self.ir_node.value_cases, self.semantic)
     }
 
-    pub fn default_case(&self) -> Option<YulDefaultCase> {
+    pub fn default_case(&self) -> Option<YulDefaultCase<'a>> {
         self.ir_node
             .default_case
             .as_ref()
-            .map(|ir_node| create_yul_default_case(ir_node, &self.semantic))
+            .map(|ir_node| YulDefaultCase::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulValueCase = YulValueCaseStruct;
+pub type YulValueCase<'a> = YulValueCaseStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulValueCaseStruct {
-    pub(crate) ir_node: ir::YulValueCase,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulValueCaseStruct<'a> {
+    ir_node: &'a ir::YulValueCase,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_value_case(
-    ir_node: &ir::YulValueCase,
-    semantic: &Arc<SemanticContext>,
-) -> YulValueCase {
-    YulValueCaseStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulValueCaseStruct<'a> {
+    pub fn create(ir_node: &'a ir::YulValueCase, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulValueCaseStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulValueCase {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn value(&self) -> YulLiteral {
-        create_yul_literal(&self.ir_node.value, &self.semantic)
+    pub fn value(&self) -> YulLiteral<'a> {
+        YulLiteral::create(&self.ir_node.value, self.semantic)
     }
 
-    pub fn body(&self) -> YulBlock {
-        create_yul_block(&self.ir_node.body, &self.semantic)
+    pub fn body(&self) -> YulBlock<'a> {
+        YulBlock::create(&self.ir_node.body, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulVariableAssignmentStatement = YulVariableAssignmentStatementStruct;
+pub type YulVariableAssignmentStatement<'a> = YulVariableAssignmentStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulVariableAssignmentStatementStruct {
-    pub(crate) ir_node: ir::YulVariableAssignmentStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulVariableAssignmentStatementStruct<'a> {
+    ir_node: &'a ir::YulVariableAssignmentStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_variable_assignment_statement(
-    ir_node: &ir::YulVariableAssignmentStatement,
-    semantic: &Arc<SemanticContext>,
-) -> YulVariableAssignmentStatement {
-    YulVariableAssignmentStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulVariableAssignmentStatementStruct<'a> {
+    pub fn create(
+        ir_node: &'a ir::YulVariableAssignmentStatement,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulVariableAssignmentStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulVariableAssignmentStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn variables(&self) -> YulPaths {
-        create_yul_paths(&self.ir_node.variables, &self.semantic)
+    pub fn variables(&self) -> YulPaths<'a> {
+        YulPaths::create(&self.ir_node.variables, self.semantic)
     }
 
-    pub fn expression(&self) -> YulExpression {
-        create_yul_expression(&self.ir_node.expression, &self.semantic)
+    pub fn expression(&self) -> YulExpression<'a> {
+        YulExpression::create(&self.ir_node.expression, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulVariableDeclarationStatement = YulVariableDeclarationStatementStruct;
+pub type YulVariableDeclarationStatement<'a> = YulVariableDeclarationStatementStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulVariableDeclarationStatementStruct {
-    pub(crate) ir_node: ir::YulVariableDeclarationStatement,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulVariableDeclarationStatementStruct<'a> {
+    ir_node: &'a ir::YulVariableDeclarationStatement,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_variable_declaration_statement(
-    ir_node: &ir::YulVariableDeclarationStatement,
-    semantic: &Arc<SemanticContext>,
-) -> YulVariableDeclarationStatement {
-    YulVariableDeclarationStatementStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulVariableDeclarationStatementStruct<'a> {
+    pub fn create(
+        ir_node: &'a ir::YulVariableDeclarationStatement,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulVariableDeclarationStatementStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulVariableDeclarationStatement {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn variables(&self) -> YulVariableNames {
-        create_yul_variable_names(&self.ir_node.variables, &self.semantic)
+    pub fn variables(&self) -> YulVariableNames<'a> {
+        YulVariableNames::create(&self.ir_node.variables, self.semantic)
     }
 
-    pub fn value(&self) -> Option<YulVariableDeclarationValue> {
+    pub fn value(&self) -> Option<YulVariableDeclarationValue<'a>> {
         self.ir_node
             .value
             .as_ref()
-            .map(|ir_node| create_yul_variable_declaration_value(ir_node, &self.semantic))
+            .map(|ir_node| YulVariableDeclarationValue::create(ir_node, self.semantic))
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type YulVariableDeclarationValue = YulVariableDeclarationValueStruct;
+pub type YulVariableDeclarationValue<'a> = YulVariableDeclarationValueStruct<'a>;
 
-#[derive(Clone)]
-pub struct YulVariableDeclarationValueStruct {
-    pub(crate) ir_node: ir::YulVariableDeclarationValue,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct YulVariableDeclarationValueStruct<'a> {
+    ir_node: &'a ir::YulVariableDeclarationValue,
+    semantic: &'a SemanticContext,
 }
 
-pub fn create_yul_variable_declaration_value(
-    ir_node: &ir::YulVariableDeclarationValue,
-    semantic: &Arc<SemanticContext>,
-) -> YulVariableDeclarationValue {
-    YulVariableDeclarationValueStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> YulVariableDeclarationValueStruct<'a> {
+    pub fn create(
+        ir_node: &'a ir::YulVariableDeclarationValue,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl YulVariableDeclarationValueStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::YulVariableDeclarationValue {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn expression(&self) -> YulExpression {
-        create_yul_expression(&self.ir_node.expression, &self.semantic)
+    pub fn expression(&self) -> YulExpression<'a> {
+        YulExpression::create(&self.ir_node.expression, self.semantic)
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
@@ -4429,291 +4673,277 @@ impl YulVariableDeclarationValueStruct {
 // Choices
 //
 
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum AbicoderVersion {
     V1,
     V2,
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_abicoder_version(
-    ir_node: &ir::AbicoderVersion,
-    semantic: &Arc<SemanticContext>,
-) -> AbicoderVersion {
-    match ir_node {
-        ir::AbicoderVersion::V1 => AbicoderVersion::V1,
-        ir::AbicoderVersion::V2 => AbicoderVersion::V2,
-    }
-}
-
-#[derive(Clone)]
-pub enum AdditiveExpressionOperator {
-    Minus(Minus),
-    Plus(Plus),
-}
-
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_additive_expression_operator(
-    ir_node: &ir::AdditiveExpressionOperator,
-    semantic: &Arc<SemanticContext>,
-) -> AdditiveExpressionOperator {
-    match ir_node {
-        ir::AdditiveExpressionOperator::Minus(variant) => {
-            AdditiveExpressionOperator::Minus(create_minus(variant, semantic))
-        }
-        ir::AdditiveExpressionOperator::Plus(variant) => {
-            AdditiveExpressionOperator::Plus(create_plus(variant, semantic))
+impl AbicoderVersion {
+    #[allow(clippy::clone_on_copy)]
+    #[allow(clippy::trivially_copy_pass_by_ref)]
+    pub(crate) fn create(ir_node: &ir::AbicoderVersion, semantic: &SemanticContext) -> Self {
+        match ir_node {
+            ir::AbicoderVersion::V1 => Self::V1,
+            ir::AbicoderVersion::V2 => Self::V2,
         }
     }
 }
 
-#[derive(Clone)]
-pub enum ArgumentsDeclaration {
-    PositionalArguments(PositionalArguments),
-    NamedArguments(NamedArguments),
+#[derive(Clone, Copy)]
+pub enum AdditiveExpressionOperator<'a> {
+    Minus(Minus<'a>),
+    Plus(Plus<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_arguments_declaration(
-    ir_node: &ir::ArgumentsDeclaration,
-    semantic: &Arc<SemanticContext>,
-) -> ArgumentsDeclaration {
-    match ir_node {
-        ir::ArgumentsDeclaration::PositionalArguments(nodes) => {
-            ArgumentsDeclaration::PositionalArguments(create_positional_arguments(nodes, semantic))
-        }
-        ir::ArgumentsDeclaration::NamedArguments(nodes) => {
-            ArgumentsDeclaration::NamedArguments(create_named_arguments(nodes, semantic))
+impl<'a> AdditiveExpressionOperator<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(
+        ir_node: &'a ir::AdditiveExpressionOperator,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::AdditiveExpressionOperator::Minus(variant) => {
+                Self::Minus(Minus::create(variant, semantic))
+            }
+            ir::AdditiveExpressionOperator::Plus(variant) => {
+                Self::Plus(Plus::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum AssignmentExpressionOperator {
-    AmpersandEqual(AmpersandEqual),
-    AsteriskEqual(AsteriskEqual),
-    BarEqual(BarEqual),
-    CaretEqual(CaretEqual),
-    Equal(Equal),
-    GreaterThanGreaterThanEqual(GreaterThanGreaterThanEqual),
-    GreaterThanGreaterThanGreaterThanEqual(GreaterThanGreaterThanGreaterThanEqual),
-    LessThanLessThanEqual(LessThanLessThanEqual),
-    MinusEqual(MinusEqual),
-    PercentEqual(PercentEqual),
-    PlusEqual(PlusEqual),
-    SlashEqual(SlashEqual),
+#[derive(Clone, Copy)]
+pub enum ArgumentsDeclaration<'a> {
+    PositionalArguments(PositionalArguments<'a>),
+    NamedArguments(NamedArguments<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_assignment_expression_operator(
-    ir_node: &ir::AssignmentExpressionOperator,
-    semantic: &Arc<SemanticContext>,
-) -> AssignmentExpressionOperator {
-    match ir_node {
-        ir::AssignmentExpressionOperator::AmpersandEqual(variant) => {
-            AssignmentExpressionOperator::AmpersandEqual(create_ampersand_equal(variant, semantic))
-        }
-        ir::AssignmentExpressionOperator::AsteriskEqual(variant) => {
-            AssignmentExpressionOperator::AsteriskEqual(create_asterisk_equal(variant, semantic))
-        }
-        ir::AssignmentExpressionOperator::BarEqual(variant) => {
-            AssignmentExpressionOperator::BarEqual(create_bar_equal(variant, semantic))
-        }
-        ir::AssignmentExpressionOperator::CaretEqual(variant) => {
-            AssignmentExpressionOperator::CaretEqual(create_caret_equal(variant, semantic))
-        }
-        ir::AssignmentExpressionOperator::Equal(variant) => {
-            AssignmentExpressionOperator::Equal(create_equal(variant, semantic))
-        }
-        ir::AssignmentExpressionOperator::GreaterThanGreaterThanEqual(variant) => {
-            AssignmentExpressionOperator::GreaterThanGreaterThanEqual(
-                create_greater_than_greater_than_equal(variant, semantic),
-            )
-        }
-        ir::AssignmentExpressionOperator::GreaterThanGreaterThanGreaterThanEqual(variant) => {
-            AssignmentExpressionOperator::GreaterThanGreaterThanGreaterThanEqual(
-                create_greater_than_greater_than_greater_than_equal(variant, semantic),
-            )
-        }
-        ir::AssignmentExpressionOperator::LessThanLessThanEqual(variant) => {
-            AssignmentExpressionOperator::LessThanLessThanEqual(create_less_than_less_than_equal(
-                variant, semantic,
-            ))
-        }
-        ir::AssignmentExpressionOperator::MinusEqual(variant) => {
-            AssignmentExpressionOperator::MinusEqual(create_minus_equal(variant, semantic))
-        }
-        ir::AssignmentExpressionOperator::PercentEqual(variant) => {
-            AssignmentExpressionOperator::PercentEqual(create_percent_equal(variant, semantic))
-        }
-        ir::AssignmentExpressionOperator::PlusEqual(variant) => {
-            AssignmentExpressionOperator::PlusEqual(create_plus_equal(variant, semantic))
-        }
-        ir::AssignmentExpressionOperator::SlashEqual(variant) => {
-            AssignmentExpressionOperator::SlashEqual(create_slash_equal(variant, semantic))
+impl<'a> ArgumentsDeclaration<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(
+        ir_node: &'a ir::ArgumentsDeclaration,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::ArgumentsDeclaration::PositionalArguments(variant) => {
+                Self::PositionalArguments(PositionalArguments::create(variant, semantic))
+            }
+            ir::ArgumentsDeclaration::NamedArguments(variant) => {
+                Self::NamedArguments(NamedArguments::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Copy)]
+pub enum AssignmentExpressionOperator<'a> {
+    AmpersandEqual(AmpersandEqual<'a>),
+    AsteriskEqual(AsteriskEqual<'a>),
+    BarEqual(BarEqual<'a>),
+    CaretEqual(CaretEqual<'a>),
+    Equal(Equal<'a>),
+    GreaterThanGreaterThanEqual(GreaterThanGreaterThanEqual<'a>),
+    GreaterThanGreaterThanGreaterThanEqual(GreaterThanGreaterThanGreaterThanEqual<'a>),
+    LessThanLessThanEqual(LessThanLessThanEqual<'a>),
+    MinusEqual(MinusEqual<'a>),
+    PercentEqual(PercentEqual<'a>),
+    PlusEqual(PlusEqual<'a>),
+    SlashEqual(SlashEqual<'a>),
+}
+
+impl<'a> AssignmentExpressionOperator<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(
+        ir_node: &'a ir::AssignmentExpressionOperator,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::AssignmentExpressionOperator::AmpersandEqual(variant) => {
+                Self::AmpersandEqual(AmpersandEqual::create(variant, semantic))
+            }
+            ir::AssignmentExpressionOperator::AsteriskEqual(variant) => {
+                Self::AsteriskEqual(AsteriskEqual::create(variant, semantic))
+            }
+            ir::AssignmentExpressionOperator::BarEqual(variant) => {
+                Self::BarEqual(BarEqual::create(variant, semantic))
+            }
+            ir::AssignmentExpressionOperator::CaretEqual(variant) => {
+                Self::CaretEqual(CaretEqual::create(variant, semantic))
+            }
+            ir::AssignmentExpressionOperator::Equal(variant) => {
+                Self::Equal(Equal::create(variant, semantic))
+            }
+            ir::AssignmentExpressionOperator::GreaterThanGreaterThanEqual(variant) => {
+                Self::GreaterThanGreaterThanEqual(GreaterThanGreaterThanEqual::create(
+                    variant, semantic,
+                ))
+            }
+            ir::AssignmentExpressionOperator::GreaterThanGreaterThanGreaterThanEqual(variant) => {
+                Self::GreaterThanGreaterThanGreaterThanEqual(
+                    GreaterThanGreaterThanGreaterThanEqual::create(variant, semantic),
+                )
+            }
+            ir::AssignmentExpressionOperator::LessThanLessThanEqual(variant) => {
+                Self::LessThanLessThanEqual(LessThanLessThanEqual::create(variant, semantic))
+            }
+            ir::AssignmentExpressionOperator::MinusEqual(variant) => {
+                Self::MinusEqual(MinusEqual::create(variant, semantic))
+            }
+            ir::AssignmentExpressionOperator::PercentEqual(variant) => {
+                Self::PercentEqual(PercentEqual::create(variant, semantic))
+            }
+            ir::AssignmentExpressionOperator::PlusEqual(variant) => {
+                Self::PlusEqual(PlusEqual::create(variant, semantic))
+            }
+            ir::AssignmentExpressionOperator::SlashEqual(variant) => {
+                Self::SlashEqual(SlashEqual::create(variant, semantic))
+            }
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
 pub enum CatchClauseKind {
     Error,
     Panic,
     LowLevel,
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_catch_clause_kind(
-    ir_node: &ir::CatchClauseKind,
-    semantic: &Arc<SemanticContext>,
-) -> CatchClauseKind {
-    match ir_node {
-        ir::CatchClauseKind::Error => CatchClauseKind::Error,
-        ir::CatchClauseKind::Panic => CatchClauseKind::Panic,
-        ir::CatchClauseKind::LowLevel => CatchClauseKind::LowLevel,
-    }
-}
-
-#[derive(Clone)]
-pub enum ContractMember {
-    UsingDirective(UsingDirective),
-    FunctionDefinition(FunctionDefinition),
-    ModifierDefinition(ModifierDefinition),
-    StructDefinition(StructDefinition),
-    EnumDefinition(EnumDefinition),
-    EventDefinition(EventDefinition),
-    ErrorDefinition(ErrorDefinition),
-    UserDefinedValueTypeDefinition(UserDefinedValueTypeDefinition),
-    StateVariableDefinition(StateVariableDefinition),
-    ConstantDefinition(ConstantDefinition),
-}
-
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_contract_member(
-    ir_node: &ir::ContractMember,
-    semantic: &Arc<SemanticContext>,
-) -> ContractMember {
-    match ir_node {
-        ir::ContractMember::UsingDirective(variant) => {
-            ContractMember::UsingDirective(create_using_directive(variant, semantic))
-        }
-        ir::ContractMember::FunctionDefinition(variant) => {
-            ContractMember::FunctionDefinition(create_function_definition(variant, semantic))
-        }
-        ir::ContractMember::ModifierDefinition(variant) => {
-            ContractMember::ModifierDefinition(create_modifier_definition(variant, semantic))
-        }
-        ir::ContractMember::StructDefinition(variant) => {
-            ContractMember::StructDefinition(create_struct_definition(variant, semantic))
-        }
-        ir::ContractMember::EnumDefinition(variant) => {
-            ContractMember::EnumDefinition(create_enum_definition(variant, semantic))
-        }
-        ir::ContractMember::EventDefinition(variant) => {
-            ContractMember::EventDefinition(create_event_definition(variant, semantic))
-        }
-        ir::ContractMember::ErrorDefinition(variant) => {
-            ContractMember::ErrorDefinition(create_error_definition(variant, semantic))
-        }
-        ir::ContractMember::UserDefinedValueTypeDefinition(variant) => {
-            ContractMember::UserDefinedValueTypeDefinition(
-                create_user_defined_value_type_definition(variant, semantic),
-            )
-        }
-        ir::ContractMember::StateVariableDefinition(variant) => {
-            ContractMember::StateVariableDefinition(create_state_variable_definition(
-                variant, semantic,
-            ))
-        }
-        ir::ContractMember::ConstantDefinition(variant) => {
-            ContractMember::ConstantDefinition(create_constant_definition(variant, semantic))
+impl CatchClauseKind {
+    #[allow(clippy::clone_on_copy)]
+    #[allow(clippy::trivially_copy_pass_by_ref)]
+    pub(crate) fn create(ir_node: &ir::CatchClauseKind, semantic: &SemanticContext) -> Self {
+        match ir_node {
+            ir::CatchClauseKind::Error => Self::Error,
+            ir::CatchClauseKind::Panic => Self::Panic,
+            ir::CatchClauseKind::LowLevel => Self::LowLevel,
         }
     }
 }
 
-#[derive(Clone)]
-pub enum ElementaryType {
-    BoolKeyword(BoolKeyword),
-    StringKeyword(StringKeyword),
-    AddressType(AddressType),
-    BytesKeyword(BytesKeyword),
-    IntKeyword(IntKeyword),
-    UintKeyword(UintKeyword),
-    FixedKeyword(FixedKeyword),
-    UfixedKeyword(UfixedKeyword),
+#[derive(Clone, Copy)]
+pub enum ContractMember<'a> {
+    UsingDirective(UsingDirective<'a>),
+    FunctionDefinition(FunctionDefinition<'a>),
+    ModifierDefinition(ModifierDefinition<'a>),
+    StructDefinition(StructDefinition<'a>),
+    EnumDefinition(EnumDefinition<'a>),
+    EventDefinition(EventDefinition<'a>),
+    ErrorDefinition(ErrorDefinition<'a>),
+    UserDefinedValueTypeDefinition(UserDefinedValueTypeDefinition<'a>),
+    StateVariableDefinition(StateVariableDefinition<'a>),
+    ConstantDefinition(ConstantDefinition<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_elementary_type(
-    ir_node: &ir::ElementaryType,
-    semantic: &Arc<SemanticContext>,
-) -> ElementaryType {
-    match ir_node {
-        ir::ElementaryType::BoolKeyword(variant) => {
-            ElementaryType::BoolKeyword(create_bool_keyword(variant, semantic))
-        }
-        ir::ElementaryType::StringKeyword(variant) => {
-            ElementaryType::StringKeyword(create_string_keyword(variant, semantic))
-        }
-        ir::ElementaryType::AddressType(variant) => {
-            ElementaryType::AddressType(create_address_type(variant, semantic))
-        }
-        ir::ElementaryType::BytesKeyword(variant) => {
-            ElementaryType::BytesKeyword(create_bytes_keyword(variant, semantic))
-        }
-        ir::ElementaryType::IntKeyword(variant) => {
-            ElementaryType::IntKeyword(create_int_keyword(variant, semantic))
-        }
-        ir::ElementaryType::UintKeyword(variant) => {
-            ElementaryType::UintKeyword(create_uint_keyword(variant, semantic))
-        }
-        ir::ElementaryType::FixedKeyword(variant) => {
-            ElementaryType::FixedKeyword(create_fixed_keyword(variant, semantic))
-        }
-        ir::ElementaryType::UfixedKeyword(variant) => {
-            ElementaryType::UfixedKeyword(create_ufixed_keyword(variant, semantic))
+impl<'a> ContractMember<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::ContractMember, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::ContractMember::UsingDirective(variant) => {
+                Self::UsingDirective(UsingDirective::create(variant, semantic))
+            }
+            ir::ContractMember::FunctionDefinition(variant) => {
+                Self::FunctionDefinition(FunctionDefinition::create(variant, semantic))
+            }
+            ir::ContractMember::ModifierDefinition(variant) => {
+                Self::ModifierDefinition(ModifierDefinition::create(variant, semantic))
+            }
+            ir::ContractMember::StructDefinition(variant) => {
+                Self::StructDefinition(StructDefinition::create(variant, semantic))
+            }
+            ir::ContractMember::EnumDefinition(variant) => {
+                Self::EnumDefinition(EnumDefinition::create(variant, semantic))
+            }
+            ir::ContractMember::EventDefinition(variant) => {
+                Self::EventDefinition(EventDefinition::create(variant, semantic))
+            }
+            ir::ContractMember::ErrorDefinition(variant) => {
+                Self::ErrorDefinition(ErrorDefinition::create(variant, semantic))
+            }
+            ir::ContractMember::UserDefinedValueTypeDefinition(variant) => {
+                Self::UserDefinedValueTypeDefinition(UserDefinedValueTypeDefinition::create(
+                    variant, semantic,
+                ))
+            }
+            ir::ContractMember::StateVariableDefinition(variant) => {
+                Self::StateVariableDefinition(StateVariableDefinition::create(variant, semantic))
+            }
+            ir::ContractMember::ConstantDefinition(variant) => {
+                Self::ConstantDefinition(ConstantDefinition::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum EqualityExpressionOperator {
-    BangEqual(BangEqual),
-    EqualEqual(EqualEqual),
+#[derive(Clone, Copy)]
+pub enum ElementaryType<'a> {
+    BoolKeyword(BoolKeyword<'a>),
+    StringKeyword(StringKeyword<'a>),
+    AddressType(AddressType<'a>),
+    BytesKeyword(BytesKeyword<'a>),
+    IntKeyword(IntKeyword<'a>),
+    UintKeyword(UintKeyword<'a>),
+    FixedKeyword(FixedKeyword<'a>),
+    UfixedKeyword(UfixedKeyword<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_equality_expression_operator(
-    ir_node: &ir::EqualityExpressionOperator,
-    semantic: &Arc<SemanticContext>,
-) -> EqualityExpressionOperator {
-    match ir_node {
-        ir::EqualityExpressionOperator::BangEqual(variant) => {
-            EqualityExpressionOperator::BangEqual(create_bang_equal(variant, semantic))
-        }
-        ir::EqualityExpressionOperator::EqualEqual(variant) => {
-            EqualityExpressionOperator::EqualEqual(create_equal_equal(variant, semantic))
+impl<'a> ElementaryType<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::ElementaryType, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::ElementaryType::BoolKeyword(variant) => {
+                Self::BoolKeyword(BoolKeyword::create(variant, semantic))
+            }
+            ir::ElementaryType::StringKeyword(variant) => {
+                Self::StringKeyword(StringKeyword::create(variant, semantic))
+            }
+            ir::ElementaryType::AddressType(variant) => {
+                Self::AddressType(AddressType::create(variant, semantic))
+            }
+            ir::ElementaryType::BytesKeyword(variant) => {
+                Self::BytesKeyword(BytesKeyword::create(variant, semantic))
+            }
+            ir::ElementaryType::IntKeyword(variant) => {
+                Self::IntKeyword(IntKeyword::create(variant, semantic))
+            }
+            ir::ElementaryType::UintKeyword(variant) => {
+                Self::UintKeyword(UintKeyword::create(variant, semantic))
+            }
+            ir::ElementaryType::FixedKeyword(variant) => {
+                Self::FixedKeyword(FixedKeyword::create(variant, semantic))
+            }
+            ir::ElementaryType::UfixedKeyword(variant) => {
+                Self::UfixedKeyword(UfixedKeyword::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Copy)]
+pub enum EqualityExpressionOperator<'a> {
+    BangEqual(BangEqual<'a>),
+    EqualEqual(EqualEqual<'a>),
+}
+
+impl<'a> EqualityExpressionOperator<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(
+        ir_node: &'a ir::EqualityExpressionOperator,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::EqualityExpressionOperator::BangEqual(variant) => {
+                Self::BangEqual(BangEqual::create(variant, semantic))
+            }
+            ir::EqualityExpressionOperator::EqualEqual(variant) => {
+                Self::EqualEqual(EqualEqual::create(variant, semantic))
+            }
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
 pub enum ExperimentalFeature {
     ABIEncoderV2,
     SMTChecker,
@@ -4721,225 +4951,216 @@ pub enum ExperimentalFeature {
     Unrecognized,
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_experimental_feature(
-    ir_node: &ir::ExperimentalFeature,
-    semantic: &Arc<SemanticContext>,
-) -> ExperimentalFeature {
-    match ir_node {
-        ir::ExperimentalFeature::ABIEncoderV2 => ExperimentalFeature::ABIEncoderV2,
-        ir::ExperimentalFeature::SMTChecker => ExperimentalFeature::SMTChecker,
-        ir::ExperimentalFeature::Solidity => ExperimentalFeature::Solidity,
-        ir::ExperimentalFeature::Unrecognized => ExperimentalFeature::Unrecognized,
-    }
-}
-
-#[derive(Clone)]
-pub enum Expression {
-    AssignmentExpression(AssignmentExpression),
-    ConditionalExpression(ConditionalExpression),
-    OrExpression(OrExpression),
-    AndExpression(AndExpression),
-    EqualityExpression(EqualityExpression),
-    InequalityExpression(InequalityExpression),
-    BitwiseOrExpression(BitwiseOrExpression),
-    BitwiseXorExpression(BitwiseXorExpression),
-    BitwiseAndExpression(BitwiseAndExpression),
-    ShiftExpression(ShiftExpression),
-    AdditiveExpression(AdditiveExpression),
-    MultiplicativeExpression(MultiplicativeExpression),
-    ExponentiationExpression(ExponentiationExpression),
-    PostfixExpression(PostfixExpression),
-    PrefixExpression(PrefixExpression),
-    FunctionCallExpression(FunctionCallExpression),
-    CallOptionsExpression(CallOptionsExpression),
-    MemberAccessExpression(MemberAccessExpression),
-    IndexAccessExpression(IndexAccessExpression),
-    NewExpression(NewExpression),
-    TupleExpression(TupleExpression),
-    TypeExpression(TypeExpression),
-    ArrayExpression(ArrayExpression),
-    HexNumberExpression(HexNumberExpression),
-    DecimalNumberExpression(DecimalNumberExpression),
-    StringExpression(StringExpression),
-    ElementaryType(ElementaryType),
-    PayableKeyword(PayableKeyword),
-    ThisKeyword(ThisKeyword),
-    SuperKeyword(SuperKeyword),
-    TrueKeyword(TrueKeyword),
-    FalseKeyword(FalseKeyword),
-    Identifier(Identifier),
-}
-
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_expression(
-    ir_node: &ir::Expression,
-    semantic: &Arc<SemanticContext>,
-) -> Expression {
-    match ir_node {
-        ir::Expression::AssignmentExpression(variant) => {
-            Expression::AssignmentExpression(create_assignment_expression(variant, semantic))
-        }
-        ir::Expression::ConditionalExpression(variant) => {
-            Expression::ConditionalExpression(create_conditional_expression(variant, semantic))
-        }
-        ir::Expression::OrExpression(variant) => {
-            Expression::OrExpression(create_or_expression(variant, semantic))
-        }
-        ir::Expression::AndExpression(variant) => {
-            Expression::AndExpression(create_and_expression(variant, semantic))
-        }
-        ir::Expression::EqualityExpression(variant) => {
-            Expression::EqualityExpression(create_equality_expression(variant, semantic))
-        }
-        ir::Expression::InequalityExpression(variant) => {
-            Expression::InequalityExpression(create_inequality_expression(variant, semantic))
-        }
-        ir::Expression::BitwiseOrExpression(variant) => {
-            Expression::BitwiseOrExpression(create_bitwise_or_expression(variant, semantic))
-        }
-        ir::Expression::BitwiseXorExpression(variant) => {
-            Expression::BitwiseXorExpression(create_bitwise_xor_expression(variant, semantic))
-        }
-        ir::Expression::BitwiseAndExpression(variant) => {
-            Expression::BitwiseAndExpression(create_bitwise_and_expression(variant, semantic))
-        }
-        ir::Expression::ShiftExpression(variant) => {
-            Expression::ShiftExpression(create_shift_expression(variant, semantic))
-        }
-        ir::Expression::AdditiveExpression(variant) => {
-            Expression::AdditiveExpression(create_additive_expression(variant, semantic))
-        }
-        ir::Expression::MultiplicativeExpression(variant) => Expression::MultiplicativeExpression(
-            create_multiplicative_expression(variant, semantic),
-        ),
-        ir::Expression::ExponentiationExpression(variant) => Expression::ExponentiationExpression(
-            create_exponentiation_expression(variant, semantic),
-        ),
-        ir::Expression::PostfixExpression(variant) => {
-            Expression::PostfixExpression(create_postfix_expression(variant, semantic))
-        }
-        ir::Expression::PrefixExpression(variant) => {
-            Expression::PrefixExpression(create_prefix_expression(variant, semantic))
-        }
-        ir::Expression::FunctionCallExpression(variant) => {
-            Expression::FunctionCallExpression(create_function_call_expression(variant, semantic))
-        }
-        ir::Expression::CallOptionsExpression(variant) => {
-            Expression::CallOptionsExpression(create_call_options_expression(variant, semantic))
-        }
-        ir::Expression::MemberAccessExpression(variant) => {
-            Expression::MemberAccessExpression(create_member_access_expression(variant, semantic))
-        }
-        ir::Expression::IndexAccessExpression(variant) => {
-            Expression::IndexAccessExpression(create_index_access_expression(variant, semantic))
-        }
-        ir::Expression::NewExpression(variant) => {
-            Expression::NewExpression(create_new_expression(variant, semantic))
-        }
-        ir::Expression::TupleExpression(variant) => {
-            Expression::TupleExpression(create_tuple_expression(variant, semantic))
-        }
-        ir::Expression::TypeExpression(variant) => {
-            Expression::TypeExpression(create_type_expression(variant, semantic))
-        }
-        ir::Expression::ArrayExpression(variant) => {
-            Expression::ArrayExpression(create_array_expression(variant, semantic))
-        }
-        ir::Expression::HexNumberExpression(variant) => {
-            Expression::HexNumberExpression(create_hex_number_expression(variant, semantic))
-        }
-        ir::Expression::DecimalNumberExpression(variant) => {
-            Expression::DecimalNumberExpression(create_decimal_number_expression(variant, semantic))
-        }
-        ir::Expression::StringExpression(variant) => {
-            Expression::StringExpression(create_string_expression(variant, semantic))
-        }
-        ir::Expression::ElementaryType(variant) => {
-            Expression::ElementaryType(create_elementary_type(variant, semantic))
-        }
-        ir::Expression::PayableKeyword(variant) => {
-            Expression::PayableKeyword(create_payable_keyword(variant, semantic))
-        }
-        ir::Expression::ThisKeyword(variant) => {
-            Expression::ThisKeyword(create_this_keyword(variant, semantic))
-        }
-        ir::Expression::SuperKeyword(variant) => {
-            Expression::SuperKeyword(create_super_keyword(variant, semantic))
-        }
-        ir::Expression::TrueKeyword(variant) => {
-            Expression::TrueKeyword(create_true_keyword(variant, semantic))
-        }
-        ir::Expression::FalseKeyword(variant) => {
-            Expression::FalseKeyword(create_false_keyword(variant, semantic))
-        }
-        ir::Expression::Identifier(variant) => {
-            Expression::Identifier(create_identifier(variant, semantic))
+impl ExperimentalFeature {
+    #[allow(clippy::clone_on_copy)]
+    #[allow(clippy::trivially_copy_pass_by_ref)]
+    pub(crate) fn create(ir_node: &ir::ExperimentalFeature, semantic: &SemanticContext) -> Self {
+        match ir_node {
+            ir::ExperimentalFeature::ABIEncoderV2 => Self::ABIEncoderV2,
+            ir::ExperimentalFeature::SMTChecker => Self::SMTChecker,
+            ir::ExperimentalFeature::Solidity => Self::Solidity,
+            ir::ExperimentalFeature::Unrecognized => Self::Unrecognized,
         }
     }
 }
 
-#[derive(Clone)]
-pub enum ForStatementCondition {
-    ExpressionStatement(ExpressionStatement),
-    Semicolon(Semicolon),
+#[derive(Clone, Copy)]
+pub enum Expression<'a> {
+    AssignmentExpression(AssignmentExpression<'a>),
+    ConditionalExpression(ConditionalExpression<'a>),
+    OrExpression(OrExpression<'a>),
+    AndExpression(AndExpression<'a>),
+    EqualityExpression(EqualityExpression<'a>),
+    InequalityExpression(InequalityExpression<'a>),
+    BitwiseOrExpression(BitwiseOrExpression<'a>),
+    BitwiseXorExpression(BitwiseXorExpression<'a>),
+    BitwiseAndExpression(BitwiseAndExpression<'a>),
+    ShiftExpression(ShiftExpression<'a>),
+    AdditiveExpression(AdditiveExpression<'a>),
+    MultiplicativeExpression(MultiplicativeExpression<'a>),
+    ExponentiationExpression(ExponentiationExpression<'a>),
+    PostfixExpression(PostfixExpression<'a>),
+    PrefixExpression(PrefixExpression<'a>),
+    FunctionCallExpression(FunctionCallExpression<'a>),
+    CallOptionsExpression(CallOptionsExpression<'a>),
+    MemberAccessExpression(MemberAccessExpression<'a>),
+    IndexAccessExpression(IndexAccessExpression<'a>),
+    NewExpression(NewExpression<'a>),
+    TupleExpression(TupleExpression<'a>),
+    TypeExpression(TypeExpression<'a>),
+    ArrayExpression(ArrayExpression<'a>),
+    HexNumberExpression(HexNumberExpression<'a>),
+    DecimalNumberExpression(DecimalNumberExpression<'a>),
+    StringExpression(StringExpression<'a>),
+    ElementaryType(ElementaryType<'a>),
+    PayableKeyword(PayableKeyword<'a>),
+    ThisKeyword(ThisKeyword<'a>),
+    SuperKeyword(SuperKeyword<'a>),
+    TrueKeyword(TrueKeyword<'a>),
+    FalseKeyword(FalseKeyword<'a>),
+    Identifier(Identifier<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_for_statement_condition(
-    ir_node: &ir::ForStatementCondition,
-    semantic: &Arc<SemanticContext>,
-) -> ForStatementCondition {
-    match ir_node {
-        ir::ForStatementCondition::ExpressionStatement(variant) => {
-            ForStatementCondition::ExpressionStatement(create_expression_statement(
-                variant, semantic,
-            ))
-        }
-        ir::ForStatementCondition::Semicolon(variant) => {
-            ForStatementCondition::Semicolon(create_semicolon(variant, semantic))
+impl<'a> Expression<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::Expression, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::Expression::AssignmentExpression(variant) => {
+                Self::AssignmentExpression(AssignmentExpression::create(variant, semantic))
+            }
+            ir::Expression::ConditionalExpression(variant) => {
+                Self::ConditionalExpression(ConditionalExpression::create(variant, semantic))
+            }
+            ir::Expression::OrExpression(variant) => {
+                Self::OrExpression(OrExpression::create(variant, semantic))
+            }
+            ir::Expression::AndExpression(variant) => {
+                Self::AndExpression(AndExpression::create(variant, semantic))
+            }
+            ir::Expression::EqualityExpression(variant) => {
+                Self::EqualityExpression(EqualityExpression::create(variant, semantic))
+            }
+            ir::Expression::InequalityExpression(variant) => {
+                Self::InequalityExpression(InequalityExpression::create(variant, semantic))
+            }
+            ir::Expression::BitwiseOrExpression(variant) => {
+                Self::BitwiseOrExpression(BitwiseOrExpression::create(variant, semantic))
+            }
+            ir::Expression::BitwiseXorExpression(variant) => {
+                Self::BitwiseXorExpression(BitwiseXorExpression::create(variant, semantic))
+            }
+            ir::Expression::BitwiseAndExpression(variant) => {
+                Self::BitwiseAndExpression(BitwiseAndExpression::create(variant, semantic))
+            }
+            ir::Expression::ShiftExpression(variant) => {
+                Self::ShiftExpression(ShiftExpression::create(variant, semantic))
+            }
+            ir::Expression::AdditiveExpression(variant) => {
+                Self::AdditiveExpression(AdditiveExpression::create(variant, semantic))
+            }
+            ir::Expression::MultiplicativeExpression(variant) => {
+                Self::MultiplicativeExpression(MultiplicativeExpression::create(variant, semantic))
+            }
+            ir::Expression::ExponentiationExpression(variant) => {
+                Self::ExponentiationExpression(ExponentiationExpression::create(variant, semantic))
+            }
+            ir::Expression::PostfixExpression(variant) => {
+                Self::PostfixExpression(PostfixExpression::create(variant, semantic))
+            }
+            ir::Expression::PrefixExpression(variant) => {
+                Self::PrefixExpression(PrefixExpression::create(variant, semantic))
+            }
+            ir::Expression::FunctionCallExpression(variant) => {
+                Self::FunctionCallExpression(FunctionCallExpression::create(variant, semantic))
+            }
+            ir::Expression::CallOptionsExpression(variant) => {
+                Self::CallOptionsExpression(CallOptionsExpression::create(variant, semantic))
+            }
+            ir::Expression::MemberAccessExpression(variant) => {
+                Self::MemberAccessExpression(MemberAccessExpression::create(variant, semantic))
+            }
+            ir::Expression::IndexAccessExpression(variant) => {
+                Self::IndexAccessExpression(IndexAccessExpression::create(variant, semantic))
+            }
+            ir::Expression::NewExpression(variant) => {
+                Self::NewExpression(NewExpression::create(variant, semantic))
+            }
+            ir::Expression::TupleExpression(variant) => {
+                Self::TupleExpression(TupleExpression::create(variant, semantic))
+            }
+            ir::Expression::TypeExpression(variant) => {
+                Self::TypeExpression(TypeExpression::create(variant, semantic))
+            }
+            ir::Expression::ArrayExpression(variant) => {
+                Self::ArrayExpression(ArrayExpression::create(variant, semantic))
+            }
+            ir::Expression::HexNumberExpression(variant) => {
+                Self::HexNumberExpression(HexNumberExpression::create(variant, semantic))
+            }
+            ir::Expression::DecimalNumberExpression(variant) => {
+                Self::DecimalNumberExpression(DecimalNumberExpression::create(variant, semantic))
+            }
+            ir::Expression::StringExpression(variant) => {
+                Self::StringExpression(StringExpression::create(variant, semantic))
+            }
+            ir::Expression::ElementaryType(variant) => {
+                Self::ElementaryType(ElementaryType::create(variant, semantic))
+            }
+            ir::Expression::PayableKeyword(variant) => {
+                Self::PayableKeyword(PayableKeyword::create(variant, semantic))
+            }
+            ir::Expression::ThisKeyword(variant) => {
+                Self::ThisKeyword(ThisKeyword::create(variant, semantic))
+            }
+            ir::Expression::SuperKeyword(variant) => {
+                Self::SuperKeyword(SuperKeyword::create(variant, semantic))
+            }
+            ir::Expression::TrueKeyword(variant) => {
+                Self::TrueKeyword(TrueKeyword::create(variant, semantic))
+            }
+            ir::Expression::FalseKeyword(variant) => {
+                Self::FalseKeyword(FalseKeyword::create(variant, semantic))
+            }
+            ir::Expression::Identifier(variant) => {
+                Self::Identifier(Identifier::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum ForStatementInitialization {
-    VariableDeclarationStatement(VariableDeclarationStatement),
-    ExpressionStatement(ExpressionStatement),
-    Semicolon(Semicolon),
+#[derive(Clone, Copy)]
+pub enum ForStatementCondition<'a> {
+    ExpressionStatement(ExpressionStatement<'a>),
+    Semicolon(Semicolon<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_for_statement_initialization(
-    ir_node: &ir::ForStatementInitialization,
-    semantic: &Arc<SemanticContext>,
-) -> ForStatementInitialization {
-    match ir_node {
-        ir::ForStatementInitialization::VariableDeclarationStatement(variant) => {
-            ForStatementInitialization::VariableDeclarationStatement(
-                create_variable_declaration_statement(variant, semantic),
-            )
-        }
-        ir::ForStatementInitialization::ExpressionStatement(variant) => {
-            ForStatementInitialization::ExpressionStatement(create_expression_statement(
-                variant, semantic,
-            ))
-        }
-        ir::ForStatementInitialization::Semicolon(variant) => {
-            ForStatementInitialization::Semicolon(create_semicolon(variant, semantic))
+impl<'a> ForStatementCondition<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(
+        ir_node: &'a ir::ForStatementCondition,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::ForStatementCondition::ExpressionStatement(variant) => {
+                Self::ExpressionStatement(ExpressionStatement::create(variant, semantic))
+            }
+            ir::ForStatementCondition::Semicolon(variant) => {
+                Self::Semicolon(Semicolon::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Copy)]
+pub enum ForStatementInitialization<'a> {
+    VariableDeclarationStatement(VariableDeclarationStatement<'a>),
+    ExpressionStatement(ExpressionStatement<'a>),
+    Semicolon(Semicolon<'a>),
+}
+
+impl<'a> ForStatementInitialization<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(
+        ir_node: &'a ir::ForStatementInitialization,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::ForStatementInitialization::VariableDeclarationStatement(variant) => {
+                Self::VariableDeclarationStatement(VariableDeclarationStatement::create(
+                    variant, semantic,
+                ))
+            }
+            ir::ForStatementInitialization::ExpressionStatement(variant) => {
+                Self::ExpressionStatement(ExpressionStatement::create(variant, semantic))
+            }
+            ir::ForStatementInitialization::Semicolon(variant) => {
+                Self::Semicolon(Semicolon::create(variant, semantic))
+            }
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
 pub enum FunctionKind {
     Regular,
     Constructor,
@@ -4947,22 +5168,20 @@ pub enum FunctionKind {
     Receive,
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_function_kind(
-    ir_node: &ir::FunctionKind,
-    semantic: &Arc<SemanticContext>,
-) -> FunctionKind {
-    match ir_node {
-        ir::FunctionKind::Regular => FunctionKind::Regular,
-        ir::FunctionKind::Constructor => FunctionKind::Constructor,
-        ir::FunctionKind::Fallback => FunctionKind::Fallback,
-        ir::FunctionKind::Receive => FunctionKind::Receive,
+impl FunctionKind {
+    #[allow(clippy::clone_on_copy)]
+    #[allow(clippy::trivially_copy_pass_by_ref)]
+    pub(crate) fn create(ir_node: &ir::FunctionKind, semantic: &SemanticContext) -> Self {
+        match ir_node {
+            ir::FunctionKind::Regular => Self::Regular,
+            ir::FunctionKind::Constructor => Self::Constructor,
+            ir::FunctionKind::Fallback => Self::Fallback,
+            ir::FunctionKind::Receive => Self::Receive,
+        }
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum FunctionMutability {
     Pure,
     View,
@@ -4970,22 +5189,20 @@ pub enum FunctionMutability {
     Payable,
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_function_mutability(
-    ir_node: &ir::FunctionMutability,
-    semantic: &Arc<SemanticContext>,
-) -> FunctionMutability {
-    match ir_node {
-        ir::FunctionMutability::Pure => FunctionMutability::Pure,
-        ir::FunctionMutability::View => FunctionMutability::View,
-        ir::FunctionMutability::NonPayable => FunctionMutability::NonPayable,
-        ir::FunctionMutability::Payable => FunctionMutability::Payable,
+impl FunctionMutability {
+    #[allow(clippy::clone_on_copy)]
+    #[allow(clippy::trivially_copy_pass_by_ref)]
+    pub(crate) fn create(ir_node: &ir::FunctionMutability, semantic: &SemanticContext) -> Self {
+        match ir_node {
+            ir::FunctionMutability::Pure => Self::Pure,
+            ir::FunctionMutability::View => Self::View,
+            ir::FunctionMutability::NonPayable => Self::NonPayable,
+            ir::FunctionMutability::Payable => Self::Payable,
+        }
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum FunctionVisibility {
     Public,
     Private,
@@ -4993,338 +5210,323 @@ pub enum FunctionVisibility {
     External,
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_function_visibility(
-    ir_node: &ir::FunctionVisibility,
-    semantic: &Arc<SemanticContext>,
-) -> FunctionVisibility {
-    match ir_node {
-        ir::FunctionVisibility::Public => FunctionVisibility::Public,
-        ir::FunctionVisibility::Private => FunctionVisibility::Private,
-        ir::FunctionVisibility::Internal => FunctionVisibility::Internal,
-        ir::FunctionVisibility::External => FunctionVisibility::External,
-    }
-}
-
-#[derive(Clone)]
-pub enum ImportClause {
-    PathImport(PathImport),
-    ImportDeconstruction(ImportDeconstruction),
-}
-
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_import_clause(
-    ir_node: &ir::ImportClause,
-    semantic: &Arc<SemanticContext>,
-) -> ImportClause {
-    match ir_node {
-        ir::ImportClause::PathImport(variant) => {
-            ImportClause::PathImport(create_path_import(variant, semantic))
-        }
-        ir::ImportClause::ImportDeconstruction(variant) => {
-            ImportClause::ImportDeconstruction(create_import_deconstruction(variant, semantic))
+impl FunctionVisibility {
+    #[allow(clippy::clone_on_copy)]
+    #[allow(clippy::trivially_copy_pass_by_ref)]
+    pub(crate) fn create(ir_node: &ir::FunctionVisibility, semantic: &SemanticContext) -> Self {
+        match ir_node {
+            ir::FunctionVisibility::Public => Self::Public,
+            ir::FunctionVisibility::Private => Self::Private,
+            ir::FunctionVisibility::Internal => Self::Internal,
+            ir::FunctionVisibility::External => Self::External,
         }
     }
 }
 
-#[derive(Clone)]
-pub enum InequalityExpressionOperator {
-    GreaterThan(GreaterThan),
-    GreaterThanEqual(GreaterThanEqual),
-    LessThan(LessThan),
-    LessThanEqual(LessThanEqual),
+#[derive(Clone, Copy)]
+pub enum ImportClause<'a> {
+    PathImport(PathImport<'a>),
+    ImportDeconstruction(ImportDeconstruction<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_inequality_expression_operator(
-    ir_node: &ir::InequalityExpressionOperator,
-    semantic: &Arc<SemanticContext>,
-) -> InequalityExpressionOperator {
-    match ir_node {
-        ir::InequalityExpressionOperator::GreaterThan(variant) => {
-            InequalityExpressionOperator::GreaterThan(create_greater_than(variant, semantic))
-        }
-        ir::InequalityExpressionOperator::GreaterThanEqual(variant) => {
-            InequalityExpressionOperator::GreaterThanEqual(create_greater_than_equal(
-                variant, semantic,
-            ))
-        }
-        ir::InequalityExpressionOperator::LessThan(variant) => {
-            InequalityExpressionOperator::LessThan(create_less_than(variant, semantic))
-        }
-        ir::InequalityExpressionOperator::LessThanEqual(variant) => {
-            InequalityExpressionOperator::LessThanEqual(create_less_than_equal(variant, semantic))
+impl<'a> ImportClause<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::ImportClause, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::ImportClause::PathImport(variant) => {
+                Self::PathImport(PathImport::create(variant, semantic))
+            }
+            ir::ImportClause::ImportDeconstruction(variant) => {
+                Self::ImportDeconstruction(ImportDeconstruction::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum MultiplicativeExpressionOperator {
-    Asterisk(Asterisk),
-    Percent(Percent),
-    Slash(Slash),
+#[derive(Clone, Copy)]
+pub enum InequalityExpressionOperator<'a> {
+    GreaterThan(GreaterThan<'a>),
+    GreaterThanEqual(GreaterThanEqual<'a>),
+    LessThan(LessThan<'a>),
+    LessThanEqual(LessThanEqual<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_multiplicative_expression_operator(
-    ir_node: &ir::MultiplicativeExpressionOperator,
-    semantic: &Arc<SemanticContext>,
-) -> MultiplicativeExpressionOperator {
-    match ir_node {
-        ir::MultiplicativeExpressionOperator::Asterisk(variant) => {
-            MultiplicativeExpressionOperator::Asterisk(create_asterisk(variant, semantic))
-        }
-        ir::MultiplicativeExpressionOperator::Percent(variant) => {
-            MultiplicativeExpressionOperator::Percent(create_percent(variant, semantic))
-        }
-        ir::MultiplicativeExpressionOperator::Slash(variant) => {
-            MultiplicativeExpressionOperator::Slash(create_slash(variant, semantic))
+impl<'a> InequalityExpressionOperator<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(
+        ir_node: &'a ir::InequalityExpressionOperator,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::InequalityExpressionOperator::GreaterThan(variant) => {
+                Self::GreaterThan(GreaterThan::create(variant, semantic))
+            }
+            ir::InequalityExpressionOperator::GreaterThanEqual(variant) => {
+                Self::GreaterThanEqual(GreaterThanEqual::create(variant, semantic))
+            }
+            ir::InequalityExpressionOperator::LessThan(variant) => {
+                Self::LessThan(LessThan::create(variant, semantic))
+            }
+            ir::InequalityExpressionOperator::LessThanEqual(variant) => {
+                Self::LessThanEqual(LessThanEqual::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum NumberUnit {
-    WeiKeyword(WeiKeyword),
-    GweiKeyword(GweiKeyword),
-    EtherKeyword(EtherKeyword),
-    SecondsKeyword(SecondsKeyword),
-    MinutesKeyword(MinutesKeyword),
-    HoursKeyword(HoursKeyword),
-    DaysKeyword(DaysKeyword),
-    WeeksKeyword(WeeksKeyword),
+#[derive(Clone, Copy)]
+pub enum MultiplicativeExpressionOperator<'a> {
+    Asterisk(Asterisk<'a>),
+    Percent(Percent<'a>),
+    Slash(Slash<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_number_unit(
-    ir_node: &ir::NumberUnit,
-    semantic: &Arc<SemanticContext>,
-) -> NumberUnit {
-    match ir_node {
-        ir::NumberUnit::WeiKeyword(variant) => {
-            NumberUnit::WeiKeyword(create_wei_keyword(variant, semantic))
-        }
-        ir::NumberUnit::GweiKeyword(variant) => {
-            NumberUnit::GweiKeyword(create_gwei_keyword(variant, semantic))
-        }
-        ir::NumberUnit::EtherKeyword(variant) => {
-            NumberUnit::EtherKeyword(create_ether_keyword(variant, semantic))
-        }
-        ir::NumberUnit::SecondsKeyword(variant) => {
-            NumberUnit::SecondsKeyword(create_seconds_keyword(variant, semantic))
-        }
-        ir::NumberUnit::MinutesKeyword(variant) => {
-            NumberUnit::MinutesKeyword(create_minutes_keyword(variant, semantic))
-        }
-        ir::NumberUnit::HoursKeyword(variant) => {
-            NumberUnit::HoursKeyword(create_hours_keyword(variant, semantic))
-        }
-        ir::NumberUnit::DaysKeyword(variant) => {
-            NumberUnit::DaysKeyword(create_days_keyword(variant, semantic))
-        }
-        ir::NumberUnit::WeeksKeyword(variant) => {
-            NumberUnit::WeeksKeyword(create_weeks_keyword(variant, semantic))
+impl<'a> MultiplicativeExpressionOperator<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(
+        ir_node: &'a ir::MultiplicativeExpressionOperator,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::MultiplicativeExpressionOperator::Asterisk(variant) => {
+                Self::Asterisk(Asterisk::create(variant, semantic))
+            }
+            ir::MultiplicativeExpressionOperator::Percent(variant) => {
+                Self::Percent(Percent::create(variant, semantic))
+            }
+            ir::MultiplicativeExpressionOperator::Slash(variant) => {
+                Self::Slash(Slash::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum PostfixExpressionOperator {
-    MinusMinus(MinusMinus),
-    PlusPlus(PlusPlus),
+#[derive(Clone, Copy)]
+pub enum NumberUnit<'a> {
+    WeiKeyword(WeiKeyword<'a>),
+    GweiKeyword(GweiKeyword<'a>),
+    EtherKeyword(EtherKeyword<'a>),
+    SecondsKeyword(SecondsKeyword<'a>),
+    MinutesKeyword(MinutesKeyword<'a>),
+    HoursKeyword(HoursKeyword<'a>),
+    DaysKeyword(DaysKeyword<'a>),
+    WeeksKeyword(WeeksKeyword<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_postfix_expression_operator(
-    ir_node: &ir::PostfixExpressionOperator,
-    semantic: &Arc<SemanticContext>,
-) -> PostfixExpressionOperator {
-    match ir_node {
-        ir::PostfixExpressionOperator::MinusMinus(variant) => {
-            PostfixExpressionOperator::MinusMinus(create_minus_minus(variant, semantic))
-        }
-        ir::PostfixExpressionOperator::PlusPlus(variant) => {
-            PostfixExpressionOperator::PlusPlus(create_plus_plus(variant, semantic))
+impl<'a> NumberUnit<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::NumberUnit, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::NumberUnit::WeiKeyword(variant) => {
+                Self::WeiKeyword(WeiKeyword::create(variant, semantic))
+            }
+            ir::NumberUnit::GweiKeyword(variant) => {
+                Self::GweiKeyword(GweiKeyword::create(variant, semantic))
+            }
+            ir::NumberUnit::EtherKeyword(variant) => {
+                Self::EtherKeyword(EtherKeyword::create(variant, semantic))
+            }
+            ir::NumberUnit::SecondsKeyword(variant) => {
+                Self::SecondsKeyword(SecondsKeyword::create(variant, semantic))
+            }
+            ir::NumberUnit::MinutesKeyword(variant) => {
+                Self::MinutesKeyword(MinutesKeyword::create(variant, semantic))
+            }
+            ir::NumberUnit::HoursKeyword(variant) => {
+                Self::HoursKeyword(HoursKeyword::create(variant, semantic))
+            }
+            ir::NumberUnit::DaysKeyword(variant) => {
+                Self::DaysKeyword(DaysKeyword::create(variant, semantic))
+            }
+            ir::NumberUnit::WeeksKeyword(variant) => {
+                Self::WeeksKeyword(WeeksKeyword::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum Pragma {
-    VersionPragma(VersionPragma),
-    AbicoderPragma(AbicoderPragma),
-    ExperimentalPragma(ExperimentalPragma),
+#[derive(Clone, Copy)]
+pub enum PostfixExpressionOperator<'a> {
+    MinusMinus(MinusMinus<'a>),
+    PlusPlus(PlusPlus<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_pragma(ir_node: &ir::Pragma, semantic: &Arc<SemanticContext>) -> Pragma {
-    match ir_node {
-        ir::Pragma::VersionPragma(variant) => {
-            Pragma::VersionPragma(create_version_pragma(variant, semantic))
-        }
-        ir::Pragma::AbicoderPragma(variant) => {
-            Pragma::AbicoderPragma(create_abicoder_pragma(variant, semantic))
-        }
-        ir::Pragma::ExperimentalPragma(variant) => {
-            Pragma::ExperimentalPragma(create_experimental_pragma(variant, semantic))
+impl<'a> PostfixExpressionOperator<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(
+        ir_node: &'a ir::PostfixExpressionOperator,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::PostfixExpressionOperator::MinusMinus(variant) => {
+                Self::MinusMinus(MinusMinus::create(variant, semantic))
+            }
+            ir::PostfixExpressionOperator::PlusPlus(variant) => {
+                Self::PlusPlus(PlusPlus::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum PrefixExpressionOperator {
-    Bang(Bang),
-    DeleteKeyword(DeleteKeyword),
-    Minus(Minus),
-    MinusMinus(MinusMinus),
-    PlusPlus(PlusPlus),
-    Tilde(Tilde),
+#[derive(Clone, Copy)]
+pub enum Pragma<'a> {
+    VersionPragma(VersionPragma<'a>),
+    AbicoderPragma(AbicoderPragma<'a>),
+    ExperimentalPragma(ExperimentalPragma<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_prefix_expression_operator(
-    ir_node: &ir::PrefixExpressionOperator,
-    semantic: &Arc<SemanticContext>,
-) -> PrefixExpressionOperator {
-    match ir_node {
-        ir::PrefixExpressionOperator::Bang(variant) => {
-            PrefixExpressionOperator::Bang(create_bang(variant, semantic))
-        }
-        ir::PrefixExpressionOperator::DeleteKeyword(variant) => {
-            PrefixExpressionOperator::DeleteKeyword(create_delete_keyword(variant, semantic))
-        }
-        ir::PrefixExpressionOperator::Minus(variant) => {
-            PrefixExpressionOperator::Minus(create_minus(variant, semantic))
-        }
-        ir::PrefixExpressionOperator::MinusMinus(variant) => {
-            PrefixExpressionOperator::MinusMinus(create_minus_minus(variant, semantic))
-        }
-        ir::PrefixExpressionOperator::PlusPlus(variant) => {
-            PrefixExpressionOperator::PlusPlus(create_plus_plus(variant, semantic))
-        }
-        ir::PrefixExpressionOperator::Tilde(variant) => {
-            PrefixExpressionOperator::Tilde(create_tilde(variant, semantic))
+impl<'a> Pragma<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::Pragma, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::Pragma::VersionPragma(variant) => {
+                Self::VersionPragma(VersionPragma::create(variant, semantic))
+            }
+            ir::Pragma::AbicoderPragma(variant) => {
+                Self::AbicoderPragma(AbicoderPragma::create(variant, semantic))
+            }
+            ir::Pragma::ExperimentalPragma(variant) => {
+                Self::ExperimentalPragma(ExperimentalPragma::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum ShiftExpressionOperator {
-    GreaterThanGreaterThan(GreaterThanGreaterThan),
-    GreaterThanGreaterThanGreaterThan(GreaterThanGreaterThanGreaterThan),
-    LessThanLessThan(LessThanLessThan),
+#[derive(Clone, Copy)]
+pub enum PrefixExpressionOperator<'a> {
+    Bang(Bang<'a>),
+    DeleteKeyword(DeleteKeyword<'a>),
+    Minus(Minus<'a>),
+    MinusMinus(MinusMinus<'a>),
+    PlusPlus(PlusPlus<'a>),
+    Tilde(Tilde<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_shift_expression_operator(
-    ir_node: &ir::ShiftExpressionOperator,
-    semantic: &Arc<SemanticContext>,
-) -> ShiftExpressionOperator {
-    match ir_node {
-        ir::ShiftExpressionOperator::GreaterThanGreaterThan(variant) => {
-            ShiftExpressionOperator::GreaterThanGreaterThan(create_greater_than_greater_than(
-                variant, semantic,
-            ))
-        }
-        ir::ShiftExpressionOperator::GreaterThanGreaterThanGreaterThan(variant) => {
-            ShiftExpressionOperator::GreaterThanGreaterThanGreaterThan(
-                create_greater_than_greater_than_greater_than(variant, semantic),
-            )
-        }
-        ir::ShiftExpressionOperator::LessThanLessThan(variant) => {
-            ShiftExpressionOperator::LessThanLessThan(create_less_than_less_than(variant, semantic))
+impl<'a> PrefixExpressionOperator<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(
+        ir_node: &'a ir::PrefixExpressionOperator,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::PrefixExpressionOperator::Bang(variant) => {
+                Self::Bang(Bang::create(variant, semantic))
+            }
+            ir::PrefixExpressionOperator::DeleteKeyword(variant) => {
+                Self::DeleteKeyword(DeleteKeyword::create(variant, semantic))
+            }
+            ir::PrefixExpressionOperator::Minus(variant) => {
+                Self::Minus(Minus::create(variant, semantic))
+            }
+            ir::PrefixExpressionOperator::MinusMinus(variant) => {
+                Self::MinusMinus(MinusMinus::create(variant, semantic))
+            }
+            ir::PrefixExpressionOperator::PlusPlus(variant) => {
+                Self::PlusPlus(PlusPlus::create(variant, semantic))
+            }
+            ir::PrefixExpressionOperator::Tilde(variant) => {
+                Self::Tilde(Tilde::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum SourceUnitMember {
-    PragmaDirective(PragmaDirective),
-    ImportClause(ImportClause),
-    ContractDefinition(ContractDefinition),
-    InterfaceDefinition(InterfaceDefinition),
-    LibraryDefinition(LibraryDefinition),
-    StructDefinition(StructDefinition),
-    EnumDefinition(EnumDefinition),
-    FunctionDefinition(FunctionDefinition),
-    ErrorDefinition(ErrorDefinition),
-    UserDefinedValueTypeDefinition(UserDefinedValueTypeDefinition),
-    UsingDirective(UsingDirective),
-    EventDefinition(EventDefinition),
-    ConstantDefinition(ConstantDefinition),
+#[derive(Clone, Copy)]
+pub enum ShiftExpressionOperator<'a> {
+    GreaterThanGreaterThan(GreaterThanGreaterThan<'a>),
+    GreaterThanGreaterThanGreaterThan(GreaterThanGreaterThanGreaterThan<'a>),
+    LessThanLessThan(LessThanLessThan<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_source_unit_member(
-    ir_node: &ir::SourceUnitMember,
-    semantic: &Arc<SemanticContext>,
-) -> SourceUnitMember {
-    match ir_node {
-        ir::SourceUnitMember::PragmaDirective(variant) => {
-            SourceUnitMember::PragmaDirective(create_pragma_directive(variant, semantic))
-        }
-        ir::SourceUnitMember::ImportClause(variant) => {
-            SourceUnitMember::ImportClause(create_import_clause(variant, semantic))
-        }
-        ir::SourceUnitMember::ContractDefinition(variant) => {
-            SourceUnitMember::ContractDefinition(create_contract_definition(variant, semantic))
-        }
-        ir::SourceUnitMember::InterfaceDefinition(variant) => {
-            SourceUnitMember::InterfaceDefinition(create_interface_definition(variant, semantic))
-        }
-        ir::SourceUnitMember::LibraryDefinition(variant) => {
-            SourceUnitMember::LibraryDefinition(create_library_definition(variant, semantic))
-        }
-        ir::SourceUnitMember::StructDefinition(variant) => {
-            SourceUnitMember::StructDefinition(create_struct_definition(variant, semantic))
-        }
-        ir::SourceUnitMember::EnumDefinition(variant) => {
-            SourceUnitMember::EnumDefinition(create_enum_definition(variant, semantic))
-        }
-        ir::SourceUnitMember::FunctionDefinition(variant) => {
-            SourceUnitMember::FunctionDefinition(create_function_definition(variant, semantic))
-        }
-        ir::SourceUnitMember::ErrorDefinition(variant) => {
-            SourceUnitMember::ErrorDefinition(create_error_definition(variant, semantic))
-        }
-        ir::SourceUnitMember::UserDefinedValueTypeDefinition(variant) => {
-            SourceUnitMember::UserDefinedValueTypeDefinition(
-                create_user_defined_value_type_definition(variant, semantic),
-            )
-        }
-        ir::SourceUnitMember::UsingDirective(variant) => {
-            SourceUnitMember::UsingDirective(create_using_directive(variant, semantic))
-        }
-        ir::SourceUnitMember::EventDefinition(variant) => {
-            SourceUnitMember::EventDefinition(create_event_definition(variant, semantic))
-        }
-        ir::SourceUnitMember::ConstantDefinition(variant) => {
-            SourceUnitMember::ConstantDefinition(create_constant_definition(variant, semantic))
+impl<'a> ShiftExpressionOperator<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(
+        ir_node: &'a ir::ShiftExpressionOperator,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::ShiftExpressionOperator::GreaterThanGreaterThan(variant) => {
+                Self::GreaterThanGreaterThan(GreaterThanGreaterThan::create(variant, semantic))
+            }
+            ir::ShiftExpressionOperator::GreaterThanGreaterThanGreaterThan(variant) => {
+                Self::GreaterThanGreaterThanGreaterThan(GreaterThanGreaterThanGreaterThan::create(
+                    variant, semantic,
+                ))
+            }
+            ir::ShiftExpressionOperator::LessThanLessThan(variant) => {
+                Self::LessThanLessThan(LessThanLessThan::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Copy)]
+pub enum SourceUnitMember<'a> {
+    PragmaDirective(PragmaDirective<'a>),
+    ImportClause(ImportClause<'a>),
+    ContractDefinition(ContractDefinition<'a>),
+    InterfaceDefinition(InterfaceDefinition<'a>),
+    LibraryDefinition(LibraryDefinition<'a>),
+    StructDefinition(StructDefinition<'a>),
+    EnumDefinition(EnumDefinition<'a>),
+    FunctionDefinition(FunctionDefinition<'a>),
+    ErrorDefinition(ErrorDefinition<'a>),
+    UserDefinedValueTypeDefinition(UserDefinedValueTypeDefinition<'a>),
+    UsingDirective(UsingDirective<'a>),
+    EventDefinition(EventDefinition<'a>),
+    ConstantDefinition(ConstantDefinition<'a>),
+}
+
+impl<'a> SourceUnitMember<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::SourceUnitMember, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::SourceUnitMember::PragmaDirective(variant) => {
+                Self::PragmaDirective(PragmaDirective::create(variant, semantic))
+            }
+            ir::SourceUnitMember::ImportClause(variant) => {
+                Self::ImportClause(ImportClause::create(variant, semantic))
+            }
+            ir::SourceUnitMember::ContractDefinition(variant) => {
+                Self::ContractDefinition(ContractDefinition::create(variant, semantic))
+            }
+            ir::SourceUnitMember::InterfaceDefinition(variant) => {
+                Self::InterfaceDefinition(InterfaceDefinition::create(variant, semantic))
+            }
+            ir::SourceUnitMember::LibraryDefinition(variant) => {
+                Self::LibraryDefinition(LibraryDefinition::create(variant, semantic))
+            }
+            ir::SourceUnitMember::StructDefinition(variant) => {
+                Self::StructDefinition(StructDefinition::create(variant, semantic))
+            }
+            ir::SourceUnitMember::EnumDefinition(variant) => {
+                Self::EnumDefinition(EnumDefinition::create(variant, semantic))
+            }
+            ir::SourceUnitMember::FunctionDefinition(variant) => {
+                Self::FunctionDefinition(FunctionDefinition::create(variant, semantic))
+            }
+            ir::SourceUnitMember::ErrorDefinition(variant) => {
+                Self::ErrorDefinition(ErrorDefinition::create(variant, semantic))
+            }
+            ir::SourceUnitMember::UserDefinedValueTypeDefinition(variant) => {
+                Self::UserDefinedValueTypeDefinition(UserDefinedValueTypeDefinition::create(
+                    variant, semantic,
+                ))
+            }
+            ir::SourceUnitMember::UsingDirective(variant) => {
+                Self::UsingDirective(UsingDirective::create(variant, semantic))
+            }
+            ir::SourceUnitMember::EventDefinition(variant) => {
+                Self::EventDefinition(EventDefinition::create(variant, semantic))
+            }
+            ir::SourceUnitMember::ConstantDefinition(variant) => {
+                Self::ConstantDefinition(ConstantDefinition::create(variant, semantic))
+            }
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
 pub enum StateVariableMutability {
     Mutable,
     Constant,
@@ -5332,366 +5534,339 @@ pub enum StateVariableMutability {
     Transient,
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_state_variable_mutability(
-    ir_node: &ir::StateVariableMutability,
-    semantic: &Arc<SemanticContext>,
-) -> StateVariableMutability {
-    match ir_node {
-        ir::StateVariableMutability::Mutable => StateVariableMutability::Mutable,
-        ir::StateVariableMutability::Constant => StateVariableMutability::Constant,
-        ir::StateVariableMutability::Immutable => StateVariableMutability::Immutable,
-        ir::StateVariableMutability::Transient => StateVariableMutability::Transient,
+impl StateVariableMutability {
+    #[allow(clippy::clone_on_copy)]
+    #[allow(clippy::trivially_copy_pass_by_ref)]
+    pub(crate) fn create(
+        ir_node: &ir::StateVariableMutability,
+        semantic: &SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::StateVariableMutability::Mutable => Self::Mutable,
+            ir::StateVariableMutability::Constant => Self::Constant,
+            ir::StateVariableMutability::Immutable => Self::Immutable,
+            ir::StateVariableMutability::Transient => Self::Transient,
+        }
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum StateVariableVisibility {
     Public,
     Private,
     Internal,
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_state_variable_visibility(
-    ir_node: &ir::StateVariableVisibility,
-    semantic: &Arc<SemanticContext>,
-) -> StateVariableVisibility {
-    match ir_node {
-        ir::StateVariableVisibility::Public => StateVariableVisibility::Public,
-        ir::StateVariableVisibility::Private => StateVariableVisibility::Private,
-        ir::StateVariableVisibility::Internal => StateVariableVisibility::Internal,
-    }
-}
-
-#[derive(Clone)]
-pub enum Statement {
-    IfStatement(IfStatement),
-    ForStatement(ForStatement),
-    WhileStatement(WhileStatement),
-    DoWhileStatement(DoWhileStatement),
-    ContinueStatement(ContinueStatement),
-    BreakStatement(BreakStatement),
-    ReturnStatement(ReturnStatement),
-    EmitStatement(EmitStatement),
-    TryStatement(TryStatement),
-    RevertStatement(RevertStatement),
-    AssemblyStatement(AssemblyStatement),
-    Block(Block),
-    UncheckedBlock(UncheckedBlock),
-    VariableDeclarationStatement(VariableDeclarationStatement),
-    ExpressionStatement(ExpressionStatement),
-}
-
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_statement(
-    ir_node: &ir::Statement,
-    semantic: &Arc<SemanticContext>,
-) -> Statement {
-    match ir_node {
-        ir::Statement::IfStatement(variant) => {
-            Statement::IfStatement(create_if_statement(variant, semantic))
-        }
-        ir::Statement::ForStatement(variant) => {
-            Statement::ForStatement(create_for_statement(variant, semantic))
-        }
-        ir::Statement::WhileStatement(variant) => {
-            Statement::WhileStatement(create_while_statement(variant, semantic))
-        }
-        ir::Statement::DoWhileStatement(variant) => {
-            Statement::DoWhileStatement(create_do_while_statement(variant, semantic))
-        }
-        ir::Statement::ContinueStatement(variant) => {
-            Statement::ContinueStatement(create_continue_statement(variant, semantic))
-        }
-        ir::Statement::BreakStatement(variant) => {
-            Statement::BreakStatement(create_break_statement(variant, semantic))
-        }
-        ir::Statement::ReturnStatement(variant) => {
-            Statement::ReturnStatement(create_return_statement(variant, semantic))
-        }
-        ir::Statement::EmitStatement(variant) => {
-            Statement::EmitStatement(create_emit_statement(variant, semantic))
-        }
-        ir::Statement::TryStatement(variant) => {
-            Statement::TryStatement(create_try_statement(variant, semantic))
-        }
-        ir::Statement::RevertStatement(variant) => {
-            Statement::RevertStatement(create_revert_statement(variant, semantic))
-        }
-        ir::Statement::AssemblyStatement(variant) => {
-            Statement::AssemblyStatement(create_assembly_statement(variant, semantic))
-        }
-        ir::Statement::Block(variant) => Statement::Block(create_block(variant, semantic)),
-        ir::Statement::UncheckedBlock(variant) => {
-            Statement::UncheckedBlock(create_unchecked_block(variant, semantic))
-        }
-        ir::Statement::VariableDeclarationStatement(variant) => {
-            Statement::VariableDeclarationStatement(create_variable_declaration_statement(
-                variant, semantic,
-            ))
-        }
-        ir::Statement::ExpressionStatement(variant) => {
-            Statement::ExpressionStatement(create_expression_statement(variant, semantic))
+impl StateVariableVisibility {
+    #[allow(clippy::clone_on_copy)]
+    #[allow(clippy::trivially_copy_pass_by_ref)]
+    pub(crate) fn create(
+        ir_node: &ir::StateVariableVisibility,
+        semantic: &SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::StateVariableVisibility::Public => Self::Public,
+            ir::StateVariableVisibility::Private => Self::Private,
+            ir::StateVariableVisibility::Internal => Self::Internal,
         }
     }
 }
 
-#[derive(Clone)]
-pub enum StorageLocation {
-    MemoryKeyword(MemoryKeyword),
-    StorageKeyword(StorageKeyword),
-    CallDataKeyword(CallDataKeyword),
+#[derive(Clone, Copy)]
+pub enum Statement<'a> {
+    IfStatement(IfStatement<'a>),
+    ForStatement(ForStatement<'a>),
+    WhileStatement(WhileStatement<'a>),
+    DoWhileStatement(DoWhileStatement<'a>),
+    ContinueStatement(ContinueStatement<'a>),
+    BreakStatement(BreakStatement<'a>),
+    ReturnStatement(ReturnStatement<'a>),
+    EmitStatement(EmitStatement<'a>),
+    TryStatement(TryStatement<'a>),
+    RevertStatement(RevertStatement<'a>),
+    AssemblyStatement(AssemblyStatement<'a>),
+    Block(Block<'a>),
+    UncheckedBlock(UncheckedBlock<'a>),
+    VariableDeclarationStatement(VariableDeclarationStatement<'a>),
+    ExpressionStatement(ExpressionStatement<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_storage_location(
-    ir_node: &ir::StorageLocation,
-    semantic: &Arc<SemanticContext>,
-) -> StorageLocation {
-    match ir_node {
-        ir::StorageLocation::MemoryKeyword(variant) => {
-            StorageLocation::MemoryKeyword(create_memory_keyword(variant, semantic))
-        }
-        ir::StorageLocation::StorageKeyword(variant) => {
-            StorageLocation::StorageKeyword(create_storage_keyword(variant, semantic))
-        }
-        ir::StorageLocation::CallDataKeyword(variant) => {
-            StorageLocation::CallDataKeyword(create_call_data_keyword(variant, semantic))
+impl<'a> Statement<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::Statement, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::Statement::IfStatement(variant) => {
+                Self::IfStatement(IfStatement::create(variant, semantic))
+            }
+            ir::Statement::ForStatement(variant) => {
+                Self::ForStatement(ForStatement::create(variant, semantic))
+            }
+            ir::Statement::WhileStatement(variant) => {
+                Self::WhileStatement(WhileStatement::create(variant, semantic))
+            }
+            ir::Statement::DoWhileStatement(variant) => {
+                Self::DoWhileStatement(DoWhileStatement::create(variant, semantic))
+            }
+            ir::Statement::ContinueStatement(variant) => {
+                Self::ContinueStatement(ContinueStatement::create(variant, semantic))
+            }
+            ir::Statement::BreakStatement(variant) => {
+                Self::BreakStatement(BreakStatement::create(variant, semantic))
+            }
+            ir::Statement::ReturnStatement(variant) => {
+                Self::ReturnStatement(ReturnStatement::create(variant, semantic))
+            }
+            ir::Statement::EmitStatement(variant) => {
+                Self::EmitStatement(EmitStatement::create(variant, semantic))
+            }
+            ir::Statement::TryStatement(variant) => {
+                Self::TryStatement(TryStatement::create(variant, semantic))
+            }
+            ir::Statement::RevertStatement(variant) => {
+                Self::RevertStatement(RevertStatement::create(variant, semantic))
+            }
+            ir::Statement::AssemblyStatement(variant) => {
+                Self::AssemblyStatement(AssemblyStatement::create(variant, semantic))
+            }
+            ir::Statement::Block(variant) => Self::Block(Block::create(variant, semantic)),
+            ir::Statement::UncheckedBlock(variant) => {
+                Self::UncheckedBlock(UncheckedBlock::create(variant, semantic))
+            }
+            ir::Statement::VariableDeclarationStatement(variant) => {
+                Self::VariableDeclarationStatement(VariableDeclarationStatement::create(
+                    variant, semantic,
+                ))
+            }
+            ir::Statement::ExpressionStatement(variant) => {
+                Self::ExpressionStatement(ExpressionStatement::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum StringExpression {
-    StringLiterals(StringLiterals),
-    HexStringLiterals(HexStringLiterals),
-    UnicodeStringLiterals(UnicodeStringLiterals),
+#[derive(Clone, Copy)]
+pub enum StorageLocation<'a> {
+    MemoryKeyword(MemoryKeyword<'a>),
+    StorageKeyword(StorageKeyword<'a>),
+    CallDataKeyword(CallDataKeyword<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_string_expression(
-    ir_node: &ir::StringExpression,
-    semantic: &Arc<SemanticContext>,
-) -> StringExpression {
-    match ir_node {
-        ir::StringExpression::StringLiterals(nodes) => {
-            StringExpression::StringLiterals(create_string_literals(nodes, semantic))
-        }
-        ir::StringExpression::HexStringLiterals(nodes) => {
-            StringExpression::HexStringLiterals(create_hex_string_literals(nodes, semantic))
-        }
-        ir::StringExpression::UnicodeStringLiterals(nodes) => {
-            StringExpression::UnicodeStringLiterals(create_unicode_string_literals(nodes, semantic))
+impl<'a> StorageLocation<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::StorageLocation, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::StorageLocation::MemoryKeyword(variant) => {
+                Self::MemoryKeyword(MemoryKeyword::create(variant, semantic))
+            }
+            ir::StorageLocation::StorageKeyword(variant) => {
+                Self::StorageKeyword(StorageKeyword::create(variant, semantic))
+            }
+            ir::StorageLocation::CallDataKeyword(variant) => {
+                Self::CallDataKeyword(CallDataKeyword::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum TypeName {
-    ArrayTypeName(ArrayTypeName),
-    FunctionType(FunctionType),
-    MappingType(MappingType),
-    ElementaryType(ElementaryType),
-    IdentifierPath(IdentifierPath),
+#[derive(Clone, Copy)]
+pub enum StringExpression<'a> {
+    StringLiterals(StringLiterals<'a>),
+    HexStringLiterals(HexStringLiterals<'a>),
+    UnicodeStringLiterals(UnicodeStringLiterals<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_type_name(
-    ir_node: &ir::TypeName,
-    semantic: &Arc<SemanticContext>,
-) -> TypeName {
-    match ir_node {
-        ir::TypeName::ArrayTypeName(variant) => {
-            TypeName::ArrayTypeName(create_array_type_name(variant, semantic))
-        }
-        ir::TypeName::FunctionType(variant) => {
-            TypeName::FunctionType(create_function_type(variant, semantic))
-        }
-        ir::TypeName::MappingType(variant) => {
-            TypeName::MappingType(create_mapping_type(variant, semantic))
-        }
-        ir::TypeName::ElementaryType(variant) => {
-            TypeName::ElementaryType(create_elementary_type(variant, semantic))
-        }
-        ir::TypeName::IdentifierPath(nodes) => {
-            TypeName::IdentifierPath(create_identifier_path(nodes, semantic))
+impl<'a> StringExpression<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::StringExpression, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::StringExpression::StringLiterals(variant) => {
+                Self::StringLiterals(StringLiterals::create(variant, semantic))
+            }
+            ir::StringExpression::HexStringLiterals(variant) => {
+                Self::HexStringLiterals(HexStringLiterals::create(variant, semantic))
+            }
+            ir::StringExpression::UnicodeStringLiterals(variant) => {
+                Self::UnicodeStringLiterals(UnicodeStringLiterals::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum UsingClause {
-    IdentifierPath(IdentifierPath),
-    UsingDeconstruction(UsingDeconstruction),
+#[derive(Clone, Copy)]
+pub enum TypeName<'a> {
+    ArrayTypeName(ArrayTypeName<'a>),
+    FunctionType(FunctionType<'a>),
+    MappingType(MappingType<'a>),
+    ElementaryType(ElementaryType<'a>),
+    IdentifierPath(IdentifierPath<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_using_clause(
-    ir_node: &ir::UsingClause,
-    semantic: &Arc<SemanticContext>,
-) -> UsingClause {
-    match ir_node {
-        ir::UsingClause::IdentifierPath(nodes) => {
-            UsingClause::IdentifierPath(create_identifier_path(nodes, semantic))
-        }
-        ir::UsingClause::UsingDeconstruction(variant) => {
-            UsingClause::UsingDeconstruction(create_using_deconstruction(variant, semantic))
+impl<'a> TypeName<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::TypeName, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::TypeName::ArrayTypeName(variant) => {
+                Self::ArrayTypeName(ArrayTypeName::create(variant, semantic))
+            }
+            ir::TypeName::FunctionType(variant) => {
+                Self::FunctionType(FunctionType::create(variant, semantic))
+            }
+            ir::TypeName::MappingType(variant) => {
+                Self::MappingType(MappingType::create(variant, semantic))
+            }
+            ir::TypeName::ElementaryType(variant) => {
+                Self::ElementaryType(ElementaryType::create(variant, semantic))
+            }
+            ir::TypeName::IdentifierPath(variant) => {
+                Self::IdentifierPath(IdentifierPath::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum UsingOperator {
-    Ampersand(Ampersand),
-    Asterisk(Asterisk),
-    BangEqual(BangEqual),
-    Bar(Bar),
-    Caret(Caret),
-    EqualEqual(EqualEqual),
-    GreaterThan(GreaterThan),
-    GreaterThanEqual(GreaterThanEqual),
-    LessThan(LessThan),
-    LessThanEqual(LessThanEqual),
-    Minus(Minus),
-    Percent(Percent),
-    Plus(Plus),
-    Slash(Slash),
-    Tilde(Tilde),
+#[derive(Clone, Copy)]
+pub enum UsingClause<'a> {
+    IdentifierPath(IdentifierPath<'a>),
+    UsingDeconstruction(UsingDeconstruction<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_using_operator(
-    ir_node: &ir::UsingOperator,
-    semantic: &Arc<SemanticContext>,
-) -> UsingOperator {
-    match ir_node {
-        ir::UsingOperator::Ampersand(variant) => {
-            UsingOperator::Ampersand(create_ampersand(variant, semantic))
-        }
-        ir::UsingOperator::Asterisk(variant) => {
-            UsingOperator::Asterisk(create_asterisk(variant, semantic))
-        }
-        ir::UsingOperator::BangEqual(variant) => {
-            UsingOperator::BangEqual(create_bang_equal(variant, semantic))
-        }
-        ir::UsingOperator::Bar(variant) => UsingOperator::Bar(create_bar(variant, semantic)),
-        ir::UsingOperator::Caret(variant) => UsingOperator::Caret(create_caret(variant, semantic)),
-        ir::UsingOperator::EqualEqual(variant) => {
-            UsingOperator::EqualEqual(create_equal_equal(variant, semantic))
-        }
-        ir::UsingOperator::GreaterThan(variant) => {
-            UsingOperator::GreaterThan(create_greater_than(variant, semantic))
-        }
-        ir::UsingOperator::GreaterThanEqual(variant) => {
-            UsingOperator::GreaterThanEqual(create_greater_than_equal(variant, semantic))
-        }
-        ir::UsingOperator::LessThan(variant) => {
-            UsingOperator::LessThan(create_less_than(variant, semantic))
-        }
-        ir::UsingOperator::LessThanEqual(variant) => {
-            UsingOperator::LessThanEqual(create_less_than_equal(variant, semantic))
-        }
-        ir::UsingOperator::Minus(variant) => UsingOperator::Minus(create_minus(variant, semantic)),
-        ir::UsingOperator::Percent(variant) => {
-            UsingOperator::Percent(create_percent(variant, semantic))
-        }
-        ir::UsingOperator::Plus(variant) => UsingOperator::Plus(create_plus(variant, semantic)),
-        ir::UsingOperator::Slash(variant) => UsingOperator::Slash(create_slash(variant, semantic)),
-        ir::UsingOperator::Tilde(variant) => UsingOperator::Tilde(create_tilde(variant, semantic)),
-    }
-}
-
-#[derive(Clone)]
-pub enum UsingTarget {
-    TypeName(TypeName),
-    Asterisk(Asterisk),
-}
-
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_using_target(
-    ir_node: &ir::UsingTarget,
-    semantic: &Arc<SemanticContext>,
-) -> UsingTarget {
-    match ir_node {
-        ir::UsingTarget::TypeName(variant) => {
-            UsingTarget::TypeName(create_type_name(variant, semantic))
-        }
-        ir::UsingTarget::Asterisk(variant) => {
-            UsingTarget::Asterisk(create_asterisk(variant, semantic))
+impl<'a> UsingClause<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::UsingClause, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::UsingClause::IdentifierPath(variant) => {
+                Self::IdentifierPath(IdentifierPath::create(variant, semantic))
+            }
+            ir::UsingClause::UsingDeconstruction(variant) => {
+                Self::UsingDeconstruction(UsingDeconstruction::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum VariableDeclarationTarget {
-    SingleTypedDeclaration(SingleTypedDeclaration),
-    MultiTypedDeclaration(MultiTypedDeclaration),
+#[derive(Clone, Copy)]
+pub enum UsingOperator<'a> {
+    Ampersand(Ampersand<'a>),
+    Asterisk(Asterisk<'a>),
+    BangEqual(BangEqual<'a>),
+    Bar(Bar<'a>),
+    Caret(Caret<'a>),
+    EqualEqual(EqualEqual<'a>),
+    GreaterThan(GreaterThan<'a>),
+    GreaterThanEqual(GreaterThanEqual<'a>),
+    LessThan(LessThan<'a>),
+    LessThanEqual(LessThanEqual<'a>),
+    Minus(Minus<'a>),
+    Percent(Percent<'a>),
+    Plus(Plus<'a>),
+    Slash(Slash<'a>),
+    Tilde(Tilde<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_variable_declaration_target(
-    ir_node: &ir::VariableDeclarationTarget,
-    semantic: &Arc<SemanticContext>,
-) -> VariableDeclarationTarget {
-    match ir_node {
-        ir::VariableDeclarationTarget::SingleTypedDeclaration(variant) => {
-            VariableDeclarationTarget::SingleTypedDeclaration(create_single_typed_declaration(
-                variant, semantic,
-            ))
-        }
-        ir::VariableDeclarationTarget::MultiTypedDeclaration(variant) => {
-            VariableDeclarationTarget::MultiTypedDeclaration(create_multi_typed_declaration(
-                variant, semantic,
-            ))
+impl<'a> UsingOperator<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::UsingOperator, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::UsingOperator::Ampersand(variant) => {
+                Self::Ampersand(Ampersand::create(variant, semantic))
+            }
+            ir::UsingOperator::Asterisk(variant) => {
+                Self::Asterisk(Asterisk::create(variant, semantic))
+            }
+            ir::UsingOperator::BangEqual(variant) => {
+                Self::BangEqual(BangEqual::create(variant, semantic))
+            }
+            ir::UsingOperator::Bar(variant) => Self::Bar(Bar::create(variant, semantic)),
+            ir::UsingOperator::Caret(variant) => Self::Caret(Caret::create(variant, semantic)),
+            ir::UsingOperator::EqualEqual(variant) => {
+                Self::EqualEqual(EqualEqual::create(variant, semantic))
+            }
+            ir::UsingOperator::GreaterThan(variant) => {
+                Self::GreaterThan(GreaterThan::create(variant, semantic))
+            }
+            ir::UsingOperator::GreaterThanEqual(variant) => {
+                Self::GreaterThanEqual(GreaterThanEqual::create(variant, semantic))
+            }
+            ir::UsingOperator::LessThan(variant) => {
+                Self::LessThan(LessThan::create(variant, semantic))
+            }
+            ir::UsingOperator::LessThanEqual(variant) => {
+                Self::LessThanEqual(LessThanEqual::create(variant, semantic))
+            }
+            ir::UsingOperator::Minus(variant) => Self::Minus(Minus::create(variant, semantic)),
+            ir::UsingOperator::Percent(variant) => {
+                Self::Percent(Percent::create(variant, semantic))
+            }
+            ir::UsingOperator::Plus(variant) => Self::Plus(Plus::create(variant, semantic)),
+            ir::UsingOperator::Slash(variant) => Self::Slash(Slash::create(variant, semantic)),
+            ir::UsingOperator::Tilde(variant) => Self::Tilde(Tilde::create(variant, semantic)),
         }
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Copy)]
+pub enum UsingTarget<'a> {
+    TypeName(TypeName<'a>),
+    Asterisk(Asterisk<'a>),
+}
+
+impl<'a> UsingTarget<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::UsingTarget, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::UsingTarget::TypeName(variant) => {
+                Self::TypeName(TypeName::create(variant, semantic))
+            }
+            ir::UsingTarget::Asterisk(variant) => {
+                Self::Asterisk(Asterisk::create(variant, semantic))
+            }
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
+pub enum VariableDeclarationTarget<'a> {
+    SingleTypedDeclaration(SingleTypedDeclaration<'a>),
+    MultiTypedDeclaration(MultiTypedDeclaration<'a>),
+}
+
+impl<'a> VariableDeclarationTarget<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(
+        ir_node: &'a ir::VariableDeclarationTarget,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        match ir_node {
+            ir::VariableDeclarationTarget::SingleTypedDeclaration(variant) => {
+                Self::SingleTypedDeclaration(SingleTypedDeclaration::create(variant, semantic))
+            }
+            ir::VariableDeclarationTarget::MultiTypedDeclaration(variant) => {
+                Self::MultiTypedDeclaration(MultiTypedDeclaration::create(variant, semantic))
+            }
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
 pub enum VersionPragmaComponent {
     Wildcard,
     Unrecognized,
     Number(usize),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_version_pragma_component(
-    ir_node: &ir::VersionPragmaComponent,
-    semantic: &Arc<SemanticContext>,
-) -> VersionPragmaComponent {
-    match ir_node {
-        ir::VersionPragmaComponent::Wildcard => VersionPragmaComponent::Wildcard,
-        ir::VersionPragmaComponent::Unrecognized => VersionPragmaComponent::Unrecognized,
-        ir::VersionPragmaComponent::Number(variant) => {
-            VersionPragmaComponent::Number(variant.clone())
+impl VersionPragmaComponent {
+    #[allow(clippy::clone_on_copy)]
+    #[allow(clippy::trivially_copy_pass_by_ref)]
+    pub(crate) fn create(ir_node: &ir::VersionPragmaComponent, semantic: &SemanticContext) -> Self {
+        match ir_node {
+            ir::VersionPragmaComponent::Wildcard => Self::Wildcard,
+            ir::VersionPragmaComponent::Unrecognized => Self::Unrecognized,
+            ir::VersionPragmaComponent::Number(variant) => Self::Number(variant.clone()),
         }
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum VersionPragmaOperator {
     Caret,
     Tilde,
@@ -5702,151 +5877,140 @@ pub enum VersionPragmaOperator {
     GreaterThanEqual,
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_version_pragma_operator(
-    ir_node: &ir::VersionPragmaOperator,
-    semantic: &Arc<SemanticContext>,
-) -> VersionPragmaOperator {
-    match ir_node {
-        ir::VersionPragmaOperator::Caret => VersionPragmaOperator::Caret,
-        ir::VersionPragmaOperator::Tilde => VersionPragmaOperator::Tilde,
-        ir::VersionPragmaOperator::Equal => VersionPragmaOperator::Equal,
-        ir::VersionPragmaOperator::LessThan => VersionPragmaOperator::LessThan,
-        ir::VersionPragmaOperator::LessThanEqual => VersionPragmaOperator::LessThanEqual,
-        ir::VersionPragmaOperator::GreaterThan => VersionPragmaOperator::GreaterThan,
-        ir::VersionPragmaOperator::GreaterThanEqual => VersionPragmaOperator::GreaterThanEqual,
-    }
-}
-
-#[derive(Clone)]
-pub enum YulExpression {
-    YulFunctionCallExpression(YulFunctionCallExpression),
-    YulLiteral(YulLiteral),
-    YulPath(YulPath),
-}
-
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_yul_expression(
-    ir_node: &ir::YulExpression,
-    semantic: &Arc<SemanticContext>,
-) -> YulExpression {
-    match ir_node {
-        ir::YulExpression::YulFunctionCallExpression(variant) => {
-            YulExpression::YulFunctionCallExpression(create_yul_function_call_expression(
-                variant, semantic,
-            ))
-        }
-        ir::YulExpression::YulLiteral(variant) => {
-            YulExpression::YulLiteral(create_yul_literal(variant, semantic))
-        }
-        ir::YulExpression::YulPath(nodes) => {
-            YulExpression::YulPath(create_yul_path(nodes, semantic))
+impl VersionPragmaOperator {
+    #[allow(clippy::clone_on_copy)]
+    #[allow(clippy::trivially_copy_pass_by_ref)]
+    pub(crate) fn create(ir_node: &ir::VersionPragmaOperator, semantic: &SemanticContext) -> Self {
+        match ir_node {
+            ir::VersionPragmaOperator::Caret => Self::Caret,
+            ir::VersionPragmaOperator::Tilde => Self::Tilde,
+            ir::VersionPragmaOperator::Equal => Self::Equal,
+            ir::VersionPragmaOperator::LessThan => Self::LessThan,
+            ir::VersionPragmaOperator::LessThanEqual => Self::LessThanEqual,
+            ir::VersionPragmaOperator::GreaterThan => Self::GreaterThan,
+            ir::VersionPragmaOperator::GreaterThanEqual => Self::GreaterThanEqual,
         }
     }
 }
 
-#[derive(Clone)]
-pub enum YulLiteral {
-    TrueKeyword(TrueKeyword),
-    FalseKeyword(FalseKeyword),
-    DecimalLiteral(DecimalLiteral),
-    HexLiteral(HexLiteral),
-    HexStringLiteral(HexStringLiteral),
-    StringLiteral(StringLiteral),
+#[derive(Clone, Copy)]
+pub enum YulExpression<'a> {
+    YulFunctionCallExpression(YulFunctionCallExpression<'a>),
+    YulLiteral(YulLiteral<'a>),
+    YulPath(YulPath<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_yul_literal(
-    ir_node: &ir::YulLiteral,
-    semantic: &Arc<SemanticContext>,
-) -> YulLiteral {
-    match ir_node {
-        ir::YulLiteral::TrueKeyword(variant) => {
-            YulLiteral::TrueKeyword(create_true_keyword(variant, semantic))
-        }
-        ir::YulLiteral::FalseKeyword(variant) => {
-            YulLiteral::FalseKeyword(create_false_keyword(variant, semantic))
-        }
-        ir::YulLiteral::DecimalLiteral(variant) => {
-            YulLiteral::DecimalLiteral(create_decimal_literal(variant, semantic))
-        }
-        ir::YulLiteral::HexLiteral(variant) => {
-            YulLiteral::HexLiteral(create_hex_literal(variant, semantic))
-        }
-        ir::YulLiteral::HexStringLiteral(variant) => {
-            YulLiteral::HexStringLiteral(create_hex_string_literal(variant, semantic))
-        }
-        ir::YulLiteral::StringLiteral(variant) => {
-            YulLiteral::StringLiteral(create_string_literal(variant, semantic))
+impl<'a> YulExpression<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::YulExpression, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::YulExpression::YulFunctionCallExpression(variant) => {
+                Self::YulFunctionCallExpression(YulFunctionCallExpression::create(
+                    variant, semantic,
+                ))
+            }
+            ir::YulExpression::YulLiteral(variant) => {
+                Self::YulLiteral(YulLiteral::create(variant, semantic))
+            }
+            ir::YulExpression::YulPath(variant) => {
+                Self::YulPath(YulPath::create(variant, semantic))
+            }
         }
     }
 }
 
-#[derive(Clone)]
-pub enum YulStatement {
-    YulBlock(YulBlock),
-    YulFunctionDefinition(YulFunctionDefinition),
-    YulIfStatement(YulIfStatement),
-    YulForStatement(YulForStatement),
-    YulSwitchStatement(YulSwitchStatement),
-    YulLeaveStatement(YulLeaveStatement),
-    YulBreakStatement(YulBreakStatement),
-    YulContinueStatement(YulContinueStatement),
-    YulVariableAssignmentStatement(YulVariableAssignmentStatement),
-    YulVariableDeclarationStatement(YulVariableDeclarationStatement),
-    YulExpression(YulExpression),
+#[derive(Clone, Copy)]
+pub enum YulLiteral<'a> {
+    TrueKeyword(TrueKeyword<'a>),
+    FalseKeyword(FalseKeyword<'a>),
+    DecimalLiteral(DecimalLiteral<'a>),
+    HexLiteral(HexLiteral<'a>),
+    HexStringLiteral(HexStringLiteral<'a>),
+    StringLiteral(StringLiteral<'a>),
 }
 
-#[allow(clippy::clone_on_copy)]
-#[allow(clippy::too_many_lines)]
-#[allow(clippy::trivially_copy_pass_by_ref)]
-pub(crate) fn create_yul_statement(
-    ir_node: &ir::YulStatement,
-    semantic: &Arc<SemanticContext>,
-) -> YulStatement {
-    match ir_node {
-        ir::YulStatement::YulBlock(variant) => {
-            YulStatement::YulBlock(create_yul_block(variant, semantic))
+impl<'a> YulLiteral<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::YulLiteral, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::YulLiteral::TrueKeyword(variant) => {
+                Self::TrueKeyword(TrueKeyword::create(variant, semantic))
+            }
+            ir::YulLiteral::FalseKeyword(variant) => {
+                Self::FalseKeyword(FalseKeyword::create(variant, semantic))
+            }
+            ir::YulLiteral::DecimalLiteral(variant) => {
+                Self::DecimalLiteral(DecimalLiteral::create(variant, semantic))
+            }
+            ir::YulLiteral::HexLiteral(variant) => {
+                Self::HexLiteral(HexLiteral::create(variant, semantic))
+            }
+            ir::YulLiteral::HexStringLiteral(variant) => {
+                Self::HexStringLiteral(HexStringLiteral::create(variant, semantic))
+            }
+            ir::YulLiteral::StringLiteral(variant) => {
+                Self::StringLiteral(StringLiteral::create(variant, semantic))
+            }
         }
-        ir::YulStatement::YulFunctionDefinition(variant) => {
-            YulStatement::YulFunctionDefinition(create_yul_function_definition(variant, semantic))
-        }
-        ir::YulStatement::YulIfStatement(variant) => {
-            YulStatement::YulIfStatement(create_yul_if_statement(variant, semantic))
-        }
-        ir::YulStatement::YulForStatement(variant) => {
-            YulStatement::YulForStatement(create_yul_for_statement(variant, semantic))
-        }
-        ir::YulStatement::YulSwitchStatement(variant) => {
-            YulStatement::YulSwitchStatement(create_yul_switch_statement(variant, semantic))
-        }
-        ir::YulStatement::YulLeaveStatement(variant) => {
-            YulStatement::YulLeaveStatement(create_yul_leave_statement(variant, semantic))
-        }
-        ir::YulStatement::YulBreakStatement(variant) => {
-            YulStatement::YulBreakStatement(create_yul_break_statement(variant, semantic))
-        }
-        ir::YulStatement::YulContinueStatement(variant) => {
-            YulStatement::YulContinueStatement(create_yul_continue_statement(variant, semantic))
-        }
-        ir::YulStatement::YulVariableAssignmentStatement(variant) => {
-            YulStatement::YulVariableAssignmentStatement(create_yul_variable_assignment_statement(
-                variant, semantic,
-            ))
-        }
-        ir::YulStatement::YulVariableDeclarationStatement(variant) => {
-            YulStatement::YulVariableDeclarationStatement(
-                create_yul_variable_declaration_statement(variant, semantic),
-            )
-        }
-        ir::YulStatement::YulExpression(variant) => {
-            YulStatement::YulExpression(create_yul_expression(variant, semantic))
+    }
+}
+
+#[derive(Clone, Copy)]
+pub enum YulStatement<'a> {
+    YulBlock(YulBlock<'a>),
+    YulFunctionDefinition(YulFunctionDefinition<'a>),
+    YulIfStatement(YulIfStatement<'a>),
+    YulForStatement(YulForStatement<'a>),
+    YulSwitchStatement(YulSwitchStatement<'a>),
+    YulLeaveStatement(YulLeaveStatement<'a>),
+    YulBreakStatement(YulBreakStatement<'a>),
+    YulContinueStatement(YulContinueStatement<'a>),
+    YulVariableAssignmentStatement(YulVariableAssignmentStatement<'a>),
+    YulVariableDeclarationStatement(YulVariableDeclarationStatement<'a>),
+    YulExpression(YulExpression<'a>),
+}
+
+impl<'a> YulStatement<'a> {
+    #[allow(clippy::too_many_lines)]
+    pub(crate) fn create(ir_node: &'a ir::YulStatement, semantic: &'a SemanticContext) -> Self {
+        match ir_node {
+            ir::YulStatement::YulBlock(variant) => {
+                Self::YulBlock(YulBlock::create(variant, semantic))
+            }
+            ir::YulStatement::YulFunctionDefinition(variant) => {
+                Self::YulFunctionDefinition(YulFunctionDefinition::create(variant, semantic))
+            }
+            ir::YulStatement::YulIfStatement(variant) => {
+                Self::YulIfStatement(YulIfStatement::create(variant, semantic))
+            }
+            ir::YulStatement::YulForStatement(variant) => {
+                Self::YulForStatement(YulForStatement::create(variant, semantic))
+            }
+            ir::YulStatement::YulSwitchStatement(variant) => {
+                Self::YulSwitchStatement(YulSwitchStatement::create(variant, semantic))
+            }
+            ir::YulStatement::YulLeaveStatement(variant) => {
+                Self::YulLeaveStatement(YulLeaveStatement::create(variant, semantic))
+            }
+            ir::YulStatement::YulBreakStatement(variant) => {
+                Self::YulBreakStatement(YulBreakStatement::create(variant, semantic))
+            }
+            ir::YulStatement::YulContinueStatement(variant) => {
+                Self::YulContinueStatement(YulContinueStatement::create(variant, semantic))
+            }
+            ir::YulStatement::YulVariableAssignmentStatement(variant) => {
+                Self::YulVariableAssignmentStatement(YulVariableAssignmentStatement::create(
+                    variant, semantic,
+                ))
+            }
+            ir::YulStatement::YulVariableDeclarationStatement(variant) => {
+                Self::YulVariableDeclarationStatement(YulVariableDeclarationStatement::create(
+                    variant, semantic,
+                ))
+            }
+            ir::YulStatement::YulExpression(variant) => {
+                Self::YulExpression(YulExpression::create(variant, semantic))
+            }
         }
     }
 }
@@ -5855,29 +6019,32 @@ pub(crate) fn create_yul_statement(
 // Repeated & Separated
 //
 
-pub type ArrayValues = ArrayValuesStruct;
+pub type ArrayValues<'a> = ArrayValuesStruct<'a>;
 
-pub(crate) fn create_array_values(
-    nodes: &ir::ArrayValues,
-    semantic: &Arc<SemanticContext>,
-) -> ArrayValues {
-    ArrayValuesStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct ArrayValuesStruct<'a> {
+    ir_nodes: &'a ir::ArrayValues,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> ArrayValuesStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::ArrayValues, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct ArrayValuesStruct {
-    pub(crate) ir_nodes: ir::ArrayValues,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::ArrayValues {
+        self.ir_nodes
+    }
 
-impl ArrayValuesStruct {
-    pub fn iter(&self) -> impl Iterator<Item = Expression> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = Expression<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_expression(ir_node, &self.semantic))
+            .map(move |ir_node| Expression::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -5888,29 +6055,32 @@ impl ArrayValuesStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type CallOptions = CallOptionsStruct;
+pub type CallOptions<'a> = CallOptionsStruct<'a>;
 
-pub(crate) fn create_call_options(
-    nodes: &ir::CallOptions,
-    semantic: &Arc<SemanticContext>,
-) -> CallOptions {
-    CallOptionsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct CallOptionsStruct<'a> {
+    ir_nodes: &'a ir::CallOptions,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> CallOptionsStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::CallOptions, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct CallOptionsStruct {
-    pub(crate) ir_nodes: ir::CallOptions,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::CallOptions {
+        self.ir_nodes
+    }
 
-impl CallOptionsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = NamedArgument> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = NamedArgument<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_named_argument(ir_node, &self.semantic))
+            .map(move |ir_node| NamedArgument::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -5921,29 +6091,32 @@ impl CallOptionsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type CatchClauses = CatchClausesStruct;
+pub type CatchClauses<'a> = CatchClausesStruct<'a>;
 
-pub(crate) fn create_catch_clauses(
-    nodes: &ir::CatchClauses,
-    semantic: &Arc<SemanticContext>,
-) -> CatchClauses {
-    CatchClausesStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct CatchClausesStruct<'a> {
+    ir_nodes: &'a ir::CatchClauses,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> CatchClausesStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::CatchClauses, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct CatchClausesStruct {
-    pub(crate) ir_nodes: ir::CatchClauses,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::CatchClauses {
+        self.ir_nodes
+    }
 
-impl CatchClausesStruct {
-    pub fn iter(&self) -> impl Iterator<Item = CatchClause> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = CatchClause<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_catch_clause(ir_node, &self.semantic))
+            .map(move |ir_node| CatchClause::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -5954,29 +6127,32 @@ impl CatchClausesStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type ContractMembers = ContractMembersStruct;
+pub type ContractMembers<'a> = ContractMembersStruct<'a>;
 
-pub(crate) fn create_contract_members(
-    nodes: &ir::ContractMembers,
-    semantic: &Arc<SemanticContext>,
-) -> ContractMembers {
-    ContractMembersStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct ContractMembersStruct<'a> {
+    ir_nodes: &'a ir::ContractMembers,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> ContractMembersStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::ContractMembers, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct ContractMembersStruct {
-    pub(crate) ir_nodes: ir::ContractMembers,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::ContractMembers {
+        self.ir_nodes
+    }
 
-impl ContractMembersStruct {
-    pub fn iter(&self) -> impl Iterator<Item = ContractMember> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = ContractMember<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_contract_member(ir_node, &self.semantic))
+            .map(move |ir_node| ContractMember::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -5987,29 +6163,32 @@ impl ContractMembersStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type EnumMembers = EnumMembersStruct;
+pub type EnumMembers<'a> = EnumMembersStruct<'a>;
 
-pub(crate) fn create_enum_members(
-    nodes: &ir::EnumMembers,
-    semantic: &Arc<SemanticContext>,
-) -> EnumMembers {
-    EnumMembersStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct EnumMembersStruct<'a> {
+    ir_nodes: &'a ir::EnumMembers,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> EnumMembersStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::EnumMembers, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct EnumMembersStruct {
-    pub(crate) ir_nodes: ir::EnumMembers,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::EnumMembers {
+        self.ir_nodes
+    }
 
-impl EnumMembersStruct {
-    pub fn iter(&self) -> impl Iterator<Item = Identifier> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = Identifier<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_identifier(ir_node, &self.semantic))
+            .map(move |ir_node| Identifier::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6020,29 +6199,35 @@ impl EnumMembersStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type HexStringLiterals = HexStringLiteralsStruct;
+pub type HexStringLiterals<'a> = HexStringLiteralsStruct<'a>;
 
-pub(crate) fn create_hex_string_literals(
-    nodes: &ir::HexStringLiterals,
-    semantic: &Arc<SemanticContext>,
-) -> HexStringLiterals {
-    HexStringLiteralsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct HexStringLiteralsStruct<'a> {
+    ir_nodes: &'a ir::HexStringLiterals,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> HexStringLiteralsStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::HexStringLiterals,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct HexStringLiteralsStruct {
-    pub(crate) ir_nodes: ir::HexStringLiterals,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::HexStringLiterals {
+        self.ir_nodes
+    }
 
-impl HexStringLiteralsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = HexStringLiteral> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = HexStringLiteral<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_hex_string_literal(ir_node, &self.semantic))
+            .map(move |ir_node| HexStringLiteral::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6053,29 +6238,32 @@ impl HexStringLiteralsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type IdentifierPath = IdentifierPathStruct;
+pub type IdentifierPath<'a> = IdentifierPathStruct<'a>;
 
-pub(crate) fn create_identifier_path(
-    nodes: &ir::IdentifierPath,
-    semantic: &Arc<SemanticContext>,
-) -> IdentifierPath {
-    IdentifierPathStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct IdentifierPathStruct<'a> {
+    ir_nodes: &'a ir::IdentifierPath,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> IdentifierPathStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::IdentifierPath, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct IdentifierPathStruct {
-    pub(crate) ir_nodes: ir::IdentifierPath,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::IdentifierPath {
+        self.ir_nodes
+    }
 
-impl IdentifierPathStruct {
-    pub fn iter(&self) -> impl Iterator<Item = Identifier> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = Identifier<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_identifier(ir_node, &self.semantic))
+            .map(move |ir_node| Identifier::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6086,29 +6274,35 @@ impl IdentifierPathStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type ImportDeconstructionSymbols = ImportDeconstructionSymbolsStruct;
+pub type ImportDeconstructionSymbols<'a> = ImportDeconstructionSymbolsStruct<'a>;
 
-pub(crate) fn create_import_deconstruction_symbols(
-    nodes: &ir::ImportDeconstructionSymbols,
-    semantic: &Arc<SemanticContext>,
-) -> ImportDeconstructionSymbols {
-    ImportDeconstructionSymbolsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct ImportDeconstructionSymbolsStruct<'a> {
+    ir_nodes: &'a ir::ImportDeconstructionSymbols,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> ImportDeconstructionSymbolsStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::ImportDeconstructionSymbols,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct ImportDeconstructionSymbolsStruct {
-    pub(crate) ir_nodes: ir::ImportDeconstructionSymbols,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::ImportDeconstructionSymbols {
+        self.ir_nodes
+    }
 
-impl ImportDeconstructionSymbolsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = ImportDeconstructionSymbol> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = ImportDeconstructionSymbol<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_import_deconstruction_symbol(ir_node, &self.semantic))
+            .map(move |ir_node| ImportDeconstructionSymbol::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6119,29 +6313,35 @@ impl ImportDeconstructionSymbolsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type InheritanceTypes = InheritanceTypesStruct;
+pub type InheritanceTypes<'a> = InheritanceTypesStruct<'a>;
 
-pub(crate) fn create_inheritance_types(
-    nodes: &ir::InheritanceTypes,
-    semantic: &Arc<SemanticContext>,
-) -> InheritanceTypes {
-    InheritanceTypesStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct InheritanceTypesStruct<'a> {
+    ir_nodes: &'a ir::InheritanceTypes,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> InheritanceTypesStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::InheritanceTypes,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct InheritanceTypesStruct {
-    pub(crate) ir_nodes: ir::InheritanceTypes,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::InheritanceTypes {
+        self.ir_nodes
+    }
 
-impl InheritanceTypesStruct {
-    pub fn iter(&self) -> impl Iterator<Item = InheritanceType> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = InheritanceType<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_inheritance_type(ir_node, &self.semantic))
+            .map(move |ir_node| InheritanceType::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6152,29 +6352,35 @@ impl InheritanceTypesStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type InterfaceMembers = InterfaceMembersStruct;
+pub type InterfaceMembers<'a> = InterfaceMembersStruct<'a>;
 
-pub(crate) fn create_interface_members(
-    nodes: &ir::InterfaceMembers,
-    semantic: &Arc<SemanticContext>,
-) -> InterfaceMembers {
-    InterfaceMembersStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct InterfaceMembersStruct<'a> {
+    ir_nodes: &'a ir::InterfaceMembers,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> InterfaceMembersStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::InterfaceMembers,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct InterfaceMembersStruct {
-    pub(crate) ir_nodes: ir::InterfaceMembers,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::InterfaceMembers {
+        self.ir_nodes
+    }
 
-impl InterfaceMembersStruct {
-    pub fn iter(&self) -> impl Iterator<Item = ContractMember> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = ContractMember<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_contract_member(ir_node, &self.semantic))
+            .map(move |ir_node| ContractMember::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6185,29 +6391,32 @@ impl InterfaceMembersStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type LibraryMembers = LibraryMembersStruct;
+pub type LibraryMembers<'a> = LibraryMembersStruct<'a>;
 
-pub(crate) fn create_library_members(
-    nodes: &ir::LibraryMembers,
-    semantic: &Arc<SemanticContext>,
-) -> LibraryMembers {
-    LibraryMembersStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct LibraryMembersStruct<'a> {
+    ir_nodes: &'a ir::LibraryMembers,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> LibraryMembersStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::LibraryMembers, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct LibraryMembersStruct {
-    pub(crate) ir_nodes: ir::LibraryMembers,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::LibraryMembers {
+        self.ir_nodes
+    }
 
-impl LibraryMembersStruct {
-    pub fn iter(&self) -> impl Iterator<Item = ContractMember> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = ContractMember<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_contract_member(ir_node, &self.semantic))
+            .map(move |ir_node| ContractMember::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6218,29 +6427,35 @@ impl LibraryMembersStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type ModifierInvocations = ModifierInvocationsStruct;
+pub type ModifierInvocations<'a> = ModifierInvocationsStruct<'a>;
 
-pub(crate) fn create_modifier_invocations(
-    nodes: &ir::ModifierInvocations,
-    semantic: &Arc<SemanticContext>,
-) -> ModifierInvocations {
-    ModifierInvocationsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct ModifierInvocationsStruct<'a> {
+    ir_nodes: &'a ir::ModifierInvocations,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> ModifierInvocationsStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::ModifierInvocations,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct ModifierInvocationsStruct {
-    pub(crate) ir_nodes: ir::ModifierInvocations,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::ModifierInvocations {
+        self.ir_nodes
+    }
 
-impl ModifierInvocationsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = ModifierInvocation> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = ModifierInvocation<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_modifier_invocation(ir_node, &self.semantic))
+            .map(move |ir_node| ModifierInvocation::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6251,29 +6466,35 @@ impl ModifierInvocationsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type MultiTypedDeclarationElements = MultiTypedDeclarationElementsStruct;
+pub type MultiTypedDeclarationElements<'a> = MultiTypedDeclarationElementsStruct<'a>;
 
-pub(crate) fn create_multi_typed_declaration_elements(
-    nodes: &ir::MultiTypedDeclarationElements,
-    semantic: &Arc<SemanticContext>,
-) -> MultiTypedDeclarationElements {
-    MultiTypedDeclarationElementsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct MultiTypedDeclarationElementsStruct<'a> {
+    ir_nodes: &'a ir::MultiTypedDeclarationElements,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> MultiTypedDeclarationElementsStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::MultiTypedDeclarationElements,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct MultiTypedDeclarationElementsStruct {
-    pub(crate) ir_nodes: ir::MultiTypedDeclarationElements,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::MultiTypedDeclarationElements {
+        self.ir_nodes
+    }
 
-impl MultiTypedDeclarationElementsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = MultiTypedDeclarationElement> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = MultiTypedDeclarationElement<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_multi_typed_declaration_element(ir_node, &self.semantic))
+            .map(move |ir_node| MultiTypedDeclarationElement::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6284,29 +6505,32 @@ impl MultiTypedDeclarationElementsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type NamedArguments = NamedArgumentsStruct;
+pub type NamedArguments<'a> = NamedArgumentsStruct<'a>;
 
-pub(crate) fn create_named_arguments(
-    nodes: &ir::NamedArguments,
-    semantic: &Arc<SemanticContext>,
-) -> NamedArguments {
-    NamedArgumentsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct NamedArgumentsStruct<'a> {
+    ir_nodes: &'a ir::NamedArguments,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> NamedArgumentsStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::NamedArguments, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct NamedArgumentsStruct {
-    pub(crate) ir_nodes: ir::NamedArguments,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::NamedArguments {
+        self.ir_nodes
+    }
 
-impl NamedArgumentsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = NamedArgument> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = NamedArgument<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_named_argument(ir_node, &self.semantic))
+            .map(move |ir_node| NamedArgument::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6317,29 +6541,32 @@ impl NamedArgumentsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type OverridePaths = OverridePathsStruct;
+pub type OverridePaths<'a> = OverridePathsStruct<'a>;
 
-pub(crate) fn create_override_paths(
-    nodes: &ir::OverridePaths,
-    semantic: &Arc<SemanticContext>,
-) -> OverridePaths {
-    OverridePathsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct OverridePathsStruct<'a> {
+    ir_nodes: &'a ir::OverridePaths,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> OverridePathsStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::OverridePaths, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct OverridePathsStruct {
-    pub(crate) ir_nodes: ir::OverridePaths,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::OverridePaths {
+        self.ir_nodes
+    }
 
-impl OverridePathsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = IdentifierPath> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = IdentifierPath<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_identifier_path(ir_node, &self.semantic))
+            .map(move |ir_node| IdentifierPath::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6350,29 +6577,32 @@ impl OverridePathsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type Parameters = ParametersStruct;
+pub type Parameters<'a> = ParametersStruct<'a>;
 
-pub(crate) fn create_parameters(
-    nodes: &ir::Parameters,
-    semantic: &Arc<SemanticContext>,
-) -> Parameters {
-    ParametersStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct ParametersStruct<'a> {
+    ir_nodes: &'a ir::Parameters,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> ParametersStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::Parameters, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct ParametersStruct {
-    pub(crate) ir_nodes: ir::Parameters,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::Parameters {
+        self.ir_nodes
+    }
 
-impl ParametersStruct {
-    pub fn iter(&self) -> impl Iterator<Item = Parameter> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = Parameter<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_parameter(ir_node, &self.semantic))
+            .map(move |ir_node| Parameter::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6383,29 +6613,35 @@ impl ParametersStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type PositionalArguments = PositionalArgumentsStruct;
+pub type PositionalArguments<'a> = PositionalArgumentsStruct<'a>;
 
-pub(crate) fn create_positional_arguments(
-    nodes: &ir::PositionalArguments,
-    semantic: &Arc<SemanticContext>,
-) -> PositionalArguments {
-    PositionalArgumentsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct PositionalArgumentsStruct<'a> {
+    ir_nodes: &'a ir::PositionalArguments,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> PositionalArgumentsStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::PositionalArguments,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct PositionalArgumentsStruct {
-    pub(crate) ir_nodes: ir::PositionalArguments,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::PositionalArguments {
+        self.ir_nodes
+    }
 
-impl PositionalArgumentsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = Expression> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = Expression<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_expression(ir_node, &self.semantic))
+            .map(move |ir_node| Expression::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6416,29 +6652,35 @@ impl PositionalArgumentsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type SourceUnitMembers = SourceUnitMembersStruct;
+pub type SourceUnitMembers<'a> = SourceUnitMembersStruct<'a>;
 
-pub(crate) fn create_source_unit_members(
-    nodes: &ir::SourceUnitMembers,
-    semantic: &Arc<SemanticContext>,
-) -> SourceUnitMembers {
-    SourceUnitMembersStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct SourceUnitMembersStruct<'a> {
+    ir_nodes: &'a ir::SourceUnitMembers,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> SourceUnitMembersStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::SourceUnitMembers,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct SourceUnitMembersStruct {
-    pub(crate) ir_nodes: ir::SourceUnitMembers,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::SourceUnitMembers {
+        self.ir_nodes
+    }
 
-impl SourceUnitMembersStruct {
-    pub fn iter(&self) -> impl Iterator<Item = SourceUnitMember> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = SourceUnitMember<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_source_unit_member(ir_node, &self.semantic))
+            .map(move |ir_node| SourceUnitMember::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6449,29 +6691,32 @@ impl SourceUnitMembersStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type Statements = StatementsStruct;
+pub type Statements<'a> = StatementsStruct<'a>;
 
-pub(crate) fn create_statements(
-    nodes: &ir::Statements,
-    semantic: &Arc<SemanticContext>,
-) -> Statements {
-    StatementsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct StatementsStruct<'a> {
+    ir_nodes: &'a ir::Statements,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> StatementsStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::Statements, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct StatementsStruct {
-    pub(crate) ir_nodes: ir::Statements,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::Statements {
+        self.ir_nodes
+    }
 
-impl StatementsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = Statement> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = Statement<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_statement(ir_node, &self.semantic))
+            .map(move |ir_node| Statement::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6482,29 +6727,32 @@ impl StatementsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type StringLiterals = StringLiteralsStruct;
+pub type StringLiterals<'a> = StringLiteralsStruct<'a>;
 
-pub(crate) fn create_string_literals(
-    nodes: &ir::StringLiterals,
-    semantic: &Arc<SemanticContext>,
-) -> StringLiterals {
-    StringLiteralsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct StringLiteralsStruct<'a> {
+    ir_nodes: &'a ir::StringLiterals,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> StringLiteralsStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::StringLiterals, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct StringLiteralsStruct {
-    pub(crate) ir_nodes: ir::StringLiterals,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::StringLiterals {
+        self.ir_nodes
+    }
 
-impl StringLiteralsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = StringLiteral> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = StringLiteral<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_string_literal(ir_node, &self.semantic))
+            .map(move |ir_node| StringLiteral::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6515,29 +6763,32 @@ impl StringLiteralsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type StructMembers = StructMembersStruct;
+pub type StructMembers<'a> = StructMembersStruct<'a>;
 
-pub(crate) fn create_struct_members(
-    nodes: &ir::StructMembers,
-    semantic: &Arc<SemanticContext>,
-) -> StructMembers {
-    StructMembersStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct StructMembersStruct<'a> {
+    ir_nodes: &'a ir::StructMembers,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> StructMembersStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::StructMembers, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct StructMembersStruct {
-    pub(crate) ir_nodes: ir::StructMembers,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::StructMembers {
+        self.ir_nodes
+    }
 
-impl StructMembersStruct {
-    pub fn iter(&self) -> impl Iterator<Item = StructMember> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = StructMember<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_struct_member(ir_node, &self.semantic))
+            .map(move |ir_node| StructMember::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6548,29 +6799,32 @@ impl StructMembersStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type TupleValues = TupleValuesStruct;
+pub type TupleValues<'a> = TupleValuesStruct<'a>;
 
-pub(crate) fn create_tuple_values(
-    nodes: &ir::TupleValues,
-    semantic: &Arc<SemanticContext>,
-) -> TupleValues {
-    TupleValuesStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct TupleValuesStruct<'a> {
+    ir_nodes: &'a ir::TupleValues,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> TupleValuesStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::TupleValues, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct TupleValuesStruct {
-    pub(crate) ir_nodes: ir::TupleValues,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::TupleValues {
+        self.ir_nodes
+    }
 
-impl TupleValuesStruct {
-    pub fn iter(&self) -> impl Iterator<Item = TupleValue> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = TupleValue<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_tuple_value(ir_node, &self.semantic))
+            .map(move |ir_node| TupleValue::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6581,29 +6835,35 @@ impl TupleValuesStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type UnicodeStringLiterals = UnicodeStringLiteralsStruct;
+pub type UnicodeStringLiterals<'a> = UnicodeStringLiteralsStruct<'a>;
 
-pub(crate) fn create_unicode_string_literals(
-    nodes: &ir::UnicodeStringLiterals,
-    semantic: &Arc<SemanticContext>,
-) -> UnicodeStringLiterals {
-    UnicodeStringLiteralsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct UnicodeStringLiteralsStruct<'a> {
+    ir_nodes: &'a ir::UnicodeStringLiterals,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> UnicodeStringLiteralsStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::UnicodeStringLiterals,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct UnicodeStringLiteralsStruct {
-    pub(crate) ir_nodes: ir::UnicodeStringLiterals,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::UnicodeStringLiterals {
+        self.ir_nodes
+    }
 
-impl UnicodeStringLiteralsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = UnicodeStringLiteral> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = UnicodeStringLiteral<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_unicode_string_literal(ir_node, &self.semantic))
+            .map(move |ir_node| UnicodeStringLiteral::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6614,29 +6874,35 @@ impl UnicodeStringLiteralsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type UsingDeconstructionSymbols = UsingDeconstructionSymbolsStruct;
+pub type UsingDeconstructionSymbols<'a> = UsingDeconstructionSymbolsStruct<'a>;
 
-pub(crate) fn create_using_deconstruction_symbols(
-    nodes: &ir::UsingDeconstructionSymbols,
-    semantic: &Arc<SemanticContext>,
-) -> UsingDeconstructionSymbols {
-    UsingDeconstructionSymbolsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct UsingDeconstructionSymbolsStruct<'a> {
+    ir_nodes: &'a ir::UsingDeconstructionSymbols,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> UsingDeconstructionSymbolsStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::UsingDeconstructionSymbols,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct UsingDeconstructionSymbolsStruct {
-    pub(crate) ir_nodes: ir::UsingDeconstructionSymbols,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::UsingDeconstructionSymbols {
+        self.ir_nodes
+    }
 
-impl UsingDeconstructionSymbolsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = UsingDeconstructionSymbol> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = UsingDeconstructionSymbol<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_using_deconstruction_symbol(ir_node, &self.semantic))
+            .map(move |ir_node| UsingDeconstructionSymbol::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6647,29 +6913,35 @@ impl UsingDeconstructionSymbolsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type VersionPragmaExpressionSet = VersionPragmaExpressionSetStruct;
+pub type VersionPragmaExpressionSet<'a> = VersionPragmaExpressionSetStruct<'a>;
 
-pub(crate) fn create_version_pragma_expression_set(
-    nodes: &ir::VersionPragmaExpressionSet,
-    semantic: &Arc<SemanticContext>,
-) -> VersionPragmaExpressionSet {
-    VersionPragmaExpressionSetStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct VersionPragmaExpressionSetStruct<'a> {
+    ir_nodes: &'a ir::VersionPragmaExpressionSet,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> VersionPragmaExpressionSetStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::VersionPragmaExpressionSet,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct VersionPragmaExpressionSetStruct {
-    pub(crate) ir_nodes: ir::VersionPragmaExpressionSet,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::VersionPragmaExpressionSet {
+        self.ir_nodes
+    }
 
-impl VersionPragmaExpressionSetStruct {
-    pub fn iter(&self) -> impl Iterator<Item = VersionPragmaComparator> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = VersionPragmaComparator<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_version_pragma_comparator(ir_node, &self.semantic))
+            .map(move |ir_node| VersionPragmaComparator::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6680,29 +6952,35 @@ impl VersionPragmaExpressionSetStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type VersionPragmaExpressionSets = VersionPragmaExpressionSetsStruct;
+pub type VersionPragmaExpressionSets<'a> = VersionPragmaExpressionSetsStruct<'a>;
 
-pub(crate) fn create_version_pragma_expression_sets(
-    nodes: &ir::VersionPragmaExpressionSets,
-    semantic: &Arc<SemanticContext>,
-) -> VersionPragmaExpressionSets {
-    VersionPragmaExpressionSetsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct VersionPragmaExpressionSetsStruct<'a> {
+    ir_nodes: &'a ir::VersionPragmaExpressionSets,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> VersionPragmaExpressionSetsStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::VersionPragmaExpressionSets,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct VersionPragmaExpressionSetsStruct {
-    pub(crate) ir_nodes: ir::VersionPragmaExpressionSets,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::VersionPragmaExpressionSets {
+        self.ir_nodes
+    }
 
-impl VersionPragmaExpressionSetsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = VersionPragmaExpressionSet> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = VersionPragmaExpressionSet<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_version_pragma_expression_set(ir_node, &self.semantic))
+            .map(move |ir_node| VersionPragmaExpressionSet::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6713,29 +6991,35 @@ impl VersionPragmaExpressionSetsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type VersionPragmaSpecifier = VersionPragmaSpecifierStruct;
+pub type VersionPragmaSpecifier<'a> = VersionPragmaSpecifierStruct<'a>;
 
-pub(crate) fn create_version_pragma_specifier(
-    nodes: &ir::VersionPragmaSpecifier,
-    semantic: &Arc<SemanticContext>,
-) -> VersionPragmaSpecifier {
-    VersionPragmaSpecifierStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct VersionPragmaSpecifierStruct<'a> {
+    ir_nodes: &'a ir::VersionPragmaSpecifier,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> VersionPragmaSpecifierStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::VersionPragmaSpecifier,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct VersionPragmaSpecifierStruct {
-    pub(crate) ir_nodes: ir::VersionPragmaSpecifier,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::VersionPragmaSpecifier {
+        self.ir_nodes
+    }
 
-impl VersionPragmaSpecifierStruct {
-    pub fn iter(&self) -> impl Iterator<Item = VersionPragmaComponent> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = VersionPragmaComponent> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_version_pragma_component(ir_node, &self.semantic))
+            .map(move |ir_node| VersionPragmaComponent::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6746,29 +7030,32 @@ impl VersionPragmaSpecifierStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type YulArguments = YulArgumentsStruct;
+pub type YulArguments<'a> = YulArgumentsStruct<'a>;
 
-pub(crate) fn create_yul_arguments(
-    nodes: &ir::YulArguments,
-    semantic: &Arc<SemanticContext>,
-) -> YulArguments {
-    YulArgumentsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct YulArgumentsStruct<'a> {
+    ir_nodes: &'a ir::YulArguments,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> YulArgumentsStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::YulArguments, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct YulArgumentsStruct {
-    pub(crate) ir_nodes: ir::YulArguments,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::YulArguments {
+        self.ir_nodes
+    }
 
-impl YulArgumentsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = YulExpression> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = YulExpression<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_yul_expression(ir_node, &self.semantic))
+            .map(move |ir_node| YulExpression::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6779,29 +7066,32 @@ impl YulArgumentsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type YulParameters = YulParametersStruct;
+pub type YulParameters<'a> = YulParametersStruct<'a>;
 
-pub(crate) fn create_yul_parameters(
-    nodes: &ir::YulParameters,
-    semantic: &Arc<SemanticContext>,
-) -> YulParameters {
-    YulParametersStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct YulParametersStruct<'a> {
+    ir_nodes: &'a ir::YulParameters,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> YulParametersStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::YulParameters, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct YulParametersStruct {
-    pub(crate) ir_nodes: ir::YulParameters,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::YulParameters {
+        self.ir_nodes
+    }
 
-impl YulParametersStruct {
-    pub fn iter(&self) -> impl Iterator<Item = Identifier> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = Identifier<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_identifier(ir_node, &self.semantic))
+            .map(move |ir_node| Identifier::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6812,26 +7102,32 @@ impl YulParametersStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type YulPath = YulPathStruct;
+pub type YulPath<'a> = YulPathStruct<'a>;
 
-pub(crate) fn create_yul_path(nodes: &ir::YulPath, semantic: &Arc<SemanticContext>) -> YulPath {
-    YulPathStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct YulPathStruct<'a> {
+    ir_nodes: &'a ir::YulPath,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> YulPathStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::YulPath, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct YulPathStruct {
-    pub(crate) ir_nodes: ir::YulPath,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::YulPath {
+        self.ir_nodes
+    }
 
-impl YulPathStruct {
-    pub fn iter(&self) -> impl Iterator<Item = Identifier> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = Identifier<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_identifier(ir_node, &self.semantic))
+            .map(move |ir_node| Identifier::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6842,26 +7138,32 @@ impl YulPathStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type YulPaths = YulPathsStruct;
+pub type YulPaths<'a> = YulPathsStruct<'a>;
 
-pub(crate) fn create_yul_paths(nodes: &ir::YulPaths, semantic: &Arc<SemanticContext>) -> YulPaths {
-    YulPathsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct YulPathsStruct<'a> {
+    ir_nodes: &'a ir::YulPaths,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> YulPathsStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::YulPaths, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct YulPathsStruct {
-    pub(crate) ir_nodes: ir::YulPaths,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::YulPaths {
+        self.ir_nodes
+    }
 
-impl YulPathsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = YulPath> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = YulPath<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_yul_path(ir_node, &self.semantic))
+            .map(move |ir_node| YulPath::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6872,29 +7174,32 @@ impl YulPathsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type YulStatements = YulStatementsStruct;
+pub type YulStatements<'a> = YulStatementsStruct<'a>;
 
-pub(crate) fn create_yul_statements(
-    nodes: &ir::YulStatements,
-    semantic: &Arc<SemanticContext>,
-) -> YulStatements {
-    YulStatementsStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct YulStatementsStruct<'a> {
+    ir_nodes: &'a ir::YulStatements,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> YulStatementsStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::YulStatements, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct YulStatementsStruct {
-    pub(crate) ir_nodes: ir::YulStatements,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::YulStatements {
+        self.ir_nodes
+    }
 
-impl YulStatementsStruct {
-    pub fn iter(&self) -> impl Iterator<Item = YulStatement> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = YulStatement<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_yul_statement(ir_node, &self.semantic))
+            .map(move |ir_node| YulStatement::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6905,29 +7210,32 @@ impl YulStatementsStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type YulValueCases = YulValueCasesStruct;
+pub type YulValueCases<'a> = YulValueCasesStruct<'a>;
 
-pub(crate) fn create_yul_value_cases(
-    nodes: &ir::YulValueCases,
-    semantic: &Arc<SemanticContext>,
-) -> YulValueCases {
-    YulValueCasesStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct YulValueCasesStruct<'a> {
+    ir_nodes: &'a ir::YulValueCases,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> YulValueCasesStruct<'a> {
+    pub(crate) fn create(ir_nodes: &'a ir::YulValueCases, semantic: &'a SemanticContext) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct YulValueCasesStruct {
-    pub(crate) ir_nodes: ir::YulValueCases,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::YulValueCases {
+        self.ir_nodes
+    }
 
-impl YulValueCasesStruct {
-    pub fn iter(&self) -> impl Iterator<Item = YulValueCase> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = YulValueCase<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_yul_value_case(ir_node, &self.semantic))
+            .map(move |ir_node| YulValueCase::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6938,29 +7246,35 @@ impl YulValueCasesStruct {
         self.ir_nodes.is_empty()
     }
 }
-pub type YulVariableNames = YulVariableNamesStruct;
+pub type YulVariableNames<'a> = YulVariableNamesStruct<'a>;
 
-pub(crate) fn create_yul_variable_names(
-    nodes: &ir::YulVariableNames,
-    semantic: &Arc<SemanticContext>,
-) -> YulVariableNames {
-    YulVariableNamesStruct {
-        ir_nodes: Arc::clone(nodes),
-        semantic: Arc::clone(semantic),
+#[derive(Clone, Copy)]
+pub struct YulVariableNamesStruct<'a> {
+    ir_nodes: &'a ir::YulVariableNames,
+    semantic: &'a SemanticContext,
+}
+
+impl<'a> YulVariableNamesStruct<'a> {
+    pub(crate) fn create(
+        ir_nodes: &'a ir::YulVariableNames,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_nodes, semantic }
     }
-}
 
-#[derive(Clone)]
-pub struct YulVariableNamesStruct {
-    pub(crate) ir_nodes: ir::YulVariableNames,
-    pub(crate) semantic: Arc<SemanticContext>,
-}
+    pub(crate) fn ir_nodes(&self) -> &'a ir::YulVariableNames {
+        self.ir_nodes
+    }
 
-impl YulVariableNamesStruct {
-    pub fn iter(&self) -> impl Iterator<Item = Identifier> + use<'_> {
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = Identifier<'a>> + use<'a> {
+        let semantic = self.semantic;
         self.ir_nodes
             .iter()
-            .map(|ir_node| create_identifier(ir_node, &self.semantic))
+            .map(move |ir_node| Identifier::create(ir_node, semantic))
     }
 
     pub fn len(&self) -> usize {
@@ -6976,2532 +7290,2709 @@ impl YulVariableNamesStruct {
 // Terminals
 //
 
-pub type Ampersand = AmpersandStruct;
+pub type Ampersand<'a> = AmpersandStruct<'a>;
 
-#[derive(Clone)]
-pub struct AmpersandStruct {
-    pub(crate) ir_node: ir::Ampersand,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct AmpersandStruct<'a> {
+    ir_node: &'a ir::Ampersand,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_ampersand(
-    ir_node: &ir::Ampersand,
-    semantic: &Arc<SemanticContext>,
-) -> Ampersand {
-    AmpersandStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> AmpersandStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Ampersand, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl AmpersandStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Ampersand {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type AmpersandEqual = AmpersandEqualStruct;
+pub type AmpersandEqual<'a> = AmpersandEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct AmpersandEqualStruct {
-    pub(crate) ir_node: ir::AmpersandEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct AmpersandEqualStruct<'a> {
+    ir_node: &'a ir::AmpersandEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_ampersand_equal(
-    ir_node: &ir::AmpersandEqual,
-    semantic: &Arc<SemanticContext>,
-) -> AmpersandEqual {
-    AmpersandEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> AmpersandEqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::AmpersandEqual, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl AmpersandEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::AmpersandEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Asterisk = AsteriskStruct;
+pub type Asterisk<'a> = AsteriskStruct<'a>;
 
-#[derive(Clone)]
-pub struct AsteriskStruct {
-    pub(crate) ir_node: ir::Asterisk,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct AsteriskStruct<'a> {
+    ir_node: &'a ir::Asterisk,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_asterisk(ir_node: &ir::Asterisk, semantic: &Arc<SemanticContext>) -> Asterisk {
-    AsteriskStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> AsteriskStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Asterisk, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl AsteriskStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Asterisk {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type AsteriskEqual = AsteriskEqualStruct;
+pub type AsteriskEqual<'a> = AsteriskEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct AsteriskEqualStruct {
-    pub(crate) ir_node: ir::AsteriskEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct AsteriskEqualStruct<'a> {
+    ir_node: &'a ir::AsteriskEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_asterisk_equal(
-    ir_node: &ir::AsteriskEqual,
-    semantic: &Arc<SemanticContext>,
-) -> AsteriskEqual {
-    AsteriskEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> AsteriskEqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::AsteriskEqual, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl AsteriskEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::AsteriskEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Bang = BangStruct;
+pub type Bang<'a> = BangStruct<'a>;
 
-#[derive(Clone)]
-pub struct BangStruct {
-    pub(crate) ir_node: ir::Bang,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct BangStruct<'a> {
+    ir_node: &'a ir::Bang,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_bang(ir_node: &ir::Bang, semantic: &Arc<SemanticContext>) -> Bang {
-    BangStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> BangStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Bang, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl BangStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Bang {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type BangEqual = BangEqualStruct;
+pub type BangEqual<'a> = BangEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct BangEqualStruct {
-    pub(crate) ir_node: ir::BangEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct BangEqualStruct<'a> {
+    ir_node: &'a ir::BangEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_bang_equal(
-    ir_node: &ir::BangEqual,
-    semantic: &Arc<SemanticContext>,
-) -> BangEqual {
-    BangEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> BangEqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::BangEqual, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl BangEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::BangEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Bar = BarStruct;
+pub type Bar<'a> = BarStruct<'a>;
 
-#[derive(Clone)]
-pub struct BarStruct {
-    pub(crate) ir_node: ir::Bar,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct BarStruct<'a> {
+    ir_node: &'a ir::Bar,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_bar(ir_node: &ir::Bar, semantic: &Arc<SemanticContext>) -> Bar {
-    BarStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> BarStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Bar, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl BarStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Bar {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type BarEqual = BarEqualStruct;
+pub type BarEqual<'a> = BarEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct BarEqualStruct {
-    pub(crate) ir_node: ir::BarEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct BarEqualStruct<'a> {
+    ir_node: &'a ir::BarEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_bar_equal(
-    ir_node: &ir::BarEqual,
-    semantic: &Arc<SemanticContext>,
-) -> BarEqual {
-    BarEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> BarEqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::BarEqual, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl BarEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::BarEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type BoolKeyword = BoolKeywordStruct;
+pub type BoolKeyword<'a> = BoolKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct BoolKeywordStruct {
-    pub(crate) ir_node: ir::BoolKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct BoolKeywordStruct<'a> {
+    ir_node: &'a ir::BoolKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_bool_keyword(
-    ir_node: &ir::BoolKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> BoolKeyword {
-    BoolKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> BoolKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::BoolKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl BoolKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::BoolKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type BytesKeyword = BytesKeywordStruct;
+pub type BytesKeyword<'a> = BytesKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct BytesKeywordStruct {
-    pub(crate) ir_node: ir::BytesKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct BytesKeywordStruct<'a> {
+    ir_node: &'a ir::BytesKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_bytes_keyword(
-    ir_node: &ir::BytesKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> BytesKeyword {
-    BytesKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> BytesKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::BytesKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl BytesKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::BytesKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type CallDataKeyword = CallDataKeywordStruct;
+pub type CallDataKeyword<'a> = CallDataKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct CallDataKeywordStruct {
-    pub(crate) ir_node: ir::CallDataKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct CallDataKeywordStruct<'a> {
+    ir_node: &'a ir::CallDataKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_call_data_keyword(
-    ir_node: &ir::CallDataKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> CallDataKeyword {
-    CallDataKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> CallDataKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::CallDataKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl CallDataKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::CallDataKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Caret = CaretStruct;
+pub type Caret<'a> = CaretStruct<'a>;
 
-#[derive(Clone)]
-pub struct CaretStruct {
-    pub(crate) ir_node: ir::Caret,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct CaretStruct<'a> {
+    ir_node: &'a ir::Caret,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_caret(ir_node: &ir::Caret, semantic: &Arc<SemanticContext>) -> Caret {
-    CaretStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> CaretStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Caret, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl CaretStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Caret {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type CaretEqual = CaretEqualStruct;
+pub type CaretEqual<'a> = CaretEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct CaretEqualStruct {
-    pub(crate) ir_node: ir::CaretEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct CaretEqualStruct<'a> {
+    ir_node: &'a ir::CaretEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_caret_equal(
-    ir_node: &ir::CaretEqual,
-    semantic: &Arc<SemanticContext>,
-) -> CaretEqual {
-    CaretEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> CaretEqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::CaretEqual, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl CaretEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::CaretEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type DaysKeyword = DaysKeywordStruct;
+pub type DaysKeyword<'a> = DaysKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct DaysKeywordStruct {
-    pub(crate) ir_node: ir::DaysKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct DaysKeywordStruct<'a> {
+    ir_node: &'a ir::DaysKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_days_keyword(
-    ir_node: &ir::DaysKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> DaysKeyword {
-    DaysKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> DaysKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::DaysKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl DaysKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::DaysKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type DecimalLiteral = DecimalLiteralStruct;
+pub type DecimalLiteral<'a> = DecimalLiteralStruct<'a>;
 
-#[derive(Clone)]
-pub struct DecimalLiteralStruct {
-    pub(crate) ir_node: ir::DecimalLiteral,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct DecimalLiteralStruct<'a> {
+    ir_node: &'a ir::DecimalLiteral,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_decimal_literal(
-    ir_node: &ir::DecimalLiteral,
-    semantic: &Arc<SemanticContext>,
-) -> DecimalLiteral {
-    DecimalLiteralStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> DecimalLiteralStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::DecimalLiteral, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl DecimalLiteralStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::DecimalLiteral {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type DeleteKeyword = DeleteKeywordStruct;
+pub type DeleteKeyword<'a> = DeleteKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct DeleteKeywordStruct {
-    pub(crate) ir_node: ir::DeleteKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct DeleteKeywordStruct<'a> {
+    ir_node: &'a ir::DeleteKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_delete_keyword(
-    ir_node: &ir::DeleteKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> DeleteKeyword {
-    DeleteKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> DeleteKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::DeleteKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl DeleteKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::DeleteKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Equal = EqualStruct;
+pub type Equal<'a> = EqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct EqualStruct {
-    pub(crate) ir_node: ir::Equal,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct EqualStruct<'a> {
+    ir_node: &'a ir::Equal,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_equal(ir_node: &ir::Equal, semantic: &Arc<SemanticContext>) -> Equal {
-    EqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> EqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Equal, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl EqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Equal {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type EqualEqual = EqualEqualStruct;
+pub type EqualEqual<'a> = EqualEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct EqualEqualStruct {
-    pub(crate) ir_node: ir::EqualEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct EqualEqualStruct<'a> {
+    ir_node: &'a ir::EqualEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_equal_equal(
-    ir_node: &ir::EqualEqual,
-    semantic: &Arc<SemanticContext>,
-) -> EqualEqual {
-    EqualEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> EqualEqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::EqualEqual, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl EqualEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::EqualEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type EtherKeyword = EtherKeywordStruct;
+pub type EtherKeyword<'a> = EtherKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct EtherKeywordStruct {
-    pub(crate) ir_node: ir::EtherKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct EtherKeywordStruct<'a> {
+    ir_node: &'a ir::EtherKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_ether_keyword(
-    ir_node: &ir::EtherKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> EtherKeyword {
-    EtherKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> EtherKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::EtherKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl EtherKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::EtherKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type FalseKeyword = FalseKeywordStruct;
+pub type FalseKeyword<'a> = FalseKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct FalseKeywordStruct {
-    pub(crate) ir_node: ir::FalseKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct FalseKeywordStruct<'a> {
+    ir_node: &'a ir::FalseKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_false_keyword(
-    ir_node: &ir::FalseKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> FalseKeyword {
-    FalseKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> FalseKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::FalseKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl FalseKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::FalseKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type FixedKeyword = FixedKeywordStruct;
+pub type FixedKeyword<'a> = FixedKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct FixedKeywordStruct {
-    pub(crate) ir_node: ir::FixedKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct FixedKeywordStruct<'a> {
+    ir_node: &'a ir::FixedKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_fixed_keyword(
-    ir_node: &ir::FixedKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> FixedKeyword {
-    FixedKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> FixedKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::FixedKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl FixedKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::FixedKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type GreaterThan = GreaterThanStruct;
+pub type GreaterThan<'a> = GreaterThanStruct<'a>;
 
-#[derive(Clone)]
-pub struct GreaterThanStruct {
-    pub(crate) ir_node: ir::GreaterThan,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct GreaterThanStruct<'a> {
+    ir_node: &'a ir::GreaterThan,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_greater_than(
-    ir_node: &ir::GreaterThan,
-    semantic: &Arc<SemanticContext>,
-) -> GreaterThan {
-    GreaterThanStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> GreaterThanStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::GreaterThan, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl GreaterThanStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::GreaterThan {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type GreaterThanEqual = GreaterThanEqualStruct;
+pub type GreaterThanEqual<'a> = GreaterThanEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct GreaterThanEqualStruct {
-    pub(crate) ir_node: ir::GreaterThanEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct GreaterThanEqualStruct<'a> {
+    ir_node: &'a ir::GreaterThanEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_greater_than_equal(
-    ir_node: &ir::GreaterThanEqual,
-    semantic: &Arc<SemanticContext>,
-) -> GreaterThanEqual {
-    GreaterThanEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> GreaterThanEqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::GreaterThanEqual, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl GreaterThanEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::GreaterThanEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type GreaterThanGreaterThan = GreaterThanGreaterThanStruct;
+pub type GreaterThanGreaterThan<'a> = GreaterThanGreaterThanStruct<'a>;
 
-#[derive(Clone)]
-pub struct GreaterThanGreaterThanStruct {
-    pub(crate) ir_node: ir::GreaterThanGreaterThan,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct GreaterThanGreaterThanStruct<'a> {
+    ir_node: &'a ir::GreaterThanGreaterThan,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_greater_than_greater_than(
-    ir_node: &ir::GreaterThanGreaterThan,
-    semantic: &Arc<SemanticContext>,
-) -> GreaterThanGreaterThan {
-    GreaterThanGreaterThanStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> GreaterThanGreaterThanStruct<'a> {
+    pub(crate) fn create(
+        ir_node: &'a ir::GreaterThanGreaterThan,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl GreaterThanGreaterThanStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::GreaterThanGreaterThan {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type GreaterThanGreaterThanEqual = GreaterThanGreaterThanEqualStruct;
+pub type GreaterThanGreaterThanEqual<'a> = GreaterThanGreaterThanEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct GreaterThanGreaterThanEqualStruct {
-    pub(crate) ir_node: ir::GreaterThanGreaterThanEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct GreaterThanGreaterThanEqualStruct<'a> {
+    ir_node: &'a ir::GreaterThanGreaterThanEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_greater_than_greater_than_equal(
-    ir_node: &ir::GreaterThanGreaterThanEqual,
-    semantic: &Arc<SemanticContext>,
-) -> GreaterThanGreaterThanEqual {
-    GreaterThanGreaterThanEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> GreaterThanGreaterThanEqualStruct<'a> {
+    pub(crate) fn create(
+        ir_node: &'a ir::GreaterThanGreaterThanEqual,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl GreaterThanGreaterThanEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::GreaterThanGreaterThanEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type GreaterThanGreaterThanGreaterThan = GreaterThanGreaterThanGreaterThanStruct;
+pub type GreaterThanGreaterThanGreaterThan<'a> = GreaterThanGreaterThanGreaterThanStruct<'a>;
 
-#[derive(Clone)]
-pub struct GreaterThanGreaterThanGreaterThanStruct {
-    pub(crate) ir_node: ir::GreaterThanGreaterThanGreaterThan,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct GreaterThanGreaterThanGreaterThanStruct<'a> {
+    ir_node: &'a ir::GreaterThanGreaterThanGreaterThan,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_greater_than_greater_than_greater_than(
-    ir_node: &ir::GreaterThanGreaterThanGreaterThan,
-    semantic: &Arc<SemanticContext>,
-) -> GreaterThanGreaterThanGreaterThan {
-    GreaterThanGreaterThanGreaterThanStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> GreaterThanGreaterThanGreaterThanStruct<'a> {
+    pub(crate) fn create(
+        ir_node: &'a ir::GreaterThanGreaterThanGreaterThan,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl GreaterThanGreaterThanGreaterThanStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::GreaterThanGreaterThanGreaterThan {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type GreaterThanGreaterThanGreaterThanEqual = GreaterThanGreaterThanGreaterThanEqualStruct;
+pub type GreaterThanGreaterThanGreaterThanEqual<'a> =
+    GreaterThanGreaterThanGreaterThanEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct GreaterThanGreaterThanGreaterThanEqualStruct {
-    pub(crate) ir_node: ir::GreaterThanGreaterThanGreaterThanEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct GreaterThanGreaterThanGreaterThanEqualStruct<'a> {
+    ir_node: &'a ir::GreaterThanGreaterThanGreaterThanEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_greater_than_greater_than_greater_than_equal(
-    ir_node: &ir::GreaterThanGreaterThanGreaterThanEqual,
-    semantic: &Arc<SemanticContext>,
-) -> GreaterThanGreaterThanGreaterThanEqual {
-    GreaterThanGreaterThanGreaterThanEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> GreaterThanGreaterThanGreaterThanEqualStruct<'a> {
+    pub(crate) fn create(
+        ir_node: &'a ir::GreaterThanGreaterThanGreaterThanEqual,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl GreaterThanGreaterThanGreaterThanEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::GreaterThanGreaterThanGreaterThanEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type GweiKeyword = GweiKeywordStruct;
+pub type GweiKeyword<'a> = GweiKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct GweiKeywordStruct {
-    pub(crate) ir_node: ir::GweiKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct GweiKeywordStruct<'a> {
+    ir_node: &'a ir::GweiKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_gwei_keyword(
-    ir_node: &ir::GweiKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> GweiKeyword {
-    GweiKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> GweiKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::GweiKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl GweiKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::GweiKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type HexLiteral = HexLiteralStruct;
+pub type HexLiteral<'a> = HexLiteralStruct<'a>;
 
-#[derive(Clone)]
-pub struct HexLiteralStruct {
-    pub(crate) ir_node: ir::HexLiteral,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct HexLiteralStruct<'a> {
+    ir_node: &'a ir::HexLiteral,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_hex_literal(
-    ir_node: &ir::HexLiteral,
-    semantic: &Arc<SemanticContext>,
-) -> HexLiteral {
-    HexLiteralStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> HexLiteralStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::HexLiteral, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl HexLiteralStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::HexLiteral {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type HexStringLiteral = HexStringLiteralStruct;
+pub type HexStringLiteral<'a> = HexStringLiteralStruct<'a>;
 
-#[derive(Clone)]
-pub struct HexStringLiteralStruct {
-    pub(crate) ir_node: ir::HexStringLiteral,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct HexStringLiteralStruct<'a> {
+    ir_node: &'a ir::HexStringLiteral,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_hex_string_literal(
-    ir_node: &ir::HexStringLiteral,
-    semantic: &Arc<SemanticContext>,
-) -> HexStringLiteral {
-    HexStringLiteralStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> HexStringLiteralStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::HexStringLiteral, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl HexStringLiteralStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::HexStringLiteral {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type HoursKeyword = HoursKeywordStruct;
+pub type HoursKeyword<'a> = HoursKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct HoursKeywordStruct {
-    pub(crate) ir_node: ir::HoursKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct HoursKeywordStruct<'a> {
+    ir_node: &'a ir::HoursKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_hours_keyword(
-    ir_node: &ir::HoursKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> HoursKeyword {
-    HoursKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> HoursKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::HoursKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl HoursKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::HoursKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Identifier = IdentifierStruct;
+pub type Identifier<'a> = IdentifierStruct<'a>;
 
-#[derive(Clone)]
-pub struct IdentifierStruct {
-    pub(crate) ir_node: ir::Identifier,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct IdentifierStruct<'a> {
+    ir_node: &'a ir::Identifier,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_identifier(
-    ir_node: &ir::Identifier,
-    semantic: &Arc<SemanticContext>,
-) -> Identifier {
-    IdentifierStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> IdentifierStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Identifier, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl IdentifierStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Identifier {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type IntKeyword = IntKeywordStruct;
+pub type IntKeyword<'a> = IntKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct IntKeywordStruct {
-    pub(crate) ir_node: ir::IntKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct IntKeywordStruct<'a> {
+    ir_node: &'a ir::IntKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_int_keyword(
-    ir_node: &ir::IntKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> IntKeyword {
-    IntKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> IntKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::IntKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl IntKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::IntKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type LessThan = LessThanStruct;
+pub type LessThan<'a> = LessThanStruct<'a>;
 
-#[derive(Clone)]
-pub struct LessThanStruct {
-    pub(crate) ir_node: ir::LessThan,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct LessThanStruct<'a> {
+    ir_node: &'a ir::LessThan,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_less_than(
-    ir_node: &ir::LessThan,
-    semantic: &Arc<SemanticContext>,
-) -> LessThan {
-    LessThanStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> LessThanStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::LessThan, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl LessThanStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::LessThan {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type LessThanEqual = LessThanEqualStruct;
+pub type LessThanEqual<'a> = LessThanEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct LessThanEqualStruct {
-    pub(crate) ir_node: ir::LessThanEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct LessThanEqualStruct<'a> {
+    ir_node: &'a ir::LessThanEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_less_than_equal(
-    ir_node: &ir::LessThanEqual,
-    semantic: &Arc<SemanticContext>,
-) -> LessThanEqual {
-    LessThanEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> LessThanEqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::LessThanEqual, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl LessThanEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::LessThanEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type LessThanLessThan = LessThanLessThanStruct;
+pub type LessThanLessThan<'a> = LessThanLessThanStruct<'a>;
 
-#[derive(Clone)]
-pub struct LessThanLessThanStruct {
-    pub(crate) ir_node: ir::LessThanLessThan,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct LessThanLessThanStruct<'a> {
+    ir_node: &'a ir::LessThanLessThan,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_less_than_less_than(
-    ir_node: &ir::LessThanLessThan,
-    semantic: &Arc<SemanticContext>,
-) -> LessThanLessThan {
-    LessThanLessThanStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> LessThanLessThanStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::LessThanLessThan, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl LessThanLessThanStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::LessThanLessThan {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type LessThanLessThanEqual = LessThanLessThanEqualStruct;
+pub type LessThanLessThanEqual<'a> = LessThanLessThanEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct LessThanLessThanEqualStruct {
-    pub(crate) ir_node: ir::LessThanLessThanEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct LessThanLessThanEqualStruct<'a> {
+    ir_node: &'a ir::LessThanLessThanEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_less_than_less_than_equal(
-    ir_node: &ir::LessThanLessThanEqual,
-    semantic: &Arc<SemanticContext>,
-) -> LessThanLessThanEqual {
-    LessThanLessThanEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> LessThanLessThanEqualStruct<'a> {
+    pub(crate) fn create(
+        ir_node: &'a ir::LessThanLessThanEqual,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl LessThanLessThanEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::LessThanLessThanEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type MemoryKeyword = MemoryKeywordStruct;
+pub type MemoryKeyword<'a> = MemoryKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct MemoryKeywordStruct {
-    pub(crate) ir_node: ir::MemoryKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct MemoryKeywordStruct<'a> {
+    ir_node: &'a ir::MemoryKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_memory_keyword(
-    ir_node: &ir::MemoryKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> MemoryKeyword {
-    MemoryKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> MemoryKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::MemoryKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl MemoryKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::MemoryKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Minus = MinusStruct;
+pub type Minus<'a> = MinusStruct<'a>;
 
-#[derive(Clone)]
-pub struct MinusStruct {
-    pub(crate) ir_node: ir::Minus,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct MinusStruct<'a> {
+    ir_node: &'a ir::Minus,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_minus(ir_node: &ir::Minus, semantic: &Arc<SemanticContext>) -> Minus {
-    MinusStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> MinusStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Minus, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl MinusStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Minus {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type MinusEqual = MinusEqualStruct;
+pub type MinusEqual<'a> = MinusEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct MinusEqualStruct {
-    pub(crate) ir_node: ir::MinusEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct MinusEqualStruct<'a> {
+    ir_node: &'a ir::MinusEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_minus_equal(
-    ir_node: &ir::MinusEqual,
-    semantic: &Arc<SemanticContext>,
-) -> MinusEqual {
-    MinusEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> MinusEqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::MinusEqual, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl MinusEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::MinusEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type MinusMinus = MinusMinusStruct;
+pub type MinusMinus<'a> = MinusMinusStruct<'a>;
 
-#[derive(Clone)]
-pub struct MinusMinusStruct {
-    pub(crate) ir_node: ir::MinusMinus,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct MinusMinusStruct<'a> {
+    ir_node: &'a ir::MinusMinus,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_minus_minus(
-    ir_node: &ir::MinusMinus,
-    semantic: &Arc<SemanticContext>,
-) -> MinusMinus {
-    MinusMinusStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> MinusMinusStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::MinusMinus, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl MinusMinusStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::MinusMinus {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type MinutesKeyword = MinutesKeywordStruct;
+pub type MinutesKeyword<'a> = MinutesKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct MinutesKeywordStruct {
-    pub(crate) ir_node: ir::MinutesKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct MinutesKeywordStruct<'a> {
+    ir_node: &'a ir::MinutesKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_minutes_keyword(
-    ir_node: &ir::MinutesKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> MinutesKeyword {
-    MinutesKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> MinutesKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::MinutesKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl MinutesKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::MinutesKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type PayableKeyword = PayableKeywordStruct;
+pub type PayableKeyword<'a> = PayableKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct PayableKeywordStruct {
-    pub(crate) ir_node: ir::PayableKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct PayableKeywordStruct<'a> {
+    ir_node: &'a ir::PayableKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_payable_keyword(
-    ir_node: &ir::PayableKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> PayableKeyword {
-    PayableKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> PayableKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::PayableKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl PayableKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::PayableKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Percent = PercentStruct;
+pub type Percent<'a> = PercentStruct<'a>;
 
-#[derive(Clone)]
-pub struct PercentStruct {
-    pub(crate) ir_node: ir::Percent,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct PercentStruct<'a> {
+    ir_node: &'a ir::Percent,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_percent(ir_node: &ir::Percent, semantic: &Arc<SemanticContext>) -> Percent {
-    PercentStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> PercentStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Percent, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl PercentStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Percent {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type PercentEqual = PercentEqualStruct;
+pub type PercentEqual<'a> = PercentEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct PercentEqualStruct {
-    pub(crate) ir_node: ir::PercentEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct PercentEqualStruct<'a> {
+    ir_node: &'a ir::PercentEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_percent_equal(
-    ir_node: &ir::PercentEqual,
-    semantic: &Arc<SemanticContext>,
-) -> PercentEqual {
-    PercentEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> PercentEqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::PercentEqual, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl PercentEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::PercentEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Plus = PlusStruct;
+pub type Plus<'a> = PlusStruct<'a>;
 
-#[derive(Clone)]
-pub struct PlusStruct {
-    pub(crate) ir_node: ir::Plus,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct PlusStruct<'a> {
+    ir_node: &'a ir::Plus,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_plus(ir_node: &ir::Plus, semantic: &Arc<SemanticContext>) -> Plus {
-    PlusStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> PlusStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Plus, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl PlusStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Plus {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type PlusEqual = PlusEqualStruct;
+pub type PlusEqual<'a> = PlusEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct PlusEqualStruct {
-    pub(crate) ir_node: ir::PlusEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct PlusEqualStruct<'a> {
+    ir_node: &'a ir::PlusEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_plus_equal(
-    ir_node: &ir::PlusEqual,
-    semantic: &Arc<SemanticContext>,
-) -> PlusEqual {
-    PlusEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> PlusEqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::PlusEqual, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl PlusEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::PlusEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type PlusPlus = PlusPlusStruct;
+pub type PlusPlus<'a> = PlusPlusStruct<'a>;
 
-#[derive(Clone)]
-pub struct PlusPlusStruct {
-    pub(crate) ir_node: ir::PlusPlus,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct PlusPlusStruct<'a> {
+    ir_node: &'a ir::PlusPlus,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_plus_plus(
-    ir_node: &ir::PlusPlus,
-    semantic: &Arc<SemanticContext>,
-) -> PlusPlus {
-    PlusPlusStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> PlusPlusStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::PlusPlus, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl PlusPlusStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::PlusPlus {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type SecondsKeyword = SecondsKeywordStruct;
+pub type SecondsKeyword<'a> = SecondsKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct SecondsKeywordStruct {
-    pub(crate) ir_node: ir::SecondsKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct SecondsKeywordStruct<'a> {
+    ir_node: &'a ir::SecondsKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_seconds_keyword(
-    ir_node: &ir::SecondsKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> SecondsKeyword {
-    SecondsKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> SecondsKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::SecondsKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl SecondsKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::SecondsKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Semicolon = SemicolonStruct;
+pub type Semicolon<'a> = SemicolonStruct<'a>;
 
-#[derive(Clone)]
-pub struct SemicolonStruct {
-    pub(crate) ir_node: ir::Semicolon,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct SemicolonStruct<'a> {
+    ir_node: &'a ir::Semicolon,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_semicolon(
-    ir_node: &ir::Semicolon,
-    semantic: &Arc<SemanticContext>,
-) -> Semicolon {
-    SemicolonStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> SemicolonStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Semicolon, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl SemicolonStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Semicolon {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Slash = SlashStruct;
+pub type Slash<'a> = SlashStruct<'a>;
 
-#[derive(Clone)]
-pub struct SlashStruct {
-    pub(crate) ir_node: ir::Slash,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct SlashStruct<'a> {
+    ir_node: &'a ir::Slash,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_slash(ir_node: &ir::Slash, semantic: &Arc<SemanticContext>) -> Slash {
-    SlashStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> SlashStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Slash, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl SlashStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Slash {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type SlashEqual = SlashEqualStruct;
+pub type SlashEqual<'a> = SlashEqualStruct<'a>;
 
-#[derive(Clone)]
-pub struct SlashEqualStruct {
-    pub(crate) ir_node: ir::SlashEqual,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct SlashEqualStruct<'a> {
+    ir_node: &'a ir::SlashEqual,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_slash_equal(
-    ir_node: &ir::SlashEqual,
-    semantic: &Arc<SemanticContext>,
-) -> SlashEqual {
-    SlashEqualStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> SlashEqualStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::SlashEqual, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl SlashEqualStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::SlashEqual {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type StorageKeyword = StorageKeywordStruct;
+pub type StorageKeyword<'a> = StorageKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct StorageKeywordStruct {
-    pub(crate) ir_node: ir::StorageKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct StorageKeywordStruct<'a> {
+    ir_node: &'a ir::StorageKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_storage_keyword(
-    ir_node: &ir::StorageKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> StorageKeyword {
-    StorageKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> StorageKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::StorageKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl StorageKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::StorageKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type StringKeyword = StringKeywordStruct;
+pub type StringKeyword<'a> = StringKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct StringKeywordStruct {
-    pub(crate) ir_node: ir::StringKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct StringKeywordStruct<'a> {
+    ir_node: &'a ir::StringKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_string_keyword(
-    ir_node: &ir::StringKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> StringKeyword {
-    StringKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> StringKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::StringKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl StringKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::StringKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type StringLiteral = StringLiteralStruct;
+pub type StringLiteral<'a> = StringLiteralStruct<'a>;
 
-#[derive(Clone)]
-pub struct StringLiteralStruct {
-    pub(crate) ir_node: ir::StringLiteral,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct StringLiteralStruct<'a> {
+    ir_node: &'a ir::StringLiteral,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_string_literal(
-    ir_node: &ir::StringLiteral,
-    semantic: &Arc<SemanticContext>,
-) -> StringLiteral {
-    StringLiteralStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> StringLiteralStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::StringLiteral, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl StringLiteralStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::StringLiteral {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type SuperKeyword = SuperKeywordStruct;
+pub type SuperKeyword<'a> = SuperKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct SuperKeywordStruct {
-    pub(crate) ir_node: ir::SuperKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct SuperKeywordStruct<'a> {
+    ir_node: &'a ir::SuperKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_super_keyword(
-    ir_node: &ir::SuperKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> SuperKeyword {
-    SuperKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> SuperKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::SuperKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl SuperKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::SuperKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type ThisKeyword = ThisKeywordStruct;
+pub type ThisKeyword<'a> = ThisKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct ThisKeywordStruct {
-    pub(crate) ir_node: ir::ThisKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct ThisKeywordStruct<'a> {
+    ir_node: &'a ir::ThisKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_this_keyword(
-    ir_node: &ir::ThisKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> ThisKeyword {
-    ThisKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> ThisKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::ThisKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl ThisKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::ThisKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type Tilde = TildeStruct;
+pub type Tilde<'a> = TildeStruct<'a>;
 
-#[derive(Clone)]
-pub struct TildeStruct {
-    pub(crate) ir_node: ir::Tilde,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct TildeStruct<'a> {
+    ir_node: &'a ir::Tilde,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_tilde(ir_node: &ir::Tilde, semantic: &Arc<SemanticContext>) -> Tilde {
-    TildeStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> TildeStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::Tilde, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl TildeStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::Tilde {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type TrueKeyword = TrueKeywordStruct;
+pub type TrueKeyword<'a> = TrueKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct TrueKeywordStruct {
-    pub(crate) ir_node: ir::TrueKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct TrueKeywordStruct<'a> {
+    ir_node: &'a ir::TrueKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_true_keyword(
-    ir_node: &ir::TrueKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> TrueKeyword {
-    TrueKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> TrueKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::TrueKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl TrueKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::TrueKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type UfixedKeyword = UfixedKeywordStruct;
+pub type UfixedKeyword<'a> = UfixedKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct UfixedKeywordStruct {
-    pub(crate) ir_node: ir::UfixedKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct UfixedKeywordStruct<'a> {
+    ir_node: &'a ir::UfixedKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_ufixed_keyword(
-    ir_node: &ir::UfixedKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> UfixedKeyword {
-    UfixedKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> UfixedKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::UfixedKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl UfixedKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::UfixedKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type UintKeyword = UintKeywordStruct;
+pub type UintKeyword<'a> = UintKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct UintKeywordStruct {
-    pub(crate) ir_node: ir::UintKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct UintKeywordStruct<'a> {
+    ir_node: &'a ir::UintKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_uint_keyword(
-    ir_node: &ir::UintKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> UintKeyword {
-    UintKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> UintKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::UintKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl UintKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::UintKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type UnicodeStringLiteral = UnicodeStringLiteralStruct;
+pub type UnicodeStringLiteral<'a> = UnicodeStringLiteralStruct<'a>;
 
-#[derive(Clone)]
-pub struct UnicodeStringLiteralStruct {
-    pub(crate) ir_node: ir::UnicodeStringLiteral,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct UnicodeStringLiteralStruct<'a> {
+    ir_node: &'a ir::UnicodeStringLiteral,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_unicode_string_literal(
-    ir_node: &ir::UnicodeStringLiteral,
-    semantic: &Arc<SemanticContext>,
-) -> UnicodeStringLiteral {
-    UnicodeStringLiteralStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> UnicodeStringLiteralStruct<'a> {
+    pub(crate) fn create(
+        ir_node: &'a ir::UnicodeStringLiteral,
+        semantic: &'a SemanticContext,
+    ) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl UnicodeStringLiteralStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::UnicodeStringLiteral {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type WeeksKeyword = WeeksKeywordStruct;
+pub type WeeksKeyword<'a> = WeeksKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct WeeksKeywordStruct {
-    pub(crate) ir_node: ir::WeeksKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct WeeksKeywordStruct<'a> {
+    ir_node: &'a ir::WeeksKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_weeks_keyword(
-    ir_node: &ir::WeeksKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> WeeksKeyword {
-    WeeksKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> WeeksKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::WeeksKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl WeeksKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::WeeksKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }
 
-pub type WeiKeyword = WeiKeywordStruct;
+pub type WeiKeyword<'a> = WeiKeywordStruct<'a>;
 
-#[derive(Clone)]
-pub struct WeiKeywordStruct {
-    pub(crate) ir_node: ir::WeiKeyword,
-    pub(crate) semantic: Arc<SemanticContext>,
+#[derive(Clone, Copy)]
+pub struct WeiKeywordStruct<'a> {
+    ir_node: &'a ir::WeiKeyword,
+    semantic: &'a SemanticContext,
 }
 
-pub(crate) fn create_wei_keyword(
-    ir_node: &ir::WeiKeyword,
-    semantic: &Arc<SemanticContext>,
-) -> WeiKeyword {
-    WeiKeywordStruct {
-        ir_node: Arc::clone(ir_node),
-        semantic: Arc::clone(semantic),
+impl<'a> WeiKeywordStruct<'a> {
+    pub(crate) fn create(ir_node: &'a ir::WeiKeyword, semantic: &'a SemanticContext) -> Self {
+        Self { ir_node, semantic }
     }
-}
 
-impl WeiKeywordStruct {
+    pub(crate) fn ir_node(&self) -> &'a ir::WeiKeyword {
+        self.ir_node
+    }
+
+    pub(crate) fn semantic(&self) -> &'a SemanticContext {
+        self.semantic
+    }
+
     pub fn node_id(&self) -> NodeId {
         self.ir_node.id()
     }
 
-    pub fn unparse(&self) -> &str {
+    pub fn unparse(&self) -> &'a str {
         self.ir_node.unparse()
     }
 
-    pub fn get_type(&self) -> Option<Type> {
-        Type::try_create_for_node_id(self.ir_node.id(), &self.semantic)
+    pub fn get_type(&self) -> Option<Type<'a>> {
+        Type::try_create_for_node_id(self.ir_node.id(), self.semantic)
     }
 
-    pub fn get_file_id(&self) -> &FileId {
+    pub fn get_file_id(&self) -> &'a FileId {
         self.semantic.file_id_from_node_id(self.ir_node.id())
     }
 
-    pub fn get_text_range(&self) -> &Range<usize> {
+    pub fn get_text_range(&self) -> &'a Range<usize> {
         &self.ir_node.range
     }
 }

@@ -15,12 +15,12 @@ use super::nodes::*;
 /// empty, ie. collections (eg. the positional arguments of `f()`),
 /// and for nodes that are not represented in the source code,
 /// ie. unit and external variants.
-pub trait NodeLocation {
+pub trait NodeLocation<'a> {
     /// Returns the ID of the file this node belongs to, or `None` if the node
     /// is empty or not represented in the source code.
     ///
     /// Each call looks it up in the files of the compilation.
-    fn calculate_file_id(&self) -> Option<&FileId>;
+    fn calculate_file_id(&self) -> Option<&'a FileId>;
 
     /// Returns the text range of this node, or `None` if the node is empty
     /// or not represented in the source code.
@@ -28,8 +28,8 @@ pub trait NodeLocation {
 }
 
 {% for parent_type, sequence in target.sequences %}
-    impl NodeLocation for {{ parent_type }}Struct {
-        fn calculate_file_id(&self) -> Option<&FileId> {
+    impl<'a> NodeLocation<'a> for {{ parent_type }}Struct<'a> {
+        fn calculate_file_id(&self) -> Option<&'a FileId> {
             Some(self.get_file_id())
         }
 
@@ -40,8 +40,8 @@ pub trait NodeLocation {
 {% endfor %}
 
 {% for parent_type, choice in target.choices %}
-    impl NodeLocation for {{ parent_type }} {
-        fn calculate_file_id(&self) -> Option<&FileId> {
+    impl<'a> NodeLocation<'a> for {{<v2.ast.full_type_name kind="Choice" name={parent_type} target={target} />}} {
+        fn calculate_file_id(&self) -> Option<&'a FileId> {
             match self {
                 {% for variant in choice.variants -%}
                     {% if variant.is_unit %}
@@ -72,20 +72,20 @@ pub trait NodeLocation {
 {% endfor %}
 
 {% for parent_type, collection in target.collections %}
-    impl NodeLocation for {{ parent_type }}Struct {
-        fn calculate_file_id(&self) -> Option<&FileId> {
-            self.ir_nodes.node_id().map(|node_id| self.semantic.file_id_from_node_id(node_id))
+    impl<'a> NodeLocation<'a> for {{ parent_type }}Struct<'a> {
+        fn calculate_file_id(&self) -> Option<&'a FileId> {
+            self.ir_nodes().node_id().map(|node_id| self.semantic().file_id_from_node_id(node_id))
         }
 
         fn calculate_text_range(&self) -> Option<Range<usize>> {
-            self.ir_nodes.calculate_text_range()
+            self.ir_nodes().calculate_text_range()
         }
     }
 {% endfor %}
 
 {% for terminal_type, terminal in target.terminals %}
-    impl NodeLocation for {{ terminal_type }}Struct {
-        fn calculate_file_id(&self) -> Option<&FileId> {
+    impl<'a> NodeLocation<'a> for {{ terminal_type }}Struct<'a> {
+        fn calculate_file_id(&self) -> Option<&'a FileId> {
             Some(self.get_file_id())
         }
 

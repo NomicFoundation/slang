@@ -887,6 +887,27 @@ impl Binder {
         }
     }
 
+    /// The one declaration `resolution` names once symbol aliases are
+    /// followed, or `None` when it names none or several.
+    pub(crate) fn find_resolved_definition(&self, resolution: &Resolution) -> Option<&Definition> {
+        match resolution {
+            Resolution::Definition(id) => match self.find_definition_by_id(*id)? {
+                Definition::ImportedSymbol(imported_symbol) => {
+                    match imported_symbol.resolved_definitions.as_slice() {
+                        [target_id] => self.find_definition_by_id(*target_id),
+                        _ => None,
+                    }
+                }
+                definition => Some(definition),
+            },
+            Resolution::Ambiguous(_) => self
+                .follow_symbol_aliases(resolution.clone())
+                .as_definition_id()
+                .and_then(|id| self.find_definition_by_id(id)),
+            Resolution::Unresolved | Resolution::BuiltIn(_) => None,
+        }
+    }
+
     // If the resolution points to definitions that are symbols aliases (eg.
     // import deconstruction symbols) this function will replace them with the
     // declarations they name and return an appropriate resulting resolution.

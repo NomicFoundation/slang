@@ -239,15 +239,15 @@ impl TypeRegistry {
             }
 
             (Type::Integer(integer_type), Type::FixedPointNumber(fixed_point_type)) => {
-                numbers::integer_type_fits_in_fixed_point(integer_type, fixed_point_type)
+                numbers::integer_type_fits_in_fixed_point(*integer_type, fixed_point_type)
             }
 
             (Type::Literal(LiteralKind::Integer { value }), Type::Integer(integer_type)) => {
-                numbers::integer_literal_fits_in(value, integer_type)
+                numbers::integer_literal_fits_in(value, *integer_type)
             }
 
             (Type::Literal(LiteralKind::HexInteger { value, .. }), Type::Integer(integer_type)) => {
-                numbers::integer_literal_fits_in(&BigInt::from(value.clone()), integer_type)
+                numbers::integer_literal_fits_in(&BigInt::from(value.clone()), *integer_type)
             }
 
             // Non-integer rational literals never implicitly convert to an

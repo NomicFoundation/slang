@@ -186,10 +186,7 @@ impl SemanticContext {
     pub fn find_contract_by_name<'a, 'b>(
         &'a self,
         name: &'b str,
-    ) -> impl Iterator<Item = ir::ContractDefinition> + use<'a>
-    where
-        'b: 'a,
-    {
+    ) -> impl Iterator<Item = &'a ir::ContractDefinition> + use<'a, 'b> {
         self.contract_data.find_contract_by_name(name)
     }
 }
@@ -294,13 +291,18 @@ impl SemanticContext {
         self.contract_data.linearised_events(contract_id)
     }
 
-    pub fn resolve_reference_identifier_to_definition_id(&self, node_id: NodeId) -> Option<NodeId> {
+    /// The declaration the reference identifier `node_id` resolves to,
+    /// following symbol aliases. `None` when it is not a reference, or names
+    /// no declaration or several.
+    pub fn resolve_reference_identifier_to_definition(
+        &self,
+        node_id: NodeId,
+    ) -> Option<&Definition> {
         let reference = self
             .binder()
             .find_reference_by_identifier_node_id(node_id)?;
         self.binder()
-            .follow_symbol_aliases(reference.resolution.clone())
-            .as_definition_id()
+            .find_resolved_definition(&reference.resolution)
     }
 
     pub fn resolve_reference_identifier_to_immediate_definition_id(

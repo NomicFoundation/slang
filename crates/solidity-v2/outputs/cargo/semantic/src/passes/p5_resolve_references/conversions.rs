@@ -146,7 +146,7 @@ impl Pass<'_> {
                         && value.as_integer().is_some_and(|value| {
                             literals::numbers::integer_literal_fits_in(
                                 value,
-                                &IntegerType {
+                                IntegerType {
                                     is_signed: false,
                                     bits: 160,
                                 },

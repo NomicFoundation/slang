@@ -15,16 +15,16 @@ pub mod slang_solidity_v2::compilation
 pub use slang_solidity_v2::compilation::FileId
 pub struct slang_solidity_v2::compilation::CompilationUnit
 impl slang_solidity_v2::compilation::CompilationUnit
-pub fn slang_solidity_v2::compilation::CompilationUnit::all_contracts(&self) -> impl core::iter::traits::iterator::Iterator<Item = slang_solidity_v2_ast::ast::nodes::ContractDefinition> + use<'_>
-pub fn slang_solidity_v2::compilation::CompilationUnit::all_definitions(&self) -> impl core::iter::traits::iterator::Iterator<Item = slang_solidity_v2_ast::ast::definitions::Definition> + use<'_>
-pub fn slang_solidity_v2::compilation::CompilationUnit::all_references(&self) -> impl core::iter::traits::iterator::Iterator<Item = slang_solidity_v2_ast::ast::references::Reference> + use<'_>
-pub fn slang_solidity_v2::compilation::CompilationUnit::compute_abi(&self) -> alloc::vec::Vec<slang_solidity_v2_ast::abi::entries::ContractAbi>
+pub fn slang_solidity_v2::compilation::CompilationUnit::all_contracts(&self) -> impl core::iter::traits::iterator::Iterator<Item = slang_solidity_v2_ast::ast::nodes::ContractDefinition<'_>> + use<'_>
+pub fn slang_solidity_v2::compilation::CompilationUnit::all_definitions(&self) -> impl core::iter::traits::iterator::Iterator<Item = slang_solidity_v2_ast::ast::definitions::Definition<'_>> + use<'_>
+pub fn slang_solidity_v2::compilation::CompilationUnit::all_references(&self) -> impl core::iter::traits::iterator::Iterator<Item = slang_solidity_v2_ast::ast::references::Reference<'_>> + use<'_>
+pub fn slang_solidity_v2::compilation::CompilationUnit::compute_abi(&self) -> alloc::vec::Vec<slang_solidity_v2_ast::abi::entries::ContractAbi<'_>>
 pub fn slang_solidity_v2::compilation::CompilationUnit::compute_file_dependencies(&self, &slang_solidity_v2_common::files::FileId) -> core::option::Option<slang_solidity_v2_common::collections::aliases::SortedSet<slang_solidity_v2_common::files::FileId>>
 pub fn slang_solidity_v2::compilation::CompilationUnit::diagnostics(&self) -> &slang_solidity_v2_common::diagnostics::collection::DiagnosticCollection
 pub fn slang_solidity_v2::compilation::CompilationUnit::evm_target(&self) -> slang_solidity_v2_common::evm_targets::target::EvmTarget
-pub fn slang_solidity_v2::compilation::CompilationUnit::file(&self, &slang_solidity_v2_common::files::FileId) -> core::option::Option<slang_solidity_v2::compilation::File>
-pub fn slang_solidity_v2::compilation::CompilationUnit::files(&self) -> impl core::iter::traits::iterator::Iterator<Item = slang_solidity_v2::compilation::File> + '_
-pub fn slang_solidity_v2::compilation::CompilationUnit::find_contract_by_name<'a, 'b>(&'a self, &'b str) -> impl core::iter::traits::iterator::Iterator<Item = slang_solidity_v2_ast::ast::nodes::ContractDefinition> + use<'a> where 'b: 'a
+pub fn slang_solidity_v2::compilation::CompilationUnit::file(&self, &slang_solidity_v2_common::files::FileId) -> core::option::Option<slang_solidity_v2::compilation::File<'_>>
+pub fn slang_solidity_v2::compilation::CompilationUnit::files(&self) -> impl core::iter::traits::iterator::Iterator<Item = slang_solidity_v2::compilation::File<'_>> + '_
+pub fn slang_solidity_v2::compilation::CompilationUnit::find_contract_by_name<'a, 'b>(&'a self, &'b str) -> impl core::iter::traits::iterator::Iterator<Item = slang_solidity_v2_ast::ast::nodes::ContractDefinition<'a>> + use<'a, 'b>
 pub fn slang_solidity_v2::compilation::CompilationUnit::language_version(&self) -> slang_solidity_v2_common::versions::version::LanguageVersion
 impl slang_solidity_v2::compilation::CompilationUnit
 pub fn slang_solidity_v2::compilation::CompilationUnit::create<'s, S, R>(slang_solidity_v2::compilation::Configuration<S, R>) -> slang_solidity_v2::compilation::CompilationUnit where S: core::iter::traits::collect::IntoIterator<Item = (slang_solidity_v2_common::files::FileId, &'s str)>, R: slang_solidity_v2::compilation::ImportResolver
@@ -33,13 +33,16 @@ pub slang_solidity_v2::compilation::Configuration::evm_target: slang_solidity_v2
 pub slang_solidity_v2::compilation::Configuration::language_version: slang_solidity_v2_common::versions::version::LanguageVersion
 pub slang_solidity_v2::compilation::Configuration::resolver: R
 pub slang_solidity_v2::compilation::Configuration::sources: S
-pub struct slang_solidity_v2::compilation::FileStruct
-impl slang_solidity_v2::compilation::FileStruct
-pub fn slang_solidity_v2::compilation::FileStruct::ast(&self) -> slang_solidity_v2_ast::ast::nodes::SourceUnit
-pub fn slang_solidity_v2::compilation::FileStruct::id(&self) -> &slang_solidity_v2_common::files::FileId
+pub struct slang_solidity_v2::compilation::FileStruct<'a>
+impl<'a> slang_solidity_v2::compilation::FileStruct<'a>
+pub fn slang_solidity_v2::compilation::FileStruct<'a>::ast(&self) -> slang_solidity_v2_ast::ast::nodes::SourceUnit<'a>
+pub fn slang_solidity_v2::compilation::FileStruct<'a>::id(&self) -> &'a slang_solidity_v2_common::files::FileId
+impl<'a> core::clone::Clone for slang_solidity_v2::compilation::FileStruct<'a>
+pub fn slang_solidity_v2::compilation::FileStruct<'a>::clone(&self) -> slang_solidity_v2::compilation::FileStruct<'a>
+impl<'a> core::marker::Copy for slang_solidity_v2::compilation::FileStruct<'a>
 pub trait slang_solidity_v2::compilation::ImportResolver
 pub fn slang_solidity_v2::compilation::ImportResolver::resolve_import(&mut self, &slang_solidity_v2_common::files::FileId, &str) -> core::result::Result<slang_solidity_v2_common::files::FileId, slang_solidity_v2_common::diagnostics::kinds::compilation::unresolved_import::UnresolvedImport>
-pub type slang_solidity_v2::compilation::File = alloc::sync::Arc<slang_solidity_v2::compilation::FileStruct>
+pub type slang_solidity_v2::compilation::File<'a> = slang_solidity_v2::compilation::FileStruct<'a>
 pub mod slang_solidity_v2::diagnostics
 pub use slang_solidity_v2::diagnostics::Diagnostic
 pub use slang_solidity_v2::diagnostics::DiagnosticCollection

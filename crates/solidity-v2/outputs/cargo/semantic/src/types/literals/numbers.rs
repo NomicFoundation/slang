@@ -319,7 +319,7 @@ fn integer_bits_required(value: &BigInt, signed: bool) -> u32 {
 /// Returns true if `value` fits in the `target` integer type. Range is
 /// `[-2^(bits-1), 2^(bits-1) - 1]` for signed and `[0, 2^bits - 1]` for
 /// unsigned.
-pub(crate) fn integer_literal_fits_in(value: &BigInt, target: &IntegerType) -> bool {
+pub(crate) fn integer_literal_fits_in(value: &BigInt, target: IntegerType) -> bool {
     if !target.is_signed && value.is_negative() {
         return false;
     }
@@ -335,7 +335,7 @@ pub(crate) fn literal_fits_in_fixed_point(value: &Number, target: &FixedPointNum
     scaled.is_integer()
         && integer_literal_fits_in(
             &scaled.to_integer(),
-            &IntegerType {
+            IntegerType {
                 is_signed: target.is_signed,
                 bits: target.bits,
             },
@@ -345,10 +345,10 @@ pub(crate) fn literal_fits_in_fixed_point(value: &Number, target: &FixedPointNum
 /// Returns true if every value of the `source` integer type fits in the
 /// `target` fixed-point type, ie. both ends of its range do.
 pub(crate) fn integer_type_fits_in_fixed_point(
-    source: &IntegerType,
+    source: IntegerType,
     target: &FixedPointNumberType,
 ) -> bool {
-    let IntegerType { is_signed, bits } = *source;
+    let IntegerType { is_signed, bits } = source;
     let max = (BigInt::one() << (bits - u32::from(is_signed))) - 1u32;
     let min = if is_signed {
         -(BigInt::one() << (bits - 1))
@@ -368,7 +368,7 @@ pub(crate) fn within_integer_range(value: &BigInt) -> bool {
 
 /// Returns true if the rational `value` lies within the range of the `target`
 /// integer type.
-pub(crate) fn rational_literal_fits_in(value: &BigRational, target: &IntegerType) -> bool {
+pub(crate) fn rational_literal_fits_in(value: &BigRational, target: IntegerType) -> bool {
     integer_literal_fits_in(&value.floor().to_integer(), target)
         && integer_literal_fits_in(&value.ceil().to_integer(), target)
 }
@@ -548,7 +548,7 @@ mod tests {
         let over_max = BigRational::new(BigInt::from(2559), BigInt::from(10));
         assert!(!rational_literal_fits_in(
             &over_max,
-            &IntegerType {
+            IntegerType {
                 is_signed: false,
                 bits: 8
             }
@@ -558,7 +558,7 @@ mod tests {
         let in_range = BigRational::new(BigInt::from(1), BigInt::from(2));
         assert!(rational_literal_fits_in(
             &in_range,
-            &IntegerType {
+            IntegerType {
                 is_signed: false,
                 bits: 8
             }
@@ -568,7 +568,7 @@ mod tests {
         let below_zero = BigRational::new(BigInt::from(-1), BigInt::from(2));
         assert!(!rational_literal_fits_in(
             &below_zero,
-            &IntegerType {
+            IntegerType {
                 is_signed: false,
                 bits: 8
             }
@@ -576,7 +576,7 @@ mod tests {
         // But -0.5 is within int8's range, so signed accepts it.
         assert!(rational_literal_fits_in(
             &below_zero,
-            &IntegerType {
+            IntegerType {
                 is_signed: true,
                 bits: 8
             }
@@ -587,7 +587,7 @@ mod tests {
         let under_min = BigRational::new(BigInt::from(-1285), BigInt::from(10));
         assert!(!rational_literal_fits_in(
             &under_min,
-            &IntegerType {
+            IntegerType {
                 is_signed: true,
                 bits: 8
             }

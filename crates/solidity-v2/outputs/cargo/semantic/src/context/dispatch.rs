@@ -100,11 +100,9 @@ impl SemanticContext {
         let reference = self
             .binder
             .find_reference_by_identifier_node_id(name.id())?;
-        let definition_id = self
+        let Definition::Modifier(modifier) = self
             .binder
-            .follow_symbol_aliases(reference.resolution.clone())
-            .as_definition_id()?;
-        let Definition::Modifier(modifier) = self.binder.find_definition_by_id(definition_id)?
+            .find_resolved_definition(&reference.resolution)?
         else {
             return None;
         };

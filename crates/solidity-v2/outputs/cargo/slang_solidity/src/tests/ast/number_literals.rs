@@ -49,15 +49,15 @@ struct NumberLiteralCollector {
     decimal: Vec<(String, Option<BigInt>, Option<Number>)>,
 }
 
-impl ast::visitor::Visitor for NumberLiteralCollector {
-    fn enter_hex_number_expression(&mut self, node: &ast::HexNumberExpression) -> bool {
+impl ast::visitor::Visitor<'_> for NumberLiteralCollector {
+    fn enter_hex_number_expression(&mut self, node: &ast::HexNumberExpression<'_>) -> bool {
         let text = node.literal().unparse().to_owned();
         self.hex
             .push((text, node.integer_value(), node.number_value()));
         true
     }
 
-    fn enter_decimal_number_expression(&mut self, node: &ast::DecimalNumberExpression) -> bool {
+    fn enter_decimal_number_expression(&mut self, node: &ast::DecimalNumberExpression<'_>) -> bool {
         let text = node.literal().unparse().to_owned();
         self.decimal
             .push((text, node.integer_value(), node.number_value()));

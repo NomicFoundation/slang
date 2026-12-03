@@ -1,5 +1,3 @@
-use std::sync::Arc;
-
 use slang_solidity_v2_ast::{abi, ast};
 use slang_solidity_v2_common::collections::{SortedMap, SortedSet};
 use slang_solidity_v2_common::diagnostics::DiagnosticCollection;
@@ -14,8 +12,8 @@ use super::{File, FileStruct};
 pub struct CompilationUnit {
     language_version: LanguageVersion,
     evm_target: EvmTarget,
-    files: SortedMap<FileId, Arc<InternalFile>>,
-    semantic: Arc<SemanticContext>,
+    files: SortedMap<FileId, InternalFile>,
+    semantic: SemanticContext,
     diagnostics: DiagnosticCollection,
 }
 
@@ -29,15 +27,15 @@ impl CompilationUnit {
         semantic: SemanticContext,
         diagnostics: DiagnosticCollection,
     ) -> Self {
-        let files: SortedMap<FileId, Arc<InternalFile>> = files
+        let files: SortedMap<FileId, InternalFile> = files
             .into_iter()
-            .map(|file| (file.id().clone(), Arc::new(file)))
+            .map(|file| (file.id().clone(), file))
             .collect();
         Self {
             language_version,
             evm_target,
             files,
-            semantic: Arc::new(semantic),
+            semantic,
             diagnostics,
         }
     }
@@ -57,13 +55,13 @@ impl CompilationUnit {
         self.evm_target
     }
 
-    pub fn files(&self) -> impl Iterator<Item = File> + '_ {
+    pub fn files(&self) -> impl Iterator<Item = File<'_>> + '_ {
         self.files
             .values()
             .map(|internal_file| FileStruct::create(internal_file, &self.semantic))
     }
 
-    pub fn file(&self, id: &FileId) -> Option<File> {
+    pub fn file(&self, id: &FileId) -> Option<File<'_>> {
         self.files
             .get(id)
             .map(|internal_file| FileStruct::create(internal_file, &self.semantic))
@@ -92,13 +90,13 @@ impl CompilationUnit {
         Some(dependencies)
     }
 
-    pub fn all_definitions(&self) -> impl Iterator<Item = ast::Definition> + use<'_> {
-        self.semantic.all_definitions().map(|definition| {
-            ast::Definition::try_create(definition.node_id(), &self.semantic).unwrap()
-        })
+    pub fn all_definitions(&self) -> impl Iterator<Item = ast::Definition<'_>> + use<'_> {
+        self.semantic
+            .all_definitions()
+            .map(|definition| ast::Definition::create(definition, &self.semantic))
     }
 
-    pub fn all_references(&self) -> impl Iterator<Item = ast::Reference> + use<'_> {
+    pub fn all_references(&self) -> impl Iterator<Item = ast::Reference<'_>> + use<'_> {
         self.semantic.all_references().map(|reference| {
             ast::Reference::try_create(&reference.identifier, &self.semantic).unwrap()
         })
@@ -107,28 +105,25 @@ impl CompilationUnit {
     pub fn find_contract_by_name<'a, 'b>(
         &'a self,
         name: &'b str,
-    ) -> impl Iterator<Item = ast::ContractDefinition> + use<'a>
-    where
-        'b: 'a,
-    {
+    ) -> impl Iterator<Item = ast::ContractDefinition<'a>> + use<'a, 'b> {
         self.semantic
             .find_contract_by_name(name)
-            .map(|contract| ast::create_contract_definition(&contract, &self.semantic))
+            .map(|contract| ast::ContractDefinition::create(contract, &self.semantic))
     }
 
     /// Iterates over every contract definition in this compilation unit.
-    pub fn all_contracts(&self) -> impl Iterator<Item = ast::ContractDefinition> + use<'_> {
+    pub fn all_contracts(&self) -> impl Iterator<Item = ast::ContractDefinition<'_>> + use<'_> {
         self.semantic
             .all_contracts()
-            .map(|contract| ast::create_contract_definition(contract, &self.semantic))
+            .map(|contract| ast::ContractDefinition::create(contract, &self.semantic))
     }
 
     /// Returns the ABIs of every contract, interface, and library in this
     /// compilation unit. A definition whose ABI cannot be computed is left out.
-    pub fn compute_abi(&self) -> Vec<abi::ContractAbi> {
+    pub fn compute_abi(&self) -> Vec<abi::ContractAbi<'_>> {
         self.files
             .values()
-            .flat_map(|file| ast::create_source_unit(file.ir_root(), &self.semantic).compute_abi())
+            .flat_map(|file| ast::SourceUnit::create(file.ir_root(), &self.semantic).compute_abi())
             .collect()
     }
 }

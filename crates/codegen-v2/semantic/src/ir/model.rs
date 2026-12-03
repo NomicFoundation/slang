@@ -54,10 +54,31 @@ pub struct Field {
     pub is_optional: bool,
 }
 
-#[allow(clippy::struct_field_names)]
-#[derive(Clone, Serialize)]
+#[derive(Clone)]
 pub struct Choice {
     pub variants: Vec<Variant>,
+}
+
+impl Choice {
+    /// Whether any variant holds a node. A choice with none stands for a
+    /// value rather than for a node.
+    pub fn has_node_variants(&self) -> bool {
+        self.variants
+            .iter()
+            .any(|variant| !variant.node_type.is_unit() && !variant.node_type.is_external())
+    }
+}
+
+impl Serialize for Choice {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        let mut map = serializer.serialize_map(Some(2))?;
+        map.serialize_entry("variants", &self.variants)?;
+        map.serialize_entry("has_node_variants", &self.has_node_variants())?;
+        map.end()
+    }
 }
 
 #[derive(Clone)]

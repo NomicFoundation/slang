@@ -1,3 +1,5 @@
+use slang_solidity_v2_common::files::FileId;
+
 use super::fixtures;
 use crate::ast::{self, NodeLocation};
 use crate::define_fixture;
@@ -9,8 +11,8 @@ struct IdentifierCounter {
     references: usize,
 }
 
-impl ast::visitor::Visitor for IdentifierCounter {
-    fn visit_identifier(&mut self, node: &ast::Identifier) {
+impl ast::visitor::Visitor<'_> for IdentifierCounter {
+    fn visit_identifier(&mut self, node: &ast::Identifier<'_>) {
         if node.is_name_of_definition() {
             self.definitions += 1;
         }
@@ -64,12 +66,12 @@ define_fixture!(
 #[derive(Default)]
 struct NonterminalTexts(Vec<Option<&'static str>>);
 
-impl ast::visitor::Visitor for NonterminalTexts {
+impl<'a> ast::visitor::Visitor<'a> for NonterminalTexts {
     ast::visitor::impl_nonterminal_visitor_hooks!(enter = enter_nonterminal);
 }
 
 impl NonterminalTexts {
-    fn enter_nonterminal(&mut self, node: &dyn NodeLocation) -> bool {
+    fn enter_nonterminal(&mut self, node: &dyn NodeLocation<'_>) -> bool {
         self.0.push(
             node.calculate_text_range()
                 .map(|range| &NONTERMINALS[range]),
@@ -122,12 +124,12 @@ fn test_enter_nonterminal_order() {
 #[derive(Default)]
 struct OutsideFunctions(Vec<&'static str>);
 
-impl ast::visitor::Visitor for OutsideFunctions {
+impl<'a> ast::visitor::Visitor<'a> for OutsideFunctions {
     ast::visitor::impl_nonterminal_visitor_hooks!(enter = enter_nonterminal);
 }
 
 impl OutsideFunctions {
-    fn enter_nonterminal(&mut self, node: &dyn NodeLocation) -> bool {
+    fn enter_nonterminal(&mut self, node: &dyn NodeLocation<'_>) -> bool {
         let Some(text) = node
             .calculate_text_range()
             .map(|range| &NONTERMINALS[range])
@@ -155,12 +157,47 @@ fn test_enter_nonterminal_false_skips_children() {
 }
 
 #[derive(Default)]
+struct NonterminalFileIds<'a>(Vec<&'a FileId>);
+
+impl<'a> ast::visitor::Visitor<'a> for NonterminalFileIds<'a> {
+    ast::visitor::impl_nonterminal_visitor_hooks!(enter = enter_nonterminal);
+}
+
+impl<'a> NonterminalFileIds<'a> {
+    fn enter_nonterminal(&mut self, node: &dyn NodeLocation<'a>) -> bool {
+        self.0.extend(node.calculate_file_id());
+        true
+    }
+}
+
+/// The hooks hand over nodes that live as long as the unit, so a visitor can
+/// keep what it reads from them after the walk.
+#[test]
+fn test_enter_nonterminal_keeps_borrows_from_the_unit() {
+    let unit = Nonterminals::build_compilation_unit();
+
+    let file_ids = {
+        let source_unit = unit.file(&"main.sol".into()).unwrap().ast();
+        let mut file_ids = NonterminalFileIds::default();
+        ast::visitor::accept_source_unit(&source_unit, &mut file_ids);
+        file_ids.0
+    };
+
+    assert_eq!(file_ids.len(), 21); // every nonterminal that has a location
+    assert!(
+        file_ids
+            .iter()
+            .all(|file_id| file_id.as_str() == "main.sol")
+    );
+}
+
+#[derive(Default)]
 struct NonterminalDepth {
     depth: usize,
     max_depth: usize,
 }
 
-impl ast::visitor::Visitor for NonterminalDepth {
+impl<'a> ast::visitor::Visitor<'a> for NonterminalDepth {
     ast::visitor::impl_nonterminal_visitor_hooks!(
         enter = enter_nonterminal,
         leave = leave_nonterminal
@@ -168,13 +205,13 @@ impl ast::visitor::Visitor for NonterminalDepth {
 }
 
 impl NonterminalDepth {
-    fn enter_nonterminal(&mut self, _node: &dyn NodeLocation) -> bool {
+    fn enter_nonterminal(&mut self, _node: &dyn NodeLocation<'_>) -> bool {
         self.depth += 1;
         self.max_depth = self.max_depth.max(self.depth);
         true
     }
 
-    fn leave_nonterminal(&mut self, _node: &dyn NodeLocation) {
+    fn leave_nonterminal(&mut self, _node: &dyn NodeLocation<'_>) {
         self.depth -= 1;
     }
 }

@@ -25,12 +25,12 @@ contract C {
 define_fixture!(SingletonTuples, file: "main.sol", SOURCE);
 
 #[derive(Default)]
-struct StatementExpressions {
-    expressions: Vec<ast::Expression>,
+struct StatementExpressions<'a> {
+    expressions: Vec<ast::Expression<'a>>,
 }
 
-impl ast::visitor::Visitor for StatementExpressions {
-    fn enter_expression_statement(&mut self, node: &ast::ExpressionStatement) -> bool {
+impl<'a> ast::visitor::Visitor<'a> for StatementExpressions<'a> {
+    fn enter_expression_statement(&mut self, node: &ast::ExpressionStatement<'a>) -> bool {
         self.expressions.push(node.expression());
         true
     }

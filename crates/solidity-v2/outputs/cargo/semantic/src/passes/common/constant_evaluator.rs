@@ -81,7 +81,7 @@ impl TypedValue {
     fn to_type(&self) -> Type {
         match self {
             Self::Literal(value) => Type::Literal(value.to_literal_kind()),
-            Self::Integer(_, integer) => Type::Integer(integer.clone()),
+            Self::Integer(_, integer) => Type::Integer(*integer),
         }
     }
 
@@ -116,8 +116,8 @@ impl TypedValue {
                 }))
             })?;
         Self::from_result_type(result_id, types, |integer| {
-            let left = self.value().coerce_to_integer(integer)?;
-            let right = rhs.value().coerce_to_integer(integer)?;
+            let left = self.value().coerce_to_integer(*integer)?;
+            let right = rhs.value().coerce_to_integer(*integer)?;
             op.fold(left.value(), right.value())
         })
     }
@@ -129,7 +129,7 @@ impl TypedValue {
             .type_of_unary_operator(operand, op)
             .ok_or(EvaluationError::CouldNotEvaluate)?;
         Self::from_result_type(result_id, types, |integer| {
-            let operand = self.value().coerce_to_integer(integer)?;
+            let operand = self.value().coerce_to_integer(*integer)?;
             op.fold(operand.value())
         })
     }
@@ -155,7 +155,7 @@ impl TypedValue {
             Type::Integer(integer) => {
                 let result = fold_at(integer).ok_or(EvaluationError::CouldNotEvaluate)?;
                 result
-                    .coerce_to_integer(integer)
+                    .coerce_to_integer(*integer)
                     .ok_or_else(|| DiagnosticKind::from(ConstantArithmeticError).into())
             }
             _ => Err(EvaluationError::CouldNotEvaluate),
@@ -166,16 +166,15 @@ impl TypedValue {
 impl Number {
     /// Coerces this value to fit the `target` integer type, producing the
     /// corresponding `TypedValue`, or `None` if it does not fit.
-    fn coerce_to_integer(&self, target: &IntegerType) -> Option<TypedValue> {
+    fn coerce_to_integer(&self, target: IntegerType) -> Option<TypedValue> {
         match self {
             // Already an integer, so just do range check.
             Number::Integer(integer) => integer_literal_fits_in(integer, target)
-                .then(|| TypedValue::Integer(self.clone(), target.clone())),
+                .then(|| TypedValue::Integer(self.clone(), target)),
             // Convert the rational number to an integer if it fits within
             // the integer range.
-            Number::Rational(rational) => rational_literal_fits_in(rational, target).then(|| {
-                TypedValue::Integer(Number::Integer(rational.to_integer()), target.clone())
-            }),
+            Number::Rational(rational) => rational_literal_fits_in(rational, target)
+                .then(|| TypedValue::Integer(Number::Integer(rational.to_integer()), target)),
         }
     }
 }
@@ -409,7 +408,7 @@ impl<Scope> CompileConstantEvaluator<'_, Scope> {
         let evaluated = self.evaluate_expression_in_scope(&target_expression, target_scope)?;
         evaluated
             .value()
-            .coerce_to_integer(&integer_type)
+            .coerce_to_integer(integer_type)
             .ok_or(EvaluationError::CouldNotEvaluate)
     }
 

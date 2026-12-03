@@ -7,7 +7,7 @@ fn source_unit_serializes_to_json_with_expected_shape() {
     let unit = fixtures::Counter::build_compilation_unit();
     let source_unit = unit.file(&"main.sol".into()).unwrap().ast();
 
-    let json = serde_json::to_value(&source_unit).expect("serialization succeeds");
+    let json = serde_json::to_value(source_unit).expect("serialization succeeds");
 
     let root = json.as_object().expect("root is an object");
     assert_eq!(root["type"], "SourceUnit");
@@ -39,7 +39,7 @@ fn function_definition_field_kind_does_not_collide_with_discriminator() {
     let unit = fixtures::Counter::build_compilation_unit();
     let source_unit = unit.file(&"ownable.sol".into()).unwrap().ast();
 
-    let json = serde_json::to_value(&source_unit).unwrap();
+    let json = serde_json::to_value(source_unit).unwrap();
     let function =
         find_first_node_by_type(&json, "FunctionDefinition").expect("a FunctionDefinition");
 

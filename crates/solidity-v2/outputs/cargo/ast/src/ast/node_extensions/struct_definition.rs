@@ -2,7 +2,7 @@ use slang_solidity_v2_semantic::binder;
 
 use super::super::StructDefinitionStruct;
 
-impl StructDefinitionStruct {
+impl StructDefinitionStruct<'_> {
     /// Whether a cycle is reachable from this struct through struct members,
     /// arrays and mapping values, excluding function parameter and return types.
     /// Includes structs that reach a cycle without belonging to it.
@@ -11,9 +11,9 @@ impl StructDefinitionStruct {
     /// only cycles held by value make a struct infinitely sized.
     pub fn is_recursive(&self) -> bool {
         let Some(binder::Definition::Struct(definition)) = self
-            .semantic
+            .semantic()
             .binder()
-            .find_definition_by_id(self.ir_node.id())
+            .find_definition_by_id(self.ir_node().id())
         else {
             unreachable!("struct node without a struct definition");
         };
@@ -29,9 +29,9 @@ impl StructDefinitionStruct {
     /// of runtime objects.
     pub fn has_recursive_type_graph(&self) -> bool {
         let Some(binder::Definition::Struct(definition)) = self
-            .semantic
+            .semantic()
             .binder()
-            .find_definition_by_id(self.ir_node.id())
+            .find_definition_by_id(self.ir_node().id())
         else {
             unreachable!("struct node without a struct definition");
         };

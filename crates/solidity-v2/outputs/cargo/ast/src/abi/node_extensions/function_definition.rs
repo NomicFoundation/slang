@@ -7,7 +7,7 @@ use crate::abi::entries::{Constructor, Entry, Fallback, Function, Receive, Spell
 use crate::abi::{AbiMutability, SignatureHasher};
 use crate::ast::{Definition, FunctionDefinitionStruct, FunctionVisibility};
 
-impl FunctionDefinitionStruct {
+impl FunctionDefinitionStruct<'_> {
     pub fn is_externally_visible(&self) -> bool {
         matches!(
             self.attributes().visibility(),
@@ -26,15 +26,15 @@ impl FunctionDefinitionStruct {
             Vec::new()
         };
 
-        let node_id = self.ir_node.id();
+        let node_id = self.ir_node().id();
         let name = self
-            .ir_node
+            .ir_node()
             .name
             .as_ref()
             .map(|name| name.unparse().to_string());
-        let state_mutability: AbiMutability = (&self.ir_node.attributes.mutability).into();
+        let state_mutability: AbiMutability = (&self.ir_node().attributes.mutability).into();
 
-        match self.ir_node.kind {
+        match self.ir_node().kind {
             ir::FunctionKind::Regular => Some(Entry::Function(Function {
                 node_id,
                 name: name?,
@@ -66,7 +66,7 @@ impl FunctionDefinitionStruct {
     /// ABI-encoded.
     pub fn compute_canonical_signature(&self) -> Option<String> {
         let mut signature = String::new();
-        self.write_canonical_signature(self.ir_node.name.as_ref()?.unparse(), &mut signature)
+        self.write_canonical_signature(self.ir_node().name.as_ref()?.unparse(), &mut signature)
             .ok()?;
         Some(signature)
     }
@@ -76,9 +76,9 @@ impl FunctionDefinitionStruct {
     /// well-defined for any function, including internal ones with parameter
     /// types that cannot be ABI-encoded.
     pub fn compute_internal_signature(&self) -> Option<String> {
-        let name = match self.ir_node.kind {
+        let name = match self.ir_node().kind {
             ir::FunctionKind::Regular => self
-                .ir_node
+                .ir_node()
                 .name
                 .as_ref()
                 .expect("regular functions must have a name")
@@ -97,7 +97,7 @@ impl FunctionDefinitionStruct {
     /// underlying type — none of which the canonical form can spell.
     pub fn compute_library_signature(&self) -> Option<String> {
         let mut signature = String::new();
-        self.write_library_signature(self.ir_node.name.as_ref()?.unparse(), &mut signature)
+        self.write_library_signature(self.ir_node().name.as_ref()?.unparse(), &mut signature)
             .ok()?;
         Some(signature)
     }
@@ -106,7 +106,7 @@ impl FunctionDefinitionStruct {
     /// library member, the canonical form otherwise.
     pub fn compute_selector_signature(&self) -> Option<String> {
         let mut signature = String::new();
-        self.write_selector_signature(self.ir_node.name.as_ref()?.unparse(), &mut signature)
+        self.write_selector_signature(self.ir_node().name.as_ref()?.unparse(), &mut signature)
             .ok()?;
         Some(signature)
     }
@@ -116,7 +116,7 @@ impl FunctionDefinitionStruct {
             return None;
         }
         let mut hasher = SignatureHasher::default();
-        self.write_selector_signature(self.ir_node.name.as_ref()?.unparse(), &mut hasher)
+        self.write_selector_signature(self.ir_node().name.as_ref()?.unparse(), &mut hasher)
             .ok()?;
         Some(hasher.selector())
     }

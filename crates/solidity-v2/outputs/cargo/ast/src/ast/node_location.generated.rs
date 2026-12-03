@@ -15,20 +15,20 @@ use super::nodes::*;
 /// empty, ie. collections (eg. the positional arguments of `f()`),
 /// and for nodes that are not represented in the source code,
 /// ie. unit and external variants.
-pub trait NodeLocation {
+pub trait NodeLocation<'a> {
     /// Returns the ID of the file this node belongs to, or `None` if the node
     /// is empty or not represented in the source code.
     ///
     /// Each call looks it up in the files of the compilation.
-    fn calculate_file_id(&self) -> Option<&FileId>;
+    fn calculate_file_id(&self) -> Option<&'a FileId>;
 
     /// Returns the text range of this node, or `None` if the node is empty
     /// or not represented in the source code.
     fn calculate_text_range(&self) -> Option<Range<usize>>;
 }
 
-impl NodeLocation for AbicoderPragmaStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AbicoderPragmaStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -37,8 +37,8 @@ impl NodeLocation for AbicoderPragmaStruct {
     }
 }
 
-impl NodeLocation for AdditiveExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AdditiveExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -47,8 +47,8 @@ impl NodeLocation for AdditiveExpressionStruct {
     }
 }
 
-impl NodeLocation for AddressTypeStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AddressTypeStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -57,8 +57,8 @@ impl NodeLocation for AddressTypeStruct {
     }
 }
 
-impl NodeLocation for AndExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AndExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -67,8 +67,8 @@ impl NodeLocation for AndExpressionStruct {
     }
 }
 
-impl NodeLocation for ArrayExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ArrayExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -77,8 +77,8 @@ impl NodeLocation for ArrayExpressionStruct {
     }
 }
 
-impl NodeLocation for ArrayTypeNameStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ArrayTypeNameStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -87,8 +87,8 @@ impl NodeLocation for ArrayTypeNameStruct {
     }
 }
 
-impl NodeLocation for AssemblyStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AssemblyStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -97,8 +97,8 @@ impl NodeLocation for AssemblyStatementStruct {
     }
 }
 
-impl NodeLocation for AssignmentExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AssignmentExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -107,8 +107,8 @@ impl NodeLocation for AssignmentExpressionStruct {
     }
 }
 
-impl NodeLocation for BitwiseAndExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for BitwiseAndExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -117,8 +117,8 @@ impl NodeLocation for BitwiseAndExpressionStruct {
     }
 }
 
-impl NodeLocation for BitwiseOrExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for BitwiseOrExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -127,8 +127,8 @@ impl NodeLocation for BitwiseOrExpressionStruct {
     }
 }
 
-impl NodeLocation for BitwiseXorExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for BitwiseXorExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -137,8 +137,8 @@ impl NodeLocation for BitwiseXorExpressionStruct {
     }
 }
 
-impl NodeLocation for BlockStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for BlockStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -147,8 +147,8 @@ impl NodeLocation for BlockStruct {
     }
 }
 
-impl NodeLocation for BreakStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for BreakStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -157,8 +157,8 @@ impl NodeLocation for BreakStatementStruct {
     }
 }
 
-impl NodeLocation for CallOptionsExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for CallOptionsExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -167,8 +167,8 @@ impl NodeLocation for CallOptionsExpressionStruct {
     }
 }
 
-impl NodeLocation for CatchClauseStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for CatchClauseStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -177,8 +177,8 @@ impl NodeLocation for CatchClauseStruct {
     }
 }
 
-impl NodeLocation for ConditionalExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ConditionalExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -187,8 +187,8 @@ impl NodeLocation for ConditionalExpressionStruct {
     }
 }
 
-impl NodeLocation for ConstantDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ConstantDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -197,8 +197,8 @@ impl NodeLocation for ConstantDefinitionStruct {
     }
 }
 
-impl NodeLocation for ContinueStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ContinueStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -207,8 +207,8 @@ impl NodeLocation for ContinueStatementStruct {
     }
 }
 
-impl NodeLocation for ContractDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ContractDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -217,8 +217,8 @@ impl NodeLocation for ContractDefinitionStruct {
     }
 }
 
-impl NodeLocation for DecimalNumberExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for DecimalNumberExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -227,8 +227,8 @@ impl NodeLocation for DecimalNumberExpressionStruct {
     }
 }
 
-impl NodeLocation for DoWhileStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for DoWhileStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -237,8 +237,8 @@ impl NodeLocation for DoWhileStatementStruct {
     }
 }
 
-impl NodeLocation for EmitStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for EmitStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -247,8 +247,8 @@ impl NodeLocation for EmitStatementStruct {
     }
 }
 
-impl NodeLocation for EnumDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for EnumDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -257,8 +257,8 @@ impl NodeLocation for EnumDefinitionStruct {
     }
 }
 
-impl NodeLocation for EqualityExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for EqualityExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -267,8 +267,8 @@ impl NodeLocation for EqualityExpressionStruct {
     }
 }
 
-impl NodeLocation for ErrorDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ErrorDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -277,8 +277,8 @@ impl NodeLocation for ErrorDefinitionStruct {
     }
 }
 
-impl NodeLocation for EventDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for EventDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -287,8 +287,8 @@ impl NodeLocation for EventDefinitionStruct {
     }
 }
 
-impl NodeLocation for ExperimentalPragmaStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ExperimentalPragmaStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -297,8 +297,8 @@ impl NodeLocation for ExperimentalPragmaStruct {
     }
 }
 
-impl NodeLocation for ExponentiationExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ExponentiationExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -307,8 +307,8 @@ impl NodeLocation for ExponentiationExpressionStruct {
     }
 }
 
-impl NodeLocation for ExpressionStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ExpressionStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -317,8 +317,8 @@ impl NodeLocation for ExpressionStatementStruct {
     }
 }
 
-impl NodeLocation for ForStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ForStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -327,8 +327,8 @@ impl NodeLocation for ForStatementStruct {
     }
 }
 
-impl NodeLocation for FunctionAttributesStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for FunctionAttributesStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -337,8 +337,8 @@ impl NodeLocation for FunctionAttributesStruct {
     }
 }
 
-impl NodeLocation for FunctionCallExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for FunctionCallExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -347,8 +347,8 @@ impl NodeLocation for FunctionCallExpressionStruct {
     }
 }
 
-impl NodeLocation for FunctionDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for FunctionDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -357,8 +357,8 @@ impl NodeLocation for FunctionDefinitionStruct {
     }
 }
 
-impl NodeLocation for FunctionTypeStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for FunctionTypeStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -367,8 +367,8 @@ impl NodeLocation for FunctionTypeStruct {
     }
 }
 
-impl NodeLocation for FunctionTypeAttributesStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for FunctionTypeAttributesStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -377,8 +377,8 @@ impl NodeLocation for FunctionTypeAttributesStruct {
     }
 }
 
-impl NodeLocation for HexNumberExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for HexNumberExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -387,8 +387,8 @@ impl NodeLocation for HexNumberExpressionStruct {
     }
 }
 
-impl NodeLocation for IfStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for IfStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -397,8 +397,8 @@ impl NodeLocation for IfStatementStruct {
     }
 }
 
-impl NodeLocation for ImportDeconstructionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ImportDeconstructionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -407,8 +407,8 @@ impl NodeLocation for ImportDeconstructionStruct {
     }
 }
 
-impl NodeLocation for ImportDeconstructionSymbolStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ImportDeconstructionSymbolStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -417,8 +417,8 @@ impl NodeLocation for ImportDeconstructionSymbolStruct {
     }
 }
 
-impl NodeLocation for IndexAccessExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for IndexAccessExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -427,8 +427,8 @@ impl NodeLocation for IndexAccessExpressionStruct {
     }
 }
 
-impl NodeLocation for InequalityExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for InequalityExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -437,8 +437,8 @@ impl NodeLocation for InequalityExpressionStruct {
     }
 }
 
-impl NodeLocation for InheritanceTypeStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for InheritanceTypeStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -447,8 +447,8 @@ impl NodeLocation for InheritanceTypeStruct {
     }
 }
 
-impl NodeLocation for InterfaceDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for InterfaceDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -457,8 +457,8 @@ impl NodeLocation for InterfaceDefinitionStruct {
     }
 }
 
-impl NodeLocation for LibraryDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for LibraryDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -467,8 +467,8 @@ impl NodeLocation for LibraryDefinitionStruct {
     }
 }
 
-impl NodeLocation for MappingTypeStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for MappingTypeStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -477,8 +477,8 @@ impl NodeLocation for MappingTypeStruct {
     }
 }
 
-impl NodeLocation for MemberAccessExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for MemberAccessExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -487,8 +487,8 @@ impl NodeLocation for MemberAccessExpressionStruct {
     }
 }
 
-impl NodeLocation for ModifierAttributesStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ModifierAttributesStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -497,8 +497,8 @@ impl NodeLocation for ModifierAttributesStruct {
     }
 }
 
-impl NodeLocation for ModifierDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ModifierDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -507,8 +507,8 @@ impl NodeLocation for ModifierDefinitionStruct {
     }
 }
 
-impl NodeLocation for ModifierInvocationStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ModifierInvocationStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -517,8 +517,8 @@ impl NodeLocation for ModifierInvocationStruct {
     }
 }
 
-impl NodeLocation for MultiTypedDeclarationStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for MultiTypedDeclarationStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -527,8 +527,8 @@ impl NodeLocation for MultiTypedDeclarationStruct {
     }
 }
 
-impl NodeLocation for MultiTypedDeclarationElementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for MultiTypedDeclarationElementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -537,8 +537,8 @@ impl NodeLocation for MultiTypedDeclarationElementStruct {
     }
 }
 
-impl NodeLocation for MultiplicativeExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for MultiplicativeExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -547,8 +547,8 @@ impl NodeLocation for MultiplicativeExpressionStruct {
     }
 }
 
-impl NodeLocation for NamedArgumentStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for NamedArgumentStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -557,8 +557,8 @@ impl NodeLocation for NamedArgumentStruct {
     }
 }
 
-impl NodeLocation for NewExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for NewExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -567,8 +567,8 @@ impl NodeLocation for NewExpressionStruct {
     }
 }
 
-impl NodeLocation for OrExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for OrExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -577,8 +577,8 @@ impl NodeLocation for OrExpressionStruct {
     }
 }
 
-impl NodeLocation for ParameterStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ParameterStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -587,8 +587,8 @@ impl NodeLocation for ParameterStruct {
     }
 }
 
-impl NodeLocation for PathImportStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for PathImportStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -597,8 +597,8 @@ impl NodeLocation for PathImportStruct {
     }
 }
 
-impl NodeLocation for PostfixExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for PostfixExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -607,8 +607,8 @@ impl NodeLocation for PostfixExpressionStruct {
     }
 }
 
-impl NodeLocation for PragmaDirectiveStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for PragmaDirectiveStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -617,8 +617,8 @@ impl NodeLocation for PragmaDirectiveStruct {
     }
 }
 
-impl NodeLocation for PrefixExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for PrefixExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -627,8 +627,8 @@ impl NodeLocation for PrefixExpressionStruct {
     }
 }
 
-impl NodeLocation for ReturnStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ReturnStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -637,8 +637,8 @@ impl NodeLocation for ReturnStatementStruct {
     }
 }
 
-impl NodeLocation for RevertStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for RevertStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -647,8 +647,8 @@ impl NodeLocation for RevertStatementStruct {
     }
 }
 
-impl NodeLocation for ShiftExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ShiftExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -657,8 +657,8 @@ impl NodeLocation for ShiftExpressionStruct {
     }
 }
 
-impl NodeLocation for SingleTypedDeclarationStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for SingleTypedDeclarationStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -667,8 +667,8 @@ impl NodeLocation for SingleTypedDeclarationStruct {
     }
 }
 
-impl NodeLocation for SourceUnitStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for SourceUnitStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -677,8 +677,8 @@ impl NodeLocation for SourceUnitStruct {
     }
 }
 
-impl NodeLocation for StateVariableAttributesStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for StateVariableAttributesStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -687,8 +687,8 @@ impl NodeLocation for StateVariableAttributesStruct {
     }
 }
 
-impl NodeLocation for StateVariableDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for StateVariableDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -697,8 +697,8 @@ impl NodeLocation for StateVariableDefinitionStruct {
     }
 }
 
-impl NodeLocation for StructDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for StructDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -707,8 +707,8 @@ impl NodeLocation for StructDefinitionStruct {
     }
 }
 
-impl NodeLocation for StructMemberStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for StructMemberStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -717,8 +717,8 @@ impl NodeLocation for StructMemberStruct {
     }
 }
 
-impl NodeLocation for TryStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for TryStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -727,8 +727,8 @@ impl NodeLocation for TryStatementStruct {
     }
 }
 
-impl NodeLocation for TupleExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for TupleExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -737,8 +737,8 @@ impl NodeLocation for TupleExpressionStruct {
     }
 }
 
-impl NodeLocation for TupleValueStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for TupleValueStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -747,8 +747,8 @@ impl NodeLocation for TupleValueStruct {
     }
 }
 
-impl NodeLocation for TypeExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for TypeExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -757,8 +757,8 @@ impl NodeLocation for TypeExpressionStruct {
     }
 }
 
-impl NodeLocation for UncheckedBlockStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for UncheckedBlockStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -767,8 +767,8 @@ impl NodeLocation for UncheckedBlockStruct {
     }
 }
 
-impl NodeLocation for UserDefinedValueTypeDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for UserDefinedValueTypeDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -777,8 +777,8 @@ impl NodeLocation for UserDefinedValueTypeDefinitionStruct {
     }
 }
 
-impl NodeLocation for UsingDeconstructionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for UsingDeconstructionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -787,8 +787,8 @@ impl NodeLocation for UsingDeconstructionStruct {
     }
 }
 
-impl NodeLocation for UsingDeconstructionSymbolStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for UsingDeconstructionSymbolStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -797,8 +797,8 @@ impl NodeLocation for UsingDeconstructionSymbolStruct {
     }
 }
 
-impl NodeLocation for UsingDirectiveStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for UsingDirectiveStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -807,8 +807,8 @@ impl NodeLocation for UsingDirectiveStruct {
     }
 }
 
-impl NodeLocation for VariableDeclarationStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for VariableDeclarationStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -817,8 +817,8 @@ impl NodeLocation for VariableDeclarationStruct {
     }
 }
 
-impl NodeLocation for VariableDeclarationStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for VariableDeclarationStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -827,8 +827,8 @@ impl NodeLocation for VariableDeclarationStatementStruct {
     }
 }
 
-impl NodeLocation for VersionPragmaStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for VersionPragmaStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -837,8 +837,8 @@ impl NodeLocation for VersionPragmaStruct {
     }
 }
 
-impl NodeLocation for VersionPragmaComparatorStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for VersionPragmaComparatorStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -847,8 +847,8 @@ impl NodeLocation for VersionPragmaComparatorStruct {
     }
 }
 
-impl NodeLocation for WhileStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for WhileStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -857,8 +857,8 @@ impl NodeLocation for WhileStatementStruct {
     }
 }
 
-impl NodeLocation for YulBlockStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulBlockStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -867,8 +867,8 @@ impl NodeLocation for YulBlockStruct {
     }
 }
 
-impl NodeLocation for YulBreakStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulBreakStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -877,8 +877,8 @@ impl NodeLocation for YulBreakStatementStruct {
     }
 }
 
-impl NodeLocation for YulContinueStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulContinueStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -887,8 +887,8 @@ impl NodeLocation for YulContinueStatementStruct {
     }
 }
 
-impl NodeLocation for YulDefaultCaseStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulDefaultCaseStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -897,8 +897,8 @@ impl NodeLocation for YulDefaultCaseStruct {
     }
 }
 
-impl NodeLocation for YulForStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulForStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -907,8 +907,8 @@ impl NodeLocation for YulForStatementStruct {
     }
 }
 
-impl NodeLocation for YulFunctionCallExpressionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulFunctionCallExpressionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -917,8 +917,8 @@ impl NodeLocation for YulFunctionCallExpressionStruct {
     }
 }
 
-impl NodeLocation for YulFunctionDefinitionStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulFunctionDefinitionStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -927,8 +927,8 @@ impl NodeLocation for YulFunctionDefinitionStruct {
     }
 }
 
-impl NodeLocation for YulIfStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulIfStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -937,8 +937,8 @@ impl NodeLocation for YulIfStatementStruct {
     }
 }
 
-impl NodeLocation for YulLeaveStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulLeaveStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -947,8 +947,8 @@ impl NodeLocation for YulLeaveStatementStruct {
     }
 }
 
-impl NodeLocation for YulSwitchStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulSwitchStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -957,8 +957,8 @@ impl NodeLocation for YulSwitchStatementStruct {
     }
 }
 
-impl NodeLocation for YulValueCaseStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulValueCaseStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -967,8 +967,8 @@ impl NodeLocation for YulValueCaseStruct {
     }
 }
 
-impl NodeLocation for YulVariableAssignmentStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulVariableAssignmentStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -977,8 +977,8 @@ impl NodeLocation for YulVariableAssignmentStatementStruct {
     }
 }
 
-impl NodeLocation for YulVariableDeclarationStatementStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulVariableDeclarationStatementStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -987,8 +987,8 @@ impl NodeLocation for YulVariableDeclarationStatementStruct {
     }
 }
 
-impl NodeLocation for YulVariableDeclarationValueStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulVariableDeclarationValueStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -997,8 +997,8 @@ impl NodeLocation for YulVariableDeclarationValueStruct {
     }
 }
 
-impl NodeLocation for AbicoderVersion {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AbicoderVersion {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             AbicoderVersion::V1 => None,
 
@@ -1015,8 +1015,8 @@ impl NodeLocation for AbicoderVersion {
     }
 }
 
-impl NodeLocation for AdditiveExpressionOperator {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AdditiveExpressionOperator<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             AdditiveExpressionOperator::Minus(inner) => inner.calculate_file_id(),
 
@@ -1033,8 +1033,8 @@ impl NodeLocation for AdditiveExpressionOperator {
     }
 }
 
-impl NodeLocation for ArgumentsDeclaration {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ArgumentsDeclaration<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             ArgumentsDeclaration::PositionalArguments(inner) => inner.calculate_file_id(),
 
@@ -1051,8 +1051,8 @@ impl NodeLocation for ArgumentsDeclaration {
     }
 }
 
-impl NodeLocation for AssignmentExpressionOperator {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AssignmentExpressionOperator<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             AssignmentExpressionOperator::AmpersandEqual(inner) => inner.calculate_file_id(),
 
@@ -1119,8 +1119,8 @@ impl NodeLocation for AssignmentExpressionOperator {
     }
 }
 
-impl NodeLocation for CatchClauseKind {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for CatchClauseKind {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             CatchClauseKind::Error => None,
 
@@ -1141,8 +1141,8 @@ impl NodeLocation for CatchClauseKind {
     }
 }
 
-impl NodeLocation for ContractMember {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ContractMember<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             ContractMember::UsingDirective(inner) => inner.calculate_file_id(),
 
@@ -1191,8 +1191,8 @@ impl NodeLocation for ContractMember {
     }
 }
 
-impl NodeLocation for ElementaryType {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ElementaryType<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             ElementaryType::BoolKeyword(inner) => inner.calculate_file_id(),
 
@@ -1233,8 +1233,8 @@ impl NodeLocation for ElementaryType {
     }
 }
 
-impl NodeLocation for EqualityExpressionOperator {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for EqualityExpressionOperator<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             EqualityExpressionOperator::BangEqual(inner) => inner.calculate_file_id(),
 
@@ -1251,8 +1251,8 @@ impl NodeLocation for EqualityExpressionOperator {
     }
 }
 
-impl NodeLocation for ExperimentalFeature {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ExperimentalFeature {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             ExperimentalFeature::ABIEncoderV2 => None,
 
@@ -1277,8 +1277,8 @@ impl NodeLocation for ExperimentalFeature {
     }
 }
 
-impl NodeLocation for Expression {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for Expression<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             Expression::AssignmentExpression(inner) => inner.calculate_file_id(),
 
@@ -1419,8 +1419,8 @@ impl NodeLocation for Expression {
     }
 }
 
-impl NodeLocation for ForStatementCondition {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ForStatementCondition<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             ForStatementCondition::ExpressionStatement(inner) => inner.calculate_file_id(),
 
@@ -1437,8 +1437,8 @@ impl NodeLocation for ForStatementCondition {
     }
 }
 
-impl NodeLocation for ForStatementInitialization {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ForStatementInitialization<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             ForStatementInitialization::VariableDeclarationStatement(inner) => {
                 inner.calculate_file_id()
@@ -1463,8 +1463,8 @@ impl NodeLocation for ForStatementInitialization {
     }
 }
 
-impl NodeLocation for FunctionKind {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for FunctionKind {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             FunctionKind::Regular => None,
 
@@ -1489,8 +1489,8 @@ impl NodeLocation for FunctionKind {
     }
 }
 
-impl NodeLocation for FunctionMutability {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for FunctionMutability {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             FunctionMutability::Pure => None,
 
@@ -1515,8 +1515,8 @@ impl NodeLocation for FunctionMutability {
     }
 }
 
-impl NodeLocation for FunctionVisibility {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for FunctionVisibility {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             FunctionVisibility::Public => None,
 
@@ -1541,8 +1541,8 @@ impl NodeLocation for FunctionVisibility {
     }
 }
 
-impl NodeLocation for ImportClause {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ImportClause<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             ImportClause::PathImport(inner) => inner.calculate_file_id(),
 
@@ -1559,8 +1559,8 @@ impl NodeLocation for ImportClause {
     }
 }
 
-impl NodeLocation for InequalityExpressionOperator {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for InequalityExpressionOperator<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             InequalityExpressionOperator::GreaterThan(inner) => inner.calculate_file_id(),
 
@@ -1585,8 +1585,8 @@ impl NodeLocation for InequalityExpressionOperator {
     }
 }
 
-impl NodeLocation for MultiplicativeExpressionOperator {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for MultiplicativeExpressionOperator<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             MultiplicativeExpressionOperator::Asterisk(inner) => inner.calculate_file_id(),
 
@@ -1607,8 +1607,8 @@ impl NodeLocation for MultiplicativeExpressionOperator {
     }
 }
 
-impl NodeLocation for NumberUnit {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for NumberUnit<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             NumberUnit::WeiKeyword(inner) => inner.calculate_file_id(),
 
@@ -1649,8 +1649,8 @@ impl NodeLocation for NumberUnit {
     }
 }
 
-impl NodeLocation for PostfixExpressionOperator {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for PostfixExpressionOperator<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             PostfixExpressionOperator::MinusMinus(inner) => inner.calculate_file_id(),
 
@@ -1667,8 +1667,8 @@ impl NodeLocation for PostfixExpressionOperator {
     }
 }
 
-impl NodeLocation for Pragma {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for Pragma<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             Pragma::VersionPragma(inner) => inner.calculate_file_id(),
 
@@ -1689,8 +1689,8 @@ impl NodeLocation for Pragma {
     }
 }
 
-impl NodeLocation for PrefixExpressionOperator {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for PrefixExpressionOperator<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             PrefixExpressionOperator::Bang(inner) => inner.calculate_file_id(),
 
@@ -1723,8 +1723,8 @@ impl NodeLocation for PrefixExpressionOperator {
     }
 }
 
-impl NodeLocation for ShiftExpressionOperator {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ShiftExpressionOperator<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             ShiftExpressionOperator::GreaterThanGreaterThan(inner) => inner.calculate_file_id(),
 
@@ -1749,8 +1749,8 @@ impl NodeLocation for ShiftExpressionOperator {
     }
 }
 
-impl NodeLocation for SourceUnitMember {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for SourceUnitMember<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             SourceUnitMember::PragmaDirective(inner) => inner.calculate_file_id(),
 
@@ -1811,8 +1811,8 @@ impl NodeLocation for SourceUnitMember {
     }
 }
 
-impl NodeLocation for StateVariableMutability {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for StateVariableMutability {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             StateVariableMutability::Mutable => None,
 
@@ -1837,8 +1837,8 @@ impl NodeLocation for StateVariableMutability {
     }
 }
 
-impl NodeLocation for StateVariableVisibility {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for StateVariableVisibility {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             StateVariableVisibility::Public => None,
 
@@ -1859,8 +1859,8 @@ impl NodeLocation for StateVariableVisibility {
     }
 }
 
-impl NodeLocation for Statement {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for Statement<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             Statement::IfStatement(inner) => inner.calculate_file_id(),
 
@@ -1929,8 +1929,8 @@ impl NodeLocation for Statement {
     }
 }
 
-impl NodeLocation for StorageLocation {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for StorageLocation<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             StorageLocation::MemoryKeyword(inner) => inner.calculate_file_id(),
 
@@ -1951,8 +1951,8 @@ impl NodeLocation for StorageLocation {
     }
 }
 
-impl NodeLocation for StringExpression {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for StringExpression<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             StringExpression::StringLiterals(inner) => inner.calculate_file_id(),
 
@@ -1973,8 +1973,8 @@ impl NodeLocation for StringExpression {
     }
 }
 
-impl NodeLocation for TypeName {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for TypeName<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             TypeName::ArrayTypeName(inner) => inner.calculate_file_id(),
 
@@ -2003,8 +2003,8 @@ impl NodeLocation for TypeName {
     }
 }
 
-impl NodeLocation for UsingClause {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for UsingClause<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             UsingClause::IdentifierPath(inner) => inner.calculate_file_id(),
 
@@ -2021,8 +2021,8 @@ impl NodeLocation for UsingClause {
     }
 }
 
-impl NodeLocation for UsingOperator {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for UsingOperator<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             UsingOperator::Ampersand(inner) => inner.calculate_file_id(),
 
@@ -2091,8 +2091,8 @@ impl NodeLocation for UsingOperator {
     }
 }
 
-impl NodeLocation for UsingTarget {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for UsingTarget<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             UsingTarget::TypeName(inner) => inner.calculate_file_id(),
 
@@ -2109,8 +2109,8 @@ impl NodeLocation for UsingTarget {
     }
 }
 
-impl NodeLocation for VariableDeclarationTarget {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for VariableDeclarationTarget<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             VariableDeclarationTarget::SingleTypedDeclaration(inner) => inner.calculate_file_id(),
 
@@ -2129,8 +2129,8 @@ impl NodeLocation for VariableDeclarationTarget {
     }
 }
 
-impl NodeLocation for VersionPragmaComponent {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for VersionPragmaComponent {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             VersionPragmaComponent::Wildcard => None,
 
@@ -2151,8 +2151,8 @@ impl NodeLocation for VersionPragmaComponent {
     }
 }
 
-impl NodeLocation for VersionPragmaOperator {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for VersionPragmaOperator {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             VersionPragmaOperator::Caret => None,
 
@@ -2189,8 +2189,8 @@ impl NodeLocation for VersionPragmaOperator {
     }
 }
 
-impl NodeLocation for YulExpression {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulExpression<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             YulExpression::YulFunctionCallExpression(inner) => inner.calculate_file_id(),
 
@@ -2211,8 +2211,8 @@ impl NodeLocation for YulExpression {
     }
 }
 
-impl NodeLocation for YulLiteral {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulLiteral<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             YulLiteral::TrueKeyword(inner) => inner.calculate_file_id(),
 
@@ -2245,8 +2245,8 @@ impl NodeLocation for YulLiteral {
     }
 }
 
-impl NodeLocation for YulStatement {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for YulStatement<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         match self {
             YulStatement::YulBlock(inner) => inner.calculate_file_id(),
 
@@ -2299,416 +2299,416 @@ impl NodeLocation for YulStatement {
     }
 }
 
-impl NodeLocation for ArrayValuesStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for ArrayValuesStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for CallOptionsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for CallOptionsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for CatchClausesStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for CatchClausesStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for ContractMembersStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for ContractMembersStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for EnumMembersStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for EnumMembersStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for HexStringLiteralsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for HexStringLiteralsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for IdentifierPathStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for IdentifierPathStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for ImportDeconstructionSymbolsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for ImportDeconstructionSymbolsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for InheritanceTypesStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for InheritanceTypesStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for InterfaceMembersStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for InterfaceMembersStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for LibraryMembersStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for LibraryMembersStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for ModifierInvocationsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for ModifierInvocationsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for MultiTypedDeclarationElementsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for MultiTypedDeclarationElementsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for NamedArgumentsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for NamedArgumentsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for OverridePathsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for OverridePathsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for ParametersStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for ParametersStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for PositionalArgumentsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for PositionalArgumentsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for SourceUnitMembersStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for SourceUnitMembersStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for StatementsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for StatementsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for StringLiteralsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for StringLiteralsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for StructMembersStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for StructMembersStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for TupleValuesStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for TupleValuesStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for UnicodeStringLiteralsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for UnicodeStringLiteralsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for UsingDeconstructionSymbolsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for UsingDeconstructionSymbolsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for VersionPragmaExpressionSetStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for VersionPragmaExpressionSetStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for VersionPragmaExpressionSetsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for VersionPragmaExpressionSetsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for VersionPragmaSpecifierStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for VersionPragmaSpecifierStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for YulArgumentsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for YulArgumentsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for YulParametersStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for YulParametersStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for YulPathStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for YulPathStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for YulPathsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for YulPathsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for YulStatementsStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for YulStatementsStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for YulValueCasesStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for YulValueCasesStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for YulVariableNamesStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
-        self.ir_nodes
+impl<'a> NodeLocation<'a> for YulVariableNamesStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
+        self.ir_nodes()
             .node_id()
-            .map(|node_id| self.semantic.file_id_from_node_id(node_id))
+            .map(|node_id| self.semantic().file_id_from_node_id(node_id))
     }
 
     fn calculate_text_range(&self) -> Option<Range<usize>> {
-        self.ir_nodes.calculate_text_range()
+        self.ir_nodes().calculate_text_range()
     }
 }
 
-impl NodeLocation for AmpersandStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AmpersandStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2717,8 +2717,8 @@ impl NodeLocation for AmpersandStruct {
     }
 }
 
-impl NodeLocation for AmpersandEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AmpersandEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2727,8 +2727,8 @@ impl NodeLocation for AmpersandEqualStruct {
     }
 }
 
-impl NodeLocation for AsteriskStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AsteriskStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2737,8 +2737,8 @@ impl NodeLocation for AsteriskStruct {
     }
 }
 
-impl NodeLocation for AsteriskEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for AsteriskEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2747,8 +2747,8 @@ impl NodeLocation for AsteriskEqualStruct {
     }
 }
 
-impl NodeLocation for BangStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for BangStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2757,8 +2757,8 @@ impl NodeLocation for BangStruct {
     }
 }
 
-impl NodeLocation for BangEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for BangEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2767,8 +2767,8 @@ impl NodeLocation for BangEqualStruct {
     }
 }
 
-impl NodeLocation for BarStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for BarStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2777,8 +2777,8 @@ impl NodeLocation for BarStruct {
     }
 }
 
-impl NodeLocation for BarEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for BarEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2787,8 +2787,8 @@ impl NodeLocation for BarEqualStruct {
     }
 }
 
-impl NodeLocation for BoolKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for BoolKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2797,8 +2797,8 @@ impl NodeLocation for BoolKeywordStruct {
     }
 }
 
-impl NodeLocation for BytesKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for BytesKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2807,8 +2807,8 @@ impl NodeLocation for BytesKeywordStruct {
     }
 }
 
-impl NodeLocation for CallDataKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for CallDataKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2817,8 +2817,8 @@ impl NodeLocation for CallDataKeywordStruct {
     }
 }
 
-impl NodeLocation for CaretStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for CaretStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2827,8 +2827,8 @@ impl NodeLocation for CaretStruct {
     }
 }
 
-impl NodeLocation for CaretEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for CaretEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2837,8 +2837,8 @@ impl NodeLocation for CaretEqualStruct {
     }
 }
 
-impl NodeLocation for DaysKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for DaysKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2847,8 +2847,8 @@ impl NodeLocation for DaysKeywordStruct {
     }
 }
 
-impl NodeLocation for DecimalLiteralStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for DecimalLiteralStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2857,8 +2857,8 @@ impl NodeLocation for DecimalLiteralStruct {
     }
 }
 
-impl NodeLocation for DeleteKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for DeleteKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2867,8 +2867,8 @@ impl NodeLocation for DeleteKeywordStruct {
     }
 }
 
-impl NodeLocation for EqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for EqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2877,8 +2877,8 @@ impl NodeLocation for EqualStruct {
     }
 }
 
-impl NodeLocation for EqualEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for EqualEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2887,8 +2887,8 @@ impl NodeLocation for EqualEqualStruct {
     }
 }
 
-impl NodeLocation for EtherKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for EtherKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2897,8 +2897,8 @@ impl NodeLocation for EtherKeywordStruct {
     }
 }
 
-impl NodeLocation for FalseKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for FalseKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2907,8 +2907,8 @@ impl NodeLocation for FalseKeywordStruct {
     }
 }
 
-impl NodeLocation for FixedKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for FixedKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2917,8 +2917,8 @@ impl NodeLocation for FixedKeywordStruct {
     }
 }
 
-impl NodeLocation for GreaterThanStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for GreaterThanStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2927,8 +2927,8 @@ impl NodeLocation for GreaterThanStruct {
     }
 }
 
-impl NodeLocation for GreaterThanEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for GreaterThanEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2937,8 +2937,8 @@ impl NodeLocation for GreaterThanEqualStruct {
     }
 }
 
-impl NodeLocation for GreaterThanGreaterThanStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for GreaterThanGreaterThanStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2947,8 +2947,8 @@ impl NodeLocation for GreaterThanGreaterThanStruct {
     }
 }
 
-impl NodeLocation for GreaterThanGreaterThanEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for GreaterThanGreaterThanEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2957,8 +2957,8 @@ impl NodeLocation for GreaterThanGreaterThanEqualStruct {
     }
 }
 
-impl NodeLocation for GreaterThanGreaterThanGreaterThanStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for GreaterThanGreaterThanGreaterThanStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2967,8 +2967,8 @@ impl NodeLocation for GreaterThanGreaterThanGreaterThanStruct {
     }
 }
 
-impl NodeLocation for GreaterThanGreaterThanGreaterThanEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for GreaterThanGreaterThanGreaterThanEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2977,8 +2977,8 @@ impl NodeLocation for GreaterThanGreaterThanGreaterThanEqualStruct {
     }
 }
 
-impl NodeLocation for GweiKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for GweiKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2987,8 +2987,8 @@ impl NodeLocation for GweiKeywordStruct {
     }
 }
 
-impl NodeLocation for HexLiteralStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for HexLiteralStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -2997,8 +2997,8 @@ impl NodeLocation for HexLiteralStruct {
     }
 }
 
-impl NodeLocation for HexStringLiteralStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for HexStringLiteralStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3007,8 +3007,8 @@ impl NodeLocation for HexStringLiteralStruct {
     }
 }
 
-impl NodeLocation for HoursKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for HoursKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3017,8 +3017,8 @@ impl NodeLocation for HoursKeywordStruct {
     }
 }
 
-impl NodeLocation for IdentifierStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for IdentifierStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3027,8 +3027,8 @@ impl NodeLocation for IdentifierStruct {
     }
 }
 
-impl NodeLocation for IntKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for IntKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3037,8 +3037,8 @@ impl NodeLocation for IntKeywordStruct {
     }
 }
 
-impl NodeLocation for LessThanStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for LessThanStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3047,8 +3047,8 @@ impl NodeLocation for LessThanStruct {
     }
 }
 
-impl NodeLocation for LessThanEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for LessThanEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3057,8 +3057,8 @@ impl NodeLocation for LessThanEqualStruct {
     }
 }
 
-impl NodeLocation for LessThanLessThanStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for LessThanLessThanStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3067,8 +3067,8 @@ impl NodeLocation for LessThanLessThanStruct {
     }
 }
 
-impl NodeLocation for LessThanLessThanEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for LessThanLessThanEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3077,8 +3077,8 @@ impl NodeLocation for LessThanLessThanEqualStruct {
     }
 }
 
-impl NodeLocation for MemoryKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for MemoryKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3087,8 +3087,8 @@ impl NodeLocation for MemoryKeywordStruct {
     }
 }
 
-impl NodeLocation for MinusStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for MinusStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3097,8 +3097,8 @@ impl NodeLocation for MinusStruct {
     }
 }
 
-impl NodeLocation for MinusEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for MinusEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3107,8 +3107,8 @@ impl NodeLocation for MinusEqualStruct {
     }
 }
 
-impl NodeLocation for MinusMinusStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for MinusMinusStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3117,8 +3117,8 @@ impl NodeLocation for MinusMinusStruct {
     }
 }
 
-impl NodeLocation for MinutesKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for MinutesKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3127,8 +3127,8 @@ impl NodeLocation for MinutesKeywordStruct {
     }
 }
 
-impl NodeLocation for PayableKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for PayableKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3137,8 +3137,8 @@ impl NodeLocation for PayableKeywordStruct {
     }
 }
 
-impl NodeLocation for PercentStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for PercentStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3147,8 +3147,8 @@ impl NodeLocation for PercentStruct {
     }
 }
 
-impl NodeLocation for PercentEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for PercentEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3157,8 +3157,8 @@ impl NodeLocation for PercentEqualStruct {
     }
 }
 
-impl NodeLocation for PlusStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for PlusStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3167,8 +3167,8 @@ impl NodeLocation for PlusStruct {
     }
 }
 
-impl NodeLocation for PlusEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for PlusEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3177,8 +3177,8 @@ impl NodeLocation for PlusEqualStruct {
     }
 }
 
-impl NodeLocation for PlusPlusStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for PlusPlusStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3187,8 +3187,8 @@ impl NodeLocation for PlusPlusStruct {
     }
 }
 
-impl NodeLocation for SecondsKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for SecondsKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3197,8 +3197,8 @@ impl NodeLocation for SecondsKeywordStruct {
     }
 }
 
-impl NodeLocation for SemicolonStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for SemicolonStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3207,8 +3207,8 @@ impl NodeLocation for SemicolonStruct {
     }
 }
 
-impl NodeLocation for SlashStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for SlashStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3217,8 +3217,8 @@ impl NodeLocation for SlashStruct {
     }
 }
 
-impl NodeLocation for SlashEqualStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for SlashEqualStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3227,8 +3227,8 @@ impl NodeLocation for SlashEqualStruct {
     }
 }
 
-impl NodeLocation for StorageKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for StorageKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3237,8 +3237,8 @@ impl NodeLocation for StorageKeywordStruct {
     }
 }
 
-impl NodeLocation for StringKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for StringKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3247,8 +3247,8 @@ impl NodeLocation for StringKeywordStruct {
     }
 }
 
-impl NodeLocation for StringLiteralStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for StringLiteralStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3257,8 +3257,8 @@ impl NodeLocation for StringLiteralStruct {
     }
 }
 
-impl NodeLocation for SuperKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for SuperKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3267,8 +3267,8 @@ impl NodeLocation for SuperKeywordStruct {
     }
 }
 
-impl NodeLocation for ThisKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for ThisKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3277,8 +3277,8 @@ impl NodeLocation for ThisKeywordStruct {
     }
 }
 
-impl NodeLocation for TildeStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for TildeStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3287,8 +3287,8 @@ impl NodeLocation for TildeStruct {
     }
 }
 
-impl NodeLocation for TrueKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for TrueKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3297,8 +3297,8 @@ impl NodeLocation for TrueKeywordStruct {
     }
 }
 
-impl NodeLocation for UfixedKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for UfixedKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3307,8 +3307,8 @@ impl NodeLocation for UfixedKeywordStruct {
     }
 }
 
-impl NodeLocation for UintKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for UintKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3317,8 +3317,8 @@ impl NodeLocation for UintKeywordStruct {
     }
 }
 
-impl NodeLocation for UnicodeStringLiteralStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for UnicodeStringLiteralStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3327,8 +3327,8 @@ impl NodeLocation for UnicodeStringLiteralStruct {
     }
 }
 
-impl NodeLocation for WeeksKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for WeeksKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 
@@ -3337,8 +3337,8 @@ impl NodeLocation for WeeksKeywordStruct {
     }
 }
 
-impl NodeLocation for WeiKeywordStruct {
-    fn calculate_file_id(&self) -> Option<&FileId> {
+impl<'a> NodeLocation<'a> for WeiKeywordStruct<'a> {
+    fn calculate_file_id(&self) -> Option<&'a FileId> {
         Some(self.get_file_id())
     }
 

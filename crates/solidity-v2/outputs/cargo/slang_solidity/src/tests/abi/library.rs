@@ -4,7 +4,7 @@
 use crate::abi::{AbiEntry, ContractAbi};
 use crate::tests::fixtures;
 
-fn entry_names(abi: &ContractAbi) -> Vec<String> {
+fn entry_names(abi: &ContractAbi<'_>) -> Vec<String> {
     abi.entries()
         .iter()
         .map(|entry| match entry {

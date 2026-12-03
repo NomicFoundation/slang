@@ -155,14 +155,13 @@ impl ContractData {
         self.contracts.iter()
     }
 
-    pub(super) fn find_contract_by_name<'a>(
+    pub(super) fn find_contract_by_name<'a, 'b>(
         &'a self,
-        name: &'a str,
-    ) -> impl Iterator<Item = ir::ContractDefinition> + use<'a> {
+        name: &'b str,
+    ) -> impl Iterator<Item = &'a ir::ContractDefinition> + use<'a, 'b> {
         self.contracts
             .iter()
             .filter(move |contract| contract.name.unparse() == name)
-            .cloned()
     }
 
     pub(crate) fn linearised_functions(&self, contract_id: NodeId) -> &[ir::FunctionDefinition] {

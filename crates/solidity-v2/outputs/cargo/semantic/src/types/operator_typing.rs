@@ -135,9 +135,9 @@ impl TypeRegistry {
         match self.get_type_by_id(left).clone() {
             Type::Integer(integer) => {
                 if op.is_left_typed() {
-                    self.integer_type_of_left_typed_binary_operator(&integer, right)
+                    self.integer_type_of_left_typed_binary_operator(integer, right)
                 } else {
-                    self.integer_type_of_binary_operator(&integer, right)
+                    self.integer_type_of_binary_operator(integer, right)
                 }
             }
             Type::Literal(
@@ -180,7 +180,7 @@ impl TypeRegistry {
     /// is the common type of the two operands.
     fn integer_type_of_binary_operator(
         &mut self,
-        left: &IntegerType,
+        left: IntegerType,
         right: TypeId,
     ) -> Option<TypeId> {
         // Only integers and numeric literals are valid operands.
@@ -191,7 +191,7 @@ impl TypeRegistry {
         ) {
             return None;
         }
-        let left_id = self.register_type(Type::Integer(left.clone()));
+        let left_id = self.register_type(Type::Integer(left));
         self.common_type(left_id, right)
     }
 
@@ -200,11 +200,11 @@ impl TypeRegistry {
     /// type.
     fn integer_type_of_left_typed_binary_operator(
         &mut self,
-        left: &IntegerType,
+        left: IntegerType,
         right: TypeId,
     ) -> Option<TypeId> {
         if self.is_valid_shift_or_exponent_amount(right) {
-            Some(self.register_type(Type::Integer(left.clone())))
+            Some(self.register_type(Type::Integer(left)))
         } else {
             None
         }

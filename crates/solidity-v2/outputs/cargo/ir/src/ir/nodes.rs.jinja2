@@ -45,19 +45,8 @@ pub use super::kinds::NodeKind;
 //
 
 {% for parent_type, choice in target.choices %}
-  {# A choice that holds no node at all stands for a value rather than a node,
-     so it is compared and copied like one. #}
-  {% set_global all_values = true %}
-  {% set_global all_terminals = true %}
-  {% for variant in choice.variants %}
-    {% if not variant.is_unit and not variant.is_external %}
-      {% set_global all_values = false %}
-    {% endif %}
-    {% if not variant.is_terminal %}
-      {% set_global all_terminals = false %}
-    {% endif %}
-  {% endfor %}
-  {% if all_values -%}
+  {# A choice with no node variants is compared and copied like the value it stands for. #}
+  {% if not choice.has_node_variants -%}
     #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
   {%- else -%}
     #[derive(Clone, Debug)]
@@ -73,20 +62,26 @@ pub use super::kinds::NodeKind;
       ,
     {%- endfor -%}
   }
-  
+
+  {% set_global all_terminals = true %}
+  {% for variant in choice.variants %}
+    {% if not variant.is_terminal %}
+      {% set_global all_terminals = false %}
+    {% endif %}
+  {% endfor %}
   {% if all_terminals -%}
-  impl {{ parent_type }} {
-    pub fn unparse(&self) -> &str {
-      match self {
-        {% for variant in choice.variants -%}
-          {{ parent_type }}::{{ variant.name }}(inner) => {
-            inner.unparse()
-          }
-        {%- endfor -%}
+    impl {{ parent_type }} {
+      pub fn unparse(&self) -> &str {
+        match self {
+          {% for variant in choice.variants -%}
+            {{ parent_type }}::{{ variant.name }}(inner) => {
+              inner.unparse()
+            }
+          {%- endfor -%}
+        }
       }
     }
-   }
-   {%- endif %}
+  {%- endif %}
 {% endfor %}
 
 //

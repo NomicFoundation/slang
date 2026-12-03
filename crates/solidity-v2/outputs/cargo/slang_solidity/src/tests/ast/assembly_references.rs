@@ -22,13 +22,13 @@ contract Test {
 );
 
 #[derive(Default)]
-struct AssemblyCollector {
-    statements: Vec<AssemblyStatement>,
+struct AssemblyCollector<'a> {
+    statements: Vec<AssemblyStatement<'a>>,
 }
 
-impl ast::visitor::Visitor for AssemblyCollector {
-    fn enter_assembly_statement(&mut self, node: &AssemblyStatement) -> bool {
-        self.statements.push(node.clone());
+impl<'a> ast::visitor::Visitor<'a> for AssemblyCollector<'a> {
+    fn enter_assembly_statement(&mut self, node: &AssemblyStatement<'a>) -> bool {
+        self.statements.push(*node);
         true
     }
 }

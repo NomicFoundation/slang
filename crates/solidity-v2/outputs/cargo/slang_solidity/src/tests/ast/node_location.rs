@@ -80,36 +80,36 @@ define_fixture!(
 );
 
 #[derive(Default)]
-struct Collector {
-    functions: Vec<ast::FunctionDefinition>,
-    expressions: Vec<ast::Expression>,
-    string_literals: Vec<ast::StringLiterals>,
-    yul_paths: Vec<ast::YulPath>,
+struct Collector<'a> {
+    functions: Vec<ast::FunctionDefinition<'a>>,
+    expressions: Vec<ast::Expression<'a>>,
+    string_literals: Vec<ast::StringLiterals<'a>>,
+    yul_paths: Vec<ast::YulPath<'a>>,
 }
 
-impl ast::visitor::Visitor for Collector {
-    fn enter_function_definition(&mut self, node: &ast::FunctionDefinition) -> bool {
-        self.functions.push(node.clone());
+impl<'a> ast::visitor::Visitor<'a> for Collector<'a> {
+    fn enter_function_definition(&mut self, node: &ast::FunctionDefinition<'a>) -> bool {
+        self.functions.push(*node);
         true
     }
 
-    fn enter_expression(&mut self, node: &ast::Expression) -> bool {
-        self.expressions.push(node.clone());
+    fn enter_expression(&mut self, node: &ast::Expression<'a>) -> bool {
+        self.expressions.push(*node);
         true
     }
 
-    fn enter_string_literals(&mut self, items: &ast::StringLiterals) -> bool {
-        self.string_literals.push(items.clone());
+    fn enter_string_literals(&mut self, items: &ast::StringLiterals<'a>) -> bool {
+        self.string_literals.push(*items);
         true
     }
 
-    fn enter_yul_path(&mut self, items: &ast::YulPath) -> bool {
-        self.yul_paths.push(items.clone());
+    fn enter_yul_path(&mut self, items: &ast::YulPath<'a>) -> bool {
+        self.yul_paths.push(*items);
         true
     }
 }
 
-fn collect(unit: &CompilationUnit, file_id: &str) -> Collector {
+fn collect<'a>(unit: &'a CompilationUnit, file_id: &str) -> Collector<'a> {
     let source_unit = unit.file(&file_id.into()).unwrap().ast();
     let mut collector = Collector::default();
     ast::visitor::accept_source_unit(&source_unit, &mut collector);
@@ -117,7 +117,7 @@ fn collect(unit: &CompilationUnit, file_id: &str) -> Collector {
 }
 
 /// Returns the file of `node` and the source text it spans.
-fn located(node: &impl NodeLocation) -> Option<(&str, &'static str)> {
+fn located<'a>(node: &impl NodeLocation<'a>) -> Option<(&'a str, &'static str)> {
     let file_id = node.calculate_file_id()?.as_str();
     let source = match file_id {
         "main.sol" => MAIN,
@@ -125,6 +125,21 @@ fn located(node: &impl NodeLocation) -> Option<(&str, &'static str)> {
         _ => panic!("unknown file `{file_id}`"),
     };
     Some((file_id, &source[node.calculate_text_range()?]))
+}
+
+/// The file id borrows from the unit, so it can be kept after the node it was
+/// read from is gone.
+#[test]
+fn test_file_id_outlives_the_node() {
+    let unit = NodeLocations::build_compilation_unit();
+    let main = collect(&unit, "main.sol");
+
+    let file_id = {
+        let function = main.functions[0];
+        function.calculate_file_id()
+    };
+
+    assert_eq!(file_id.map(|file_id| file_id.as_str()), Some("main.sol"));
 }
 
 #[test]
