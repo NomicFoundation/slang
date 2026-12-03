@@ -1,0 +1,11 @@
+{
+  "expected_solc_divergence": [
+    {
+      "specifier": {
+        "type": "From",
+        "from": "0.8.0"
+      },
+      "reason": "TODO(validation) SDR[1728]: solc rejects a call whose callee is not a name (ParserError 2314 in inline assembly); slang's parser accepts any expression as the callee and reports nothing."
+    }
+  ]
+}

@@ -40,7 +40,7 @@ Bindings:
    │         ───┬──  
    │            ╰──── unresolved
    │ 
- 7 │             mstore() // should bind correctly (Yul context)
+ 7 │             mstore(0, 0) // should bind correctly (Yul context)
    │             ───┬──  
    │                ╰──── built-in
 ───╯
