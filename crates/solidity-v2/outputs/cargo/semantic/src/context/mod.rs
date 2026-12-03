@@ -96,12 +96,8 @@ impl SemanticContext {
     ) -> Self {
         // When the IR node-kind histogram is available, pre-size the dominant
         // binder maps from it to avoid grow/rehash churn while populating them.
-        let mut binder = match node_kinds {
-            Some(node_kinds) => {
-                Binder::with_capacity(language_version, BinderCapacities::from(node_kinds))
-            }
-            None => Binder::new(language_version),
-        };
+        let capacities = node_kinds.map(BinderCapacities::from).unwrap_or_default();
+        let mut binder = Binder::with_capacity(language_version, capacities);
         let mut types = TypeRegistry::new(language_version);
         let file_node_mapper = FileNodeMapper::build_from(files);
 

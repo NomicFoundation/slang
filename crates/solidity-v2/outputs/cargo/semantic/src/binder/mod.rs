@@ -205,11 +205,6 @@ impl ResolveOptions {
 pub(crate) type DefinitionIds = SmallVec<[NodeId; 4]>;
 
 impl Binder {
-    /// Creates an empty binder for `language_version`.
-    pub(crate) fn new(language_version: LanguageVersion) -> Self {
-        Self::with_capacity(language_version, BinderCapacities::default())
-    }
-
     /// Creates a binder for `language_version` with its dominant
     /// `NodeId`-keyed maps pre-sized per `capacities`. All other fields start
     /// empty; they are either much smaller or not keyed per-node.
