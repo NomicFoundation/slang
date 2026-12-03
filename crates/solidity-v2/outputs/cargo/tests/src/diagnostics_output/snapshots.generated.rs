@@ -21,6 +21,24 @@ mod compilation {
         }
 
         #[test]
+        fn named_import_as_library() -> Result<()> {
+            run(
+                "compilation/missing_imported_file",
+                "named_import_as_library",
+            )
+        }
+
+        #[test]
+        fn namespace_as_base() -> Result<()> {
+            run("compilation/missing_imported_file", "namespace_as_base")
+        }
+
+        #[test]
+        fn namespace_as_library() -> Result<()> {
+            run("compilation/missing_imported_file", "namespace_as_library")
+        }
+
+        #[test]
         fn qualified_through_alias() -> Result<()> {
             run(
                 "compilation/missing_imported_file",
@@ -212,6 +230,14 @@ mod resolution {
             run(
                 "resolution/ambiguous_reference",
                 "overloaded_function_in_revert_path",
+            )
+        }
+
+        #[test]
+        fn overloaded_function_in_using_directive() -> Result<()> {
+            run(
+                "resolution/ambiguous_reference",
+                "overloaded_function_in_using_directive",
             )
         }
 
@@ -530,148 +556,6 @@ mod resolution {
         }
     }
 
-    mod expected_function_in_using_directive {
-        use super::*;
-
-        #[test]
-        fn ambiguous_with_non_function() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "ambiguous_with_non_function",
-            )
-        }
-
-        #[test]
-        fn asterisk_not_a_library() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "asterisk_not_a_library",
-            )
-        }
-
-        #[test]
-        fn builtin_keccak256() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "builtin_keccak256",
-            )
-        }
-
-        #[test]
-        fn builtin_name_in_member_path() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "builtin_name_in_member_path",
-            )
-        }
-
-        #[test]
-        fn contract_member_function() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "contract_member_function",
-            )
-        }
-
-        #[test]
-        fn error() -> Result<()> {
-            run("resolution/expected_function_in_using_directive", "error")
-        }
-
-        #[test]
-        fn event() -> Result<()> {
-            run("resolution/expected_function_in_using_directive", "event")
-        }
-
-        #[test]
-        fn free_and_library_function() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "free_and_library_function",
-            )
-        }
-
-        #[test]
-        fn function_without_braces() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "function_without_braces",
-            )
-        }
-
-        #[test]
-        fn imported_alias() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "imported_alias",
-            )
-        }
-
-        #[test]
-        fn library_form() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "library_form",
-            )
-        }
-
-        #[test]
-        fn library_forward_reference() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "library_forward_reference",
-            )
-        }
-
-        #[test]
-        fn library_not_found() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "library_not_found",
-            )
-        }
-
-        #[test]
-        fn not_a_library() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "not_a_library",
-            )
-        }
-
-        #[test]
-        fn not_found() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "not_found",
-            )
-        }
-
-        #[test]
-        fn operator_non_function() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "operator_non_function",
-            )
-        }
-
-        #[test]
-        fn overloaded_functions() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "overloaded_functions",
-            )
-        }
-
-        #[test]
-        fn state_variable() -> Result<()> {
-            run(
-                "resolution/expected_function_in_using_directive",
-                "state_variable",
-            )
-        }
-    }
-
     mod external_declaration_shadowing {
         use super::*;
 
@@ -790,6 +674,14 @@ mod resolution {
 
     mod identifier_not_found {
         use super::*;
+
+        #[test]
+        fn built_in_in_using_directive() -> Result<()> {
+            run(
+                "resolution/identifier_not_found",
+                "built_in_in_using_directive",
+            )
+        }
 
         #[test]
         fn enum_member_without_enum() -> Result<()> {
@@ -1188,6 +1080,30 @@ mod resolution {
         }
 
         #[test]
+        fn undeclared_using_function() -> Result<()> {
+            run(
+                "resolution/identifier_not_found",
+                "undeclared_using_function",
+            )
+        }
+
+        #[test]
+        fn undeclared_using_function_qualifier() -> Result<()> {
+            run(
+                "resolution/identifier_not_found",
+                "undeclared_using_function_qualifier",
+            )
+        }
+
+        #[test]
+        fn undeclared_using_library() -> Result<()> {
+            run(
+                "resolution/identifier_not_found",
+                "undeclared_using_library",
+            )
+        }
+
+        #[test]
         fn undeclared_using_target_type() -> Result<()> {
             run(
                 "resolution/identifier_not_found",
@@ -1375,10 +1291,34 @@ mod resolution {
         }
 
         #[test]
+        fn event_and_function_in_emit() -> Result<()> {
+            run(
+                "resolution/identifier_redeclaration",
+                "event_and_function_in_emit",
+            )
+        }
+
+        #[test]
         fn free_function_vs_contract() -> Result<()> {
             run(
                 "resolution/identifier_redeclaration",
                 "free_function_vs_contract",
+            )
+        }
+
+        #[test]
+        fn function_and_constant_in_using_directive() -> Result<()> {
+            run(
+                "resolution/identifier_redeclaration",
+                "function_and_constant_in_using_directive",
+            )
+        }
+
+        #[test]
+        fn function_and_event_as_qualifier() -> Result<()> {
+            run(
+                "resolution/identifier_redeclaration",
+                "function_and_event_as_qualifier",
             )
         }
 
@@ -2850,6 +2790,117 @@ mod resolution {
             run(
                 "resolution/no_matching_callable_declaration",
                 "string_literal_to_calldata_internal",
+            )
+        }
+    }
+
+    mod using_clause_function_not_free_or_library {
+        use super::*;
+
+        #[test]
+        fn contract_member_function() -> Result<()> {
+            run(
+                "resolution/using_clause_function_not_free_or_library",
+                "contract_member_function",
+            )
+        }
+
+        #[test]
+        fn contract_member_function_called() -> Result<()> {
+            run(
+                "resolution/using_clause_function_not_free_or_library",
+                "contract_member_function_called",
+            )
+        }
+
+        #[test]
+        fn free_and_library_function() -> Result<()> {
+            run(
+                "resolution/using_clause_function_not_free_or_library",
+                "free_and_library_function",
+            )
+        }
+    }
+
+    mod using_clause_not_function {
+        use super::*;
+
+        #[test]
+        fn contract_under_wildcard() -> Result<()> {
+            run(
+                "resolution/using_clause_not_function",
+                "contract_under_wildcard",
+            )
+        }
+
+        #[test]
+        fn error() -> Result<()> {
+            run("resolution/using_clause_not_function", "error")
+        }
+
+        #[test]
+        fn event() -> Result<()> {
+            run("resolution/using_clause_not_function", "event")
+        }
+
+        #[test]
+        fn event_as_operator() -> Result<()> {
+            run("resolution/using_clause_not_function", "event_as_operator")
+        }
+
+        #[test]
+        fn imported_alias() -> Result<()> {
+            run("resolution/using_clause_not_function", "imported_alias")
+        }
+
+        #[test]
+        fn state_variable() -> Result<()> {
+            run("resolution/using_clause_not_function", "state_variable")
+        }
+    }
+
+    mod using_clause_not_library {
+        use super::*;
+
+        #[test]
+        fn contract() -> Result<()> {
+            run("resolution/using_clause_not_library", "contract")
+        }
+
+        #[test]
+        fn contract_for_all_types() -> Result<()> {
+            run(
+                "resolution/using_clause_not_library",
+                "contract_for_all_types",
+            )
+        }
+
+        #[test]
+        fn contract_for_undeclared_type() -> Result<()> {
+            run(
+                "resolution/using_clause_not_library",
+                "contract_for_undeclared_type",
+            )
+        }
+
+        #[test]
+        fn function_without_braces() -> Result<()> {
+            run(
+                "resolution/using_clause_not_library",
+                "function_without_braces",
+            )
+        }
+
+        #[test]
+        fn library() -> Result<()> {
+            run("resolution/using_clause_not_library", "library")
+        }
+
+        #[test]
+        fn library_forward_reference() -> Result<()> {
+            run(
+                "resolution/using_clause_not_library",
+                "library_forward_reference",
             )
         }
     }
@@ -8415,6 +8466,11 @@ mod type_system {
         #[test]
         fn library() -> Result<()> {
             run("type_system/invalid_base", "library")
+        }
+
+        #[test]
+        fn struct_with_arguments() -> Result<()> {
+            run("type_system/invalid_base", "struct_with_arguments")
         }
     }
 
