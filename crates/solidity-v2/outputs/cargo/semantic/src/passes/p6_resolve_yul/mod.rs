@@ -23,6 +23,7 @@ mod structure_checks;
 mod visitor;
 
 use conflicts::YulConflict;
+use resolution::YulIdentifierUse;
 use structure_checks::YulForLoopClause;
 
 /// This pass processes all Yul/`assembly` code. In a single traversal it both
@@ -91,6 +92,8 @@ struct Pass<'a> {
     /// enclosing function, so its depth also tells whether we're inside any
     /// function, used to validate the placement of `leave` keywords.
     function_clause_stack: Vec<YulForLoopClause>,
+    /// Unresolved Yul identifiers, reported after the traversal.
+    unresolved_identifiers: Vec<(ir::Identifier, ScopeId, YulIdentifierUse)>,
 }
 
 impl<'a> Pass<'a> {
@@ -126,10 +129,12 @@ impl<'a> Pass<'a> {
             solidity_references,
             for_loop_clause: YulForLoopClause::None,
             function_clause_stack: Vec::new(),
+            unresolved_identifiers: Vec::new(),
         };
         ir::visitor::accept_yul_block(&ir_node.body, &mut pass);
         // Only the seeded enclosing scope should remain.
         assert_eq!(pass.scope_stack.len(), 1);
+        pass.report_unresolved_yul_identifiers();
     }
 
     // Creates a brand-new scope (used for the Yul scopes this pass owns) and

@@ -787,14 +787,24 @@ impl Binder {
                     Resolution::Definition,
                 ),
             Scope::YulFunction(yul_function_scope) => {
-                // TODO(validation) SDR[17]: when delegating to the parent scope, we
-                // cannot resolve to a Yul variable defined in a parent block
+                // A Yul function only sees the functions of the blocks around
+                // it, not their variables.
                 yul_function_scope
                     .definitions
                     .get(symbol)
                     .copied()
                     .map_or_else(
-                        || self.resolve_in_scope(yul_function_scope.parent_scope_id, symbol),
+                        || match self.resolve_in_scope(yul_function_scope.parent_scope_id, symbol) {
+                            Resolution::Definition(definition_id)
+                                if matches!(
+                                    self.find_definition_by_id(definition_id),
+                                    Some(Definition::YulVariable(_) | Definition::YulParameter(_))
+                                ) =>
+                            {
+                                Resolution::Unresolved
+                            }
+                            resolution => resolution,
+                        },
                         Resolution::Definition,
                     )
             }

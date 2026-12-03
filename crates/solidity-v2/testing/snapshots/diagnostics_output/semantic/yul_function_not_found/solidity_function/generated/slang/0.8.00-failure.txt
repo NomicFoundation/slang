@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-function-not-found] Error: Function 'foo' is not declared.
+    ╭─[input.sol:12:18]
+    │
+ 12 │             r := foo()
+    │                  ─┬─  
+    │                   ╰─── Error occurred here.
+────╯

@@ -240,6 +240,15 @@ const EXPECTED_FAILURES: &[ExpectedFailures] = {
             ],
         },
         ExpectedFailures {
+            reason: r"The test compiles for EOF, whose Yul built-ins (`extcall`, ...) solc \
+                       rejects on every other target; slang supports no EOF target.",
+            cases: &[ExpectedCase::range(
+                "reverts/eof/revert_return_area.sol",
+                V0_8_29,
+                V0_8_36,
+            )],
+        },
+        ExpectedFailures {
             reason: r"`pragma abicoder v1` selects solc's original ABI coder, which \
                        slang deliberately does not implement.",
             cases: &[

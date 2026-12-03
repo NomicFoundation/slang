@@ -1,0 +1,10 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[InternalCompilerError <no-code>] Error: Internal compiler error:
+/solidity/libsolidity/analysis/TypeChecker.cpp(809): Throw in function solidity::frontend::TypeChecker::visit(const solidity::frontend::InlineAssembly&)::<lambda(const solidity::yul::Identifier&, solidity::yul::IdentifierContext, bool)>
+Dynamic exception type: boost::wrapexcept<solidity::langutil::InternalCompilerError>
+std::exception::what: FixedPointType not implemented.
+[solidity::util::tag_comment*] = FixedPointType not implemented.
+
