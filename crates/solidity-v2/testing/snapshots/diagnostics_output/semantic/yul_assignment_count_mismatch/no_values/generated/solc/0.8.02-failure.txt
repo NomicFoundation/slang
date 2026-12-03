@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[DeclarationError 8678] Error: Variable count for assignment to "a" does not match number of values (1 vs. 0)
+    ╭─[input.sol:10:13]
+    │
+ 10 │             a := g()
+    │             ────┬───  
+    │                 ╰───── Error occurred here.
+────╯

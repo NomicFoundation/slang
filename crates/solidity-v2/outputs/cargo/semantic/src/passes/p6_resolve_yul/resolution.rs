@@ -9,6 +9,7 @@ use slang_solidity_v2_ir::ir;
 
 use super::Pass;
 use super::reference_checks::AccessKind;
+use super::values::YulNameValues;
 use crate::binder::{Definition, Resolution, ScopeId};
 use crate::built_ins::{BuiltInsResolver, InternalBuiltIn, is_built_in_available};
 use crate::passes::common::filter_overridden_definitions;
@@ -50,36 +51,34 @@ impl Pass<'_> {
         )
     }
 
-    /// Reports `identifier` when what it names cannot be accessed as `access`.
+    /// Reports `identifier` when what it names (`resolution`, which gives
+    /// `values`) cannot be accessed as `access`.
     pub(super) fn check_yul_identifier_access(
         &mut self,
         identifier: &ir::Identifier,
         resolution: &Resolution,
+        values: YulNameValues,
         access: AccessKind,
     ) {
         let name = || identifier.unparse().to_owned();
-        let kind: Option<DiagnosticKind> = match resolution {
-            Resolution::BuiltIn(built_in) if built_in.arity().is_some() => match access {
-                AccessKind::Read => Some(YulBuiltInNotCalled { name: name() }.into()),
-                AccessKind::Write => Some(YulAssignmentToBuiltIn { name: name() }.into()),
-                AccessKind::Call => None,
-            },
-            Resolution::Definition(definition_id) => {
-                match (access, self.binder.find_definition_by_id(*definition_id)) {
-                    (AccessKind::Read, Some(Definition::YulFunction(_))) => {
-                        Some(YulFunctionNotCalled { name: name() }.into())
-                    }
-                    (AccessKind::Write, Some(Definition::YulFunction(_))) => {
-                        Some(YulAssignmentRequiresVariable.into())
-                    }
-                    (AccessKind::Call, Some(Definition::YulFunction(_))) => None,
-                    (
-                        AccessKind::Call,
-                        Some(Definition::YulVariable(_) | Definition::YulParameter(_)),
-                    ) => Some(YulCallToVariable.into()),
-                    (AccessKind::Call, _) => Some(YulFunctionNotFound { name: name() }.into()),
-                    _ => None,
-                }
+        let kind: Option<DiagnosticKind> = match (resolution, values, access) {
+            (Resolution::BuiltIn(_), YulNameValues::Function { .. }, AccessKind::Read) => {
+                Some(YulBuiltInNotCalled { name: name() }.into())
+            }
+            (Resolution::BuiltIn(_), YulNameValues::Function { .. }, AccessKind::Write) => {
+                Some(YulAssignmentToBuiltIn { name: name() }.into())
+            }
+            (Resolution::Definition(_), YulNameValues::Function { .. }, AccessKind::Read) => {
+                Some(YulFunctionNotCalled { name: name() }.into())
+            }
+            (Resolution::Definition(_), YulNameValues::Function { .. }, AccessKind::Write) => {
+                Some(YulAssignmentRequiresVariable.into())
+            }
+            (Resolution::Definition(_), YulNameValues::YulVariable, AccessKind::Call) => {
+                Some(YulCallToVariable.into())
+            }
+            (Resolution::Definition(_), YulNameValues::Value, AccessKind::Call) => {
+                Some(YulFunctionNotFound { name: name() }.into())
             }
             _ => None,
         };

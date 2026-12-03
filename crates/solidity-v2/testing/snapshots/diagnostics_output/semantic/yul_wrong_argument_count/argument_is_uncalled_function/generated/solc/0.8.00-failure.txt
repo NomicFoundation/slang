@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[TypeError 7000] Error: Function expects 2 arguments but got 1.
+    ╭─[input.sol:10:13]
+    │
+ 10 │             g(h)
+    │             ┬  
+    │             ╰── Error occurred here.
+────╯
+
+[TypeError 6041] Error: Function h used without being called.
+    ╭─[input.sol:10:15]
+    │
+ 10 │             g(h)
+    │               ┬  
+    │               ╰── Error occurred here.
+────╯

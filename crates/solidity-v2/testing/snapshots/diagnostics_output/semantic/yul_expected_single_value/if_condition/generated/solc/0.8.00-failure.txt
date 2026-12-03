@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[TypeError 3950] Error: Expected expression to evaluate to one value, but got 0 values instead.
+    ╭─[input.sol:10:16]
+    │
+ 10 │             if none() {}
+    │                ───┬──  
+    │                   ╰──── Error occurred here.
+────╯
+
+[TypeError 3950] Error: Expected expression to evaluate to one value, but got 2 values instead.
+    ╭─[input.sol:11:16]
+    │
+ 11 │             if two() {}
+    │                ──┬──  
+    │                  ╰──── Error occurred here.
+────╯
