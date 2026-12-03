@@ -5,7 +5,7 @@ Diagnostics: 3
 [syntax/invalid-mutability] Error: Invalid mutability for this definition. Expected 'ConstantKeyword' or 'ImmutableKeyword' or 'TransientKeyword'.
    ╭─[input.sol:7:32]
    │
- 7 │     function() internal public payable pure external x;
+ 7 │     function() external public payable pure external x;
    │                                ───┬───  
    │                                   ╰───── Error occurred here.
 ───╯
@@ -13,7 +13,7 @@ Diagnostics: 3
 [syntax/invalid-mutability] Error: Invalid mutability for this definition. Expected 'ConstantKeyword' or 'ImmutableKeyword' or 'TransientKeyword'.
    ╭─[input.sol:7:40]
    │
- 7 │     function() internal public payable pure external x;
+ 7 │     function() external public payable pure external x;
    │                                        ──┬─  
    │                                          ╰─── Error occurred here.
 ───╯
@@ -21,7 +21,7 @@ Diagnostics: 3
 [syntax/invalid-visibility] Error: Invalid visibility for this definition. Expected 'PublicKeyword' or 'InternalKeyword' or 'PrivateKeyword'.
    ╭─[input.sol:7:45]
    │
- 7 │     function() internal public payable pure external x;
+ 7 │     function() external public payable pure external x;
    │                                             ────┬───  
    │                                                 ╰───── Error occurred here.
 ───╯
