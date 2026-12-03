@@ -1,0 +1,11 @@
+{
+  "expected_solc_divergence": [
+    {
+      "specifier": {
+        "type": "From",
+        "from": "0.8.0"
+      },
+      "reason": "TODO(validation) SDR[1028]: solc rejects a Yul variable named 'suicide' as shadowing a declaration outside the inline assembly block (DeclarationError 3859); slang has no Solidity global named 'suicide' to shadow, so it accepts the declaration."
+    }
+  ]
+}

@@ -27,8 +27,6 @@ impl Pass<'_> {
         scope_id: ScopeId,
         symbol: &str,
     ) -> Resolution {
-        // TODO(validation) SDR[18]: Yul built-in function names should be considered reserved words.
-        // They're currently parsed as Identifiers to facilitate their manipulation.
         let built_in = InternalBuiltIn::lookup_yul_global(symbol);
 
         // An *available* built-in resolves first, since strictly speaking its

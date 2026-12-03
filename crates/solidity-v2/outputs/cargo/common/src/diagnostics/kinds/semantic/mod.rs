@@ -32,6 +32,7 @@ mod yul_function_pointer_suffix;
 mod yul_immutable_access;
 mod yul_internal_function_pointer_suffix;
 mod yul_multiple_suffixes;
+mod yul_reserved_identifier;
 mod yul_storage_suffix;
 mod yul_storage_variable_access;
 mod yul_suffix_on_constant;
@@ -74,6 +75,7 @@ pub use yul_function_pointer_suffix::YulFunctionPointerSuffix;
 pub use yul_immutable_access::YulImmutableAccess;
 pub use yul_internal_function_pointer_suffix::YulInternalFunctionPointerSuffix;
 pub use yul_multiple_suffixes::YulMultipleSuffixes;
+pub use yul_reserved_identifier::YulReservedIdentifier;
 pub use yul_storage_suffix::YulStorageSuffix;
 pub use yul_storage_variable_access::YulStorageVariableAccess;
 pub use yul_suffix_on_constant::YulSuffixOnConstant;
@@ -167,6 +169,8 @@ define_diagnostic_kind! {
         /// An assembly path item is not a supported suffix for the referenced
         /// declaration.
         YulUnsupportedSuffix(YulUnsupportedSuffix),
+        /// A Yul declaration takes a reserved name.
+        YulReservedIdentifier(YulReservedIdentifier),
 
         /// A member overrides an inherited one without an `override` specifier.
         MissingOverrideSpecifier(MissingOverrideSpecifier),

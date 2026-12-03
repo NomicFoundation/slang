@@ -30,7 +30,7 @@ use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_common::versions::LanguageVersion;
 
 use crate::binder::{Binder, Definition, Resolution, Scope, ScopeId};
-use crate::built_ins::{InternalBuiltIn, is_built_in_available};
+use crate::built_ins::{InternalBuiltIn, is_built_in_available, is_reserved_yul_identifier};
 use crate::passes::common::conflicts::conflicting_definition;
 
 /// Why a Yul declaration is not allowed, used to pick the diagnostic to report.
@@ -39,6 +39,9 @@ pub(super) enum YulConflict {
     /// The name is a reserved Yul built-in (e.g. `let add := 1`) and may not be
     /// declared at all.
     BuiltInRedeclaration,
+    /// The name is reserved: an EVM instruction that is not a built-in here, or
+    /// a built-in of Yul objects.
+    ReservedIdentifier,
     /// The name redeclares another definition in a scope where redeclaration is
     /// forbidden: another Yul definition in the same assembly block, or (for a
     /// parameter/return) a local Solidity variable it may not shadow.
@@ -67,14 +70,18 @@ pub(super) fn find_conflicting_yul_definition(
     // but isn't available for the current version/target (e.g. `mcopy` before
     // Cancun) is not a built-in here — matching solc, which only rejects the name
     // once the built-in exists.
-    //
-    // TODO(validation) SDR[1180, 859]: solc also reserves names where the built-in
-    // isn't available yet. Those names are currently accepted; they need a separate
-    // reserved-identifier check.
     if let Some(built_in) = InternalBuiltIn::lookup_yul_global(symbol)
         && is_built_in_available(built_in, language_version, evm_target)
     {
         return Some(YulConflict::BuiltInRedeclaration);
+    }
+    // Yul also reserves the names of instructions that are no built-in here,
+    // or not yet on this target.
+    //
+    // TODO(validation) SDR[859]: `pc` is an instruction that inline assembly
+    // disallows; calling it is not reported yet.
+    if is_reserved_yul_identifier(symbol, language_version, evm_target) {
+        return Some(YulConflict::ReservedIdentifier);
     }
 
     let scope = binder.get_scope_by_id(scope_id);

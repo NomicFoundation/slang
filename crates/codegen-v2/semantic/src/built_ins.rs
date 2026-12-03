@@ -1,10 +1,13 @@
-use language_v2_definition::model::{EvmTargetSpecifier, Language, VersionSpecifier, YulArity};
+use language_v2_definition::model::{
+    EvmTargetSpecifier, Language, ReservedName, VersionSpecifier, YulArity,
+};
 use serde::Serialize;
 
 #[derive(Serialize)]
 pub struct BuiltInContextModel {
     pub name: String,
     pub scopes: Vec<BuiltInScopeModel>,
+    pub reserved_names: Vec<ReservedName>,
 }
 
 #[derive(Serialize)]
@@ -51,6 +54,7 @@ pub fn build_built_ins_model(language: &Language) -> Vec<BuiltInContextModel> {
                         .collect(),
                 })
                 .collect(),
+            reserved_names: context.reserved_names.clone().unwrap_or_default(),
         })
         .collect()
 }
