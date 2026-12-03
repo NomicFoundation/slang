@@ -169,6 +169,7 @@ impl CargoController {
                 // Most measures use a tight 1% threshold:
                 threshold("estimated-cycles", "0.01"),
                 threshold("instructions", "0.01"),
+                threshold("global-bus-events", "0.01"),
                 threshold("total-read-write", "0.01"),
                 threshold("total-bytes", "0.01"),
                 threshold("total-blocks", "0.01"),
