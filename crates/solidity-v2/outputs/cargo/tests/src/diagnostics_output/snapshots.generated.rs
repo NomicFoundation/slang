@@ -8546,10 +8546,50 @@ mod type_system {
         }
 
         #[test]
+        fn nested_struct_with_array_valid() -> Result<()> {
+            run(
+                "type_system/invalid_getter_return_type",
+                "nested_struct_with_array_valid",
+            )
+        }
+
+        #[test]
+        fn nested_struct_with_fixed_size_array_valid() -> Result<()> {
+            run(
+                "type_system/invalid_getter_return_type",
+                "nested_struct_with_fixed_size_array_valid",
+            )
+        }
+
+        #[test]
+        fn nested_struct_with_internal_function_array() -> Result<()> {
+            run(
+                "type_system/invalid_getter_return_type",
+                "nested_struct_with_internal_function_array",
+            )
+        }
+
+        #[test]
+        fn nested_struct_with_internal_function_fixed_size_array() -> Result<()> {
+            run(
+                "type_system/invalid_getter_return_type",
+                "nested_struct_with_internal_function_fixed_size_array",
+            )
+        }
+
+        #[test]
         fn nested_struct_with_mapping() -> Result<()> {
             run(
                 "type_system/invalid_getter_return_type",
                 "nested_struct_with_mapping",
+            )
+        }
+
+        #[test]
+        fn nested_struct_with_struct_array_with_mapping() -> Result<()> {
+            run(
+                "type_system/invalid_getter_return_type",
+                "nested_struct_with_struct_array_with_mapping",
             )
         }
 
@@ -8574,6 +8614,14 @@ mod type_system {
             run(
                 "type_system/invalid_getter_return_type",
                 "recursive_through_function_type_valid",
+            )
+        }
+
+        #[test]
+        fn struct_array_with_mapping_omitted_valid() -> Result<()> {
+            run(
+                "type_system/invalid_getter_return_type",
+                "struct_array_with_mapping_omitted_valid",
             )
         }
     }
@@ -8619,6 +8667,22 @@ mod type_system {
             run(
                 "type_system/library_typed_public_state_variable",
                 "mapping_value",
+            )
+        }
+
+        #[test]
+        fn nested_struct_member() -> Result<()> {
+            run(
+                "type_system/library_typed_public_state_variable",
+                "nested_struct_member",
+            )
+        }
+
+        #[test]
+        fn struct_member() -> Result<()> {
+            run(
+                "type_system/library_typed_public_state_variable",
+                "struct_member",
             )
         }
     }
