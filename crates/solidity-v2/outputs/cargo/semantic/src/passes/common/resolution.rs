@@ -3,8 +3,8 @@ use std::sync::Arc;
 
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
-    AmbiguousReference, IdentifierNotFound, IdentifierNotFunction, IdentifierNotLibraryName,
-    IdentifierNotNamespace, NamespaceMemberNotFound, NonFreeOrLibraryFunctionInUsingDirective,
+    AmbiguousReference, IdentifierNotFound, IdentifierNotNamespace, NamespaceMemberNotFound,
+    UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction, UsingClauseNotLibrary,
 };
 use slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind;
 use slang_solidity_v2_common::diagnostics::kinds::type_system::InvalidBase;
@@ -94,14 +94,14 @@ impl IdentifierPathContext {
             },
             Self::UsingLibrary => match definition {
                 Definition::Library(_) => Ok(()),
-                _ => Err(IdentifierNotLibraryName.into()),
+                _ => Err(UsingClauseNotLibrary.into()),
             },
             Self::UsingFunction => match definition {
                 Definition::Function(_) if is_free_or_library_function(binder, definition_id) => {
                     Ok(())
                 }
-                Definition::Function(_) => Err(NonFreeOrLibraryFunctionInUsingDirective.into()),
-                _ => Err(IdentifierNotFunction.into()),
+                Definition::Function(_) => Err(UsingClauseFunctionNotFreeOrLibrary.into()),
+                _ => Err(UsingClauseNotFunction.into()),
             },
             // TODO(validation): these contexts take any declaration for now.
             // Each should reject the ones it cannot name: a type name, an

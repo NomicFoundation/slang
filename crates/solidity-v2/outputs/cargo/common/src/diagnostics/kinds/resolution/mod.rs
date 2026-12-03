@@ -5,8 +5,6 @@ mod duplicate_event_definition;
 mod duplicate_function_definition;
 mod external_declaration_shadowing;
 mod identifier_not_found;
-mod identifier_not_function;
-mod identifier_not_library_name;
 mod identifier_not_namespace;
 mod identifier_redeclaration;
 mod imported_declaration_not_found;
@@ -15,7 +13,9 @@ mod incompatible_built_in_version;
 mod member_not_found;
 mod namespace_member_not_found;
 mod no_matching_callable_declaration;
-mod non_free_or_library_function_in_using_directive;
+mod using_clause_function_not_free_or_library;
+mod using_clause_not_function;
+mod using_clause_not_library;
 
 pub use ambiguous_reference::AmbiguousReference;
 pub use ambiguous_yul_reference::AmbiguousYulReference;
@@ -24,8 +24,6 @@ pub use duplicate_event_definition::DuplicateEventDefinition;
 pub use duplicate_function_definition::DuplicateFunctionDefinition;
 pub use external_declaration_shadowing::ExternalDeclarationShadowing;
 pub use identifier_not_found::IdentifierNotFound;
-pub use identifier_not_function::IdentifierNotFunction;
-pub use identifier_not_library_name::IdentifierNotLibraryName;
 pub use identifier_not_namespace::IdentifierNotNamespace;
 pub use identifier_redeclaration::IdentifierRedeclaration;
 pub use imported_declaration_not_found::ImportedDeclarationNotFound;
@@ -34,8 +32,10 @@ pub use incompatible_built_in_version::IncompatibleBuiltInVersion;
 pub use member_not_found::MemberNotFound;
 pub use namespace_member_not_found::NamespaceMemberNotFound;
 pub use no_matching_callable_declaration::NoMatchingCallableDeclaration;
-pub use non_free_or_library_function_in_using_directive::NonFreeOrLibraryFunctionInUsingDirective;
 use serde::Serialize;
+pub use using_clause_function_not_free_or_library::UsingClauseFunctionNotFreeOrLibrary;
+pub use using_clause_not_function::UsingClauseNotFunction;
+pub use using_clause_not_library::UsingClauseNotLibrary;
 
 use crate::diagnostics::kinds::DiagnosticKind;
 use crate::diagnostics::kinds::utils::define_diagnostic_kind;
@@ -85,13 +85,13 @@ define_diagnostic_kind! {
 
         /// A symbol in a `using {...} for` directive names a declaration that
         /// is not a function.
-        IdentifierNotFunction(IdentifierNotFunction),
+        UsingClauseNotFunction(UsingClauseNotFunction),
         /// A `using {...} for` directive attached a function that is neither
         /// file-level nor a library function.
-        NonFreeOrLibraryFunctionInUsingDirective(NonFreeOrLibraryFunctionInUsingDirective),
+        UsingClauseFunctionNotFreeOrLibrary(UsingClauseFunctionNotFreeOrLibrary),
         /// The library name in a `using ... for` directive names a declaration
         /// that is not a library.
-        IdentifierNotLibraryName(IdentifierNotLibraryName),
+        UsingClauseNotLibrary(UsingClauseNotLibrary),
 
         /// A built-in is not compatible with the currently selected language version.
         IncompatibleBuiltInVersion(IncompatibleBuiltInVersion),

@@ -1140,89 +1140,6 @@ mod resolution {
         }
     }
 
-    mod identifier_not_function {
-        use super::*;
-
-        #[test]
-        fn contract_under_wildcard() -> Result<()> {
-            run(
-                "resolution/identifier_not_function",
-                "contract_under_wildcard",
-            )
-        }
-
-        #[test]
-        fn error() -> Result<()> {
-            run("resolution/identifier_not_function", "error")
-        }
-
-        #[test]
-        fn event() -> Result<()> {
-            run("resolution/identifier_not_function", "event")
-        }
-
-        #[test]
-        fn event_as_operator() -> Result<()> {
-            run("resolution/identifier_not_function", "event_as_operator")
-        }
-
-        #[test]
-        fn imported_alias() -> Result<()> {
-            run("resolution/identifier_not_function", "imported_alias")
-        }
-
-        #[test]
-        fn state_variable() -> Result<()> {
-            run("resolution/identifier_not_function", "state_variable")
-        }
-    }
-
-    mod identifier_not_library_name {
-        use super::*;
-
-        #[test]
-        fn contract() -> Result<()> {
-            run("resolution/identifier_not_library_name", "contract")
-        }
-
-        #[test]
-        fn contract_for_all_types() -> Result<()> {
-            run(
-                "resolution/identifier_not_library_name",
-                "contract_for_all_types",
-            )
-        }
-
-        #[test]
-        fn contract_for_undeclared_type() -> Result<()> {
-            run(
-                "resolution/identifier_not_library_name",
-                "contract_for_undeclared_type",
-            )
-        }
-
-        #[test]
-        fn function_without_braces() -> Result<()> {
-            run(
-                "resolution/identifier_not_library_name",
-                "function_without_braces",
-            )
-        }
-
-        #[test]
-        fn library() -> Result<()> {
-            run("resolution/identifier_not_library_name", "library")
-        }
-
-        #[test]
-        fn library_forward_reference() -> Result<()> {
-            run(
-                "resolution/identifier_not_library_name",
-                "library_forward_reference",
-            )
-        }
-    }
-
     mod identifier_not_namespace {
         use super::*;
 
@@ -2877,13 +2794,13 @@ mod resolution {
         }
     }
 
-    mod non_free_or_library_function_in_using_directive {
+    mod using_clause_function_not_free_or_library {
         use super::*;
 
         #[test]
         fn contract_member_function() -> Result<()> {
             run(
-                "resolution/non_free_or_library_function_in_using_directive",
+                "resolution/using_clause_function_not_free_or_library",
                 "contract_member_function",
             )
         }
@@ -2891,7 +2808,7 @@ mod resolution {
         #[test]
         fn contract_member_function_called() -> Result<()> {
             run(
-                "resolution/non_free_or_library_function_in_using_directive",
+                "resolution/using_clause_function_not_free_or_library",
                 "contract_member_function_called",
             )
         }
@@ -2899,8 +2816,91 @@ mod resolution {
         #[test]
         fn free_and_library_function() -> Result<()> {
             run(
-                "resolution/non_free_or_library_function_in_using_directive",
+                "resolution/using_clause_function_not_free_or_library",
                 "free_and_library_function",
+            )
+        }
+    }
+
+    mod using_clause_not_function {
+        use super::*;
+
+        #[test]
+        fn contract_under_wildcard() -> Result<()> {
+            run(
+                "resolution/using_clause_not_function",
+                "contract_under_wildcard",
+            )
+        }
+
+        #[test]
+        fn error() -> Result<()> {
+            run("resolution/using_clause_not_function", "error")
+        }
+
+        #[test]
+        fn event() -> Result<()> {
+            run("resolution/using_clause_not_function", "event")
+        }
+
+        #[test]
+        fn event_as_operator() -> Result<()> {
+            run("resolution/using_clause_not_function", "event_as_operator")
+        }
+
+        #[test]
+        fn imported_alias() -> Result<()> {
+            run("resolution/using_clause_not_function", "imported_alias")
+        }
+
+        #[test]
+        fn state_variable() -> Result<()> {
+            run("resolution/using_clause_not_function", "state_variable")
+        }
+    }
+
+    mod using_clause_not_library {
+        use super::*;
+
+        #[test]
+        fn contract() -> Result<()> {
+            run("resolution/using_clause_not_library", "contract")
+        }
+
+        #[test]
+        fn contract_for_all_types() -> Result<()> {
+            run(
+                "resolution/using_clause_not_library",
+                "contract_for_all_types",
+            )
+        }
+
+        #[test]
+        fn contract_for_undeclared_type() -> Result<()> {
+            run(
+                "resolution/using_clause_not_library",
+                "contract_for_undeclared_type",
+            )
+        }
+
+        #[test]
+        fn function_without_braces() -> Result<()> {
+            run(
+                "resolution/using_clause_not_library",
+                "function_without_braces",
+            )
+        }
+
+        #[test]
+        fn library() -> Result<()> {
+            run("resolution/using_clause_not_library", "library")
+        }
+
+        #[test]
+        fn library_forward_reference() -> Result<()> {
+            run(
+                "resolution/using_clause_not_library",
+                "library_forward_reference",
             )
         }
     }
