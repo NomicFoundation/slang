@@ -19,8 +19,10 @@ impl<'a> StateVariableDefinitionStruct<'a> {
     /// The type of the variable's generated getter. Only a public variable has one, so every getter
     /// computation starts here.
     fn getter_function_type(&self) -> Option<&'a FunctionType> {
-        let Type::Function(function_type) =
-            self.semantic().types().get_type_by_id(self.getter_type_id()?)
+        let Type::Function(function_type) = self
+            .semantic()
+            .types()
+            .get_type_by_id(self.getter_type_id()?)
         else {
             unreachable!("getter type is not a function");
         };
