@@ -1,3 +1,5 @@
+use std::hint::black_box;
+
 use slang_solidity_v2::compilation::CompilationUnit;
 
 pub type Input = CompilationUnit;
@@ -28,21 +30,21 @@ pub fn test(unit: Input) -> Output {
     let mut answers_count = 0;
 
     for contract in unit.all_contracts() {
-        answers_count += contract.linearised_bases().len();
+        answers_count += black_box(contract.linearised_bases()).len();
         for function in contract.linearised_functions() {
-            if contract.resolve_virtual(&function).is_some() {
+            if black_box(contract.resolve_virtual(&function)).is_some() {
                 answers_count += 1;
             }
         }
         for state_variable in contract.linearised_state_variables() {
-            if state_variable.getter_type().is_some() {
+            if black_box(state_variable.getter_type()).is_some() {
                 answers_count += 1;
             }
         }
-        answers_count += contract.used_errors().len();
-        answers_count += contract.used_events().len();
-        answers_count += contract.creation_bytecode_dependencies().len();
-        answers_count += contract.deployed_bytecode_dependencies().len();
+        answers_count += black_box(contract.used_errors()).len();
+        answers_count += black_box(contract.used_events()).len();
+        answers_count += black_box(contract.creation_bytecode_dependencies()).len();
+        answers_count += black_box(contract.deployed_bytecode_dependencies()).len();
         answers_count += usize::from(contract.is_payable());
     }
 

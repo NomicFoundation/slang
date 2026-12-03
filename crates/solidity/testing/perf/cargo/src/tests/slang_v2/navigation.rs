@@ -1,3 +1,5 @@
+use std::hint::black_box;
+
 use slang_solidity_v2::compilation::CompilationUnit;
 
 pub type Input = CompilationUnit;
@@ -26,15 +28,17 @@ pub fn run(unit: Input) -> Output {
 pub fn test(unit: Input) -> Output {
     let references_count = unit
         .all_definitions()
-        .map(|definition| definition.references().len())
+        .map(|definition| black_box(definition.references()).len())
         .sum();
 
     let file_dependencies_count = unit
         .files()
         .map(|file| {
-            unit.compute_file_dependencies(file.id())
-                .expect("the file is part of the unit")
-                .len()
+            black_box(
+                unit.compute_file_dependencies(file.id())
+                    .expect("the file is part of the unit"),
+            )
+            .len()
         })
         .sum();
 
