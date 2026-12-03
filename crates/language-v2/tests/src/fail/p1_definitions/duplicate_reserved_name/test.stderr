@@ -1,0 +1,5 @@
+error: A reserved name with the symbol 'qux' already exists in this context.
+  --> src/fail/p1_definitions/duplicate_reserved_name/test.rs:25:83
+   |
+25 |             reserved_names = [ReservedName(symbol = "qux"), ReservedName(symbol = "qux")]
+   |                                                                                   ^^^^^

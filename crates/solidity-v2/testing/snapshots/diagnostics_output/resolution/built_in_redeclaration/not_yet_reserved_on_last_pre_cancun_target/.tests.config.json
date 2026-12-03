@@ -1,0 +1,22 @@
+{
+  "override_language_versions": {
+    "specifier": {
+      "type": "From",
+      "from": "0.8.20"
+    },
+    "reason": "Shanghai is only a target solc accepts from '0.8.20', so earlier versions would only measure solc declining the target."
+  },
+  "override_evm_target": {
+    "value": "Shanghai",
+    "reason": "Shanghai is the last target before Cancun, which introduces `mcopy`."
+  },
+  "expected_solc_divergence": [
+    {
+      "specifier": {
+        "type": "From",
+        "from": "0.8.35"
+      },
+      "reason": "From '0.8.35' solc warns that 'mcopy' will be promoted to Yul reserved identifier in the future (`Warning 5470`) while the built-in is unavailable. Slang models the name as either reserved or free, with no grace-period warning, so it stays silent. Neither side rejects the declaration, which is what this test asserts."
+    }
+  ]
+}

@@ -4,18 +4,18 @@ Diagnostics: 3
 
 [Warning <no-code>] Warning: Support for EVM versions older than london is deprecated and will be removed in the future.
 
-[DeclarationError 5017] Error: The identifier "shl" is reserved and can not be used.
-   ╭─[input.sol:9:17]
-   │
- 9 │             let shl := 1
-   │                 ─┬─  
-   │                  ╰─── Error occurred here.
-───╯
+[Warning 5470] Warning: "mcopy" will be promoted to Yul reserved identifier in the future and will not be allowed anymore as an identifier.
+    ╭─[input.sol:10:17]
+    │
+ 10 │             let mcopy := 1
+    │                 ──┬──  
+    │                   ╰──── Warning occurred here.
+────╯
 
 [TypeError 4202] Error: Attempt to call variable instead of function.
-    ╭─[input.sol:10:13]
+    ╭─[input.sol:11:13]
     │
- 10 │             shl(1, 2)
-    │             ─┬─  
-    │              ╰─── Error occurred here.
+ 11 │             mcopy(1, 2, 3)
+    │             ──┬──  
+    │               ╰──── Error occurred here.
 ────╯
