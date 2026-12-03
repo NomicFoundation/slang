@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[DeclarationError 8678] Error: Variable count for assignment to "a, b" does not match number of values (2 vs. 1)
+   ╭─[input.sol:8:13]
+   │
+ 8 │             a, b := 1
+   │             ────┬────  
+   │                 ╰────── Error occurred here.
+───╯

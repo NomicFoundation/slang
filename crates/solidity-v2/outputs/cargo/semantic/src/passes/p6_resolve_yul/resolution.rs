@@ -8,6 +8,7 @@ use slang_solidity_v2_common::diagnostics::kinds::semantic::{
 use slang_solidity_v2_ir::ir;
 
 use super::Pass;
+use super::values::YulNameValues;
 use crate::binder::{Definition, Resolution, ScopeId};
 use crate::built_ins::{BuiltInsResolver, InternalBuiltIn, is_built_in_available};
 use crate::passes::common::filter_overridden_definitions;
@@ -63,42 +64,41 @@ impl Pass<'_> {
         )
     }
 
-    /// Reports `identifier` when what it resolves to cannot be used as
-    /// `usage`: a function read as a value, a variable called, a function
-    /// assigned to, and so on.
+    /// Reports `identifier` when what it resolves to (`resolution`, which
+    /// gives `values`) cannot be used as `usage`: a function read as a value,
+    /// a variable called, a function assigned to, and so on.
     pub(super) fn check_yul_identifier_use(
         &mut self,
         identifier: &ir::Identifier,
         resolution: &Resolution,
+        values: YulNameValues,
         usage: YulIdentifierUse,
     ) {
         let name = || identifier.unparse().to_owned();
-        let kind: Option<DiagnosticKind> = match resolution {
-            Resolution::BuiltIn(built_in) if built_in.yul_arity().is_some() => match usage {
-                YulIdentifierUse::Value => Some(YulBuiltInNotCalled { name: name() }.into()),
-                YulIdentifierUse::AssignmentTarget => {
-                    Some(YulAssignmentToBuiltIn { name: name() }.into())
-                }
-                YulIdentifierUse::Call => None,
-            },
-            Resolution::Definition(definition_id) => {
-                match (usage, self.binder.find_definition_by_id(*definition_id)) {
-                    (YulIdentifierUse::Value, Some(Definition::YulFunction(_))) => {
-                        Some(YulFunctionNotCalled { name: name() }.into())
-                    }
-                    (YulIdentifierUse::AssignmentTarget, Some(Definition::YulFunction(_))) => {
-                        Some(YulAssignmentRequiresVariable.into())
-                    }
-                    (YulIdentifierUse::Call, Some(Definition::YulFunction(_))) => None,
-                    (
-                        YulIdentifierUse::Call,
-                        Some(Definition::YulVariable(_) | Definition::YulParameter(_)),
-                    ) => Some(YulCallToVariable.into()),
-                    (YulIdentifierUse::Call, _) => {
-                        Some(YulFunctionNotFound { name: name() }.into())
-                    }
-                    _ => None,
-                }
+        let kind: Option<DiagnosticKind> = match (resolution, values, usage) {
+            (Resolution::BuiltIn(_), YulNameValues::Function { .. }, YulIdentifierUse::Value) => {
+                Some(YulBuiltInNotCalled { name: name() }.into())
+            }
+            (
+                Resolution::BuiltIn(_),
+                YulNameValues::Function { .. },
+                YulIdentifierUse::AssignmentTarget,
+            ) => Some(YulAssignmentToBuiltIn { name: name() }.into()),
+            (
+                Resolution::Definition(_),
+                YulNameValues::Function { .. },
+                YulIdentifierUse::Value,
+            ) => Some(YulFunctionNotCalled { name: name() }.into()),
+            (
+                Resolution::Definition(_),
+                YulNameValues::Function { .. },
+                YulIdentifierUse::AssignmentTarget,
+            ) => Some(YulAssignmentRequiresVariable.into()),
+            (Resolution::Definition(_), YulNameValues::YulVariable, YulIdentifierUse::Call) => {
+                Some(YulCallToVariable.into())
+            }
+            (Resolution::Definition(_), YulNameValues::Value, YulIdentifierUse::Call) => {
+                Some(YulFunctionNotFound { name: name() }.into())
             }
             _ => None,
         };

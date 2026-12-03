@@ -20,6 +20,7 @@ mod public_state_variable_overrides_non_external;
 mod recursive_struct;
 mod recursive_struct_validator_exhausted;
 mod unimplemented_override_of_implemented;
+mod yul_assignment_count_mismatch;
 mod yul_assignment_requires_variable;
 mod yul_assignment_target_not_found;
 mod yul_assignment_to_built_in;
@@ -31,6 +32,8 @@ mod yul_built_in_not_called;
 mod yul_call_to_variable;
 mod yul_calldata_array_access;
 mod yul_calldata_suffix;
+mod yul_declaration_count_mismatch;
+mod yul_expected_single_value;
 mod yul_external_function_access;
 mod yul_fixed_point_access;
 mod yul_forward_referenced_constant;
@@ -48,7 +51,9 @@ mod yul_suffix_on_constant;
 mod yul_unsupported_constant;
 mod yul_unsupported_reference;
 mod yul_unsupported_suffix;
+mod yul_unused_values;
 mod yul_used_before_declared;
+mod yul_wrong_argument_count;
 
 pub use base_constructor_call_without_parentheses::BaseConstructorCallWithoutParentheses;
 pub use bytecode_dependency_validator_exhausted::BytecodeDependencyValidatorExhausted;
@@ -73,6 +78,7 @@ pub use recursive_struct::RecursiveStruct;
 pub use recursive_struct_validator_exhausted::RecursiveStructValidatorExhausted;
 use serde::Serialize;
 pub use unimplemented_override_of_implemented::UnimplementedOverrideOfImplemented;
+pub use yul_assignment_count_mismatch::YulAssignmentCountMismatch;
 pub use yul_assignment_requires_variable::YulAssignmentRequiresVariable;
 pub use yul_assignment_target_not_found::YulAssignmentTargetNotFound;
 pub use yul_assignment_to_built_in::YulAssignmentToBuiltIn;
@@ -84,6 +90,8 @@ pub use yul_built_in_not_called::YulBuiltInNotCalled;
 pub use yul_call_to_variable::YulCallToVariable;
 pub use yul_calldata_array_access::YulCalldataArrayAccess;
 pub use yul_calldata_suffix::YulCalldataSuffix;
+pub use yul_declaration_count_mismatch::YulDeclarationCountMismatch;
+pub use yul_expected_single_value::YulExpectedSingleValue;
 pub use yul_external_function_access::YulExternalFunctionAccess;
 pub use yul_fixed_point_access::YulFixedPointAccess;
 pub use yul_forward_referenced_constant::YulForwardReferencedConstant;
@@ -101,7 +109,9 @@ pub use yul_suffix_on_constant::YulSuffixOnConstant;
 pub use yul_unsupported_constant::YulUnsupportedConstant;
 pub use yul_unsupported_reference::{UnsupportedReferenceKind, YulUnsupportedReference};
 pub use yul_unsupported_suffix::YulUnsupportedSuffix;
+pub use yul_unused_values::YulUnusedValues;
 pub use yul_used_before_declared::YulUsedBeforeDeclared;
+pub use yul_wrong_argument_count::YulWrongArgumentCount;
 
 use crate::diagnostics::kinds::DiagnosticKind;
 use crate::diagnostics::kinds::utils::define_diagnostic_kind;
@@ -199,6 +209,16 @@ define_diagnostic_kind! {
         YulBuiltInNotCalled(YulBuiltInNotCalled),
         /// A Yul variable is called.
         YulCallToVariable(YulCallToVariable),
+        /// A Yul call passes the wrong number of arguments.
+        YulWrongArgumentCount(YulWrongArgumentCount),
+        /// A Yul argument or condition yields other than one value.
+        YulExpectedSingleValue(YulExpectedSingleValue),
+        /// A Yul expression statement yields values.
+        YulUnusedValues(YulUnusedValues),
+        /// A Yul `let` declares a different number of variables than values.
+        YulDeclarationCountMismatch(YulDeclarationCountMismatch),
+        /// A Yul assignment has a different number of targets than values.
+        YulAssignmentCountMismatch(YulAssignmentCountMismatch),
         /// A Yul assignment targets a function.
         YulAssignmentRequiresVariable(YulAssignmentRequiresVariable),
         /// A Yul assignment targets a built-in.
