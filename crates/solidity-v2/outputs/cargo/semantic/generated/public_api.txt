@@ -241,7 +241,11 @@ pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulInvalid
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulIszero
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulKeccak256
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLengthField
-pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLog(u8)
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLog0
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLog1
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLog2
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLog3
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLog4
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLt
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulMcopy
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulMload
@@ -285,7 +289,11 @@ pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulTload
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulTstore
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulXor
 impl slang_solidity_v2_semantic::built_ins::InternalBuiltIn
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_solidity_global(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_yul_global(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_yul_suffix(&str) -> core::option::Option<Self>
 pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::to_public(&self) -> slang_solidity_v2_common::built_ins::built_in::BuiltIn
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::yul_arity(&self) -> core::option::Option<(usize, usize)>
 impl core::clone::Clone for slang_solidity_v2_semantic::built_ins::InternalBuiltIn
 pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::clone(&self) -> slang_solidity_v2_semantic::built_ins::InternalBuiltIn
 impl core::cmp::Eq for slang_solidity_v2_semantic::built_ins::InternalBuiltIn

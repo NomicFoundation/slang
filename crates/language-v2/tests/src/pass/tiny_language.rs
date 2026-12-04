@@ -44,7 +44,7 @@ language_v2_macros::compile!(Language(
         name = Globals,
         scopes = [BuiltInScope(
             name = Global,
-            definitions = [BuiltInDefinition(name = MyBuiltIn)]
+            definitions = [BuiltInDefinition(name = MyBuiltIn, spelling = "myBuiltIn")]
         )]
     )]
 ));
@@ -146,9 +146,11 @@ fn definition() {
                     name: "Global".into(),
                     definitions: vec![BuiltInDefinition {
                         name: "MyBuiltIn".into(),
+                        spelling: "myBuiltIn".into(),
                         enabled: None,
                         evm_enabled: None,
                         internal_parameter: None,
+                        yul_arity: None,
                     }],
                 }],
             }],

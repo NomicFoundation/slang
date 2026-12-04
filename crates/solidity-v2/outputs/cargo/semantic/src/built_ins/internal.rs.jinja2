@@ -37,4 +37,42 @@ impl InternalBuiltIn {
             {% endfor %}
         }
     }
+
+    /// The number of arguments this Yul built-in function takes and of values
+    /// it returns, `None` for a built-in that is not a Yul function.
+    pub fn yul_arity(&self) -> Option<(usize, usize)> {
+        match self {
+            {% for context in model.language.built_ins -%}
+            {% for scope in context.scopes -%}
+            {% for definition in scope.definitions -%}
+            {% if definition.yul_arity %}
+            Self::{{ definition.name }}{% if definition.internal_parameter %}(_){% endif %} =>
+              Some(({{ definition.yul_arity.parameters }}, {{ definition.yul_arity.returns }})),
+            {%- endif %}
+            {%- endfor %}
+            {% endfor -%}
+            {% endfor %}
+            _ => None,
+        }
+    }
+
+    {#- Member scopes are left out: their built-ins are found through the type of
+        the receiver (`BuiltInsResolver::lookup_member_of`), not by name alone. #}
+    {% for context in model.language.built_ins -%}
+    {% for scope in context.scopes -%}
+    {% if scope.name == "Global" or scope.name == "Suffix" %}
+    /// The built-in of the `{{ scope.name }}` scope of the {{ context.name }}
+    /// context spelled `symbol`.
+    #[allow(clippy::too_many_lines)]
+    pub fn lookup_{{ context.name | snake_case }}_{{ scope.name | snake_case }}(symbol: &str) -> Option<Self> {
+        match symbol {
+            {%- for definition in scope.definitions %}
+            "{{ definition.spelling }}" => Some(Self::{{ definition.name }}),
+            {%- endfor %}
+            _ => None,
+        }
+    }
+    {% endif -%}
+    {% endfor -%}
+    {% endfor %}
 }

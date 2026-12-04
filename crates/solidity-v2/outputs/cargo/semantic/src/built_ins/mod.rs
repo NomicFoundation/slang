@@ -43,121 +43,6 @@ impl<'a> BuiltInsResolver<'a> {
         Self { binder, types }
     }
 
-    pub(crate) fn lookup_global(symbol: &str) -> Option<InternalBuiltIn> {
-        match symbol {
-            "abi" => Some(InternalBuiltIn::Abi),
-            "addmod" => Some(InternalBuiltIn::Addmod),
-            "assert" => Some(InternalBuiltIn::Assert),
-            "blobhash" => Some(InternalBuiltIn::Blobhash),
-            "block" => Some(InternalBuiltIn::Block),
-            "blockhash" => Some(InternalBuiltIn::Blockhash),
-            "ecrecover" => Some(InternalBuiltIn::Ecrecover),
-            "erc7201" => Some(InternalBuiltIn::Erc7201),
-            "gasleft" => Some(InternalBuiltIn::Gasleft),
-            "keccak256" => Some(InternalBuiltIn::Keccak256),
-            "msg" => Some(InternalBuiltIn::Msg),
-            "mulmod" => Some(InternalBuiltIn::Mulmod),
-            "require" => Some(InternalBuiltIn::Require),
-            "revert" => Some(InternalBuiltIn::Revert),
-            "ripemd160" => Some(InternalBuiltIn::Ripemd160),
-            "selfdestruct" => Some(InternalBuiltIn::Selfdestruct),
-            "sha256" => Some(InternalBuiltIn::Sha256),
-            "tx" => Some(InternalBuiltIn::Tx),
-            _ => None,
-        }
-    }
-
-    pub(crate) fn lookup_yul_global(symbol: &str) -> Option<InternalBuiltIn> {
-        // TODO(validation) SDR[18]: Yul built-in function names should be considered reserved words.
-        // They're currently parsed as Identifiers to facilitate their manipulation.
-        match symbol {
-            "add" => Some(InternalBuiltIn::YulAdd),
-            "addmod" => Some(InternalBuiltIn::YulAddmod),
-            "address" => Some(InternalBuiltIn::YulAddress),
-            "and" => Some(InternalBuiltIn::YulAnd),
-            "balance" => Some(InternalBuiltIn::YulBalance),
-            "basefee" => Some(InternalBuiltIn::YulBasefee),
-            "blobbasefee" => Some(InternalBuiltIn::YulBlobbasefee),
-            "blobhash" => Some(InternalBuiltIn::YulBlobhash),
-            "blockhash" => Some(InternalBuiltIn::YulBlockhash),
-            "byte" => Some(InternalBuiltIn::YulByte),
-            "callcode" => Some(InternalBuiltIn::YulCallcode),
-            "calldatacopy" => Some(InternalBuiltIn::YulCalldatacopy),
-            "calldataload" => Some(InternalBuiltIn::YulCalldataload),
-            "calldatasize" => Some(InternalBuiltIn::YulCalldatasize),
-            "caller" => Some(InternalBuiltIn::YulCaller),
-            "call" => Some(InternalBuiltIn::YulCall),
-            "callvalue" => Some(InternalBuiltIn::YulCallvalue),
-            "chainid" => Some(InternalBuiltIn::YulChainid),
-            "clz" => Some(InternalBuiltIn::YulClz),
-            "codecopy" => Some(InternalBuiltIn::YulCodecopy),
-            "codesize" => Some(InternalBuiltIn::YulCodesize),
-            "coinbase" => Some(InternalBuiltIn::YulCoinbase),
-            "create" => Some(InternalBuiltIn::YulCreate),
-            "create2" => Some(InternalBuiltIn::YulCreate2),
-            "delegatecall" => Some(InternalBuiltIn::YulDelegatecall),
-            "difficulty" => Some(InternalBuiltIn::YulDifficulty),
-            "div" => Some(InternalBuiltIn::YulDiv),
-            "eq" => Some(InternalBuiltIn::YulEq),
-            "exp" => Some(InternalBuiltIn::YulExp),
-            "extcodecopy" => Some(InternalBuiltIn::YulExtcodecopy),
-            "extcodehash" => Some(InternalBuiltIn::YulExtcodehash),
-            "extcodesize" => Some(InternalBuiltIn::YulExtcodesize),
-            "gas" => Some(InternalBuiltIn::YulGas),
-            "gaslimit" => Some(InternalBuiltIn::YulGaslimit),
-            "gasprice" => Some(InternalBuiltIn::YulGasprice),
-            "gt" => Some(InternalBuiltIn::YulGt),
-            "invalid" => Some(InternalBuiltIn::YulInvalid),
-            "iszero" => Some(InternalBuiltIn::YulIszero),
-            "keccak256" => Some(InternalBuiltIn::YulKeccak256),
-            "log0" | "log1" | "log2" | "log3" | "log4" => {
-                let arity = symbol.as_bytes()[3] - b'0';
-                Some(InternalBuiltIn::YulLog(arity))
-            }
-            "lt" => Some(InternalBuiltIn::YulLt),
-            "mcopy" => Some(InternalBuiltIn::YulMcopy),
-            "mload" => Some(InternalBuiltIn::YulMload),
-            "mod" => Some(InternalBuiltIn::YulMod),
-            "msize" => Some(InternalBuiltIn::YulMsize),
-            "mstore8" => Some(InternalBuiltIn::YulMstore8),
-            "mstore" => Some(InternalBuiltIn::YulMstore),
-            "mul" => Some(InternalBuiltIn::YulMul),
-            "mulmod" => Some(InternalBuiltIn::YulMulmod),
-            "not" => Some(InternalBuiltIn::YulNot),
-            "number" => Some(InternalBuiltIn::YulNumber),
-            "or" => Some(InternalBuiltIn::YulOr),
-            "origin" => Some(InternalBuiltIn::YulOrigin),
-            "pop" => Some(InternalBuiltIn::YulPop),
-            "prevrandao" => Some(InternalBuiltIn::YulPrevrandao),
-            "return" => Some(InternalBuiltIn::YulReturn),
-            "returndatacopy" => Some(InternalBuiltIn::YulReturndatacopy),
-            "returndatasize" => Some(InternalBuiltIn::YulReturndatasize),
-            "revert" => Some(InternalBuiltIn::YulRevert),
-            "sar" => Some(InternalBuiltIn::YulSar),
-            "sdiv" => Some(InternalBuiltIn::YulSdiv),
-            "selfbalance" => Some(InternalBuiltIn::YulSelfbalance),
-            "selfdestruct" => Some(InternalBuiltIn::YulSelfdestruct),
-            "sgt" => Some(InternalBuiltIn::YulSgt),
-            "shl" => Some(InternalBuiltIn::YulShl),
-            "shr" => Some(InternalBuiltIn::YulShr),
-            "signextend" => Some(InternalBuiltIn::YulSignextend),
-            "sload" => Some(InternalBuiltIn::YulSload),
-            "slt" => Some(InternalBuiltIn::YulSlt),
-            "slotnum" => Some(InternalBuiltIn::YulSlotnum),
-            "smod" => Some(InternalBuiltIn::YulSmod),
-            "sstore" => Some(InternalBuiltIn::YulSstore),
-            "staticcall" => Some(InternalBuiltIn::YulStaticcall),
-            "stop" => Some(InternalBuiltIn::YulStop),
-            "sub" => Some(InternalBuiltIn::YulSub),
-            "timestamp" => Some(InternalBuiltIn::YulTimestamp),
-            "tload" => Some(InternalBuiltIn::YulTload),
-            "tstore" => Some(InternalBuiltIn::YulTstore),
-            "xor" => Some(InternalBuiltIn::YulXor),
-
-            _ => None,
-        }
-    }
-
     fn is_abstract_contract(&self, definition_id: NodeId) -> bool {
         matches!(
             self.binder.find_definition_by_id(definition_id),
@@ -433,20 +318,15 @@ impl<'a> BuiltInsResolver<'a> {
         definition: &Definition,
         symbol: &str,
     ) -> Option<InternalBuiltIn> {
+        let built_in = InternalBuiltIn::lookup_yul_suffix(symbol)?;
         match definition {
-            Definition::StateVariable(_) => match symbol {
-                "offset" => Some(InternalBuiltIn::YulOffset),
-                "slot" => Some(InternalBuiltIn::YulSlot),
-                _ => None,
-            },
-            Definition::Parameter(_) | Definition::Variable(_) => match symbol {
-                "address" => Some(InternalBuiltIn::YulAddressField),
-                "length" => Some(InternalBuiltIn::YulLengthField),
-                "offset" => Some(InternalBuiltIn::YulOffset),
-                "selector" => Some(InternalBuiltIn::YulSelector),
-                "slot" => Some(InternalBuiltIn::YulSlot),
-                _ => None,
-            },
+            // A state variable only has a storage location.
+            Definition::StateVariable(_) => matches!(
+                built_in,
+                InternalBuiltIn::YulOffset | InternalBuiltIn::YulSlot
+            )
+            .then_some(built_in),
+            Definition::Parameter(_) | Definition::Variable(_) => Some(built_in),
             _ => None,
         }
     }
