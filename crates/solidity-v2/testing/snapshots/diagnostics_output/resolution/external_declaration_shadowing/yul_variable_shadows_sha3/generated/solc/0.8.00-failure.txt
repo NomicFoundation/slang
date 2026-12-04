@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[DeclarationError 3859] Error: This declaration shadows a declaration outside the inline assembly block.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             let sha3 := 1
+   │                 ──┬─  
+   │                   ╰─── Error occurred here.
+───╯

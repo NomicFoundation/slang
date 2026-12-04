@@ -8,6 +8,11 @@ use crate::model::{Code, EvmTargetSpecifier, Identifier, VersionSpecifier};
 pub struct BuiltInContext {
     pub name: Identifier,
     pub scopes: Vec<BuiltInScope>,
+
+    /// Names that cannot be declared in this context within their own ranges,
+    /// whether or not a built-in of that name is available there.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reserved_names: Option<Vec<ReservedName>>,
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -49,4 +54,18 @@ pub struct BuiltInDefinition {
 pub struct YulArity {
     pub parameters: u8,
     pub returns: u8,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[derive_spanned_type(Clone, Debug, ParseInputTokens, WriteOutputTokens)]
+pub struct ReservedName {
+    pub spelling: String,
+
+    /// The version range the name is reserved in.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<VersionSpecifier>,
+
+    /// The EVM target range the name is reserved in.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evm_enabled: Option<EvmTargetSpecifier>,
 }

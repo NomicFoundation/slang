@@ -1,0 +1,13 @@
+{
+  "override_language_versions": {
+    "specifier": {
+      "type": "From",
+      "from": "0.8.7"
+    },
+    "reason": "London is only a target solc accepts from '0.8.7', so earlier versions would only measure solc declining the target."
+  },
+  "override_evm_target": {
+    "value": "London",
+    "reason": "London is the last target before Paris retires `difficulty`, so the built-in is seen to follow the target alone."
+  }
+}
