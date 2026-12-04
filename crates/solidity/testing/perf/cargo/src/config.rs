@@ -37,11 +37,12 @@ pub fn benchmark_config_with_num_callers(num_callers: usize) -> LibraryBenchmark
         // RAM Hits:                Total (simulated) number of times the RAM was hit.
         // Total read+write:        Total memory reads/writes during the entire execution.
         // Estimated Cycles:        Number of CPU cycles (estimated) that went by during the entire execution.
+        // Ge:                      Global bus events: atomic instructions executed (`--collect-bus=yes`).
         //
         // We also enable flame graphs into Cargo's 'target' directory.
         // They will be listed by 'infra perf' at the end of the run:
         .tool(
-            Callgrind::default()
+            Callgrind::with_args(["--collect-bus=yes"])
                 .flamegraph(FlamegraphConfig::default().direction(Direction::BottomToTop)),
         )
         // 'valgrind' executes tests without any environment variables set by default.

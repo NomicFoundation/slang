@@ -124,6 +124,10 @@ The instruction count is exact and machine-independent, which is what makes thes
 The cache-hit and estimated-cycle figures, on the other hand, come from a simulated machine model (a generic cache hierarchy)
 rather than the real CPU the benchmark runs on, so they're best read as relative indicators rather than absolute truth.
 
+We also pass `--collect-bus=yes`, so Callgrind reports `Ge` (global bus events): the number of atomic instructions executed.
+Callgrind charges an atomic instruction as one, like any other, and runs threads serially, so neither the instruction count nor
+the estimated cycles see what atomics cost on real hardware, especially when threads contend on them.
+
 More information can be found in the [Callgrind manual](https://valgrind.org/docs/manual/cl-manual.html).
 
 ### How DHAT works
