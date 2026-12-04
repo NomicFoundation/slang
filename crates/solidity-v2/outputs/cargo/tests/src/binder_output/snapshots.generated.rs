@@ -270,6 +270,16 @@ mod contracts {
     use super::*;
 
     #[test]
+    fn base_names_a_struct() -> Result<()> {
+        run("contracts", "base_names_a_struct")
+    }
+
+    #[test]
+    fn base_names_an_aliased_struct() -> Result<()> {
+        run("contracts", "base_names_an_aliased_struct")
+    }
+
+    #[test]
     fn constructor_call_parent() -> Result<()> {
         run("contracts", "constructor_call_parent")
     }
@@ -307,6 +317,11 @@ mod contracts {
     #[test]
     fn fallback_receive() -> Result<()> {
         run("contracts", "fallback_receive")
+    }
+
+    #[test]
+    fn foreign_internal_member_through_name() -> Result<()> {
+        run("contracts", "foreign_internal_member_through_name")
     }
 
     #[test]
@@ -726,6 +741,11 @@ mod events {
     #[test]
     fn emit_stmt() -> Result<()> {
         run("events", "emit_stmt")
+    }
+
+    #[test]
+    fn emit_unreachable_foreign_event() -> Result<()> {
+        run("events", "emit_unreachable_foreign_event")
     }
 
     #[test]
@@ -1315,6 +1335,11 @@ mod scoping {
     #[test]
     fn statement_scope() -> Result<()> {
         run("scoping", "statement_scope")
+    }
+
+    #[test]
+    fn type_name_shadowed_by_variable() -> Result<()> {
+        run("scoping", "type_name_shadowed_by_variable")
     }
 }
 

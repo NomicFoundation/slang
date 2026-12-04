@@ -2711,6 +2711,7 @@ pub fn slang_solidity_v2_ast::ast::IdentifierStruct<'a>::enclosing_definition(&s
 pub fn slang_solidity_v2_ast::ast::IdentifierStruct<'a>::is_definition(&self) -> bool
 pub fn slang_solidity_v2_ast::ast::IdentifierStruct<'a>::is_name_of_definition(&self) -> bool
 pub fn slang_solidity_v2_ast::ast::IdentifierStruct<'a>::is_reference(&self) -> bool
+pub fn slang_solidity_v2_ast::ast::IdentifierStruct<'a>::is_rejected_reference(&self) -> bool
 pub fn slang_solidity_v2_ast::ast::IdentifierStruct<'a>::name(&self) -> &'a str
 pub fn slang_solidity_v2_ast::ast::IdentifierStruct<'a>::named_definition(&self) -> core::option::Option<slang_solidity_v2_ast::ast::Definition<'a>>
 pub fn slang_solidity_v2_ast::ast::IdentifierStruct<'a>::references(&self) -> alloc::vec::Vec<slang_solidity_v2_ast::ast::Reference<'a>>
@@ -3604,6 +3605,7 @@ impl<'a> slang_solidity_v2_ast::ast::UserDefinedOperatorExpression<'a> for slang
 pub fn slang_solidity_v2_ast::ast::PrefixExpressionStruct<'a>::resolve_operator_to_function(&self) -> core::option::Option<slang_solidity_v2_ast::ast::FunctionDefinition<'a>>
 pub struct slang_solidity_v2_ast::ast::Reference<'a>
 impl<'a> slang_solidity_v2_ast::ast::Reference<'a>
+pub fn slang_solidity_v2_ast::ast::Reference<'a>::is_rejected(&self) -> bool
 pub fn slang_solidity_v2_ast::ast::Reference<'a>::name(&self) -> &'a str
 pub fn slang_solidity_v2_ast::ast::Reference<'a>::resolve_to_built_in(&self) -> core::option::Option<slang_solidity_v2_common::built_ins::built_in::BuiltIn>
 pub fn slang_solidity_v2_ast::ast::Reference<'a>::resolve_to_definition(&self) -> core::option::Option<slang_solidity_v2_ast::ast::Definition<'a>>

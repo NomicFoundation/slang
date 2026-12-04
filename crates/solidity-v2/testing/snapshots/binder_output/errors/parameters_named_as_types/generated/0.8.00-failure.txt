@@ -56,9 +56,9 @@ Definitions (12):
 ------------------------------------------------------------------------
 
 References (3):
-- Ref: ["StructType" @ input.sol:11:14] -> unresolved
-- Ref: ["EnumType" @ input.sol:12:14] -> unresolved
-- Ref: ["StructType" @ input.sol:12:35] -> unresolved
+- Ref: ["StructType" @ input.sol:11:14] -> #9 (rejected)
+- Ref: ["EnumType" @ input.sol:12:14] -> #12 (rejected)
+- Ref: ["StructType" @ input.sol:12:35] -> #11 (rejected)
 
 ------------------------------------------------------------------------
 
@@ -93,18 +93,18 @@ Bindings:
     │           ─┬ ─────┬──── ─────┬────  
     │            ╰──────────────────────── name: 8
     │                   │          │      
-    │                   ╰───────────────── unresolved
+    │                   ╰───────────────── ref: 9 (rejected)
     │                              │      
     │                              ╰────── name: 9
  12 │     error E2(EnumType StructType, StructType EnumType);
     │           ─┬ ────┬─── ─────┬────  ─────┬──── ────┬───  
     │            ╰─────────────────────────────────────────── name: 10
     │                  │         │           │         │     
-    │                  ╰───────────────────────────────────── unresolved
+    │                  ╰───────────────────────────────────── ref: 12 (rejected)
     │                            │           │         │     
     │                            ╰─────────────────────────── name: 11
     │                                        │         │     
-    │                                        ╰─────────────── unresolved
+    │                                        ╰─────────────── ref: 11 (rejected)
     │                                                  │     
     │                                                  ╰───── name: 12
 ────╯
