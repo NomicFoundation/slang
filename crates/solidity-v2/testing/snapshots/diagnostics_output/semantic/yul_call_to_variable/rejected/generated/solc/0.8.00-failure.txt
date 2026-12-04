@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 4202] Error: Attempt to call variable instead of function.
+   ╭─[input.sol:9:13]
+   │
+ 9 │             x()
+   │             ┬  
+   │             ╰── Error occurred here.
+───╯

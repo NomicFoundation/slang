@@ -1,6 +1,6 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
-Diagnostics: 1
+Diagnostics: 2
 
 [resolution/built-in-redeclaration] Error: Cannot use the built-in name 'mcopy' as a declaration.
     ╭─[input.sol:12:17]
@@ -8,4 +8,12 @@ Diagnostics: 1
  12 │             let mcopy := 1
     │                 ──┬──  
     │                   ╰──── Error occurred here.
+────╯
+
+[semantic/yul-built-in-not-called] Error: Built-in function 'mcopy' must be called.
+    ╭─[input.sol:13:22]
+    │
+ 13 │             let x := mcopy
+    │                      ──┬──  
+    │                        ╰──── Error occurred here.
 ────╯

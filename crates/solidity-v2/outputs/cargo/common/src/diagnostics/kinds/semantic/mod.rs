@@ -20,17 +20,26 @@ mod public_state_variable_overrides_non_external;
 mod recursive_struct;
 mod recursive_struct_validator_exhausted;
 mod unimplemented_override_of_implemented;
+mod yul_assignment_requires_variable;
+mod yul_assignment_target_not_found;
+mod yul_assignment_to_built_in;
 mod yul_assignment_to_constant;
 mod yul_assignment_to_non_variable;
 mod yul_assignment_to_offset;
 mod yul_assignment_to_state_variable;
+mod yul_built_in_not_called;
+mod yul_call_to_variable;
 mod yul_calldata_array_access;
 mod yul_calldata_suffix;
 mod yul_external_function_access;
+mod yul_fixed_point_access;
 mod yul_forward_referenced_constant;
+mod yul_function_not_called;
+mod yul_function_not_found;
 mod yul_function_pointer_suffix;
 mod yul_immutable_access;
 mod yul_internal_function_pointer_suffix;
+mod yul_local_variable_in_function;
 mod yul_multiple_suffixes;
 mod yul_reserved_identifier;
 mod yul_storage_suffix;
@@ -39,6 +48,7 @@ mod yul_suffix_on_constant;
 mod yul_unsupported_constant;
 mod yul_unsupported_reference;
 mod yul_unsupported_suffix;
+mod yul_used_before_declared;
 
 pub use base_constructor_call_without_parentheses::BaseConstructorCallWithoutParentheses;
 pub use bytecode_dependency_validator_exhausted::BytecodeDependencyValidatorExhausted;
@@ -63,17 +73,26 @@ pub use recursive_struct::RecursiveStruct;
 pub use recursive_struct_validator_exhausted::RecursiveStructValidatorExhausted;
 use serde::Serialize;
 pub use unimplemented_override_of_implemented::UnimplementedOverrideOfImplemented;
+pub use yul_assignment_requires_variable::YulAssignmentRequiresVariable;
+pub use yul_assignment_target_not_found::YulAssignmentTargetNotFound;
+pub use yul_assignment_to_built_in::YulAssignmentToBuiltIn;
 pub use yul_assignment_to_constant::YulAssignmentToConstant;
 pub use yul_assignment_to_non_variable::YulAssignmentToNonVariable;
 pub use yul_assignment_to_offset::YulAssignmentToOffset;
 pub use yul_assignment_to_state_variable::YulAssignmentToStateVariable;
+pub use yul_built_in_not_called::YulBuiltInNotCalled;
+pub use yul_call_to_variable::YulCallToVariable;
 pub use yul_calldata_array_access::YulCalldataArrayAccess;
 pub use yul_calldata_suffix::YulCalldataSuffix;
 pub use yul_external_function_access::YulExternalFunctionAccess;
+pub use yul_fixed_point_access::YulFixedPointAccess;
 pub use yul_forward_referenced_constant::YulForwardReferencedConstant;
+pub use yul_function_not_called::YulFunctionNotCalled;
+pub use yul_function_not_found::YulFunctionNotFound;
 pub use yul_function_pointer_suffix::YulFunctionPointerSuffix;
 pub use yul_immutable_access::YulImmutableAccess;
 pub use yul_internal_function_pointer_suffix::YulInternalFunctionPointerSuffix;
+pub use yul_local_variable_in_function::YulLocalVariableInFunction;
 pub use yul_multiple_suffixes::YulMultipleSuffixes;
 pub use yul_reserved_identifier::YulReservedIdentifier;
 pub use yul_storage_suffix::YulStorageSuffix;
@@ -82,6 +101,7 @@ pub use yul_suffix_on_constant::YulSuffixOnConstant;
 pub use yul_unsupported_constant::YulUnsupportedConstant;
 pub use yul_unsupported_reference::{UnsupportedReferenceKind, YulUnsupportedReference};
 pub use yul_unsupported_suffix::YulUnsupportedSuffix;
+pub use yul_used_before_declared::YulUsedBeforeDeclared;
 
 use crate::diagnostics::kinds::DiagnosticKind;
 use crate::diagnostics::kinds::utils::define_diagnostic_kind;
@@ -169,8 +189,28 @@ define_diagnostic_kind! {
         /// An assembly path item is not a supported suffix for the referenced
         /// declaration.
         YulUnsupportedSuffix(YulUnsupportedSuffix),
+        /// A Yul variable is referenced before its declaration.
+        YulUsedBeforeDeclared(YulUsedBeforeDeclared),
+        /// A Yul call names no function.
+        YulFunctionNotFound(YulFunctionNotFound),
+        /// A Yul function is referenced without being called.
+        YulFunctionNotCalled(YulFunctionNotCalled),
+        /// A Yul built-in function is referenced without being called.
+        YulBuiltInNotCalled(YulBuiltInNotCalled),
+        /// A Yul variable is called.
+        YulCallToVariable(YulCallToVariable),
+        /// A Yul assignment targets a function.
+        YulAssignmentRequiresVariable(YulAssignmentRequiresVariable),
+        /// A Yul assignment targets a built-in.
+        YulAssignmentToBuiltIn(YulAssignmentToBuiltIn),
+        /// A Yul assignment targets an unknown name.
+        YulAssignmentTargetNotFound(YulAssignmentTargetNotFound),
         /// A Yul declaration takes a reserved name.
         YulReservedIdentifier(YulReservedIdentifier),
+        /// A Yul function references a local Solidity variable.
+        YulLocalVariableInFunction(YulLocalVariableInFunction),
+        /// Inline assembly references a fixed-point variable.
+        YulFixedPointAccess(YulFixedPointAccess),
 
         /// A member overrides an inherited one without an `override` specifier.
         MissingOverrideSpecifier(MissingOverrideSpecifier),

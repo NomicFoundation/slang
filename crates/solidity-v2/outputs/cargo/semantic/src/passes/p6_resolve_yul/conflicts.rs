@@ -77,9 +77,6 @@ pub(super) fn find_conflicting_yul_definition(
     }
     // Yul also reserves the names of instructions that are no built-in here,
     // or not yet on this target.
-    //
-    // TODO(validation) SDR[859]: `pc` is an instruction that inline assembly
-    // disallows; calling it is not reported yet.
     if is_reserved_yul_identifier(symbol, language_version, evm_target) {
         return Some(YulConflict::ReservedIdentifier);
     }

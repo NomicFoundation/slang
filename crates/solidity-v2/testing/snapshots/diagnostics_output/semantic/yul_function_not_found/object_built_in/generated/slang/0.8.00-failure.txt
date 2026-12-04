@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-function-not-found] Error: Function 'datasize' is not declared.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             pop(datasize("x"))
+   │                 ────┬───  
+   │                     ╰───── Error occurred here.
+───╯
