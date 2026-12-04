@@ -242,6 +242,14 @@ mod resolution {
         }
 
         #[test]
+        fn overloaded_function_selector() -> Result<()> {
+            run(
+                "resolution/ambiguous_reference",
+                "overloaded_function_selector",
+            )
+        }
+
+        #[test]
         fn overridden_modifier_as_type_name() -> Result<()> {
             run(
                 "resolution/ambiguous_reference",
