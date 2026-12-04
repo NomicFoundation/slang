@@ -12,8 +12,8 @@ use crate::types::{
 
 /// Why a public state variable has no getter.
 pub(super) enum GetterError {
-    /// A type it needs is unresolved, or is a library, which is not valid for
-    /// a variable. Neither is a problem of the getter itself.
+    /// A type it needs is unresolved, which is not a problem of the getter
+    /// itself.
     Unresolved,
     /// It would return a value with no external representation.
     InvalidReturnType,
@@ -159,13 +159,11 @@ impl Pass<'_> {
             Type::Array(_) | Type::FixedSizeArray(_) | Type::Mapping(_) => {
                 unreachable!("getter target is still indexable")
             }
-            // A library is resolved as a type, but it's not a valid one for a
-            // variable, so there's no getter to compute.
-            Type::Library(_) => return Err(GetterError::Unresolved),
             // Cannot be the type of a state variable.
             Type::ArraySlice(_)
             | Type::Error(_)
             | Type::Event(_)
+            | Type::Library(_)
             | Type::Literal(_)
             | Type::MetaType(_)
             | Type::Tuple(_)
@@ -298,13 +296,11 @@ impl Pass<'_> {
                 }
                 Ok(())
             }
-            // A library is resolved as a type, but it's not a valid one for a
-            // variable.
-            Type::Library(_) => Err(GetterError::Unresolved),
             // Cannot be the type of a struct member.
             Type::ArraySlice(_)
             | Type::Error(_)
             | Type::Event(_)
+            | Type::Library(_)
             | Type::Literal(_)
             | Type::MetaType(_)
             | Type::Tuple(_)
