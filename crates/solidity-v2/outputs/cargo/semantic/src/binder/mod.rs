@@ -8,7 +8,7 @@ use slang_solidity_v2_ir::ir;
 use smallvec::{SmallVec, smallvec};
 
 use super::built_ins::InternalBuiltIn;
-use super::types::TypeId;
+use super::types::{TypeId, TypeRegistry};
 
 mod assembly;
 mod capacities;
@@ -504,6 +504,28 @@ impl Binder {
         self.node_typing
             .get(&node_id)
             .unwrap_or(&Typing::UNRESOLVED)
+    }
+
+    /// The type the function declared at `definition_id` is called through by
+    /// selector: external, with `calldata` locations changed to `memory`.
+    /// `None` when nothing selects on it: it is not a function, or it is
+    /// internal or private, or a constructor, fallback or receive.
+    pub fn externalized_type_of_function(
+        &self,
+        types: &TypeRegistry,
+        definition_id: NodeId,
+    ) -> Option<TypeId> {
+        let Some(Definition::Function(function_definition)) =
+            self.find_definition_by_id(definition_id)
+        else {
+            return None;
+        };
+        if !function_definition.ir_node.is_externally_visible() {
+            return None;
+        }
+        // p3 externalizes each externally visible `Regular` function, and
+        // only those, so a constructor, fallback or receive finds nothing.
+        types.externalized_function_type_id(self.node_typing(definition_id).as_type_id()?)
     }
 
     /// The common operand typing recorded for the comparison at `node_id`,

@@ -961,25 +961,16 @@ impl Pass<'_> {
     /// The typing of the member `definition_id` reached through `this` or a
     /// contract reference, which accesses it externally.
     fn typing_of_contract_member(&mut self, definition_id: NodeId) -> Typing {
-        // Check if the target is a state variable with a getter or a function
-        // with an externalized type; the member is accessed through that type.
-        if let Some(member_type_id) =
-            match self.binder.find_definition_by_id(definition_id).unwrap() {
-                Definition::StateVariable(state_var_definition) => {
-                    // A state variable without a getter is not externally visible, so
-                    // member lookup never resolves to it through a contract value.
-                    let Some(type_id) = state_var_definition.getter_type_id() else {
-                        unreachable!("a state variable without a getter is not externally visible")
-                    };
-                    Some(type_id)
-                }
-                Definition::Function(function_definition) => {
-                    function_definition.externalized_type_id
-                }
-                _ => None,
-            }
+        // A state variable is accessed through its getter's type.
+        if let Definition::StateVariable(state_var_definition) =
+            self.binder.find_definition_by_id(definition_id).unwrap()
         {
-            return Typing::Resolved(member_type_id);
+            // A state variable without a getter is not externally visible, so
+            // member lookup never resolves to it through a contract value.
+            let Some(getter_type_id) = state_var_definition.getter_type_id() else {
+                unreachable!("a state variable without a getter is not externally visible")
+            };
+            return Typing::Resolved(getter_type_id);
         }
 
         let typing = self.binder.node_typing(definition_id).clone();

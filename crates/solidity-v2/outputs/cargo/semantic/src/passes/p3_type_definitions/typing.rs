@@ -163,21 +163,19 @@ impl Pass<'_> {
         })))
     }
 
-    /// Computes the type an externally visible function is dispatched through,
-    /// or `None` if it is never dispatched by selector. Only a `Regular`
-    /// function is: a constructor, fallback or receive carries no name to
-    /// select on.
-    pub(super) fn compute_externalized_type(
+    /// Registers the type an externally visible function is dispatched through,
+    /// if it is dispatched by selector at all. Only a `Regular` function is: a
+    /// constructor, fallback or receive carries no name to select on.
+    pub(super) fn externalize_selectable_function(
         &mut self,
         function_definition: &ir::FunctionDefinition,
         type_id: TypeId,
-    ) -> Option<TypeId> {
-        if !function_definition.is_externally_visible()
-            || !matches!(function_definition.kind, ir::FunctionKind::Regular)
+    ) {
+        if function_definition.is_externally_visible()
+            && matches!(function_definition.kind, ir::FunctionKind::Regular)
         {
-            return None;
+            self.types.externalize_function_type(type_id);
         }
-        Some(self.types.externalize_function_type(type_id))
     }
 
     /// Registers the `Storage` form of every struct member type reachable in
