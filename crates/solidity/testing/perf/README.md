@@ -11,6 +11,7 @@ The cargo crate contains four benchmark entry points (plus a shared library), ea
 - [`benches/comparison`](./cargo/benches/comparison/main.rs): Runs the parsing process in different libraries for a number of [projects], and track the number of cycles/instructions and memory consumption with callgrind.
 - [`benches/slang`](./cargo/benches/slang/main.rs): Runs different processes, like parsing, binding, cursor, etc. for just a couple of [projects]. It also uses callgrind.
 - [`benches/slang_v2`](./cargo/benches/slang_v2/main.rs): Runs different processes, like parsing, ir_builder, semantic, etc. for just a couple of [projects]. It also uses callgrind.
+  Next to these per-stage benchmarks, `user_workflow` runs a whole user session through the public API in a single measured process (see below).
 - [`benches/slang_v2_wall_clock`](./cargo/benches/slang_v2_wall_clock/main.rs): Measures the v2 pipeline in [wall-clock time](#wall-clock-benchmarks) instead, using `divan`. This is the suite that can see parallelism.
 - [`src/lib.rs`](./cargo/src/lib.rs): This library contains the code that is tested in the benches, and it adds smoke tests to ensure that the libraries being tested (including Slang) are working as expected.
 
@@ -32,9 +33,26 @@ Each cargo benchmark identifier has the shape:
 - `{function}` is the pipeline stage (`parser`, `cursor`, `query`, `bindings_build`, …) for `slang` / `slang_v2`, or the parser implementation (`slang`, `slang_v2`, `solar`, `tree_sitter`) for `comparison`.
 - `<project>` is one of the entries in [`projects.json`](./projects.json), attached as a `#[bench::<project>("<project>")]` attribute on the function. Functions only list the projects they actually support; in `comparison`, that's how per-parser exclusions (e.g., tree-sitter cannot parse `uniswap`) are expressed.
 
-For example, the name of the Slang V2, IR builder benchmark over the `merkle_proof` project would be `slang_v2::pipeline::ir_builder merkle_proof:(tests :: slang_v2 :: ir_builder :: setup("merkle_...`. The Slang V1 binder-resolve benchmark for the same project would be `slang::bindings::resolve merkle_proof:(...)`.
+For example, the name of the Slang V2, IR builder benchmark over the `merkle_proof` project would be `slang_v2::pipeline::ir_builder merkle_proof:(ir_builder_setup("merkle_proof"))`. The Slang V1 binder-resolve benchmark for the same project would be `slang::bindings::resolve merkle_proof:(...)`.
 
 **Note:** Since `bencher` uses the text output of `gungraun`, names are truncated (as shown above).
+
+### The `user_workflow` benchmark
+
+The per-stage `slang_v2` benchmarks each build the stages before them in their `setup`, outside the measurement. That isolates
+each stage, but also makes it sensitive to whatever state those earlier stages leave behind (like the allocator's free lists, see
+[State of the system before the benchmark](#state-of-the-system-before-the-benchmark)), so a change in one stage can move the
+numbers of the next ones.
+
+[`user_workflow`](./cargo/src/tests/slang_v2/user_workflow.rs) instead measures everything a user of the public API pays for, in
+a single process: inferring the language version, building the `CompilationUnit`, reading its diagnostics, exporting ABIs and
+storage layouts, walking and querying the AST, navigating definitions and references, and finally dropping the unit. Keep in mind:
+
+- Most of its cost is building the `CompilationUnit` (parsing, IR building, and semantic analysis), so a regression in one of the
+  cheaper queries has to be large to move it noticeably. The per-stage benchmarks are still recorded for that level of detail.
+- Since the unit is dropped inside the measurement, DHAT's `At t-end` metrics should always be `0`. Anything else is a leak (or a
+  lazily initialized static). Allocations whose call stack is deeper than DHAT's `--num-callers` (`500`, its maximum) are not
+  attributed to the benchmark at all, though, and a few of the deepest expression-building stacks (in `cooldogs`) already are.
 
 ### Callgrind vs DHAT
 
