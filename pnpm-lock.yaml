@@ -3708,8 +3708,8 @@ packages:
     resolution: {integrity: sha512-rzS0heiNf8Xn7/mpdSVVSMAWAoy9bfb1WOTYC78Z0UQKeKa/CWS8FOq0lKGNa8DWKAn9gxjCvMLYc5PGXYlK2A==}
     engines: {node: '>= 0.8.0'}
 
-  terser@5.44.0:
-    resolution: {integrity: sha512-nIVck8DK+GM/0Frwd+nIhZ84pR/BX7rmXMfYwyg+Sri5oGVE99/E3KvXqpC2xHFxyqXyGHTKBSioxxplrO4I4w==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -4228,7 +4228,7 @@ snapshots:
       commander: 14.0.3
       mkdirp: 3.0.1
       ora: 8.2.0
-      terser: 5.44.0
+      terser: 5.51.4
 
   '@bytecodealliance/preview2-shim@0.17.9': {}
 
@@ -4776,7 +4776,7 @@ snapshots:
       commander: 12.1.0
       mkdirp: 3.0.1
       ora: 8.2.0
-      terser: 5.44.0
+      terser: 5.51.4
 
   '@isaacs/cliui@8.0.2':
     dependencies:
@@ -7829,7 +7829,7 @@ snapshots:
       to-buffer: 1.2.2
       xtend: 4.0.2
 
-  terser@5.44.0:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
       acorn: 8.15.0
