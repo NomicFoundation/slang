@@ -49,9 +49,9 @@ pub fn benchmark_config_with_num_callers(num_callers: usize) -> LibraryBenchmark
         // Let's disable this behavior to be able to execute our infra utilities:
         .env_clear(false);
 
-    // The 'DHAT' tool is much slower than Callgrind, so it's skipped on PR
-    // benchmarks for the slower suites (see `SKIP_DHAT_ENV`). When enabled, it
-    // reports these metrics: https://valgrind.org/docs/manual/dh-manual.html
+    // The 'DHAT' tool is much slower than Callgrind, so some runs skip it
+    // (see `SKIP_DHAT_ENV`). When enabled, it reports these metrics:
+    // https://valgrind.org/docs/manual/dh-manual.html
     //
     // Total bytes:             How many bytes were allocated over the entire execution.
     // Total blocks:            How many heap blocks were allocated over the entire execution.
