@@ -1,0 +1,51 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 6
+
+[TypeError 7944] Error: The suffixes ".offset", ".slot" and ".length" can only be used with variables.
+    ╭─[input.sol:10:22]
+    │
+ 10 │             let a := keccak256.slot
+    │                      ───────┬──────  
+    │                             ╰──────── Error occurred here.
+────╯
+
+[TypeError 7944] Error: The suffixes ".offset", ".slot" and ".length" can only be used with variables.
+    ╭─[input.sol:11:22]
+    │
+ 11 │             let b := addmod.offset
+    │                      ──────┬──────  
+    │                            ╰──────── Error occurred here.
+────╯
+
+[TypeError 7944] Error: The suffixes ".offset", ".slot" and ".length" can only be used with variables.
+    ╭─[input.sol:12:22]
+    │
+ 12 │             let c := gasleft.length
+    │                      ───────┬──────  
+    │                             ╰──────── Error occurred here.
+────╯
+
+[TypeError 7944] Error: The suffixes ".offset", ".slot" and ".length" can only be used with variables.
+    ╭─[input.sol:13:22]
+    │
+ 13 │             let d := ecrecover.slot
+    │                      ───────┬──────  
+    │                             ╰──────── Error occurred here.
+────╯
+
+[TypeError 7944] Error: The suffixes ".offset", ".slot" and ".length" can only be used with variables.
+    ╭─[input.sol:14:22]
+    │
+ 14 │             let e := selfdestruct.slot
+    │                      ────────┬────────  
+    │                              ╰────────── Error occurred here.
+────╯
+
+[TypeError 7944] Error: The suffixes ".offset", ".slot" and ".length" can only be used with variables.
+    ╭─[input.sol:17:22]
+    │
+ 17 │                 r := mulmod.slot
+    │                      ─────┬─────  
+    │                           ╰─────── Error occurred here.
+────╯

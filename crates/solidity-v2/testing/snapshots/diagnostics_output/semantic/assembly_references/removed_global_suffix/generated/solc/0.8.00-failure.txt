@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[TypeError 7944] Error: The suffixes ".offset", ".slot" and ".length" can only be used with variables.
+   ╭─[input.sol:9:22]
+   │
+ 9 │             let a := now.slot
+   │                      ────┬───  
+   │                          ╰───── Error occurred here.
+───╯
+
+[TypeError 7944] Error: The suffixes ".offset", ".slot" and ".length" can only be used with variables.
+    ╭─[input.sol:10:22]
+    │
+ 10 │             let b := sha3.slot
+    │                      ────┬────  
+    │                          ╰────── Error occurred here.
+────╯
+
+[TypeError 7944] Error: The suffixes ".offset", ".slot" and ".length" can only be used with variables.
+    ╭─[input.sol:11:22]
+    │
+ 11 │             let c := suicide.slot
+    │                      ──────┬─────  
+    │                            ╰─────── Error occurred here.
+────╯
+
+[TypeError 7944] Error: The suffixes ".offset", ".slot" and ".length" can only be used with variables.
+    ╭─[input.sol:12:22]
+    │
+ 12 │             let d := type.slot
+    │                      ────┬────  
+    │                          ╰────── Error occurred here.
+────╯

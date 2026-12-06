@@ -57,12 +57,15 @@ pub slang_solidity_v2_common::built_ins::BuiltIn::MsgSender
 pub slang_solidity_v2_common::built_ins::BuiltIn::MsgSig
 pub slang_solidity_v2_common::built_ins::BuiltIn::MsgValue
 pub slang_solidity_v2_common::built_ins::BuiltIn::Mulmod
+pub slang_solidity_v2_common::built_ins::BuiltIn::Now
 pub slang_solidity_v2_common::built_ins::BuiltIn::Require
 pub slang_solidity_v2_common::built_ins::BuiltIn::Revert
 pub slang_solidity_v2_common::built_ins::BuiltIn::Ripemd160
 pub slang_solidity_v2_common::built_ins::BuiltIn::Selfdestruct
 pub slang_solidity_v2_common::built_ins::BuiltIn::Sha256
+pub slang_solidity_v2_common::built_ins::BuiltIn::Sha3
 pub slang_solidity_v2_common::built_ins::BuiltIn::StringConcat
+pub slang_solidity_v2_common::built_ins::BuiltIn::Suicide
 pub slang_solidity_v2_common::built_ins::BuiltIn::Tx
 pub slang_solidity_v2_common::built_ins::BuiltIn::TxGasPrice
 pub slang_solidity_v2_common::built_ins::BuiltIn::TxOrigin
@@ -70,6 +73,7 @@ pub slang_solidity_v2_common::built_ins::BuiltIn::Type
 pub slang_solidity_v2_common::built_ins::BuiltIn::TypeCreationCode
 pub slang_solidity_v2_common::built_ins::BuiltIn::TypeEnumMax
 pub slang_solidity_v2_common::built_ins::BuiltIn::TypeEnumMin
+pub slang_solidity_v2_common::built_ins::BuiltIn::TypeGlobal
 pub slang_solidity_v2_common::built_ins::BuiltIn::TypeInterfaceId
 pub slang_solidity_v2_common::built_ins::BuiltIn::TypeMax
 pub slang_solidity_v2_common::built_ins::BuiltIn::TypeMin
@@ -6776,6 +6780,7 @@ impl core::marker::StructuralPartialEq for slang_solidity_v2_common::versions::L
 pub enum slang_solidity_v2_common::versions::LanguageVersionSpecifier
 pub slang_solidity_v2_common::versions::LanguageVersionSpecifier::From
 pub slang_solidity_v2_common::versions::LanguageVersionSpecifier::From::from: slang_solidity_v2_common::versions::LanguageVersion
+pub slang_solidity_v2_common::versions::LanguageVersionSpecifier::Never
 pub slang_solidity_v2_common::versions::LanguageVersionSpecifier::Range
 pub slang_solidity_v2_common::versions::LanguageVersionSpecifier::Range::from: slang_solidity_v2_common::versions::LanguageVersion
 pub slang_solidity_v2_common::versions::LanguageVersionSpecifier::Range::till: slang_solidity_v2_common::versions::LanguageVersion

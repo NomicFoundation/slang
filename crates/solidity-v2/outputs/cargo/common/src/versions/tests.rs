@@ -97,3 +97,13 @@ fn test_intersection_is_canonical() {
     assert_eq!(inner.intersect(&unbounded), inner.intersect(&inner));
     assert_ne!(unbounded.intersect(&inner), unbounded.intersect(&unbounded));
 }
+
+#[test]
+fn test_never_specifier() {
+    let never = LanguageVersionSpecifier::Never;
+    let from = LanguageVersionSpecifier::from(LanguageVersion::EARLIEST);
+
+    assert!(!never.contains(LanguageVersion::EARLIEST));
+    assert_eq!(never.intersect(&from), None);
+    assert_eq!(from.intersect(&never), None);
+}

@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[resolution/incompatible-built-in-version] Error: This built-in is not available in any supported version.
+   ╭─[input.sol:6:21]
+   │
+ 6 │         bytes32 x = sha3("");
+   │                     ──┬─  
+   │                       ╰─── Error occurred here.
+───╯

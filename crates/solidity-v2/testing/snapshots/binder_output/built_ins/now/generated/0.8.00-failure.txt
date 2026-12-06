@@ -1,7 +1,7 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
 Diagnostics:
-[resolution/identifier-not-found] Error: Identifier not found.
+[resolution/incompatible-built-in-version] Error: This built-in is not available in any supported version.
    ╭─[input.sol:5:9]
    │
  5 │         now; // deprecated in 0.7.0 in favor of block.timestamp
@@ -18,7 +18,7 @@ Definitions (2):
 ------------------------------------------------------------------------
 
 References (1):
-- Ref: ["now" @ input.sol:5:9] -> unresolved
+- Ref: ["now" @ input.sol:5:9] -> built-in
 
 ------------------------------------------------------------------------
 
@@ -37,5 +37,5 @@ Bindings:
    │                ╰─── name: 2
  5 │         now; // deprecated in 0.7.0 in favor of block.timestamp
    │         ─┬─  
-   │          ╰─── unresolved
+   │          ╰─── built-in
 ───╯

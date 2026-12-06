@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+   ╭─[input.sol:7:17]
+   │
+ 7 │             msg.slot := 1
+   │                 ──┬─  
+   │                   ╰─── Error occurred here.
+───╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+   ╭─[input.sol:8:23]
+   │
+ 8 │             keccak256.slot := 1
+   │                       ──┬─  
+   │                         ╰─── Error occurred here.
+───╯

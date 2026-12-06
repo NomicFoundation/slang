@@ -1,0 +1,11 @@
+{
+  "expected_solc_divergence": [
+    {
+      "specifier": {
+        "type": "From",
+        "from": "0.8.0"
+      },
+      "reason": "TODO(validation) SDR[843]: solc warns that the state variable shadows a builtin symbol (`Warning 2319`). Slang doesn't report that shadowing yet, so it stays silent. Neither side rejects the suffix, which is what this test asserts."
+    }
+  ]
+}

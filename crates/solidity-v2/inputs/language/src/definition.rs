@@ -4753,12 +4753,18 @@ IdentifierPathTailElement: (Period, IdentifierPathElement) = {
                         BuiltInDefinition(name = Keccak256),
                         BuiltInDefinition(name = Msg),
                         BuiltInDefinition(name = Mulmod),
+                        BuiltInDefinition(name = Now, enabled = Never),
                         BuiltInDefinition(name = Require),
                         BuiltInDefinition(name = Revert),
                         BuiltInDefinition(name = Ripemd160),
                         BuiltInDefinition(name = Selfdestruct),
                         BuiltInDefinition(name = Sha256),
-                        BuiltInDefinition(name = Tx)
+                        BuiltInDefinition(name = Sha3, enabled = Never),
+                        BuiltInDefinition(name = Suicide, enabled = Never),
+                        BuiltInDefinition(name = Tx),
+                        // In Solidity, 'type(...)' parses as a 'TypeExpression', so it never refers to the global 'type'.
+                        // But a Yul declaration can still shadow a Solidity global with the same name.
+                        BuiltInDefinition(name = TypeGlobal, enabled = Never)
                     ]
                 ),
                 BuiltInScope(

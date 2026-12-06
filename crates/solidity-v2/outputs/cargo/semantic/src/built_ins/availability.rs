@@ -1,5 +1,5 @@
 use slang_solidity_v2_common::evm_targets::EvmTarget;
-use slang_solidity_v2_common::versions::LanguageVersion;
+use slang_solidity_v2_common::versions::{LanguageVersion, LanguageVersionSpecifier};
 
 use crate::built_ins::InternalBuiltIn;
 use crate::built_ins::availability_specifiers::built_in_specifiers;
@@ -20,4 +20,22 @@ pub(crate) fn is_built_in_available(
 
     versions.is_none_or(|versions| versions.contains(language_version))
         && targets.is_none_or(|targets| targets.contains(evm_target))
+}
+
+/// Whether a declaration named after `built_in` shadows it, for the given
+/// language version and EVM target.
+///
+/// That's every available built-in, plus the ones that are never available,
+/// whose names still can't be taken: the removed `now`, `sha3` and `suicide`,
+/// and `type`.
+pub(crate) fn is_built_in_declared(
+    built_in: InternalBuiltIn,
+    language_version: LanguageVersion,
+    evm_target: EvmTarget,
+) -> bool {
+    is_built_in_available(built_in, language_version, evm_target)
+        || matches!(
+            built_in_specifiers(built_in),
+            (Some(LanguageVersionSpecifier::Never), _)
+        )
 }

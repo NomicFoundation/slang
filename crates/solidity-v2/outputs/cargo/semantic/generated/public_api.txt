@@ -180,12 +180,15 @@ pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::MsgSender
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::MsgSig
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::MsgValue
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Mulmod
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Now
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Require
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Revert
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Ripemd160
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Selfdestruct
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Sha256
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Sha3
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::StringConcat
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Suicide
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Tx
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::TxGasPrice
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::TxOrigin
@@ -193,6 +196,7 @@ pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Type(slang_solidity_
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::TypeCreationCode
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::TypeEnumMax(slang_solidity_v2_semantic::types::TypeId)
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::TypeEnumMin(slang_solidity_v2_semantic::types::TypeId)
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::TypeGlobal
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::TypeInterfaceId
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::TypeMax(slang_solidity_v2_semantic::types::TypeId)
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::TypeMin(slang_solidity_v2_semantic::types::TypeId)

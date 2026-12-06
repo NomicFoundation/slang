@@ -33,6 +33,9 @@ impl DiagnosticExtensions for IncompatibleBuiltInVersion {
                     "This built-in was introduced in version '{from}', and deprecated in version '{till}'."
                 )
             }
+            LanguageVersionSpecifier::Never => {
+                "This built-in is not available in any supported version.".to_owned()
+            }
         }
     }
 }
