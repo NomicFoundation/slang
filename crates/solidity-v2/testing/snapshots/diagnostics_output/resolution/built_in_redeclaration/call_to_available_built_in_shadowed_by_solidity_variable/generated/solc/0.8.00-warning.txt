@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[Warning 8261] Warning: Variable is shadowed in inline assembly by an instruction of the same name
+   ╭─[input.sol:6:9]
+   │
+ 6 │         uint returndatasize;
+   │         ─────────┬─────────  
+   │                  ╰─────────── Warning occurred here.
+───╯

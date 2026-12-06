@@ -172,6 +172,17 @@ impl Visitor for Pass<'_> {
         false
     }
 
+    fn enter_yul_function_call_expression(&mut self, node: &ir::YulFunctionCallExpression) -> bool {
+        match &node.operand {
+            ir::YulExpression::YulPath(path) => self.resolve_yul_path(path, AccessKind::Call),
+            operand => ir::visitor::accept_yul_expression(operand, self),
+        }
+        ir::visitor::accept_yul_arguments(&node.arguments, self);
+
+        // We already visited our children
+        false
+    }
+
     fn enter_yul_path(&mut self, items: &ir::YulPath) -> bool {
         self.resolve_yul_path(items, AccessKind::Read);
 
@@ -200,7 +211,15 @@ impl Pass<'_> {
 
         let resolution = if suffix.is_none() {
             let scope_id = self.current_scope_id();
-            self.resolve_symbol_in_yul_scope(scope_id, identifier.unparse())
+
+            match access {
+                AccessKind::Call => {
+                    self.resolve_called_symbol_in_yul_scope(scope_id, identifier.unparse())
+                }
+                AccessKind::Read | AccessKind::Write => {
+                    self.resolve_symbol_in_yul_scope(scope_id, identifier.unparse())
+                }
+            }
         } else {
             // If there is a suffix, we're looking for Solidity definitions
             // (state variables or functions) and we can skip the Yul scopes

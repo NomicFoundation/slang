@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 4778] Error: The "returndatasize" instruction is only available for Byzantium-compatible VMs (you are currently compiling for "__CURRENT_SOLC_EVM_VERSION__").
+    ╭─[input.sol:14:13]
+    │
+ 14 │             returndatasize()
+    │             ───────┬──────  
+    │                    ╰──────── Error occurred here.
+────╯
