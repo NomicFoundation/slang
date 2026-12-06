@@ -1,0 +1,6 @@
+{
+  "override_evm_target": {
+    "value": "Homestead",
+    "reason": "`returndatasize` needs a Byzantium target, and Homestead is pre-Byzantium and accepted by every supported solc, so the target gate fires at every language version."
+  }
+}

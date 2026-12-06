@@ -1,0 +1,11 @@
+{
+  "expected_solc_divergence": [
+    {
+      "specifier": {
+        "type": "Till",
+        "till": "0.8.2"
+      },
+      "reason": "Before '0.8.2' solc warns that the variable is shadowed in inline assembly by an instruction of the same name (`Warning 8261`). Slang has no equivalent warning, so it stays silent. Neither side rejects the call, which is what this test asserts."
+    }
+  ]
+}

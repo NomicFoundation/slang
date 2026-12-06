@@ -1,5 +1,5 @@
 use super::Pass;
-use crate::binder::{Resolution, ScopeId};
+use crate::binder::{Definition, Resolution, ScopeId};
 use crate::built_ins::{BuiltInsResolver, is_built_in_available};
 use crate::passes::common::filter_overridden_definitions;
 
@@ -53,6 +53,33 @@ impl Pass<'_> {
             self.binder.resolve_in_scope(scope_id, symbol),
         )
         .or_else(|| built_in.into())
+    }
+
+    // Resolves the name of a called Yul function. A Yul call never reaches a
+    // Solidity declaration, so a built-in of that name wins over one even when
+    // the built-in is unavailable: the call is then reported as needing a later
+    // version/target, instead of binding to the Solidity declaration.
+    pub(super) fn resolve_called_symbol_in_yul_scope(
+        &self,
+        scope_id: ScopeId,
+        symbol: &str,
+    ) -> Resolution {
+        let resolution = self.resolve_symbol_in_yul_scope(scope_id, symbol);
+        let Some(built_in) = BuiltInsResolver::lookup_yul_global(symbol) else {
+            return resolution;
+        };
+
+        let is_yul_definition = resolution
+            .as_definition_id()
+            .and_then(|node_id| self.binder.find_definition_by_id(node_id))
+            .is_some_and(Definition::is_yul);
+
+        match resolution {
+            Resolution::Definition(_) | Resolution::Ambiguous(_) if !is_yul_definition => {
+                Resolution::BuiltIn(built_in)
+            }
+            _ => resolution,
+        }
     }
 
     pub(super) fn resolve_symbol_in_enclosing_solidity_scope(&self, symbol: &str) -> Resolution {

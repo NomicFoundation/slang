@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[Warning 8261] Warning: Variable is shadowed in inline assembly by an instruction of the same name
+   ╭─[input.sol:5:5]
+   │
+ 5 │     function returndatasize() internal pure {}
+   │     ─────────────────────┬────────────────────  
+   │                          ╰────────────────────── Warning occurred here.
+───╯
+
+[Warning 8261] Warning: Variable is shadowed in inline assembly by an instruction of the same name
+   ╭─[input.sol:7:5]
+   │
+ 7 │     function returndatasize(uint256) internal pure {}
+   │     ────────────────────────┬────────────────────────  
+   │                             ╰────────────────────────── Warning occurred here.
+───╯
+
+[TypeError 4778] Error: The "returndatasize" instruction is only available for Byzantium-compatible VMs (you are currently compiling for "__CURRENT_SOLC_EVM_VERSION__").
+    ╭─[input.sol:14:13]
+    │
+ 14 │             returndatasize()
+    │             ───────┬──────  
+    │                    ╰──────── Error occurred here.
+────╯
