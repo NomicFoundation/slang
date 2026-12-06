@@ -221,9 +221,6 @@ impl Pass<'_> {
 
     /// The externally visible members of the contract or library `this`
     /// names, starting at it in the linearisation.
-    // TODO(validation) SDR[34]: for `this` resolutions we need to check that
-    // the returned definitions are externally available (ie. either
-    // `external` or `public`)
     fn lookup_member_of_this(&self, symbol: &str) -> Resolution {
         let Some(scope_id) = self.current_contract_scope_id() else {
             return Resolution::Unresolved;

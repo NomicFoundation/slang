@@ -636,11 +636,6 @@ fn filter_overridden_functions(
                 }
             }
             Definition::StateVariable(state_variable) => {
-                // TODO(validation) SDR[36]: the state variable should have the
-                // `override` attribute and the rest of the definitions should
-                // be either functions with the correct signature, state
-                // variables or private variables or constants.
-                //
                 // Remember the getter type if present to override functions in
                 // bases.
                 if let Some(getter_type_id) = state_variable.getter_type_id() {
