@@ -1303,6 +1303,11 @@ mod variables {
     }
 
     #[test]
+    fn initializer_shadowing() -> Result<()> {
+        run("variables", "initializer_shadowing")
+    }
+
+    #[test]
     fn local_vars() -> Result<()> {
         run("variables", "local_vars")
     }

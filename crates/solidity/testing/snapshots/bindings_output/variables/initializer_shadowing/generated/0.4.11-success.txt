@@ -1,0 +1,92 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+References and definitions: 
+    ╭─[input.sol:1:1]
+    │
+  1 │ contract T {
+    │          ┬  
+    │          ╰── name: 1
+  2 │     struct L {
+    │            ┬  
+    │            ╰── name: 2
+  3 │         int256 amount;
+    │                ───┬──  
+    │                   ╰──── name: 3
+    │ 
+  5 │     mapping(address => L) public locked;
+    │                        ┬         ───┬──  
+    │                        ╰───────────────── ref: 2
+    │                                     │    
+    │                                     ╰──── name: 4
+  6 │     int256 public pair;
+    │                   ──┬─  
+    │                     ╰─── name: 5
+    │ 
+  8 │     function f(address a) public returns (int256) {
+    │              ┬         ┬  
+    │              ╰──────────── name: 6
+    │                        │  
+    │                        ╰── name: 7
+  9 │         int256 locked = locked[a].amount;
+    │                ───┬──   ───┬── ┬  ───┬──  
+    │                   ╰─────────────────────── name: 8
+    │                            │   │     │    
+    │                            ╰────────────── ref: 8
+    │                                │     │    
+    │                                ╰────────── ref: 7
+    │                                      │    
+    │                                      ╰──── ref: 3
+ 10 │         (int256 pair, int256 other) = (pair, locked);
+    │                 ──┬─         ──┬──     ──┬─  ───┬──  
+    │                   ╰────────────────────────────────── name: 9
+    │                                │         │      │    
+    │                                ╰───────────────────── name: 10
+    │                                          │      │    
+    │                                          ╰─────────── ref: 9
+    │                                                 │    
+    │                                                 ╰──── ref: 8
+ 11 │         return locked + pair + other;
+    │                ───┬──   ──┬─   ──┬──  
+    │                   ╰─────────────────── ref: 8
+    │                           │      │    
+    │                           ╰─────────── ref: 9
+    │                                  │    
+    │                                  ╰──── ref: 10
+────╯
+Definiens: 
+    ╭─[input.sol:1:1]
+    │
+  1 │ ╭───│ ▶ contract T {
+  2 │ │   ╭─▶     struct L {
+  3 │ │   │           int256 amount;
+    │ │   │   ───────────┬───────────  
+    │ │   │              ╰───────────── definiens: 3
+  4 │ │   ├─▶     }
+    │ │   │           
+    │ │   ╰─────────── definiens: 2
+  5 │ │           mapping(address => L) public locked;
+    │ │       ────────────────────┬────────────────────  
+    │ │                           ╰────────────────────── definiens: 4
+  6 │ │ │         int256 public pair;
+    │ │ │     ────────────┬───────────  
+    │ │ │                 ╰───────────── definiens: 5
+  7 │ │ ╭───▶ 
+  8 │ │ │         function f(address a) public returns (int256) {
+    │ │ │                    ────┬────  
+    │ │ │                        ╰────── definiens: 7
+  9 │ │ │             int256 locked = locked[a].amount;
+    │ │ │     ─────────────────────┬────────────────────  
+    │ │ │                          ╰────────────────────── definiens: 8
+ 10 │ │ │             (int256 pair, int256 other) = (pair, locked);
+    │ │ │              ─────┬───── ──────┬──────  
+    │ │ │                   ╰───────────────────── definiens: 9
+    │ │ │                                │        
+    │ │ │                                ╰──────── definiens: 10
+    ┆ ┆ ┆     
+ 12 │ │ ├───▶     }
+    │ │ │             
+    │ │ ╰───────────── definiens: 6
+ 13 │ ├─────▶ }
+    │ │           
+    │ ╰─────────── definiens: 1
+────╯
