@@ -35,6 +35,9 @@ impl DiagnosticExtensions for IncompatibleSyntaxVersion {
                     "This syntax was introduced in version '{from}', and deprecated in version '{till}'."
                 )
             }
+            LanguageVersionSpecifier::Never => {
+                "This syntax is not available in any supported version.".to_owned()
+            }
         }
     }
 }

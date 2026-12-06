@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[DeclarationError 4718] Error: Multiple matching identifiers. Resolving overloaded identifiers is not supported.
+   ╭─[input.sol:9:22]
+   │
+ 9 │             let a := require.slot
+   │                      ──────┬─────  
+   │                            ╰─────── Error occurred here.
+───╯
+
+[DeclarationError 4718] Error: Multiple matching identifiers. Resolving overloaded identifiers is not supported.
+    ╭─[input.sol:10:22]
+    │
+ 10 │             let b := revert.slot
+    │                      ─────┬─────  
+    │                           ╰─────── Error occurred here.
+────╯

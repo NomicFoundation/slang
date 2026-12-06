@@ -30,7 +30,7 @@ use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_common::versions::LanguageVersion;
 
 use crate::binder::{Binder, Definition, Resolution, Scope, ScopeId};
-use crate::built_ins::{BuiltInsResolver, is_built_in_available};
+use crate::built_ins::{BuiltInsResolver, is_built_in_available, is_built_in_declared};
 use crate::passes::common::conflicts::conflicting_definition;
 
 /// Why a Yul declaration is not allowed, used to pick the diagnostic to report.
@@ -213,11 +213,13 @@ fn find_shadowed_solidity_declaration(
         shadows_local.then_some(YulConflict::Redeclaration)
     } else {
         // A `let` variable may shadow nothing visible from outside the block:
-        // any resolved Solidity declaration, or failing that a Solidity built-in
-        // (e.g. `let msg := 1`), is an illegal shadow. A built-in only shadows
-        // once it exists for the current version/target.
+        // any resolved Solidity declaration, or failing that a Solidity global
+        // (e.g. `let msg := 1`), is an illegal shadow. A built-in the
+        // version/target lacks only shadows if it's never available
+        // (`let now := 1`), not if it comes later (`let erc7201 := 1` before
+        // 0.8.35).
         let shadows_built_in = BuiltInsResolver::lookup_global(symbol)
-            .is_some_and(|built_in| is_built_in_available(built_in, language_version, evm_target));
+            .is_some_and(|built_in| is_built_in_declared(built_in, language_version, evm_target));
         let shadows_external = matches!(
             resolution,
             Resolution::Definition(_) | Resolution::Ambiguous(_)

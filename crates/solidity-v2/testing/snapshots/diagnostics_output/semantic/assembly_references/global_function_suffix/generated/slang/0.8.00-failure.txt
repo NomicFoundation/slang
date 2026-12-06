@@ -1,0 +1,51 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 6
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+    ╭─[input.sol:10:32]
+    │
+ 10 │             let a := keccak256.slot
+    │                                ──┬─  
+    │                                  ╰─── Error occurred here.
+────╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+    ╭─[input.sol:11:29]
+    │
+ 11 │             let b := addmod.offset
+    │                             ───┬──  
+    │                                ╰──── Error occurred here.
+────╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+    ╭─[input.sol:12:30]
+    │
+ 12 │             let c := gasleft.length
+    │                              ───┬──  
+    │                                 ╰──── Error occurred here.
+────╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+    ╭─[input.sol:13:32]
+    │
+ 13 │             let d := ecrecover.slot
+    │                                ──┬─  
+    │                                  ╰─── Error occurred here.
+────╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+    ╭─[input.sol:14:35]
+    │
+ 14 │             let e := selfdestruct.slot
+    │                                   ──┬─  
+    │                                     ╰─── Error occurred here.
+────╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+    ╭─[input.sol:17:29]
+    │
+ 17 │                 r := mulmod.slot
+    │                             ──┬─  
+    │                               ╰─── Error occurred here.
+────╯

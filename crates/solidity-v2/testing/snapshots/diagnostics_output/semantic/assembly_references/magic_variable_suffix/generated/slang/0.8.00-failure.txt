@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+   ╭─[input.sol:8:26]
+   │
+ 8 │             let a := msg.slot
+   │                          ──┬─  
+   │                            ╰─── Error occurred here.
+───╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+   ╭─[input.sol:9:28]
+   │
+ 9 │             let b := block.offset
+   │                            ───┬──  
+   │                               ╰──── Error occurred here.
+───╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+    ╭─[input.sol:10:25]
+    │
+ 10 │             let c := tx.length
+    │                         ───┬──  
+    │                            ╰──── Error occurred here.
+────╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+    ╭─[input.sol:11:26]
+    │
+ 11 │             let d := abi.slot
+    │                          ──┬─  
+    │                            ╰─── Error occurred here.
+────╯

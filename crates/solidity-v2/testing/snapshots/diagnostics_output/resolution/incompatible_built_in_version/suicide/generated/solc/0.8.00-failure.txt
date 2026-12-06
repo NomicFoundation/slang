@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 8050] Error: "suicide" has been deprecated in favour of "selfdestruct".
+   ╭─[input.sol:6:9]
+   │
+ 6 │         suicide(payable(0x0000000000000000000000000000000000000001));
+   │         ───┬───  
+   │            ╰───── Error occurred here.
+───╯

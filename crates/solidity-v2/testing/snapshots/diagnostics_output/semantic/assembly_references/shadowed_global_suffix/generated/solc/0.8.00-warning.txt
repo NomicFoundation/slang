@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[Warning 2319] Warning: This declaration shadows a builtin symbol.
+   ╭─[input.sol:5:5]
+   │
+ 5 │     uint256 msg;
+   │     ─────┬─────  
+   │          ╰─────── Warning occurred here.
+───╯
