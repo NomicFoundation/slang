@@ -150,15 +150,11 @@ impl Binder {
         symbol: &str,
         options: ResolveOptions,
     ) -> Resolution {
-        // Libraries are not linearised, and neither is a contract whose bases
-        // failed to linearise: only the scope's own members can be searched.
-        let Some(linearisations) = self.linearisations.get(&contract_scope.node_id) else {
-            return self.resolve_in_own_contract_scope(contract_scope, symbol, options);
-        };
         // Search for the symbol in the linearised bases *in-order*.
+        let linearisations = self.get_linearised_bases(contract_scope.node_id);
         let linearisations = match options {
             ResolveOptions::Internal | ResolveOptions::External | ResolveOptions::Qualified => {
-                linearisations.as_slice()
+                linearisations
             }
             ResolveOptions::Declared => {
                 return self.resolve_in_own_contract_scope(contract_scope, symbol, options);

@@ -174,7 +174,7 @@ impl ReferenceCollector<'_> {
         self.enclosing_definition.is_some_and(|definition| {
             self.binder
                 .get_linearised_bases(definition)
-                .is_some_and(|bases| bases.contains(&contract_id))
+                .contains(&contract_id)
         })
     }
 

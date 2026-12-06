@@ -169,9 +169,11 @@ const PARAMETER_SCOPE_NODE_KINDS: &[NodeKind] = &[
 ];
 
 /// IR node kinds that get linearised (one `linearisations` entry each).
-/// Libraries are not inheritable and so are not linearised.
-const LINEARISATION_KINDS: &[NodeKind] =
-    &[NodeKind::ContractDefinition, NodeKind::InterfaceDefinition];
+const LINEARISATION_KINDS: &[NodeKind] = &[
+    NodeKind::ContractDefinition,
+    NodeKind::InterfaceDefinition,
+    NodeKind::LibraryDefinition,
+];
 
 /// Comparison operators (one `common_operand_typing` entry each). Their
 /// operands reconcile to a common type that is recorded apart from the
@@ -208,7 +210,7 @@ pub(crate) struct BinderCapacities {
     /// vec). Slight **over**-count (modifier parameter scopes, non-public state
     /// variables); harmless for a `Vec`, which reserves exactly.
     pub scopes: usize,
-    /// Linearised contracts/interfaces (`linearisations`). **Exact.**
+    /// Linearised contracts/interfaces/libraries (`linearisations`). **Exact.**
     pub linearisations: usize,
     /// `assembly` statements (`assembly_blocks`). **Exact.**
     pub assembly_blocks: usize,

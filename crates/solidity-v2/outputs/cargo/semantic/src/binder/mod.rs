@@ -320,8 +320,14 @@ impl Binder {
         }
     }
 
-    pub fn get_linearised_bases(&self, node_id: NodeId) -> Option<&Vec<NodeId>> {
-        self.linearisations.get(&node_id)
+    /// The linearisation of a contract, interface or library: the type itself,
+    /// then its bases, most derived first. Empty for a type whose bases can't be linearised.
+    ///
+    /// Panics if `node_id` isn't a contract, interface or library.
+    pub fn get_linearised_bases(&self, node_id: NodeId) -> &[NodeId] {
+        self.linearisations
+            .get(&node_id)
+            .expect("p2 linearises every contract, interface and library")
     }
 
     #[cfg(test)]

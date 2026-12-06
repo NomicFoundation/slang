@@ -237,9 +237,8 @@ fn is_free_or_library_function(binder: &Binder, definition_id: NodeId) -> bool {
 /// bases failed to linearise is reported on its own, so anything may be one of
 /// its bases.
 fn definition_is_base_of_contract(binder: &Binder, base_id: NodeId, contract_id: NodeId) -> bool {
-    binder
-        .get_linearised_bases(contract_id)
-        .is_none_or(|bases| bases.iter().skip(1).any(|base| *base == base_id))
+    let bases = binder.get_linearised_bases(contract_id);
+    bases.is_empty() || bases.iter().skip(1).any(|base| *base == base_id)
 }
 
 /// Whether the member `member_id` is declared in `contract_id` or in one of its
@@ -253,14 +252,8 @@ fn definition_is_in_hierarchy_of_contract(
     let Some(owner_id) = binder.enclosing_definition_node_id(member_id) else {
         return false;
     };
-    owner_id == contract_id
-        || match binder.get_linearised_bases(contract_id) {
-            Some(bases) => bases.contains(&owner_id),
-            None => !matches!(
-                binder.find_definition_by_id(contract_id),
-                Some(Definition::Library(_))
-            ),
-        }
+    let bases = binder.get_linearised_bases(contract_id);
+    owner_id == contract_id || bases.is_empty() || bases.contains(&owner_id)
 }
 
 /// Why an `IdentifierPath` resolution stops at one of its identifiers.

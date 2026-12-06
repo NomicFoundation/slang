@@ -145,6 +145,7 @@ contract Test is Base, Foo { // Base should resolve to the contract, not the var
 
     let mut expected = Map::default();
     expected.insert("Base".to_string(), vec!["Base".to_string()]);
+    expected.insert("Foo".to_string(), vec!["Foo".to_string()]);
     expected.insert(
         "Test".to_string(),
         vec!["Test".to_string(), "Base".to_string()],

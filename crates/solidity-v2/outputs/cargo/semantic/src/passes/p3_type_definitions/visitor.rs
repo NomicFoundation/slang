@@ -50,11 +50,7 @@ impl Visitor for Pass<'_> {
         }));
         self.current_receiver_type = Some(type_id);
 
-        if let Some(bases) = self.binder.get_linearised_bases(node.id())
-            && !bases.is_empty()
-        {
-            self.register_super_types(type_id, &bases.clone());
-        }
+        self.register_super_types(type_id, node.id());
 
         true
     }
@@ -74,11 +70,7 @@ impl Visitor for Pass<'_> {
         }));
         self.current_receiver_type = Some(type_id);
 
-        if let Some(bases) = self.binder.get_linearised_bases(node.id())
-            && !bases.is_empty()
-        {
-            self.register_super_types(type_id, &bases.clone());
-        }
+        self.register_super_types(type_id, node.id());
 
         true
     }

@@ -636,8 +636,8 @@ impl Visitor for Pass<'_> {
     fn visit_super_keyword(&mut self, node: &ir::SuperKeyword) {
         // `super` is anchored at the contract it is written in, which is the
         // lexical one here; the contract being compiled decides the
-        // linearisation the enclosing contract is searched in. A library is in no
-        // linearisation, so it encloses nothing.
+        // linearisation the enclosing contract is searched in. A library can't
+        // be inherited from, so it encloses nothing.
         let enclosing_contract = self.current_contract_node_id().filter(|node_id| {
             matches!(
                 self.binder

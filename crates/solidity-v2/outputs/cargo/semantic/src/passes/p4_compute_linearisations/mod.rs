@@ -172,13 +172,7 @@ impl<'a> HierarchyChecker<'a> {
         reported_duplicate: &'a mut Set<NodeId>,
         definition_id: NodeId,
     ) {
-        // Only contracts and interfaces are linearised; a library's hierarchy
-        // is just itself.
-        let own_hierarchy = [definition_id];
-        let linearised_bases: &[NodeId] = match binder.get_linearised_bases(definition_id) {
-            Some(linearised_bases) => linearised_bases,
-            None => &own_hierarchy,
-        };
+        let linearised_bases = binder.get_linearised_bases(definition_id);
         let contract = match binder.find_definition_by_id(definition_id) {
             Some(Definition::Contract(contract)) => Some(&contract.ir_node),
             _ => None,

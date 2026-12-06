@@ -22,17 +22,9 @@ impl<'a> ContractDefinitionStruct<'a> {
     /// self) in the order given by the C3 linearisation, with self contract
     /// always first
     pub fn linearised_bases(&self) -> Vec<ContractBase<'a>> {
-        let Some(base_node_ids) = self
-            .semantic()
+        self.semantic()
             .binder()
             .get_linearised_bases(self.ir_node().id())
-        else {
-            // TODO(validation) SDR[4]: once we have validation implemented, this
-            // branch should not be reachable, or we should generate an error
-            // while building the `SemanticAnalysis`.
-            return Vec::new();
-        };
-        base_node_ids
             .iter()
             .map(|node_id| {
                 let base_definition = Definition::try_create(*node_id, self.semantic())

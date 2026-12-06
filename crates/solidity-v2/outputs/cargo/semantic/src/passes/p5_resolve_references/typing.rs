@@ -934,7 +934,7 @@ impl Pass<'_> {
         !self
             .binder
             .get_linearised_bases(current_contract_id)
-            .is_some_and(|bases| bases.contains(&contract_id))
+            .contains(&contract_id)
     }
 
     /// Returns the typing of the *receiver* of a call — the operand of the
