@@ -65,7 +65,7 @@ For npm, the bytes a reviewer signs off on are exactly the bytes that get upload
 
 ## Managing Dependencies
 
-Automated dependency updates are handled by [Renovate](https://docs.renovatebot.com/) via `$REPO_ROOT/renovate.json`. The config runs on a weekly schedule (Mondays) and covers `cargo`, `npm`, `pipenv`, `github-actions`, `hermit`, and `dockerfile` dependencies.
+Automated dependency updates are handled by [Renovate](https://docs.renovatebot.com/) via `$REPO_ROOT/renovate.json`. The config runs on a monthly schedule (first day of the month, before 9am UTC) and covers `cargo`, `npm`, `pipenv`, `github-actions`, `hermit`, and `dockerfile` dependencies.
 
 **Grouping strategy:** minor and patch updates are grouped into a single PR per ecosystem to reduce review overhead. Major-version bumps arrive as individual PRs, since they often require code changes. GitHub Actions updates are grouped including majors.
 
