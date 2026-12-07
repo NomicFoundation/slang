@@ -96,6 +96,15 @@ impl Pass<'_> {
         }
     }
 
+    /// Whether `operand_typing` reaches members as a contract value, ie. is
+    /// `this` in a contract or a value of a contract or interface type.
+    pub(super) fn is_contract_value(&self, operand_typing: &Typing) -> bool {
+        matches!(
+            self.member_context(operand_typing),
+            MemberContext::ContractValue { .. }
+        )
+    }
+
     /// Resolves `symbol` as a member reached in `context`. A function
     /// overridden by another candidate is dropped: `super` compares the
     /// functions as declared, and every other context by selector.
