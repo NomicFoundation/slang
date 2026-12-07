@@ -345,6 +345,13 @@ impl Definition {
         )
     }
 
+    /// Whether a member of a contract can be reached through the contract's
+    /// name used as a value: neither a private member nor a modifier, not even
+    /// from within the contract itself.
+    pub(crate) fn is_reachable_through_contract_name(&self) -> bool {
+        !self.is_private() && !matches!(self, Self::Modifier(_))
+    }
+
     /// Whether this is a function, state variable or constant declared
     /// `private`.
     pub(crate) fn is_private(&self) -> bool {
