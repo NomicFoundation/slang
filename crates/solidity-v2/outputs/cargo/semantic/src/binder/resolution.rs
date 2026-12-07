@@ -9,43 +9,48 @@ use super::{
     Binder, Definition, DefinitionIds, FileScope, Resolution, ResolvedDefinitions, Scope, ScopeId,
 };
 
-/// This controls visibility filtering and how to use the linearisation when
-/// performing a contract scope resolution.
-#[derive(Clone, Copy, Eq, PartialEq)]
-enum ResolveOptions {
-    /// Use all the linearised bases in order for an internal lookup.
-    Internal,
-    /// Use all bases and only excludes private members in bases types (used for
-    /// identifier paths, eg. type names).
+/// How a name written in source looks up a member of a contract. The form
+/// decides both which contracts are searched and which members are seen.
+#[derive(Clone, Copy)]
+enum ContractMemberLookup {
+    /// A bare name inside the contract, or inside a contract derived from it.
+    /// Searches the whole linearisation, and sees private members of the
+    /// contract itself and internally visible members of its bases.
+    Bare,
+    /// A qualified name outside an expression, like the type in `C.S x` or
+    /// the modifier `C.m` in a function header. Searches the whole
+    /// linearisation, and sees every member except a private one of a base.
     Qualified,
-    /// Only the contract's own members, reached through its name used as a
-    /// value (eg. `emit C.E()` or `C.f.selector`): see
-    /// `Definition::is_reachable_through_contract_name`.
-    Declared,
+    /// A qualified name in an expression, like `C.f.selector`, or the event
+    /// of an `emit C.E()` and the error of a `revert C.Err()`. Searches only
+    /// the contract itself, and sees a member that is not private and is
+    /// usable in an expression: see
+    /// `Definition::is_contract_member_usable_in_expression`.
+    QualifiedExpression,
 }
 
 /// Which contracts of its linearisation a lookup in a contract scope walks,
 /// most derived first. Which of the members found it keeps is up to the
 /// lookup.
 #[derive(Clone, Copy)]
-pub(crate) enum ContractSearch {
+pub(crate) enum ContractsToSearch {
     /// The contract and all its bases: a name inside it, or a member of a
     /// value of its type.
-    Linearisation,
+    All,
     /// The contract `node_id` and the bases after it, for `this` in it.
-    From(NodeId),
+    StartingAt(NodeId),
     /// The bases after the contract `node_id`, for `super` in it.
     After(NodeId),
     /// Only the contract itself, for its name used as a value.
-    Own,
+    OnlyItself,
 }
 
-impl ResolveOptions {
-    /// Whether a lookup under these options can see `definition`, declared in
-    /// the contract being searched (`in_own_contract`) or in one of its bases.
+impl ContractMemberLookup {
+    /// Whether this lookup can see `definition`, declared in the contract
+    /// being searched (`in_own_contract`) or in one of its bases.
     fn can_see(self, definition: &Definition, in_own_contract: bool) -> bool {
         match self {
-            Self::Internal => {
+            Self::Bare => {
                 if in_own_contract {
                     definition.is_private_or_internally_visible()
                 } else {
@@ -57,7 +62,9 @@ impl ResolveOptions {
                     || definition.is_internally_visible()
                     || definition.is_externally_visible()
             }
-            Self::Declared => definition.is_reachable_through_contract_name(),
+            Self::QualifiedExpression => {
+                !definition.is_private() && definition.is_contract_member_usable_in_expression()
+            }
         }
     }
 }
@@ -148,27 +155,27 @@ impl Binder {
         &self,
         contract_scope: &ContractScope,
         symbol: &str,
-        options: ResolveOptions,
+        lookup: ContractMemberLookup,
     ) -> Resolution {
-        let search = match options {
-            ResolveOptions::Internal | ResolveOptions::Qualified => ContractSearch::Linearisation,
-            ResolveOptions::Declared => ContractSearch::Own,
+        let search = match lookup {
+            ContractMemberLookup::Bare | ContractMemberLookup::Qualified => ContractsToSearch::All,
+            ContractMemberLookup::QualifiedExpression => ContractsToSearch::OnlyItself,
         };
         let Some(contracts) = self.contracts_to_search(contract_scope, search) else {
-            return self.resolve_in_own_contract_scope(contract_scope, symbol, options);
+            return self.resolve_in_own_contract_scope(contract_scope, symbol, lookup);
         };
         let (mut results, most_derived_count) =
             self.collect_contract_members(contracts, symbol, |definition, in_own_contract| {
-                options.can_see(definition, in_own_contract)
+                lookup.can_see(definition, in_own_contract)
             });
 
         // A bare name whose most derived candidate is a state variable
         // denotes it, hiding same-named functions inherited from a base.
         // Those stay reachable qualified or externally, which resolve
-        // under the other options. Only the bases are dropped, so a name
+        // under the other lookups. Only the bases are dropped, so a name
         // redeclared within one contract stays ambiguous.
         if results.len() > most_derived_count
-            && matches!(options, ResolveOptions::Internal)
+            && matches!(lookup, ContractMemberLookup::Bare)
             && let Some(definition_id) = results.first()
             && matches!(
                 self.definitions.get(definition_id),
@@ -183,27 +190,28 @@ impl Binder {
 
     /// The contracts of the linearisation of `contract_scope` that `search`
     /// walks, most derived first. `None` when only the contract itself is
-    /// searched: for `ContractSearch::Own`, and for a contract that is not
-    /// linearised, like a library or one whose bases failed to linearise.
+    /// searched: for `ContractsToSearch::OnlyItself`, and for a contract that
+    /// is not linearised, like a library or one whose bases failed to
+    /// linearise.
     fn contracts_to_search(
         &self,
         contract_scope: &ContractScope,
-        search: ContractSearch,
+        search: ContractsToSearch,
     ) -> Option<&[NodeId]> {
         let linearisation = match search {
-            ContractSearch::Own => return None,
+            ContractsToSearch::OnlyItself => return None,
             _ => self.linearisations.get(&contract_scope.node_id)?,
         };
         let position = |node_id: NodeId| linearisation.iter().position(|id| *id == node_id);
         Some(match search {
-            ContractSearch::Linearisation => linearisation.as_slice(),
-            ContractSearch::From(node_id) => {
+            ContractsToSearch::All => linearisation.as_slice(),
+            ContractsToSearch::StartingAt(node_id) => {
                 position(node_id).map_or(&[], |index| &linearisation[index..])
             }
-            ContractSearch::After(node_id) => {
+            ContractsToSearch::After(node_id) => {
                 position(node_id).map_or(&[], |index| &linearisation[index + 1..])
             }
-            ContractSearch::Own => unreachable!("only the contract itself is searched"),
+            ContractsToSearch::OnlyItself => unreachable!("only the contract itself is searched"),
         })
     }
 
@@ -242,22 +250,22 @@ impl Binder {
     }
 
     /// Resolves `symbol` among the members `contract_scope` declares itself,
-    /// without its bases, filtered by what `options` can see.
+    /// without its bases, filtered by what `lookup` can see.
     fn resolve_in_own_contract_scope(
         &self,
         contract_scope: &ContractScope,
         symbol: &str,
-        options: ResolveOptions,
+        lookup: ContractMemberLookup,
     ) -> Resolution {
         let Some(definitions) = contract_scope.definitions.get(symbol) else {
             return Resolution::Unresolved;
         };
         // A qualified lookup sees all of a scope's own members.
         let can_see =
-            |definition_id: &NodeId| options.can_see(&self.definitions[definition_id], true);
+            |definition_id: &NodeId| lookup.can_see(&self.definitions[definition_id], true);
         // NOTE(perf): the double check if we need to filter is cheaper than
         // always copying and collecting the results.
-        if matches!(options, ResolveOptions::Qualified) || definitions.iter().all(can_see) {
+        if matches!(lookup, ContractMemberLookup::Qualified) || definitions.iter().all(can_see) {
             Resolution::from(definitions.as_slice())
         } else {
             let results: DefinitionIds = definitions.iter().copied().filter(can_see).collect();
@@ -283,7 +291,7 @@ impl Binder {
                 self.resolve_in_contract_scope_internal(
                     contract_scope,
                     symbol,
-                    ResolveOptions::Internal,
+                    ContractMemberLookup::Bare,
                 )
                 .or_else(|| {
                     // Otherwise, delegate to the containing file scope.
@@ -511,7 +519,7 @@ impl Binder {
             Scope::Contract(contract_scope) => self.resolve_in_contract_scope_internal(
                 contract_scope,
                 symbol,
-                ResolveOptions::Qualified,
+                ContractMemberLookup::Qualified,
             ),
             Scope::Enum(enum_scope) => enum_scope.definitions.get(symbol).into(),
             Scope::File(file_scope) => {
@@ -543,16 +551,19 @@ impl Binder {
     /// used when resolving members in an identifier path in a value context
     /// (eg. `emit C.E()`, or `C.f.selector`) as opposed to a typing context
     /// (eg. `C.S var`) where the member is searched in all inherited bases.
-    /// See `ResolveOptions::Declared` for what a contract exposes this way.
+    /// See `ContractMemberLookup::QualifiedExpression` for what a contract
+    /// exposes this way.
     pub(crate) fn resolve_in_scope_as_expression_member(
         &self,
         scope_id: ScopeId,
         symbol: &str,
     ) -> Resolution {
         match self.get_scope_by_id(scope_id) {
-            Scope::Contract(contract_scope) => {
-                self.resolve_in_own_contract_scope(contract_scope, symbol, ResolveOptions::Declared)
-            }
+            Scope::Contract(contract_scope) => self.resolve_in_own_contract_scope(
+                contract_scope,
+                symbol,
+                ContractMemberLookup::QualifiedExpression,
+            ),
             _ => self.resolve_in_scope_as_namespace(scope_id, symbol),
         }
     }
@@ -564,7 +575,7 @@ impl Binder {
         &self,
         scope_id: ScopeId,
         symbol: &str,
-        search: ContractSearch,
+        search: ContractsToSearch,
         keep: impl Fn(&Definition) -> bool,
     ) -> Option<DefinitionIds> {
         let Scope::Contract(contract_scope) = self.get_scope_by_id(scope_id) else {

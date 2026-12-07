@@ -820,6 +820,14 @@ mod resolution {
         }
 
         #[test]
+        fn member_of_this_in_free_function() -> Result<()> {
+            run(
+                "resolution/identifier_not_found",
+                "member_of_this_in_free_function",
+            )
+        }
+
+        #[test]
         fn private_inherited_function() -> Result<()> {
             run(
                 "resolution/identifier_not_found",
@@ -2240,6 +2248,14 @@ mod resolution {
             run(
                 "resolution/member_not_found",
                 "attached_array_with_narrower_elements",
+            )
+        }
+
+        #[test]
+        fn attached_function_via_contract_name() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "attached_function_via_contract_name",
             )
         }
 
