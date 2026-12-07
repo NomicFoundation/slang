@@ -31,9 +31,9 @@ pub(super) enum MemberContext {
     /// the contract: functions as external, and state variables as their
     /// getters.
     ContractValue { type_id: TypeId, is_this: bool },
-    /// The operand is `this` in a library. The access names an externally
-    /// visible function of the library, which is still called internally.
-    /// Functions attached to the library's type are not reached.
+    /// The operand is `this` in a library. The access names none of the
+    /// library's members, not even a public function, and no function attached
+    /// to the library's type.
     LibraryThis { type_id: TypeId },
     /// The operand is the name of a type or of an import, used as a value. The
     /// access names a member the type declares itself or a function attached
@@ -203,9 +203,6 @@ impl Pass<'_> {
                     .expect("a contract has a scope");
                 Some((scope_id, ContractSearch::After(contract_id)))
             }
-            // TODO(validation) SDR[34]: for `this` resolutions we need to
-            // check that the returned definitions are externally available
-            // (ie. either `external` or `public`)
             MemberContext::ContractValue { is_this: true, .. }
             | MemberContext::LibraryThis { .. } => {
                 let scope_id = self.current_contract_scope_id()?;
@@ -237,9 +234,8 @@ impl Pass<'_> {
     fn reaches_member(&self, context: MemberContext, definition: &Definition) -> bool {
         match context {
             // `this` and a contract value reach what is externally visible.
-            MemberContext::ContractValue { .. } | MemberContext::LibraryThis { .. } => {
-                definition.is_externally_visible()
-            }
+            MemberContext::ContractValue { .. } => definition.is_externally_visible(),
+            MemberContext::LibraryThis { .. } => false,
             // `super` reaches the implemented functions of the bases, and
             // nothing else: not unimplemented functions, state variables,
             // constants, or type definitions.
