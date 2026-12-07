@@ -2381,6 +2381,14 @@ mod resolution {
         }
 
         #[test]
+        fn inherited_internal_function_via_this() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "inherited_internal_function_via_this",
+            )
+        }
+
+        #[test]
         fn interface_id_on_concrete_contract() -> Result<()> {
             run(
                 "resolution/member_not_found",
@@ -2579,6 +2587,14 @@ mod resolution {
             run(
                 "resolution/member_not_found",
                 "private_state_variable_via_base_contract_name",
+            )
+        }
+
+        #[test]
+        fn public_function_via_this_in_library() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "public_function_via_this_in_library",
             )
         }
 
