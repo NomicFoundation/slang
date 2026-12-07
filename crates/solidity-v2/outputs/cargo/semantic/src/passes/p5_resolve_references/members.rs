@@ -2,7 +2,7 @@ use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_ir::ir;
 
 use super::Pass;
-use crate::binder::{Definition, DefinitionIds, Resolution, ResolveOptions, Typing};
+use crate::binder::{ContractSearch, Definition, DefinitionIds, Resolution, ScopeId, Typing};
 use crate::built_ins::InternalBuiltIn;
 use crate::passes::common::{
     filter_overridden_definitions, filter_overridden_definitions_by_selector,
@@ -134,61 +134,17 @@ impl Pass<'_> {
             // This resolves `super` against the linearisation of the contract
             // it is written in; which function runs depends on the contract
             // being compiled, see `SemanticContext::resolve_super`.
-            MemberContext::Super { contract_id } => {
-                let scope_id = self
-                    .binder
-                    .scope_id_for_node_id(contract_id)
-                    .expect("a contract has a scope");
-                self.binder.resolve_in_contract_scope(
-                    scope_id,
-                    symbol,
-                    ResolveOptions::Super(contract_id),
-                )
+            MemberContext::Super { .. } | MemberContext::LibraryThis { .. } => {
+                Resolution::from(self.find_members(context, symbol))
             }
             // A contract type has no built-in members.
-            MemberContext::ContractValue { type_id, is_this } => {
-                let own_members = if is_this {
-                    self.lookup_member_of_this(symbol)
-                } else {
-                    let (Type::Contract(ContractType { definition_id })
-                    | Type::Interface(InterfaceType { definition_id })) =
-                        self.types.get_type_by_id(type_id)
-                    else {
-                        unreachable!("a contract value has a contract or interface type");
-                    };
-                    let scope_id = self.binder.scope_id_for_node_id(*definition_id).unwrap();
-                    self.binder.resolve_in_contract_scope(
-                        scope_id,
-                        symbol,
-                        ResolveOptions::External,
-                    )
-                };
-                let mut definition_ids = own_members.get_definition_ids();
+            MemberContext::ContractValue { type_id, .. } => {
+                let mut definition_ids = self.find_members(context, symbol);
                 self.add_attached_functions_for_type(type_id, symbol, &mut definition_ids);
                 Resolution::from(definition_ids)
             }
-            MemberContext::LibraryThis { .. } => self.lookup_member_of_this(symbol),
-            MemberContext::TypeName {
-                type_id,
-                definition_id,
-                is_foreign,
-            } => {
-                let resolution = find_definition_namespace_scope_id(self.binder, definition_id)
-                    .map_or(Resolution::Unresolved, |scope_id| {
-                        self.binder
-                            .resolve_in_scope_as_expression_member(scope_id, symbol)
-                    });
-                let own_members = if is_foreign {
-                    let visible: DefinitionIds = resolution
-                        .get_definition_ids()
-                        .into_iter()
-                        .filter(|id| self.is_reachable_from_outside_hierarchy(*id))
-                        .collect();
-                    Resolution::from(visible)
-                } else {
-                    resolution
-                };
-                let mut definition_ids = own_members.get_definition_ids();
+            MemberContext::TypeName { type_id, .. } => {
+                let mut definition_ids = self.find_members(context, symbol);
                 self.add_attached_functions_for_type(type_id, symbol, &mut definition_ids);
                 let current_contract_id = self.current_contract_node_id();
                 Resolution::from(definition_ids).or_else(|| {
@@ -219,18 +175,85 @@ impl Pass<'_> {
         }
     }
 
-    /// The externally visible members of the contract or library `this`
-    /// names, starting at it in the linearisation.
-    // TODO(validation) SDR[34]: for `this` resolutions we need to check that
-    // the returned definitions are externally available (ie. either
-    // `external` or `public`)
-    fn lookup_member_of_this(&self, symbol: &str) -> Resolution {
-        let Some(scope_id) = self.current_contract_scope_id() else {
-            return Resolution::Unresolved;
+    /// The members named `symbol` of the contract a member access in
+    /// `context` searches that it reaches. A type name that does not name a
+    /// contract, like an import or an enum, reaches all of its members.
+    fn find_members(&self, context: MemberContext, symbol: &str) -> DefinitionIds {
+        let Some((scope_id, search)) = self.member_search(context) else {
+            return DefinitionIds::new();
         };
-        let node_id = self.binder.get_scope_by_id(scope_id).node_id();
+        let keep = |definition: &Definition| self.reaches_member(context, definition);
         self.binder
-            .resolve_in_contract_scope(scope_id, symbol, ResolveOptions::This(node_id))
+            .find_contract_members(scope_id, symbol, search, keep)
+            .unwrap_or_else(|| {
+                self.binder
+                    .resolve_in_scope_as_namespace(scope_id, symbol)
+                    .get_definition_ids()
+            })
+    }
+
+    /// The scope a member access in `context` searches for its own members,
+    /// and how, if it has any.
+    fn member_search(&self, context: MemberContext) -> Option<(ScopeId, ContractSearch)> {
+        match context {
+            MemberContext::Super { contract_id } => {
+                let scope_id = self
+                    .binder
+                    .scope_id_for_node_id(contract_id)
+                    .expect("a contract has a scope");
+                Some((scope_id, ContractSearch::After(contract_id)))
+            }
+            // TODO(validation) SDR[34]: for `this` resolutions we need to
+            // check that the returned definitions are externally available
+            // (ie. either `external` or `public`)
+            MemberContext::ContractValue { is_this: true, .. }
+            | MemberContext::LibraryThis { .. } => {
+                let scope_id = self.current_contract_scope_id()?;
+                let node_id = self.binder.get_scope_by_id(scope_id).node_id();
+                Some((scope_id, ContractSearch::From(node_id)))
+            }
+            MemberContext::ContractValue { type_id, .. } => {
+                let (Type::Contract(ContractType { definition_id })
+                | Type::Interface(InterfaceType { definition_id })) =
+                    self.types.get_type_by_id(type_id)
+                else {
+                    unreachable!("a contract value has a contract or interface type");
+                };
+                let scope_id = self.binder.scope_id_for_node_id(*definition_id).unwrap();
+                Some((scope_id, ContractSearch::Linearisation))
+            }
+            // A contract or library name searches its own members.
+            MemberContext::TypeName { definition_id, .. } => {
+                let scope_id = find_definition_namespace_scope_id(self.binder, definition_id)?;
+                Some((scope_id, ContractSearch::Own))
+            }
+            MemberContext::None | MemberContext::BuiltIn(_) | MemberContext::Value { .. } => None,
+        }
+    }
+
+    /// Whether a member access in `context` reaches `definition`, a member of
+    /// the contract it searches. A member it finds but does not reach is
+    /// reported.
+    fn reaches_member(&self, context: MemberContext, definition: &Definition) -> bool {
+        match context {
+            // `this` and a contract value reach what is externally visible.
+            MemberContext::ContractValue { .. } | MemberContext::LibraryThis { .. } => {
+                definition.is_externally_visible()
+            }
+            // `super` reaches the implemented functions of the bases, and
+            // nothing else: not unimplemented functions, state variables,
+            // constants, or type definitions.
+            MemberContext::Super { .. } => {
+                definition.is_implemented_function() && definition.is_internally_visible()
+            }
+            // From outside its hierarchy, a contract's name reaches fewer of
+            // its members.
+            MemberContext::TypeName { is_foreign, .. } => {
+                definition.is_reachable_through_contract_name()
+                    && (!is_foreign || self.is_reachable_from_outside_hierarchy(definition))
+            }
+            MemberContext::None | MemberContext::BuiltIn(_) | MemberContext::Value { .. } => true,
+        }
     }
 
     /// Types a member reached in `context`, which resolves to `resolution`.

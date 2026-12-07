@@ -12,23 +12,32 @@ use super::{
 /// This controls visibility filtering and how to use the linearisation when
 /// performing a contract scope resolution.
 #[derive(Clone, Copy, Eq, PartialEq)]
-pub(crate) enum ResolveOptions {
+enum ResolveOptions {
     /// Use all the linearised bases in order for an internal lookup.
     Internal,
-    /// Use all the linearised bases for an external lookup.
-    External,
     /// Use all bases and only excludes private members in bases types (used for
     /// identifier paths, eg. type names).
     Qualified,
     /// Only the contract's own members, reached through its name used as a
-    /// value (eg. `emit C.E()` or `C.f.selector`): neither a private member
-    /// nor a modifier, not even from within the contract itself.
+    /// value (eg. `emit C.E()` or `C.f.selector`): see
+    /// `Definition::is_reachable_through_contract_name`.
     Declared,
-    /// Starts at `node_id` and proceeds in order for an external lookup.
-    This(NodeId),
-    /// Starts at the contract _following_ `node_id` (ie. its parent) for an
-    /// internal lookup.
-    Super(NodeId),
+}
+
+/// Which contracts of its linearisation a lookup in a contract scope walks,
+/// most derived first. Which of the members found it keeps is up to the
+/// lookup.
+#[derive(Clone, Copy)]
+pub(crate) enum ContractSearch {
+    /// The contract and all its bases: a name inside it, or a member of a
+    /// value of its type.
+    Linearisation,
+    /// The contract `node_id` and the bases after it, for `this` in it.
+    From(NodeId),
+    /// The bases after the contract `node_id`, for `super` in it.
+    After(NodeId),
+    /// Only the contract itself, for its name used as a value.
+    Own,
 }
 
 impl ResolveOptions {
@@ -48,16 +57,7 @@ impl ResolveOptions {
                     || definition.is_internally_visible()
                     || definition.is_externally_visible()
             }
-            Self::Declared => {
-                !definition.is_private() && !matches!(definition, Definition::Modifier(_))
-            }
-            Self::This(_) | Self::External => definition.is_externally_visible(),
-            // `super` reaches the implemented functions of the bases, and
-            // nothing else: not unimplemented functions, state variables,
-            // constants, or type definitions.
-            Self::Super(_) => {
-                definition.is_implemented_function() && definition.is_internally_visible()
-            }
+            Self::Declared => definition.is_reachable_through_contract_name(),
         }
     }
 }
@@ -150,57 +150,17 @@ impl Binder {
         symbol: &str,
         options: ResolveOptions,
     ) -> Resolution {
-        // Libraries are not linearised, and neither is a contract whose bases
-        // failed to linearise: only the scope's own members can be searched.
-        let Some(linearisations) = self.linearisations.get(&contract_scope.node_id) else {
+        let search = match options {
+            ResolveOptions::Internal | ResolveOptions::Qualified => ContractSearch::Linearisation,
+            ResolveOptions::Declared => ContractSearch::Own,
+        };
+        let Some(contracts) = self.contracts_to_search(contract_scope, search) else {
             return self.resolve_in_own_contract_scope(contract_scope, symbol, options);
         };
-        // Search for the symbol in the linearised bases *in-order*.
-        let linearisations = match options {
-            ResolveOptions::Internal | ResolveOptions::External | ResolveOptions::Qualified => {
-                linearisations.as_slice()
-            }
-            ResolveOptions::Declared => {
-                return self.resolve_in_own_contract_scope(contract_scope, symbol, options);
-            }
-            ResolveOptions::This(node_id) => {
-                if let Some(index) = linearisations.iter().position(|id| *id == node_id) {
-                    &linearisations[index..]
-                } else {
-                    return Resolution::Unresolved;
-                }
-            }
-            ResolveOptions::Super(node_id) => {
-                if let Some(index) = linearisations.iter().position(|id| *id == node_id) {
-                    &linearisations[index + 1..]
-                } else {
-                    return Resolution::Unresolved;
-                }
-            }
-        };
-        let mut results = DefinitionIds::new();
-        // How many of `results` the most derived base that declares the
-        // symbol at all contributed; they are a prefix, in that order.
-        let mut most_derived_count = 0;
-        for (index, node_id) in linearisations.iter().enumerate() {
-            let Some(base_scope_id) = self.scope_id_for_node_id(*node_id) else {
-                continue;
-            };
-            let Scope::Contract(base_contract_scope) = self.get_scope_by_id(base_scope_id) else {
-                unreachable!("expected the scope of a base contract to be a ContractScope");
-            };
-            let Some(definitions) = base_contract_scope.definitions.get(symbol) else {
-                continue;
-            };
-            for definition_id in definitions {
-                if options.can_see(&self.definitions[definition_id], index == 0) {
-                    results.push(*definition_id);
-                }
-            }
-            if most_derived_count == 0 {
-                most_derived_count = results.len();
-            }
-        }
+        let (mut results, most_derived_count) =
+            self.collect_contract_members(contracts, symbol, |definition, in_own_contract| {
+                options.can_see(definition, in_own_contract)
+            });
 
         // A bare name whose most derived candidate is a state variable
         // denotes it, hiding same-named functions inherited from a base.
@@ -219,6 +179,66 @@ impl Binder {
         }
 
         Resolution::from(results)
+    }
+
+    /// The contracts of the linearisation of `contract_scope` that `search`
+    /// walks, most derived first. `None` when only the contract itself is
+    /// searched: for `ContractSearch::Own`, and for a contract that is not
+    /// linearised, like a library or one whose bases failed to linearise.
+    fn contracts_to_search(
+        &self,
+        contract_scope: &ContractScope,
+        search: ContractSearch,
+    ) -> Option<&[NodeId]> {
+        let linearisation = match search {
+            ContractSearch::Own => return None,
+            _ => self.linearisations.get(&contract_scope.node_id)?,
+        };
+        let position = |node_id: NodeId| linearisation.iter().position(|id| *id == node_id);
+        Some(match search {
+            ContractSearch::Linearisation => linearisation.as_slice(),
+            ContractSearch::From(node_id) => {
+                position(node_id).map_or(&[], |index| &linearisation[index..])
+            }
+            ContractSearch::After(node_id) => {
+                position(node_id).map_or(&[], |index| &linearisation[index + 1..])
+            }
+            ContractSearch::Own => unreachable!("only the contract itself is searched"),
+        })
+    }
+
+    /// The members named `symbol` of `contracts`, most derived first, that
+    /// `keep` accepts. `keep` is told whether a member is declared in the
+    /// first contract walked. Also returns how many of them the first contract
+    /// that declares `symbol` at all contributed; they are a prefix.
+    fn collect_contract_members(
+        &self,
+        contracts: &[NodeId],
+        symbol: &str,
+        keep: impl Fn(&Definition, bool) -> bool,
+    ) -> (DefinitionIds, usize) {
+        let mut results = DefinitionIds::new();
+        let mut most_derived_count = 0;
+        for (index, node_id) in contracts.iter().enumerate() {
+            let Some(base_scope_id) = self.scope_id_for_node_id(*node_id) else {
+                continue;
+            };
+            let Scope::Contract(base_contract_scope) = self.get_scope_by_id(base_scope_id) else {
+                unreachable!("expected the scope of a base contract to be a ContractScope");
+            };
+            let Some(definitions) = base_contract_scope.definitions.get(symbol) else {
+                continue;
+            };
+            for definition_id in definitions {
+                if keep(&self.definitions[definition_id], index == 0) {
+                    results.push(*definition_id);
+                }
+            }
+            if most_derived_count == 0 {
+                most_derived_count = results.len();
+            }
+        }
+        (results, most_derived_count)
     }
 
     /// Resolves `symbol` among the members `contract_scope` declares itself,
@@ -537,17 +557,32 @@ impl Binder {
         }
     }
 
-    pub(crate) fn resolve_in_contract_scope(
+    /// The members named `symbol` that a member access searching the contract
+    /// scope `scope_id` as `search` finds and `keep`s. `None` when the scope is
+    /// not a contract's.
+    pub(crate) fn find_contract_members(
         &self,
         scope_id: ScopeId,
         symbol: &str,
-        options: ResolveOptions,
-    ) -> Resolution {
-        let scope = self.get_scope_by_id(scope_id);
-        if let Scope::Contract(contract_scope) = scope {
-            self.resolve_in_contract_scope_internal(contract_scope, symbol, options)
-        } else {
-            Resolution::Unresolved
-        }
+        search: ContractSearch,
+        keep: impl Fn(&Definition) -> bool,
+    ) -> Option<DefinitionIds> {
+        let Scope::Contract(contract_scope) = self.get_scope_by_id(scope_id) else {
+            return None;
+        };
+        let Some(contracts) = self.contracts_to_search(contract_scope, search) else {
+            let mut definition_ids = DefinitionIds::new();
+            if let Some(definitions) = contract_scope.definitions.get(symbol) {
+                for definition_id in definitions {
+                    if keep(&self.definitions[definition_id]) {
+                        definition_ids.push(*definition_id);
+                    }
+                }
+            }
+            return Some(definition_ids);
+        };
+        let (definition_ids, _) =
+            self.collect_contract_members(contracts, symbol, |definition, _| keep(definition));
+        Some(definition_ids)
     }
 }

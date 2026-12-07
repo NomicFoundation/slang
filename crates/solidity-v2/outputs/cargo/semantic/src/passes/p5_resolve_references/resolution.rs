@@ -65,13 +65,13 @@ impl Pass<'_> {
     /// name from outside the contract's hierarchy: types, errors and
     /// externally visible functions can, events only from 0.8.21, and
     /// variables, modifiers and internal functions never.
-    pub(super) fn is_reachable_from_outside_hierarchy(&self, definition_id: NodeId) -> bool {
-        match self.binder.find_definition_by_id(definition_id) {
-            Some(definition @ Definition::Function(_)) => definition.is_externally_visible(),
-            Some(Definition::Event(_)) => self.types.language_version() >= LanguageVersion::V0_8_21,
-            Some(
-                Definition::StateVariable(_) | Definition::Constant(_) | Definition::Modifier(_),
-            ) => false,
+    pub(super) fn is_reachable_from_outside_hierarchy(&self, definition: &Definition) -> bool {
+        match definition {
+            Definition::Function(_) => definition.is_externally_visible(),
+            Definition::Event(_) => self.types.language_version() >= LanguageVersion::V0_8_21,
+            Definition::StateVariable(_) | Definition::Constant(_) | Definition::Modifier(_) => {
+                false
+            }
             _ => true,
         }
     }
@@ -291,9 +291,11 @@ impl Pass<'_> {
             .followed_resolution_of_reference(member.id())?
             .get_definition_ids();
         let is_unreachable = !member_ids.is_empty()
-            && member_ids
-                .iter()
-                .all(|member_id| !self.is_reachable_from_outside_hierarchy(*member_id));
+            && member_ids.iter().all(|member_id| {
+                self.binder
+                    .find_definition_by_id(*member_id)
+                    .is_some_and(|member| !self.is_reachable_from_outside_hierarchy(member))
+            });
         is_unreachable.then_some(member)
     }
 
