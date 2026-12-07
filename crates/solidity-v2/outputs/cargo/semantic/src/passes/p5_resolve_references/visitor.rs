@@ -489,8 +489,8 @@ impl Visitor for Pass<'_> {
     }
 
     fn leave_member_access_expression(&mut self, node: &ir::MemberAccessExpression) {
-        // we need to resolve the identifier at this point that we already have
-        // typing information of the operand expression
+        // We need to resolve the identifier at this point that we already have
+        // typing information of the operand expression.
         let operand_typing = self.check_typing_of_expression(&node.operand).clone();
         let operand_is_unresolved = matches!(operand_typing, Typing::Unresolved);
         let context = self.member_context(&operand_typing);
@@ -503,14 +503,24 @@ impl Visitor for Pass<'_> {
 
         // A member the operand's type does not provide. An operand that did
         // not resolve is already reported, so it is not reported again here.
-        if matches!(resolution, Resolution::Unresolved) && !operand_is_unresolved {
+        let failed_to_resolve =
+            matches!(resolution, Resolution::Unresolved) && !operand_is_unresolved;
+
+        // Create the reference for the member identifier. One that reaches
+        // nothing names the members found that it does not reach, if any.
+        let resolution = if failed_to_resolve {
+            self.contract_members_unreachable_in_context(context, node.member.unparse())
+        } else {
+            resolution
+        };
+        let reference = Reference::new(Arc::clone(&node.member), resolution);
+        self.binder.insert_reference(reference);
+
+        if failed_to_resolve {
+            self.binder.reject_reference(node.member.id());
             let name = node.member.unparse().to_owned();
             self.push_diagnostic(&node.member, MemberNotFound { name });
         }
-
-        // And create the reference for the member identifier.
-        let reference = Reference::new(Arc::clone(&node.member), resolution);
-        self.binder.insert_reference(reference);
     }
 
     fn leave_index_access_expression(&mut self, node: &ir::IndexAccessExpression) {

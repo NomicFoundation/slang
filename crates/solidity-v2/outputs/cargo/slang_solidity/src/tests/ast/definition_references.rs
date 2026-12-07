@@ -41,18 +41,25 @@ fn test_definition_references() {
     }));
 }
 
-/// A reference whose position rejects what it names, which is reported.
+/// Two references whose positions reject what they name, each reported.
 const REJECTED_REFERENCES: &str = r#"
 pragma solidity *;
 struct S {
     uint256 a;
 }
-contract B is S {}
+contract A {
+    uint256 internal x;
+}
+contract B is S {
+    function f() public view {
+        A.x;
+    }
+}
 "#;
 
 fn compile_rejected_references() -> CompilationUnit {
     let unit = support::compile([("input.sol".into(), REJECTED_REFERENCES)]);
-    assert_eq!(unit.diagnostics().iter().count(), 1);
+    assert_eq!(unit.diagnostics().iter().count(), 2);
     unit
 }
 
@@ -75,6 +82,14 @@ fn test_definition_references_include_wrong_kind_reference() {
 
     // `S` is a struct, which cannot be a base, but its use there still counts.
     assert_eq!(references_by_name(&unit, "S"), [("S".to_owned(), true)]);
+}
+
+#[test]
+fn test_definition_references_include_unreachable_member() {
+    let unit = compile_rejected_references();
+
+    // `x` is internal, so `A.x` cannot reach it from `B`, but the use still counts.
+    assert_eq!(references_by_name(&unit, "x"), [("x".to_owned(), true)]);
 }
 
 #[test]

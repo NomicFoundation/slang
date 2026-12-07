@@ -320,6 +320,11 @@ mod contracts {
     }
 
     #[test]
+    fn foreign_internal_member_through_name() -> Result<()> {
+        run("contracts", "foreign_internal_member_through_name")
+    }
+
+    #[test]
     fn functions_named_receive_fallback() -> Result<()> {
         run("contracts", "functions_named_receive_fallback")
     }
@@ -367,6 +372,16 @@ mod contracts {
     #[test]
     fn interface_function_override_via_value() -> Result<()> {
         run("contracts", "interface_function_override_via_value")
+    }
+
+    #[test]
+    fn internal_function_through_this() -> Result<()> {
+        run("contracts", "internal_function_through_this")
+    }
+
+    #[test]
+    fn internal_member_through_contract_value() -> Result<()> {
+        run("contracts", "internal_member_through_contract_value")
     }
 
     #[test]
@@ -423,8 +438,18 @@ mod contracts {
     }
 
     #[test]
+    fn private_function_through_super() -> Result<()> {
+        run("contracts", "private_function_through_super")
+    }
+
+    #[test]
     fn private_member_not_visible() -> Result<()> {
         run("contracts", "private_member_not_visible")
+    }
+
+    #[test]
+    fn private_member_through_own_name() -> Result<()> {
+        run("contracts", "private_member_through_own_name")
     }
 
     #[test]
@@ -759,6 +784,11 @@ mod events {
     #[test]
     fn emit_stmt() -> Result<()> {
         run("events", "emit_stmt")
+    }
+
+    #[test]
+    fn emit_unreachable_foreign_event() -> Result<()> {
+        run("events", "emit_unreachable_foreign_event")
     }
 
     #[test]
