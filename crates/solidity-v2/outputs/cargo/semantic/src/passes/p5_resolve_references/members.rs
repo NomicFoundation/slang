@@ -185,6 +185,21 @@ impl Pass<'_> {
         }
     }
 
+    /// The members named `symbol` that a member access in `context` finds but
+    /// does not reach. Only looked up once it reaches none, which is reported.
+    /// Only a context that searches a contract can hide a member: the others
+    /// reach every member they find, so when they reach none, they found none.
+    pub(super) fn contract_members_unreachable_in_context(
+        &self,
+        context: MemberContext,
+        symbol: &str,
+    ) -> Resolution {
+        if self.contracts_to_search_for_context(context).is_none() {
+            return Resolution::Unresolved;
+        }
+        Resolution::from(self.find_contract_members(context, symbol, false))
+    }
+
     fn lookup_member(&mut self, context: MemberContext, symbol: &str) -> Resolution {
         match context {
             MemberContext::None => Resolution::Unresolved,
@@ -198,11 +213,11 @@ impl Pass<'_> {
             MemberContext::Super { .. }
             | MemberContext::LibraryThis { .. }
             | MemberContext::ContractName { .. } => {
-                Resolution::from(self.find_contract_members(context, symbol))
+                Resolution::from(self.find_contract_members(context, symbol, true))
             }
             // A contract type has no built-in members.
             MemberContext::ContractValue { type_id, .. } => {
-                let mut definition_ids = self.find_contract_members(context, symbol);
+                let mut definition_ids = self.find_contract_members(context, symbol, true);
                 self.add_attached_functions_for_type(type_id, symbol, &mut definition_ids);
                 Resolution::from(definition_ids)
             }
@@ -240,13 +255,20 @@ impl Pass<'_> {
     }
 
     /// The members named `symbol` of the contract a member access in
-    /// `context` searches that it reaches.
-    fn find_contract_members(&self, context: MemberContext, symbol: &str) -> DefinitionIds {
+    /// `context` searches: those it reaches if `reached`, or else those it
+    /// finds but does not reach.
+    fn find_contract_members(
+        &self,
+        context: MemberContext,
+        symbol: &str,
+        reached: bool,
+    ) -> DefinitionIds {
         let (scope_id, search) = self
             .contracts_to_search_for_context(context)
             .expect("only a context that searches a contract finds its members");
-        let keep =
-            |definition: &Definition| self.reaches_definition_in_context(context, definition);
+        let keep = |definition: &Definition| {
+            self.reaches_definition_in_context(context, definition) == reached
+        };
         self.binder
             .find_contract_members(scope_id, symbol, search, keep)
             .expect("a member search searches a contract's scope")
@@ -302,7 +324,7 @@ impl Pass<'_> {
 
     /// Whether a member access in `context` reaches `definition`, a member of
     /// the contract it searches. A member it finds but does not reach is
-    /// reported.
+    /// reported, and still named for tooling.
     fn reaches_definition_in_context(
         &self,
         context: MemberContext,
