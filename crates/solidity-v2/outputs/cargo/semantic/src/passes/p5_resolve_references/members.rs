@@ -138,31 +138,27 @@ impl Pass<'_> {
                     ResolveOptions::Super(contract_id),
                 )
             }
-            MemberContext::ContractValue {
-                type_id,
-                is_this: true,
-            } => {
-                let mut definition_ids = self.lookup_member_of_this(symbol).get_definition_ids();
+            // A contract type has no built-in members.
+            MemberContext::ContractValue { type_id, is_this } => {
+                let own_members = if is_this {
+                    self.lookup_member_of_this(symbol)
+                } else {
+                    let (Type::Contract(ContractType { definition_id })
+                    | Type::Interface(InterfaceType { definition_id })) =
+                        self.types.get_type_by_id(type_id)
+                    else {
+                        unreachable!("a contract value has a contract or interface type");
+                    };
+                    let scope_id = self.binder.scope_id_for_node_id(*definition_id).unwrap();
+                    self.binder.resolve_in_contract_scope(
+                        scope_id,
+                        symbol,
+                        ResolveOptions::External,
+                    )
+                };
+                let mut definition_ids = own_members.get_definition_ids();
                 self.add_attached_functions_for_type(type_id, symbol, &mut definition_ids);
                 Resolution::from(definition_ids)
-            }
-            MemberContext::ContractValue {
-                type_id,
-                is_this: false,
-            } => {
-                let (Type::Contract(ContractType { definition_id })
-                | Type::Interface(InterfaceType { definition_id })) =
-                    self.types.get_type_by_id(type_id)
-                else {
-                    unreachable!("a contract value has a contract or interface type");
-                };
-                let scope_id = self.binder.scope_id_for_node_id(*definition_id).unwrap();
-                let own_members = self.binder.resolve_in_contract_scope(
-                    scope_id,
-                    symbol,
-                    ResolveOptions::External,
-                );
-                self.with_attached_functions(type_id, symbol, &own_members)
             }
             MemberContext::LibraryThis { .. } => self.lookup_member_of_this(symbol),
             MemberContext::TypeName {
@@ -185,18 +181,33 @@ impl Pass<'_> {
                 } else {
                     resolution
                 };
-                self.with_attached_functions(type_id, symbol, &own_members)
+                let mut definition_ids = own_members.get_definition_ids();
+                self.add_attached_functions_for_type(type_id, symbol, &mut definition_ids);
+                let current_contract_id = self.current_contract_node_id();
+                Resolution::from(definition_ids).or_else(|| {
+                    self.built_ins_resolver()
+                        .lookup_member_of_type_id(type_id, symbol, current_contract_id)
+                        .into()
+                })
             }
             MemberContext::Value { type_id } => {
-                let own_members = if let Type::Struct(StructType { definition_id, .. }) =
+                let mut definition_ids = if let Type::Struct(StructType { definition_id, .. }) =
                     self.types.get_type_by_id(type_id)
                 {
                     let scope_id = self.binder.scope_id_for_node_id(*definition_id).unwrap();
-                    self.binder.resolve_in_scope_as_namespace(scope_id, symbol)
+                    self.binder
+                        .resolve_in_scope_as_namespace(scope_id, symbol)
+                        .get_definition_ids()
                 } else {
-                    Resolution::Unresolved
+                    DefinitionIds::new()
                 };
-                self.with_attached_functions(type_id, symbol, &own_members)
+                self.add_attached_functions_for_type(type_id, symbol, &mut definition_ids);
+                let current_contract_id = self.current_contract_node_id();
+                Resolution::from(definition_ids).or_else(|| {
+                    self.built_ins_resolver()
+                        .lookup_member_of_type_id(type_id, symbol, current_contract_id)
+                        .into()
+                })
             }
         }
     }
@@ -213,25 +224,6 @@ impl Pass<'_> {
         let node_id = self.binder.get_scope_by_id(scope_id).node_id();
         self.binder
             .resolve_in_contract_scope(scope_id, symbol, ResolveOptions::This(node_id))
-    }
-
-    /// Adds to `own_members` the functions attached to `type_id` by the
-    /// active `using` directives, falling back to a built-in member of the
-    /// type when there are none.
-    fn with_attached_functions(
-        &mut self,
-        type_id: TypeId,
-        symbol: &str,
-        own_members: &Resolution,
-    ) -> Resolution {
-        let current_contract_id = self.current_contract_node_id();
-        let mut definition_ids = own_members.get_definition_ids();
-        self.add_attached_functions_for_type(type_id, symbol, &mut definition_ids);
-        Resolution::from(definition_ids).or_else(|| {
-            self.built_ins_resolver()
-                .lookup_member_of_type_id(type_id, symbol, current_contract_id)
-                .into()
-        })
     }
 
     /// Types a member reached in `context`, which resolves to `resolution`.
