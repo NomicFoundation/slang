@@ -345,11 +345,20 @@ impl Definition {
         )
     }
 
-    /// Whether a member of a contract can be reached through the contract's
-    /// name used as a value: neither a private member nor a modifier, not even
-    /// from within the contract itself.
-    pub(crate) fn is_reachable_through_contract_name(&self) -> bool {
-        !self.is_private() && !matches!(self, Self::Modifier(_))
+    /// Whether this is a kind of contract member that can be named in an
+    /// expression, like `C.f.selector` or `C.S(...)`: any but a modifier.
+    pub(crate) fn is_contract_member_usable_in_expression(&self) -> bool {
+        matches!(
+            self,
+            Self::Constant(_)
+                | Self::Enum(_)
+                | Self::Error(_)
+                | Self::Event(_)
+                | Self::Function(_)
+                | Self::StateVariable(_)
+                | Self::Struct(_)
+                | Self::UserDefinedValueType(_)
+        )
     }
 
     /// Whether this is a function, state variable or constant declared

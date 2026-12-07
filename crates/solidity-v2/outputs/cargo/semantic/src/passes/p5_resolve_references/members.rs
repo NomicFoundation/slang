@@ -2,7 +2,7 @@ use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_ir::ir;
 
 use super::Pass;
-use crate::binder::{ContractSearch, Definition, DefinitionIds, Resolution, ScopeId, Typing};
+use crate::binder::{ContractsToSearch, Definition, DefinitionIds, Resolution, ScopeId, Typing};
 use crate::built_ins::InternalBuiltIn;
 use crate::passes::common::{
     filter_overridden_definitions, filter_overridden_definitions_by_selector,
@@ -14,6 +14,37 @@ use crate::types::{
 
 /// What the operand of a member access denotes. The context decides which
 /// members the access can name, and how a member named through it is typed.
+///
+/// What `resolve_member` looks up in each context:
+///
+/// | Context         | Own members searched | Reached                    | Attached | Built-in | Overrides   |
+/// | --------------- | -------------------- | -------------------------- | -------- | -------- | ----------- |
+/// | `None`          | none                 |                            | no       | no       | by selector |
+/// | `BuiltIn`       | none                 |                            | no       | yes      | by selector |
+/// | `Super`         | the contract's bases | implemented functions      | no       | no       | as declared |
+/// | `ContractValue` | the linearisation    | externally visible members | yes      | no       | by selector |
+/// | `LibraryThis`   | the library          | none                       | no       | no       | by selector |
+/// | `ContractName`  | the contract itself  | all, or fewer if foreign   | no       | no       | by selector |
+/// | `Namespace`     | the enum or file     | all                        | no       | no       | by selector |
+/// | `TypeName`      | none                 |                            | no       | yes      | by selector |
+/// | `Value`         | the struct, if any   | all                        | yes      | yes      | by selector |
+///
+/// - Own members searched: where the access looks for members declared in
+///   the source.
+/// - Reached: which of the members found the access can name. A member it
+///   finds but does not reach is reported, see
+///   `reaches_definition_in_context`.
+/// - Attached: whether the access also finds the functions that `using`
+///   directives attach to the operand's type. Nothing is attached to the
+///   name of a type, since it is not a value of that type.
+/// - Built-in: whether the access falls back to a built-in member when it
+///   finds no other.
+/// - Overrides: how the access tells that a more derived function overrides
+///   a candidate, which is then dropped. "As declared" requires equal
+///   parameter types, so two functions that differ only in a data location
+///   are both kept, as overloads. "By selector" requires equal selectors, so
+///   `calldata` and `memory` count as the same and only the more derived
+///   function is kept.
 #[derive(Clone, Copy)]
 pub(super) enum MemberContext {
     /// The operand has no members to look up. Either it did not resolve, or it
@@ -35,17 +66,23 @@ pub(super) enum MemberContext {
     /// library's members, not even a public function, and no function attached
     /// to the library's type.
     LibraryThis { type_id: TypeId },
-    /// The operand is the name of a type or of an import, used as a value. The
-    /// access names a member the type declares itself or a function attached
-    /// to the type, and falls back to a built-in member, like `wrap` or
-    /// `selector`, when there is none. When the name is of a contract or
-    /// interface outside the hierarchy of the code naming it, `is_foreign` is
-    /// set and fewer of its own members are reached.
-    TypeName {
+    /// The operand is the name of a contract, interface or library, used as a
+    /// value. The access names a member that the contract declares itself.
+    /// When the name is of a contract or interface outside the hierarchy of
+    /// the code naming it, `is_foreign` is set and fewer of its members are
+    /// reached.
+    ContractName {
         type_id: TypeId,
         definition_id: NodeId,
         is_foreign: bool,
     },
+    /// The operand is the name of an enum or of an imported file, used as a
+    /// value. The access names a member declared in `scope_id`.
+    Namespace { type_id: TypeId, scope_id: ScopeId },
+    /// The operand is the name of any other type, or of a function
+    /// declaration, used as a value. The access names one of its built-in
+    /// members, like `wrap` or `selector`.
+    TypeName { type_id: TypeId },
     /// The operand is a value of any other type. The access names a field of a
     /// struct or a function attached to the type, and falls back to a built-in
     /// member, like `length`, when there is none.
@@ -57,7 +94,9 @@ impl MemberContext {
     fn operand_type_id(self) -> Option<TypeId> {
         match self {
             Self::ContractValue { type_id, .. }
-            | Self::TypeName { type_id, .. }
+            | Self::ContractName { type_id, .. }
+            | Self::Namespace { type_id, .. }
+            | Self::TypeName { type_id }
             | Self::LibraryThis { type_id }
             | Self::Value { type_id } => Some(type_id),
             Self::None | Self::BuiltIn(_) | Self::Super { .. } => None,
@@ -90,12 +129,37 @@ impl Pass<'_> {
                     type_id: *type_id,
                     is_this: false,
                 },
-                Type::UserMetaType(UserMetaType { definition_id }) => MemberContext::TypeName {
-                    type_id: *type_id,
-                    definition_id: *definition_id,
-                    is_foreign: self.is_foreign_contract_or_interface(*definition_id),
-                },
+                Type::UserMetaType(UserMetaType { definition_id }) => {
+                    self.member_context_of_named_definition(*type_id, *definition_id)
+                }
                 _ => MemberContext::Value { type_id: *type_id },
+            },
+        }
+    }
+
+    /// The context of the name of `definition_id` used as a value, whose
+    /// type is `type_id`.
+    fn member_context_of_named_definition(
+        &self,
+        type_id: TypeId,
+        definition_id: NodeId,
+    ) -> MemberContext {
+        match self.binder.find_definition_by_id(definition_id) {
+            Some(Definition::Contract(_) | Definition::Interface(_)) => {
+                MemberContext::ContractName {
+                    type_id,
+                    definition_id,
+                    is_foreign: self.is_foreign_contract(definition_id),
+                }
+            }
+            Some(Definition::Library(_)) => MemberContext::ContractName {
+                type_id,
+                definition_id,
+                is_foreign: false,
+            },
+            _ => match find_definition_namespace_scope_id(self.binder, definition_id) {
+                Some(scope_id) => MemberContext::Namespace { type_id, scope_id },
+                None => MemberContext::TypeName { type_id },
             },
         }
     }
@@ -110,11 +174,8 @@ impl Pass<'_> {
     }
 
     /// Resolves `symbol` as a member reached in `context`, dropping functions
-    /// that a more derived candidate overrides. Under `super`, it counts as
-    /// overridden only when the parameter types are equal, so two functions
-    /// that differ only in a data location are both kept, as overloads. In
-    /// every other context, the selector decides, so `calldata` and `memory`
-    /// count as the same and only the more derived function is kept.
+    /// that a more derived candidate overrides, as the Overrides column of
+    /// `MemberContext` describes.
     pub(super) fn resolve_member(&mut self, context: MemberContext, symbol: &str) -> Resolution {
         let resolution = self.lookup_member(context, symbol);
         if matches!(context, MemberContext::Super { .. }) {
@@ -134,24 +195,27 @@ impl Pass<'_> {
             // This resolves `super` against the linearisation of the contract
             // it is written in; which function runs depends on the contract
             // being compiled, see `SemanticContext::resolve_super`.
-            MemberContext::Super { .. } | MemberContext::LibraryThis { .. } => {
-                Resolution::from(self.find_members(context, symbol))
+            MemberContext::Super { .. }
+            | MemberContext::LibraryThis { .. }
+            | MemberContext::ContractName { .. } => {
+                Resolution::from(self.find_contract_members(context, symbol))
             }
             // A contract type has no built-in members.
             MemberContext::ContractValue { type_id, .. } => {
-                let mut definition_ids = self.find_members(context, symbol);
+                let mut definition_ids = self.find_contract_members(context, symbol);
                 self.add_attached_functions_for_type(type_id, symbol, &mut definition_ids);
                 Resolution::from(definition_ids)
             }
-            MemberContext::TypeName { type_id, .. } => {
-                let mut definition_ids = self.find_members(context, symbol);
-                self.add_attached_functions_for_type(type_id, symbol, &mut definition_ids);
+            MemberContext::Namespace { scope_id, .. } => Resolution::from(
+                self.binder
+                    .resolve_in_scope_as_namespace(scope_id, symbol)
+                    .get_definition_ids(),
+            ),
+            MemberContext::TypeName { type_id } => {
                 let current_contract_id = self.current_contract_node_id();
-                Resolution::from(definition_ids).or_else(|| {
-                    self.built_ins_resolver()
-                        .lookup_member_of_type_id(type_id, symbol, current_contract_id)
-                        .into()
-                })
+                self.built_ins_resolver()
+                    .lookup_member_of_type_id(type_id, symbol, current_contract_id)
+                    .into()
             }
             MemberContext::Value { type_id } => {
                 let mut definition_ids = if let Type::Struct(StructType { definition_id, .. }) =
@@ -176,38 +240,40 @@ impl Pass<'_> {
     }
 
     /// The members named `symbol` of the contract a member access in
-    /// `context` searches that it reaches. A type name that does not name a
-    /// contract, like an import or an enum, reaches all of its members.
-    fn find_members(&self, context: MemberContext, symbol: &str) -> DefinitionIds {
-        let Some((scope_id, search)) = self.member_search(context) else {
-            return DefinitionIds::new();
-        };
-        let keep = |definition: &Definition| self.reaches_member(context, definition);
+    /// `context` searches that it reaches.
+    fn find_contract_members(&self, context: MemberContext, symbol: &str) -> DefinitionIds {
+        let (scope_id, search) = self
+            .contracts_to_search_for_context(context)
+            .expect("only a context that searches a contract finds its members");
+        let keep =
+            |definition: &Definition| self.reaches_definition_in_context(context, definition);
         self.binder
             .find_contract_members(scope_id, symbol, search, keep)
-            .unwrap_or_else(|| {
-                self.binder
-                    .resolve_in_scope_as_namespace(scope_id, symbol)
-                    .get_definition_ids()
-            })
+            .expect("a member search searches a contract's scope")
     }
 
-    /// The scope a member access in `context` searches for its own members,
-    /// and how, if it has any.
-    fn member_search(&self, context: MemberContext) -> Option<(ScopeId, ContractSearch)> {
+    /// The scope of the contract a member access in `context` searches for
+    /// its own members, and which contracts of its linearisation to search,
+    /// if it searches one.
+    fn contracts_to_search_for_context(
+        &self,
+        context: MemberContext,
+    ) -> Option<(ScopeId, ContractsToSearch)> {
         match context {
             MemberContext::Super { contract_id } => {
                 let scope_id = self
                     .binder
                     .scope_id_for_node_id(contract_id)
                     .expect("a contract has a scope");
-                Some((scope_id, ContractSearch::After(contract_id)))
+                Some((scope_id, ContractsToSearch::After(contract_id)))
             }
             MemberContext::ContractValue { is_this: true, .. }
             | MemberContext::LibraryThis { .. } => {
-                let scope_id = self.current_contract_scope_id()?;
+                let scope_id = self
+                    .current_contract_scope_id()
+                    .expect("`this` is typed only inside a contract");
                 let node_id = self.binder.get_scope_by_id(scope_id).node_id();
-                Some((scope_id, ContractSearch::From(node_id)))
+                Some((scope_id, ContractsToSearch::StartingAt(node_id)))
             }
             MemberContext::ContractValue { type_id, .. } => {
                 let (Type::Contract(ContractType { definition_id })
@@ -217,21 +283,31 @@ impl Pass<'_> {
                     unreachable!("a contract value has a contract or interface type");
                 };
                 let scope_id = self.binder.scope_id_for_node_id(*definition_id).unwrap();
-                Some((scope_id, ContractSearch::Linearisation))
+                Some((scope_id, ContractsToSearch::All))
             }
-            // A contract or library name searches its own members.
-            MemberContext::TypeName { definition_id, .. } => {
-                let scope_id = find_definition_namespace_scope_id(self.binder, definition_id)?;
-                Some((scope_id, ContractSearch::Own))
+            MemberContext::ContractName { definition_id, .. } => {
+                let scope_id = self
+                    .binder
+                    .scope_id_for_node_id(definition_id)
+                    .expect("a contract has a scope");
+                Some((scope_id, ContractsToSearch::OnlyItself))
             }
-            MemberContext::None | MemberContext::BuiltIn(_) | MemberContext::Value { .. } => None,
+            MemberContext::None
+            | MemberContext::BuiltIn(_)
+            | MemberContext::Namespace { .. }
+            | MemberContext::TypeName { .. }
+            | MemberContext::Value { .. } => None,
         }
     }
 
     /// Whether a member access in `context` reaches `definition`, a member of
     /// the contract it searches. A member it finds but does not reach is
     /// reported.
-    fn reaches_member(&self, context: MemberContext, definition: &Definition) -> bool {
+    fn reaches_definition_in_context(
+        &self,
+        context: MemberContext,
+        definition: &Definition,
+    ) -> bool {
         match context {
             // `this` and a contract value reach what is externally visible.
             MemberContext::ContractValue { .. } => definition.is_externally_visible(),
@@ -242,13 +318,18 @@ impl Pass<'_> {
             MemberContext::Super { .. } => {
                 definition.is_implemented_function() && definition.is_internally_visible()
             }
-            // From outside its hierarchy, a contract's name reaches fewer of
-            // its members.
-            MemberContext::TypeName { is_foreign, .. } => {
-                definition.is_reachable_through_contract_name()
+            // A contract's name reaches no private member, not even within
+            // the contract, and from outside its hierarchy fewer still.
+            MemberContext::ContractName { is_foreign, .. } => {
+                !definition.is_private()
+                    && definition.is_contract_member_usable_in_expression()
                     && (!is_foreign || self.is_reachable_from_outside_hierarchy(definition))
             }
-            MemberContext::None | MemberContext::BuiltIn(_) | MemberContext::Value { .. } => true,
+            MemberContext::None
+            | MemberContext::BuiltIn(_)
+            | MemberContext::Namespace { .. }
+            | MemberContext::TypeName { .. }
+            | MemberContext::Value { .. } => true,
         }
     }
 
@@ -414,7 +495,7 @@ impl Pass<'_> {
                 );
             }
 
-            if let MemberContext::TypeName {
+            if let MemberContext::ContractName {
                 definition_id,
                 is_foreign,
                 ..

@@ -22,7 +22,7 @@ pub(crate) use definitions::{
 };
 pub use definitions::{Definition, RecursionKind, StateVariableGetter};
 pub use references::{Reference, Resolution};
-pub(crate) use resolution::ContractSearch;
+pub(crate) use resolution::ContractsToSearch;
 pub use scopes::ParameterSlot;
 pub(crate) use scopes::{
     DefaultImport, FileScope, OperatorMapping, ParametersScope, Scope, ScopeDefinitionIds,

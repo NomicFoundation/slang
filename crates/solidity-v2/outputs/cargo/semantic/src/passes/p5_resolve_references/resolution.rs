@@ -68,7 +68,7 @@ impl Pass<'_> {
     pub(super) fn is_reachable_from_outside_hierarchy(&self, definition: &Definition) -> bool {
         match definition {
             Definition::Function(_) => definition.is_externally_visible(),
-            Definition::Event(_) => self.types.language_version() >= LanguageVersion::V0_8_21,
+            Definition::Event(_) => self.binder.language_version() >= LanguageVersion::V0_8_21,
             Definition::StateVariable(_) | Definition::Constant(_) | Definition::Modifier(_) => {
                 false
             }
