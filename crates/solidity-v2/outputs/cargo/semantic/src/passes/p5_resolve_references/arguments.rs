@@ -845,15 +845,10 @@ fn encoded_function_types(
         Type::UserMetaType(UserMetaType { definition_id })
             if types.language_version() >= LanguageVersion::V0_8_12 =>
         {
-            let Some(Definition::Function(function_definition)) =
-                binder.find_definition_by_id(*definition_id)
-            else {
-                return None;
-            };
             // Only an externally visible function has an externalized type.
             Some(EncodedFunctionTypes {
                 declared_type_id: binder.node_typing(*definition_id).as_type_id()?,
-                external_type_id: function_definition.externalized_type_id?,
+                external_type_id: binder.externalized_type_of_function(types, *definition_id)?,
             })
         }
         Type::Function(FunctionType { call_mode, .. }) if call_mode.is_external() => {

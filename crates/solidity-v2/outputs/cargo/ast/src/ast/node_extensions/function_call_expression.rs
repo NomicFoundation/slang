@@ -43,15 +43,10 @@ impl<'a> FunctionCallExpressionStruct<'a> {
                     .types()
                     .externalized_function_type_id(callee_type_id)
             }
-            // A declaration reached through a type name carries its externalized type.
-            types::Type::UserMetaType(types::UserMetaType { definition_id }) => {
-                match semantic.binder().find_definition_by_id(*definition_id) {
-                    Some(binder::Definition::Function(definition)) => {
-                        definition.externalized_type_id
-                    }
-                    _ => None,
-                }
-            }
+            // A declaration reached through a type name is externalized by p3.
+            types::Type::UserMetaType(types::UserMetaType { definition_id }) => semantic
+                .binder()
+                .externalized_type_of_function(semantic.types(), *definition_id),
             _ => None,
         }?;
         Some(Type::create(type_id, semantic))

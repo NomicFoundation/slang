@@ -636,7 +636,7 @@ impl<'a> BuiltInsResolver<'a> {
 
     /// Interns the externalized type of an `External` callee for the AST to look up.
     /// A `public` function named without a receiver is called internally; a
-    /// declaration reached through a type name already carries its externalized type.
+    /// declaration reached through a type name was already externalized by p3.
     fn externalize_encode_call_callee(&mut self, argument_types: &[TypeId]) {
         let Some(&callee) = argument_types.first() else {
             return;
