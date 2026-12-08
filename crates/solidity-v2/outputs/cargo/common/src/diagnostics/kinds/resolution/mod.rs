@@ -1,6 +1,7 @@
 mod ambiguous_reference;
 mod ambiguous_yul_reference;
 mod built_in_redeclaration;
+mod contract_not_base;
 mod duplicate_event_definition;
 mod duplicate_function_definition;
 mod external_declaration_shadowing;
@@ -27,6 +28,7 @@ mod using_clause_not_library;
 pub use ambiguous_reference::AmbiguousReference;
 pub use ambiguous_yul_reference::AmbiguousYulReference;
 pub use built_in_redeclaration::BuiltInRedeclaration;
+pub use contract_not_base::ContractNotBase;
 pub use duplicate_event_definition::DuplicateEventDefinition;
 pub use duplicate_function_definition::DuplicateFunctionDefinition;
 pub use external_declaration_shadowing::ExternalDeclarationShadowing;
@@ -119,6 +121,9 @@ define_diagnostic_kind! {
         /// A modifier invocation in a constructor's header names neither a
         /// modifier nor a base contract.
         IdentifierNotModifierOrBase(IdentifierNotModifierOrBase),
+        /// A modifier invocation in a constructor's header names a contract
+        /// or interface that is not a base of the constructor's contract.
+        ContractNotBase(ContractNotBase),
         /// An entry of an `override` list is neither a contract nor an
         /// interface.
         OverrideNotAContract(OverrideNotAContract),

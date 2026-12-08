@@ -5,7 +5,7 @@ Diagnostics: 1
 [resolution/identifier-not-modifier-or-base] Error: Identifier is neither a modifier nor a base contract.
    ╭─[input.sol:8:19]
    │
- 8 │     constructor() A() {}
+ 8 │     constructor() L() {}
    │                   ┬  
    │                   ╰── Error occurred here.
 ───╯

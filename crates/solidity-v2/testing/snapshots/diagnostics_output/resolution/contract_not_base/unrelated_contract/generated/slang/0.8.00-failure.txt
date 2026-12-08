@@ -2,10 +2,10 @@
 
 Diagnostics: 1
 
-[resolution/identifier-not-modifier-or-base] Error: Identifier is neither a modifier nor a base contract.
-   ╭─[input.sol:6:19]
+[resolution/contract-not-base] Error: Expected a base contract, but 'A' is not a base of 'C'.
+   ╭─[input.sol:8:19]
    │
- 6 │     constructor() C() {}
+ 8 │     constructor() A() {}
    │                   ┬  
    │                   ╰── Error occurred here.
 ───╯

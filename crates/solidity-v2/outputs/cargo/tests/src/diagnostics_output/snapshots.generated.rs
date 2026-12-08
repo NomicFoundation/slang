@@ -438,6 +438,35 @@ mod resolution {
         }
     }
 
+    mod contract_not_base {
+        use super::*;
+
+        #[test]
+        fn contract_base() -> Result<()> {
+            run("resolution/contract_not_base", "contract_base")
+        }
+
+        #[test]
+        fn interface_base() -> Result<()> {
+            run("resolution/contract_not_base", "interface_base")
+        }
+
+        #[test]
+        fn own_contract() -> Result<()> {
+            run("resolution/contract_not_base", "own_contract")
+        }
+
+        #[test]
+        fn unrelated_contract() -> Result<()> {
+            run("resolution/contract_not_base", "unrelated_contract")
+        }
+
+        #[test]
+        fn unrelated_interface() -> Result<()> {
+            run("resolution/contract_not_base", "unrelated_interface")
+        }
+    }
+
     mod duplicate_event_definition {
         use super::*;
 
@@ -1216,37 +1245,13 @@ mod resolution {
         use super::*;
 
         #[test]
-        fn contract_base() -> Result<()> {
-            run(
-                "resolution/identifier_not_modifier_or_base",
-                "contract_base",
-            )
-        }
-
-        #[test]
         fn function() -> Result<()> {
             run("resolution/identifier_not_modifier_or_base", "function")
         }
 
         #[test]
-        fn interface_base_on_constructor() -> Result<()> {
-            run(
-                "resolution/identifier_not_modifier_or_base",
-                "interface_base_on_constructor",
-            )
-        }
-
-        #[test]
-        fn own_contract() -> Result<()> {
-            run("resolution/identifier_not_modifier_or_base", "own_contract")
-        }
-
-        #[test]
-        fn unrelated_contract() -> Result<()> {
-            run(
-                "resolution/identifier_not_modifier_or_base",
-                "unrelated_contract",
-            )
+        fn library() -> Result<()> {
+            run("resolution/identifier_not_modifier_or_base", "library")
         }
     }
 

@@ -3,8 +3,8 @@ use std::sync::Arc;
 
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
-    AmbiguousReference, IdentifierNotError, IdentifierNotEvent, IdentifierNotFound,
-    IdentifierNotModifier, IdentifierNotModifierOrBase, IdentifierNotNamespace,
+    AmbiguousReference, ContractNotBase, IdentifierNotError, IdentifierNotEvent,
+    IdentifierNotFound, IdentifierNotModifier, IdentifierNotModifierOrBase, IdentifierNotNamespace,
     IdentifierNotTypeName, ModifierNotInContractHierarchy, NamespaceMemberNotFound,
     OverrideNotAContract, UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction,
     UsingClauseNotLibrary,
@@ -144,13 +144,26 @@ impl IdentifierPathContext {
                     }
                     _ => Ok(()),
                 },
-                Definition::Contract(_) | Definition::Interface(_)
-                    if is_constructor
-                        && contract_id.is_some_and(|contract_id| {
-                            definition_is_base_of_contract(binder, definition_id, contract_id)
-                        }) =>
-                {
-                    Ok(())
+                Definition::Contract(_) | Definition::Interface(_) if is_constructor => {
+                    match contract_id {
+                        Some(contract_id)
+                            if !definition_is_base_of_contract(
+                                binder,
+                                definition_id,
+                                contract_id,
+                            ) =>
+                        {
+                            let contract = binder
+                                .find_definition_by_id(contract_id)
+                                .expect("a constructor's contract is a registered definition");
+                            Err(ContractNotBase {
+                                name: definition.identifier().unparse().to_owned(),
+                                contract_name: contract.identifier().unparse().to_owned(),
+                            }
+                            .into())
+                        }
+                        _ => Ok(()),
+                    }
                 }
                 _ if is_constructor => Err(IdentifierNotModifierOrBase.into()),
                 _ => Err(IdentifierNotModifier.into()),
