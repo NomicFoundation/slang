@@ -9055,6 +9055,22 @@ mod type_system {
         }
 
         #[test]
+        fn address_literal_padded() -> Result<()> {
+            run(
+                "type_system/storage_layout_base_slot",
+                "address_literal_padded",
+            )
+        }
+
+        #[test]
+        fn address_literal_parenthesized() -> Result<()> {
+            run(
+                "type_system/storage_layout_base_slot",
+                "address_literal_parenthesized",
+            )
+        }
+
+        #[test]
         fn arithmetic_overflow() -> Result<()> {
             run(
                 "type_system/storage_layout_base_slot",

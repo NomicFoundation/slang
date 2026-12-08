@@ -1928,15 +1928,13 @@ impl Pass<'_> {
     pub(super) fn type_of_hex_number_expression(
         hex_number_expression: &ir::HexNumberExpression,
     ) -> Option<Type> {
-        let mut hex_number = hex_number_expression.literal.unparse().to_owned();
-        hex_number.retain(|character| character != '_');
-        // Source-text byte width: `0x` prefix is stripped
-        let digits = u32::try_from(hex_number.len().saturating_sub(2)).ok()?;
-        if digits == 40 {
+        if hex_number_expression.is_address() {
             // TODO(validation) SDR[38]: verify the address is valid (ie. has a valid checksum)
             // We need at least an implementation of SHA3 to compute the checksum
             return Some(Type::Address(AddressType { is_payable: false }));
         }
+        // Source-text byte width: `0x` prefix is stripped
+        let digits = u32::try_from(hex_number_expression.digit_count()).ok()?;
         let value = Number::from_hex_number_expression(hex_number_expression)?
             .into_integer()
             .expect("hex literal must parse to an integer")

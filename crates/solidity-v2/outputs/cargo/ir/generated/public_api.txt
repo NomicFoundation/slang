@@ -2366,6 +2366,9 @@ pub struct slang_solidity_v2_ir::ir::HexNumberExpressionStruct
 pub slang_solidity_v2_ir::ir::HexNumberExpressionStruct::literal: slang_solidity_v2_ir::ir::HexLiteral
 pub slang_solidity_v2_ir::ir::HexNumberExpressionStruct::range: core::ops::range::Range<usize>
 impl slang_solidity_v2_ir::ir::HexNumberExpressionStruct
+pub fn slang_solidity_v2_ir::ir::HexNumberExpressionStruct::digit_count(&self) -> usize
+pub fn slang_solidity_v2_ir::ir::HexNumberExpressionStruct::is_address(&self) -> bool
+impl slang_solidity_v2_ir::ir::HexNumberExpressionStruct
 pub fn slang_solidity_v2_ir::ir::HexNumberExpressionStruct::id(&self) -> slang_solidity_v2_common::nodes::NodeId
 impl core::fmt::Debug for slang_solidity_v2_ir::ir::HexNumberExpressionStruct
 pub fn slang_solidity_v2_ir::ir::HexNumberExpressionStruct::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result

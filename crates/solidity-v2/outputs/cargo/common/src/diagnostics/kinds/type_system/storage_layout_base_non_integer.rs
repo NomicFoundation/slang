@@ -4,8 +4,8 @@ use crate::diagnostics::extensions::DiagnosticExtensions;
 use crate::diagnostics::severity::DiagnosticSeverity;
 
 /// Diagnostic emitted when the base slot expression of a contract's storage
-/// layout (`layout at <expr>`) evaluates to a non-integer (e.g. fractional)
-/// value.
+/// layout (`layout at <expr>`) is not an integer, such as a fractional value
+/// or an address literal.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
 pub struct StorageLayoutBaseNonInteger;
 
