@@ -2,7 +2,7 @@
 
 Diagnostics: 1
 
-[resolution/identifier-not-modifier] Error: Identifier does not name a modifier.
+[resolution/identifier-not-modifier] Error: Expected a modifier, but found a state variable.
    ╭─[input.sol:8:25]
    │
  8 │     function f() public x {}

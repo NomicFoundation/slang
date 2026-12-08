@@ -2,7 +2,7 @@
 
 Diagnostics: 1
 
-[resolution/identifier-not-type-name] Error: Identifier does not name a type.
+[resolution/identifier-not-type-name] Error: Expected a type name, but found a parameter.
     ╭─[input.sol:11:13]
     │
  11 │     error E(StructType StructType);

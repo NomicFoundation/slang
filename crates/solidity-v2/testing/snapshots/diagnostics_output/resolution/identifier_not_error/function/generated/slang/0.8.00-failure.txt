@@ -10,7 +10,7 @@ Diagnostics: 2
    │              ╰─────── Error occurred here.
 ───╯
 
-[resolution/identifier-not-error] Error: Identifier does not name an error.
+[resolution/identifier-not-error] Error: Expected an error, but found a function.
    ╭─[input.sol:9:16]
    │
  9 │         revert g();

@@ -1,5 +1,6 @@
 use serde::Serialize;
 
+use super::DeclarationKind;
 use crate::diagnostics::extensions::DiagnosticExtensions;
 use crate::diagnostics::severity::DiagnosticSeverity;
 
@@ -7,7 +8,10 @@ use crate::diagnostics::severity::DiagnosticSeverity;
 /// that is neither a modifier nor a base of the enclosing contract, whose
 /// constructor it would invoke.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
-pub struct IdentifierNotModifierOrBase;
+pub struct IdentifierNotModifierOrBase {
+    /// What the identifier names instead.
+    pub found: DeclarationKind,
+}
 
 impl DiagnosticExtensions for IdentifierNotModifierOrBase {
     fn severity(&self) -> DiagnosticSeverity {
@@ -19,6 +23,9 @@ impl DiagnosticExtensions for IdentifierNotModifierOrBase {
     }
 
     fn message(&self) -> String {
-        "Identifier is neither a modifier nor a base contract.".to_owned()
+        format!(
+            "Expected a modifier or a base contract, but found {}.",
+            self.found.with_article()
+        )
     }
 }

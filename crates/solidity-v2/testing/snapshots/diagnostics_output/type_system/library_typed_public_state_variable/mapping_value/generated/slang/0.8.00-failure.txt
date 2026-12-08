@@ -2,7 +2,7 @@
 
 Diagnostics: 1
 
-[resolution/identifier-not-type-name] Error: Identifier does not name a type.
+[resolution/identifier-not-type-name] Error: Expected a type name, but found a library.
    ╭─[input.sol:7:24]
    │
  7 │     mapping(uint256 => L) public values;

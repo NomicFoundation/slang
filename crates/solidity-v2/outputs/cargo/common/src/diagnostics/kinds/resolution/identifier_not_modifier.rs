@@ -1,12 +1,16 @@
 use serde::Serialize;
 
+use super::DeclarationKind;
 use crate::diagnostics::extensions::DiagnosticExtensions;
 use crate::diagnostics::severity::DiagnosticSeverity;
 
 /// A modifier invocation in the header of a function other than a constructor
 /// resolved to a declaration that is not a modifier.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
-pub struct IdentifierNotModifier;
+pub struct IdentifierNotModifier {
+    /// What the identifier names instead.
+    pub found: DeclarationKind,
+}
 
 impl DiagnosticExtensions for IdentifierNotModifier {
     fn severity(&self) -> DiagnosticSeverity {
@@ -18,6 +22,9 @@ impl DiagnosticExtensions for IdentifierNotModifier {
     }
 
     fn message(&self) -> String {
-        "Identifier does not name a modifier.".to_owned()
+        format!(
+            "Expected a modifier, but found {}.",
+            self.found.with_article()
+        )
     }
 }

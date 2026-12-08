@@ -18,7 +18,7 @@ Diagnostics: 3
    │          ╰────────── Error occurred here.
 ───╯
 
-[resolution/using-clause-not-function] Error: Identifier is not a function name.
+[resolution/using-clause-not-function] Error: Expected a function, but found an error.
    ╭─[input.sol:8:8]
    │
  8 │ using {Err} for T;

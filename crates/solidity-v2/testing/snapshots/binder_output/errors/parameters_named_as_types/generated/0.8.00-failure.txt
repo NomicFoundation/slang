@@ -8,7 +8,7 @@ Diagnostics:
     │     ────────────────┬───────────────  
     │                     ╰───────────────── Error occurred here.
 ────╯
-[resolution/identifier-not-type-name] Error: Identifier does not name a type.
+[resolution/identifier-not-type-name] Error: Expected a type name, but found a parameter.
     ╭─[input.sol:11:14]
     │
  11 │     error E1(StructType StructType);
@@ -22,14 +22,14 @@ Diagnostics:
     │     ─────────────────────────┬─────────────────────────  
     │                              ╰─────────────────────────── Error occurred here.
 ────╯
-[resolution/identifier-not-type-name] Error: Identifier does not name a type.
+[resolution/identifier-not-type-name] Error: Expected a type name, but found a parameter.
     ╭─[input.sol:12:14]
     │
  12 │     error E2(EnumType StructType, StructType EnumType);
     │              ────┬───  
     │                  ╰───── Error occurred here.
 ────╯
-[resolution/identifier-not-type-name] Error: Identifier does not name a type.
+[resolution/identifier-not-type-name] Error: Expected a type name, but found a parameter.
     ╭─[input.sol:12:35]
     │
  12 │     error E2(EnumType StructType, StructType EnumType);

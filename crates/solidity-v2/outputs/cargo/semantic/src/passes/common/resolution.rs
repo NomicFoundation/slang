@@ -3,7 +3,7 @@ use std::sync::Arc;
 
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
-    AmbiguousReference, ContractNotBase, IdentifierNotError, IdentifierNotEvent,
+    AmbiguousReference, ContractNotBase, DeclarationKind, IdentifierNotError, IdentifierNotEvent,
     IdentifierNotFound, IdentifierNotModifier, IdentifierNotModifierOrBase, IdentifierNotNamespace,
     IdentifierNotTypeName, ModifierNotInContractHierarchy, NamespaceMemberNotFound,
     OverrideNotAContract, UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction,
@@ -94,6 +94,7 @@ impl IdentifierPathContext {
         let definition = binder
             .find_definition_by_id(definition_id)
             .expect("a resolution names a registered definition");
+        let found = diagnostic_declaration_kind(definition);
         match self {
             Self::Type => match definition {
                 Definition::Contract(_)
@@ -101,7 +102,7 @@ impl IdentifierPathContext {
                 | Definition::Struct(_)
                 | Definition::Enum(_)
                 | Definition::UserDefinedValueType(_) => Ok(()),
-                _ => Err(IdentifierNotTypeName.into()),
+                _ => Err(IdentifierNotTypeName { found }.into()),
             },
             Self::TypeExpression => match definition {
                 Definition::Library(_) => Ok(()),
@@ -117,14 +118,14 @@ impl IdentifierPathContext {
             },
             Self::UsingLibrary => match definition {
                 Definition::Library(_) => Ok(()),
-                _ => Err(UsingClauseNotLibrary.into()),
+                _ => Err(UsingClauseNotLibrary { found }.into()),
             },
             Self::UsingFunction => match definition {
                 Definition::Function(_) if is_free_or_library_function(binder, definition_id) => {
                     Ok(())
                 }
                 Definition::Function(_) => Err(UsingClauseFunctionNotFreeOrLibrary.into()),
-                _ => Err(UsingClauseNotFunction.into()),
+                _ => Err(UsingClauseNotFunction { found }.into()),
             },
             Self::ModifierInvocation {
                 contract_id,
@@ -165,17 +166,56 @@ impl IdentifierPathContext {
                         _ => Ok(()),
                     }
                 }
-                _ if is_constructor => Err(IdentifierNotModifierOrBase.into()),
-                _ => Err(IdentifierNotModifier.into()),
+                _ if is_constructor => Err(IdentifierNotModifierOrBase { found }.into()),
+                _ => Err(IdentifierNotModifier { found }.into()),
             },
             Self::Event => match definition {
                 Definition::Event(_) => Ok(()),
-                _ => Err(IdentifierNotEvent.into()),
+                _ => Err(IdentifierNotEvent { found }.into()),
             },
             Self::Error => match definition {
                 Definition::Error(_) => Ok(()),
-                _ => Err(IdentifierNotError.into()),
+                _ => Err(IdentifierNotError { found }.into()),
             },
+        }
+    }
+}
+
+/// The kind of `definition`, which an identifier path names.
+fn diagnostic_declaration_kind(definition: &Definition) -> DeclarationKind {
+    match definition {
+        Definition::Contract(_) => DeclarationKind::Contract,
+        Definition::Interface(_) => DeclarationKind::Interface,
+        Definition::Library(_) => DeclarationKind::Library,
+        Definition::Struct(_) => DeclarationKind::Struct,
+        Definition::Enum(_) => DeclarationKind::Enum,
+        Definition::EnumMember(_) => DeclarationKind::EnumMember,
+        Definition::UserDefinedValueType(_) => DeclarationKind::UserDefinedValueType,
+        Definition::Function(_) => DeclarationKind::Function,
+        Definition::Modifier(_) => DeclarationKind::Modifier,
+        Definition::Event(_) => DeclarationKind::Event,
+        Definition::Error(_) => DeclarationKind::Error,
+        Definition::StateVariable(_) => DeclarationKind::StateVariable,
+        Definition::Constant(_) => DeclarationKind::Constant,
+        Definition::Variable(_) => DeclarationKind::LocalVariable,
+        Definition::Parameter(_) => DeclarationKind::Parameter,
+        Definition::Import(_) => DeclarationKind::ImportAlias,
+        Definition::ImportedSymbol(_) => {
+            unreachable!("an identifier path follows symbol aliases")
+        }
+        // A struct is not a namespace a path can continue through (see
+        // `find_definition_namespace_scope_id`), and no pass enters a struct's
+        // scope as a lexical scope, so neither a qualified nor a first
+        // identifier finds its members. Likewise, the parameters of a function
+        // type and Yul declarations live in scopes that paths never search.
+        Definition::StructMember(_)
+        | Definition::TypeParameter(_)
+        | Definition::YulFunction(_)
+        | Definition::YulParameter(_)
+        | Definition::YulVariable(_) => {
+            unreachable!(
+                "an identifier path cannot name a struct member, a function type's parameter or a Yul declaration"
+            )
         }
     }
 }

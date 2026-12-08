@@ -1,11 +1,15 @@
 use serde::Serialize;
 
+use super::DeclarationKind;
 use crate::diagnostics::extensions::DiagnosticExtensions;
 use crate::diagnostics::severity::DiagnosticSeverity;
 
 /// The target of an `emit` resolved to a declaration that is not an event.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
-pub struct IdentifierNotEvent;
+pub struct IdentifierNotEvent {
+    /// What the identifier names instead.
+    pub found: DeclarationKind,
+}
 
 impl DiagnosticExtensions for IdentifierNotEvent {
     fn severity(&self) -> DiagnosticSeverity {
@@ -17,6 +21,9 @@ impl DiagnosticExtensions for IdentifierNotEvent {
     }
 
     fn message(&self) -> String {
-        "Identifier does not name an event.".to_owned()
+        format!(
+            "Expected an event, but found {}.",
+            self.found.with_article()
+        )
     }
 }

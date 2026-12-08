@@ -2,7 +2,7 @@
 
 Diagnostics: 1
 
-[resolution/identifier-not-error] Error: Identifier does not name an error.
+[resolution/identifier-not-error] Error: Expected an error, but found a state variable.
    ╭─[input.sol:9:16]
    │
  9 │         revert x();
