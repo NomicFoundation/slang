@@ -12,38 +12,43 @@ use crate::types::{
     CallMode, ContractType, FunctionType, InterfaceType, StructType, Type, TypeId, UserMetaType,
 };
 
-/// What the operand of a member access denotes. It decides which members the
-/// access can name, and how a member named through it is typed.
+/// What the operand of a member access denotes. The context decides which
+/// members the access can name, and how a member named through it is typed.
 #[derive(Clone, Copy)]
 pub(super) enum MemberContext {
-    /// Nothing to look members up in: an operand that did not resolve, or a
-    /// `new` expression, which has no members from 0.8.0.
+    /// The operand has no members to look up. Either it did not resolve, or it
+    /// is a `new` expression, which has no members from 0.8.0.
     None,
-    /// A built-in, like `abi` or `msg`.
+    /// The operand is a built-in, like `abi` or `msg`, and the access names one
+    /// of its built-in members.
     BuiltIn(InternalBuiltIn),
-    /// `super`, written in `contract_id`: the implemented functions of the
-    /// bases after it, as they are declared.
+    /// The operand is `super`, written in the contract `contract_id`. The
+    /// access names an implemented function of one of that contract's bases.
     Super { contract_id: NodeId },
-    /// `this` in a contract, or any other value of a contract or interface
-    /// type: its externally visible members and the functions attached to
-    /// its type, typed as external functions and getters.
+    /// The operand is a value of a contract or interface type, which includes
+    /// `this` in a contract. The access names an externally visible member, or
+    /// a function attached to the type. Members are typed as seen from outside
+    /// the contract: functions as external, and state variables as their
+    /// getters.
     ContractValue { type_id: TypeId, is_this: bool },
-    /// `this` in a library, which reaches its externally visible functions
-    /// but calls none of them externally. Nothing attached to its type is
-    /// reached.
+    /// The operand is `this` in a library. The access names an externally
+    /// visible function of the library, which is still called internally.
+    /// Functions attached to the library's type are not reached.
     LibraryThis { type_id: TypeId },
-    /// The name of a type or of an import, used as a value: the members it
-    /// declares itself and the functions attached to its type, or else a
-    /// built-in member, like `wrap` or `selector`. `is_foreign` when it names
-    /// a contract or interface outside the hierarchy of the code naming it,
-    /// which reaches fewer of its own members.
+    /// The operand is the name of a type or of an import, used as a value. The
+    /// access names a member the type declares itself or a function attached
+    /// to the type, and falls back to a built-in member, like `wrap` or
+    /// `selector`, when there is none. When the name is of a contract or
+    /// interface outside the hierarchy of the code naming it, `is_foreign` is
+    /// set and fewer of its own members are reached.
     TypeName {
         type_id: TypeId,
         definition_id: NodeId,
         is_foreign: bool,
     },
-    /// A value of any other type: the members of a struct and the functions
-    /// attached to the type, or else a built-in member, like `length`.
+    /// The operand is a value of any other type. The access names a field of a
+    /// struct or a function attached to the type, and falls back to a built-in
+    /// member, like `length`, when there is none.
     Value { type_id: TypeId },
 }
 
@@ -104,9 +109,12 @@ impl Pass<'_> {
         )
     }
 
-    /// Resolves `symbol` as a member reached in `context`. A function
-    /// overridden by another candidate is dropped: `super` compares the
-    /// functions as declared, and every other context by selector.
+    /// Resolves `symbol` as a member reached in `context`, dropping functions
+    /// that a more derived candidate overrides. Under `super`, it counts as
+    /// overridden only when the parameter types are equal, so two functions
+    /// that differ only in a data location are both kept, as overloads. In
+    /// every other context, the selector decides, so `calldata` and `memory`
+    /// count as the same and only the more derived function is kept.
     pub(super) fn resolve_member(&mut self, context: MemberContext, symbol: &str) -> Resolution {
         let resolution = self.lookup_member(context, symbol);
         if matches!(context, MemberContext::Super { .. }) {
