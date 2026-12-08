@@ -1218,6 +1218,11 @@ mod resolution {
         }
 
         #[test]
+        fn own_contract() -> Result<()> {
+            run("resolution/identifier_not_modifier_or_base", "own_contract")
+        }
+
+        #[test]
         fn state_variable() -> Result<()> {
             run(
                 "resolution/identifier_not_modifier_or_base",
