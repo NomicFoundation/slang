@@ -133,6 +133,12 @@ impl Pass<'_> {
         &mut self,
         base_slot_expression: &ir::Expression,
     ) -> Option<U256> {
+        // An address literal has type `address`, which is not an integer type.
+        if is_address_literal_expression(base_slot_expression) {
+            self.push_diagnostic(base_slot_expression, StorageLayoutBaseNonInteger);
+            return None;
+        }
+
         let value = match evaluate_compile_time_constant(
             base_slot_expression,
             self.current_scope_id(),
@@ -278,5 +284,22 @@ impl Pass<'_> {
             .follow_symbol_aliases(reference.resolution.clone())
             .as_definition_id()?;
         self.binder.scope_id_for_node_id(definition_id)
+    }
+}
+
+/// Whether `expression` is an address literal, possibly in parentheses.
+fn is_address_literal_expression(expression: &ir::Expression) -> bool {
+    match expression {
+        ir::Expression::HexNumberExpression(hex_number_expression) => {
+            hex_number_expression.is_address()
+        }
+        ir::Expression::TupleExpression(tuple_expression) => match &tuple_expression.items[..] {
+            [item] => item
+                .expression
+                .as_ref()
+                .is_some_and(is_address_literal_expression),
+            _ => false,
+        },
+        _ => false,
     }
 }

@@ -146,8 +146,8 @@ define_diagnostic_kind! {
         ArrayLengthTooLarge(ArrayLengthTooLarge),
         /// A storage layout base slot expression is not a compile-time constant.
         StorageLayoutBaseNotConstant(StorageLayoutBaseNotConstant),
-        /// A storage layout base slot expression evaluates to a non-integer
-        /// (e.g. fractional) value.
+        /// A storage layout base slot expression is not an integer, such as a
+        /// fractional value or an address literal.
         StorageLayoutBaseNonInteger(StorageLayoutBaseNonInteger),
         /// A storage layout base slot expression evaluates to a value outside
         /// the range of `uint256`.
