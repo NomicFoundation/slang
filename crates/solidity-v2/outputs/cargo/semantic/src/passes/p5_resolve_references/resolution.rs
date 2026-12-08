@@ -2,6 +2,7 @@ use std::sync::Arc;
 
 use slang_solidity_v2_common::collections::Set;
 use slang_solidity_v2_common::nodes::NodeId;
+use slang_solidity_v2_common::versions::LanguageVersion;
 use slang_solidity_v2_ir::ir;
 
 use super::Pass;
@@ -49,6 +50,30 @@ impl Pass<'_> {
             // ... and add the global directives
             .chain(self.binder.get_global_using_directives())
             .filter(move |directive| directive.applies_to(type_id))
+    }
+
+    /// Whether `definition_id` is a contract or interface named from outside
+    /// its hierarchy.
+    pub(super) fn is_foreign_contract_or_interface(&self, definition_id: NodeId) -> bool {
+        matches!(
+            self.binder.find_definition_by_id(definition_id),
+            Some(Definition::Contract(_) | Definition::Interface(_))
+        ) && self.is_foreign_contract(definition_id)
+    }
+
+    /// Whether a member of a contract or interface can be reached through its
+    /// name from outside the contract's hierarchy: types, errors and
+    /// externally visible functions can, events only from 0.8.21, and
+    /// variables, modifiers and internal functions never.
+    pub(super) fn is_reachable_from_outside_hierarchy(&self, definition_id: NodeId) -> bool {
+        match self.binder.find_definition_by_id(definition_id) {
+            Some(definition @ Definition::Function(_)) => definition.is_externally_visible(),
+            Some(Definition::Event(_)) => self.types.language_version() >= LanguageVersion::V0_8_21,
+            Some(
+                Definition::StateVariable(_) | Definition::Constant(_) | Definition::Modifier(_),
+            ) => false,
+            _ => true,
+        }
     }
 
     pub(super) fn add_attached_functions_for_type(
