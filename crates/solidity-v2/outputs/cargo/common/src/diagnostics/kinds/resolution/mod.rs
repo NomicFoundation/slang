@@ -7,6 +7,7 @@ mod external_declaration_shadowing;
 mod identifier_not_error;
 mod identifier_not_event;
 mod identifier_not_found;
+mod identifier_not_modifier;
 mod identifier_not_modifier_or_base;
 mod identifier_not_namespace;
 mod identifier_not_type_name;
@@ -32,6 +33,7 @@ pub use external_declaration_shadowing::ExternalDeclarationShadowing;
 pub use identifier_not_error::IdentifierNotError;
 pub use identifier_not_event::IdentifierNotEvent;
 pub use identifier_not_found::IdentifierNotFound;
+pub use identifier_not_modifier::IdentifierNotModifier;
 pub use identifier_not_modifier_or_base::IdentifierNotModifierOrBase;
 pub use identifier_not_namespace::IdentifierNotNamespace;
 pub use identifier_not_type_name::IdentifierNotTypeName;
@@ -111,7 +113,11 @@ define_diagnostic_kind! {
         IdentifierNotError(IdentifierNotError),
         /// The target of an `emit` is not an event.
         IdentifierNotEvent(IdentifierNotEvent),
-        /// A modifier invocation names neither a modifier nor a base contract.
+        /// A modifier invocation in the header of a function other than a
+        /// constructor does not name a modifier.
+        IdentifierNotModifier(IdentifierNotModifier),
+        /// A modifier invocation in a constructor's header names neither a
+        /// modifier nor a base contract.
         IdentifierNotModifierOrBase(IdentifierNotModifierOrBase),
         /// An entry of an `override` list is neither a contract nor an
         /// interface.

@@ -2,10 +2,10 @@
 
 Diagnostics: 1
 
-[resolution/identifier-not-modifier-or-base] Error: Identifier is neither a modifier nor a base contract.
+[resolution/identifier-not-modifier] Error: Identifier does not name a modifier.
    ╭─[input.sol:8:25]
    │
- 8 │     function f() public L {}
+ 8 │     function f() public x {}
    │                         ┬  
    │                         ╰── Error occurred here.
 ───╯

@@ -1183,20 +1183,44 @@ mod resolution {
         }
     }
 
-    mod identifier_not_modifier_or_base {
+    mod identifier_not_modifier {
         use super::*;
 
         #[test]
-        fn base_on_function() -> Result<()> {
-            run(
-                "resolution/identifier_not_modifier_or_base",
-                "base_on_function",
-            )
+        fn base_contract() -> Result<()> {
+            run("resolution/identifier_not_modifier", "base_contract")
         }
 
         #[test]
         fn event() -> Result<()> {
-            run("resolution/identifier_not_modifier_or_base", "event")
+            run("resolution/identifier_not_modifier", "event")
+        }
+
+        #[test]
+        fn function() -> Result<()> {
+            run("resolution/identifier_not_modifier", "function")
+        }
+
+        #[test]
+        fn library() -> Result<()> {
+            run("resolution/identifier_not_modifier", "library")
+        }
+
+        #[test]
+        fn state_variable() -> Result<()> {
+            run("resolution/identifier_not_modifier", "state_variable")
+        }
+    }
+
+    mod identifier_not_modifier_or_base {
+        use super::*;
+
+        #[test]
+        fn contract_base() -> Result<()> {
+            run(
+                "resolution/identifier_not_modifier_or_base",
+                "contract_base",
+            )
         }
 
         #[test]
@@ -1213,21 +1237,8 @@ mod resolution {
         }
 
         #[test]
-        fn library() -> Result<()> {
-            run("resolution/identifier_not_modifier_or_base", "library")
-        }
-
-        #[test]
         fn own_contract() -> Result<()> {
             run("resolution/identifier_not_modifier_or_base", "own_contract")
-        }
-
-        #[test]
-        fn state_variable() -> Result<()> {
-            run(
-                "resolution/identifier_not_modifier_or_base",
-                "state_variable",
-            )
         }
 
         #[test]

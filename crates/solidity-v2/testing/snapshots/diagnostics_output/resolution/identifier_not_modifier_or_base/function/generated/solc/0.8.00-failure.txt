@@ -3,9 +3,9 @@
 Diagnostics: 1
 
 [TypeError 4659] Error: Referenced declaration is neither modifier nor base class.
-   ╭─[input.sol:8:25]
+   ╭─[input.sol:8:19]
    │
- 8 │     function f() public g {}
-   │                         ┬  
-   │                         ╰── Error occurred here.
+ 8 │     constructor() g() {}
+   │                   ─┬─  
+   │                    ╰─── Error occurred here.
 ───╯

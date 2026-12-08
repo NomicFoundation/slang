@@ -4,9 +4,10 @@ use std::sync::Arc;
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
     AmbiguousReference, IdentifierNotError, IdentifierNotEvent, IdentifierNotFound,
-    IdentifierNotModifierOrBase, IdentifierNotNamespace, IdentifierNotTypeName,
-    ModifierNotInContractHierarchy, NamespaceMemberNotFound, OverrideNotAContract,
-    UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction, UsingClauseNotLibrary,
+    IdentifierNotModifier, IdentifierNotModifierOrBase, IdentifierNotNamespace,
+    IdentifierNotTypeName, ModifierNotInContractHierarchy, NamespaceMemberNotFound,
+    OverrideNotAContract, UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction,
+    UsingClauseNotLibrary,
 };
 use slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind;
 use slang_solidity_v2_common::diagnostics::kinds::type_system::InvalidBase;
@@ -151,7 +152,8 @@ impl IdentifierPathContext {
                 {
                     Ok(())
                 }
-                _ => Err(IdentifierNotModifierOrBase.into()),
+                _ if is_constructor => Err(IdentifierNotModifierOrBase.into()),
+                _ => Err(IdentifierNotModifier.into()),
             },
             Self::Event => match definition {
                 Definition::Event(_) => Ok(()),

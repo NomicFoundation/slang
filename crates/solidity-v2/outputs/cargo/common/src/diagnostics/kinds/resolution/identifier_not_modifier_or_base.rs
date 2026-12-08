@@ -3,8 +3,9 @@ use serde::Serialize;
 use crate::diagnostics::extensions::DiagnosticExtensions;
 use crate::diagnostics::severity::DiagnosticSeverity;
 
-/// A modifier invocation resolved to a declaration that is neither a modifier
-/// nor a base of the enclosing contract, whose constructor it would invoke.
+/// A modifier invocation in a constructor's header resolved to a declaration
+/// that is neither a modifier nor a base of the enclosing contract, whose
+/// constructor it would invoke.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
 pub struct IdentifierNotModifierOrBase;
 

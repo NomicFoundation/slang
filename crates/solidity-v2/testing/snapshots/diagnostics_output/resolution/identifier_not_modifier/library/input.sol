@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity *;
 
-// A modifier invocation names a library, which has no constructor to invoke.
+// A modifier invocation names a library.
 library L {}
 
 contract C {

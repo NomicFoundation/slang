@@ -3,9 +3,9 @@
 Diagnostics: 1
 
 [resolution/identifier-not-modifier-or-base] Error: Identifier is neither a modifier nor a base contract.
-   ╭─[input.sol:8:25]
+   ╭─[input.sol:8:19]
    │
- 8 │     function f() public g {}
-   │                         ┬  
-   │                         ╰── Error occurred here.
+ 8 │     constructor() g() {}
+   │                   ┬  
+   │                   ╰── Error occurred here.
 ───╯
