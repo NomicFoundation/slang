@@ -1,10 +1,27 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", "customManagers:githubActionsVersions"],
+
   "timezone": "UTC",
-  "schedule": ["before 9am on Monday"],
+  "schedule": ["before 9am on the first day of the month"],
   "minimumReleaseAge": "7 days",
+
+  "configMigration": true,
   "internalChecksFilter": "strict",
+  "labels": ["dependencies"],
+  "dependencyDashboard": {
+    "enabled": false
+  },
+
+  "prHourlyLimit": 50,
+  "prConcurrentLimit": 50,
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "prHourlyLimit": 0,
+    "prConcurrentLimit": 0
+  },
+
   "packageRules": [
     {
       "description": "cargo-cooldown-check: custom hermit source, point Renovate at its index release",
@@ -13,7 +30,7 @@
       "registryUrls": ["https://github.com/NomicFoundation/cargo-cooldown-check"]
     },
     {
-      "description": "Extra cooldown for majors (matches Dependabot semver-major-days: 30)",
+      "description": "Extra cooldown for majors: 30 days instead of the 7-day default above",
       "matchUpdateTypes": ["major"],
       "minimumReleaseAge": "30 days"
     },
@@ -175,14 +192,5 @@
       "packageNameTemplate": "https://github.com/bencherdev/bencher",
       "datasourceTemplate": "git-tags"
     }
-  ],
-  "labels": ["dependencies"],
-  "configMigration": true,
-  "dependencyDashboard": {
-    "enabled": false
-  },
-  "osvVulnerabilityAlerts": true,
-  "vulnerabilityAlerts": {
-    "enabled": true
-  }
+  ]
 }
