@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[resolution/identifier-not-modifier-or-base] Error: Expected a modifier or a base contract, but found a function.
+   ╭─[input.sol:8:19]
+   │
+ 8 │     constructor() g() {}
+   │                   ┬  
+   │                   ╰── Error occurred here.
+───╯

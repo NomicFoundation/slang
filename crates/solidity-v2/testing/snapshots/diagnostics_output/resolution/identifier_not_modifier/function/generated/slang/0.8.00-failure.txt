@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[resolution/identifier-not-modifier] Error: Expected a modifier, but found a function.
+   ╭─[input.sol:8:25]
+   │
+ 8 │     function f() public g {}
+   │                         ┬  
+   │                         ╰── Error occurred here.
+───╯

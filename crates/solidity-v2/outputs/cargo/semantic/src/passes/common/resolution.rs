@@ -3,8 +3,11 @@ use std::sync::Arc;
 
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
-    AmbiguousReference, IdentifierNotFound, IdentifierNotNamespace, NamespaceMemberNotFound,
-    UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction, UsingClauseNotLibrary,
+    AmbiguousReference, ContractNotBase, DeclarationKind, IdentifierNotError, IdentifierNotEvent,
+    IdentifierNotFound, IdentifierNotModifier, IdentifierNotModifierOrBase, IdentifierNotNamespace,
+    IdentifierNotTypeName, ModifierNotInContractHierarchy, NamespaceMemberNotFound,
+    OverrideNotAContract, UsingClauseFunctionNotFreeOrLibrary, UsingClauseNotFunction,
+    UsingClauseNotLibrary,
 };
 use slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind;
 use slang_solidity_v2_common::diagnostics::kinds::type_system::InvalidBase;
@@ -20,16 +23,22 @@ use crate::types::{FunctionType, Type, TypeId, TypeRegistry};
 /// declaration the path ends at is acceptable.
 #[derive(Clone, Copy)]
 pub(crate) enum IdentifierPathContext {
-    /// A type name: a contract, interface, library, struct, enum or
-    /// user-defined value type.
+    /// A type name: a contract, interface, struct, enum or user-defined value
+    /// type.
     Type,
+    /// The type of a `type(...)` expression, which may also name a library.
+    TypeExpression,
     /// A base in an inheritance list.
     Base,
     /// An entry of an `override` list.
     Override,
-    /// A modifier invocation: a modifier, or a base whose constructor is
-    /// invoked.
-    ModifierInvocation,
+    /// A modifier invocation in the header of a function of `contract_id`,
+    /// if any: a modifier of its hierarchy or, on its constructor, a base
+    /// whose constructor is invoked.
+    ModifierInvocation {
+        contract_id: Option<NodeId>,
+        is_constructor: bool,
+    },
     /// The library of a `using L for` directive.
     UsingLibrary,
     /// A function of a `using {f} for` directive.
@@ -48,9 +57,10 @@ impl IdentifierPathContext {
         match self {
             Self::Event | Self::Error => Binder::resolve_in_scope_as_expression_member,
             Self::Type
+            | Self::TypeExpression
             | Self::Base
             | Self::Override
-            | Self::ModifierInvocation
+            | Self::ModifierInvocation { .. }
             | Self::UsingLibrary
             | Self::UsingFunction => Binder::resolve_in_scope_as_namespace,
         }
@@ -61,15 +71,12 @@ impl IdentifierPathContext {
     /// arguments of the `emit`, and the overrides of a virtual modifier, by
     /// the contract it runs in. Every declaration of the set is still checked
     /// for its kind.
-    fn accepts_overload_set(self, binder: &Binder, definition_ids: &[NodeId]) -> bool {
+    fn accepts_overload_set(self, set_kind: OverloadSetKind) -> bool {
         match self {
             Self::Event => true,
-            // An overload set has a single kind, so the first one tells.
-            Self::ModifierInvocation => matches!(
-                binder.find_definition_by_id(definition_ids[0]),
-                Some(Definition::Modifier(_))
-            ),
+            Self::ModifierInvocation { .. } => matches!(set_kind, OverloadSetKind::Modifier),
             Self::Type
+            | Self::TypeExpression
             | Self::Base
             | Self::Override
             | Self::UsingLibrary
@@ -87,30 +94,128 @@ impl IdentifierPathContext {
         let definition = binder
             .find_definition_by_id(definition_id)
             .expect("a resolution names a registered definition");
+        let found = diagnostic_declaration_kind(definition);
         match self {
+            Self::Type => match definition {
+                Definition::Contract(_)
+                | Definition::Interface(_)
+                | Definition::Struct(_)
+                | Definition::Enum(_)
+                | Definition::UserDefinedValueType(_) => Ok(()),
+                _ => Err(IdentifierNotTypeName { found }.into()),
+            },
+            Self::TypeExpression => match definition {
+                Definition::Library(_) => Ok(()),
+                _ => Self::Type.check_definition(binder, definition_id),
+            },
             Self::Base => match definition {
                 Definition::Contract(_) | Definition::Interface(_) => Ok(()),
                 _ => Err(InvalidBase.into()),
             },
+            Self::Override => match definition {
+                Definition::Contract(_) | Definition::Interface(_) => Ok(()),
+                _ => Err(OverrideNotAContract.into()),
+            },
             Self::UsingLibrary => match definition {
                 Definition::Library(_) => Ok(()),
-                _ => Err(UsingClauseNotLibrary.into()),
+                _ => Err(UsingClauseNotLibrary { found }.into()),
             },
             Self::UsingFunction => match definition {
                 Definition::Function(_) if is_free_or_library_function(binder, definition_id) => {
                     Ok(())
                 }
                 Definition::Function(_) => Err(UsingClauseFunctionNotFreeOrLibrary.into()),
-                _ => Err(UsingClauseNotFunction.into()),
+                _ => Err(UsingClauseNotFunction { found }.into()),
             },
-            // TODO(validation): these contexts take any declaration for now.
-            // Each should reject the ones it cannot name: a type name, an
-            // override list, an event, an error, and a modifier invocation,
-            // which names a modifier in the contract's hierarchy, or a base
-            // contract when the function is a constructor.
-            Self::Type | Self::Override | Self::ModifierInvocation | Self::Event | Self::Error => {
-                Ok(())
-            }
+            Self::ModifierInvocation {
+                contract_id,
+                is_constructor,
+            } => match definition {
+                // A free function cannot have modifiers at all, which is
+                // reported on its own.
+                Definition::Modifier(_) => match contract_id {
+                    Some(contract_id)
+                        if !definition_is_in_hierarchy_of_contract(
+                            binder,
+                            definition_id,
+                            contract_id,
+                        ) =>
+                    {
+                        Err(ModifierNotInContractHierarchy.into())
+                    }
+                    _ => Ok(()),
+                },
+                Definition::Contract(_) | Definition::Interface(_) if is_constructor => {
+                    match contract_id {
+                        Some(contract_id)
+                            if !definition_is_base_of_contract(
+                                binder,
+                                definition_id,
+                                contract_id,
+                            ) =>
+                        {
+                            let contract = binder
+                                .find_definition_by_id(contract_id)
+                                .expect("a constructor's contract is a registered definition");
+                            Err(ContractNotBase {
+                                name: definition.identifier().unparse().to_owned(),
+                                contract_name: contract.identifier().unparse().to_owned(),
+                            }
+                            .into())
+                        }
+                        _ => Ok(()),
+                    }
+                }
+                _ if is_constructor => Err(IdentifierNotModifierOrBase { found }.into()),
+                _ => Err(IdentifierNotModifier { found }.into()),
+            },
+            Self::Event => match definition {
+                Definition::Event(_) => Ok(()),
+                _ => Err(IdentifierNotEvent { found }.into()),
+            },
+            Self::Error => match definition {
+                Definition::Error(_) => Ok(()),
+                _ => Err(IdentifierNotError { found }.into()),
+            },
+        }
+    }
+}
+
+/// The kind of `definition`, which an identifier path names.
+fn diagnostic_declaration_kind(definition: &Definition) -> DeclarationKind {
+    match definition {
+        Definition::Contract(_) => DeclarationKind::Contract,
+        Definition::Interface(_) => DeclarationKind::Interface,
+        Definition::Library(_) => DeclarationKind::Library,
+        Definition::Struct(_) => DeclarationKind::Struct,
+        Definition::Enum(_) => DeclarationKind::Enum,
+        Definition::EnumMember(_) => DeclarationKind::EnumMember,
+        Definition::UserDefinedValueType(_) => DeclarationKind::UserDefinedValueType,
+        Definition::Function(_) => DeclarationKind::Function,
+        Definition::Modifier(_) => DeclarationKind::Modifier,
+        Definition::Event(_) => DeclarationKind::Event,
+        Definition::Error(_) => DeclarationKind::Error,
+        Definition::StateVariable(_) => DeclarationKind::StateVariable,
+        Definition::Constant(_) => DeclarationKind::Constant,
+        Definition::Variable(_) => DeclarationKind::LocalVariable,
+        Definition::Parameter(_) => DeclarationKind::Parameter,
+        Definition::Import(_) => DeclarationKind::ImportAlias,
+        Definition::ImportedSymbol(_) => {
+            unreachable!("an identifier path follows symbol aliases")
+        }
+        // A struct is not a namespace a path can continue through (see
+        // `find_definition_namespace_scope_id`), and no pass enters a struct's
+        // scope as a lexical scope, so neither a qualified nor a first
+        // identifier finds its members. Likewise, the parameters of a function
+        // type and Yul declarations live in scopes that paths never search.
+        Definition::StructMember(_)
+        | Definition::TypeParameter(_)
+        | Definition::YulFunction(_)
+        | Definition::YulParameter(_)
+        | Definition::YulVariable(_) => {
+            unreachable!(
+                "an identifier path cannot name a struct member, a function type's parameter or a Yul declaration"
+            )
         }
     }
 }
@@ -126,6 +231,36 @@ fn is_free_or_library_function(binder: &Binder, definition_id: NodeId) -> bool {
                 Some(Definition::Library(_))
             )
         })
+}
+
+/// Whether `base_id` is one of the bases of `contract_id`. A contract whose
+/// bases failed to linearise is reported on its own, so anything may be one of
+/// its bases.
+fn definition_is_base_of_contract(binder: &Binder, base_id: NodeId, contract_id: NodeId) -> bool {
+    binder
+        .get_linearised_bases(contract_id)
+        .is_none_or(|bases| bases.iter().skip(1).any(|base| *base == base_id))
+}
+
+/// Whether the member `member_id` is declared in `contract_id` or in one of its
+/// bases. A library has no bases. A contract whose bases failed to linearise
+/// is reported on its own, so any member may be in its hierarchy.
+fn definition_is_in_hierarchy_of_contract(
+    binder: &Binder,
+    member_id: NodeId,
+    contract_id: NodeId,
+) -> bool {
+    let Some(owner_id) = binder.enclosing_definition_node_id(member_id) else {
+        return false;
+    };
+    owner_id == contract_id
+        || match binder.get_linearised_bases(contract_id) {
+            Some(bases) => bases.contains(&owner_id),
+            None => !matches!(
+                binder.find_definition_by_id(contract_id),
+                Some(Definition::Library(_))
+            ),
+        }
 }
 
 /// Why an `IdentifierPath` resolution stops at one of its identifiers.
@@ -326,13 +461,15 @@ fn find_resolved_qualifier_scope_id(
                 }
             })
         }
-        Resolution::Ambiguous(definition_ids) => Err(if is_overload_set(binder, definition_ids) {
-            IdentifierPathStop::Report(ambiguous_reference(qualifier))
-        } else {
-            // Declarations of different kinds sharing a name are a redeclaration,
-            // which is reported where they are declared.
-            IdentifierPathStop::ReportedElsewhere
-        }),
+        Resolution::Ambiguous(definition_ids) => {
+            Err(if overload_set_kind(binder, definition_ids).is_some() {
+                IdentifierPathStop::Report(ambiguous_reference(qualifier))
+            } else {
+                // Declarations of different kinds sharing a name are a redeclaration,
+                // which is reported where they are declared.
+                IdentifierPathStop::ReportedElsewhere
+            })
+        }
         // An alias leading nowhere is reported where it is imported. A
         // built-in has no members a path can name, and is not reachable from
         // where paths resolve.
@@ -358,12 +495,12 @@ fn check_identifier_path_last_component(
             context.check_definition(binder, *definition_id)
         }
         Resolution::Ambiguous(definition_ids) => {
-            if !is_overload_set(binder, definition_ids) {
+            let Some(set_kind) = overload_set_kind(binder, definition_ids) else {
                 // Declarations of different kinds sharing a name are a redeclaration,
                 // which is reported where they are declared.
                 return Err(IdentifierPathStop::ReportedElsewhere);
-            }
-            if !context.accepts_overload_set(binder, definition_ids) {
+            };
+            if !context.accepts_overload_set(set_kind) {
                 return Err(IdentifierPathStop::Report(ambiguous_reference(identifier)));
             }
             definition_ids
@@ -398,20 +535,30 @@ fn is_unresolved_import(binder: &Binder, definition_id: NodeId) -> bool {
         .is_none()
 }
 
-/// Whether the declarations sharing a name overload each other, rather than
-/// being a redeclaration: they are all functions, all events, or all
-/// modifiers, which resolve to all of their overrides.
-fn is_overload_set(binder: &Binder, definition_ids: &[NodeId]) -> bool {
-    let all = |is_kind: fn(&Definition) -> bool| {
-        definition_ids.iter().all(|definition_id| {
-            binder
-                .find_definition_by_id(*definition_id)
-                .is_some_and(is_kind)
-        })
+/// The kind of declaration an overload set is made of.
+#[derive(Clone, Copy, PartialEq)]
+enum OverloadSetKind {
+    Function,
+    Event,
+    /// A modifier resolves to all of its overrides.
+    Modifier,
+}
+
+/// The kind of the overload set the declarations sharing a name form, or
+/// `None` when they are a redeclaration instead: only functions, events and
+/// modifiers share a name, and only with declarations of their own kind.
+fn overload_set_kind(binder: &Binder, definition_ids: &[NodeId]) -> Option<OverloadSetKind> {
+    let kind_of = |definition_id: &NodeId| match binder.find_definition_by_id(*definition_id) {
+        Some(Definition::Function(_)) => Some(OverloadSetKind::Function),
+        Some(Definition::Event(_)) => Some(OverloadSetKind::Event),
+        Some(Definition::Modifier(_)) => Some(OverloadSetKind::Modifier),
+        _ => None,
     };
-    all(|definition| matches!(definition, Definition::Function(_)))
-        || all(|definition| matches!(definition, Definition::Event(_)))
-        || all(|definition| matches!(definition, Definition::Modifier(_)))
+    let set_kind = kind_of(&definition_ids[0])?;
+    definition_ids[1..]
+        .iter()
+        .all(|definition_id| kind_of(definition_id) == Some(set_kind))
+        .then_some(set_kind)
 }
 
 /// When a symbol resolves to an ambiguous set of Solidity functions

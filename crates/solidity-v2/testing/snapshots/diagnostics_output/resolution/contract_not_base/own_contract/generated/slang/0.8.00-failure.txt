@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[resolution/contract-not-base] Error: Expected a base contract, but 'C' is not a base of 'C'.
+   ╭─[input.sol:6:19]
+   │
+ 6 │     constructor() C() {}
+   │                   ┬  
+   │                   ╰── Error occurred here.
+───╯

@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[resolution/identifier-not-error] Error: Expected an error, but found a state variable.
+   ╭─[input.sol:9:16]
+   │
+ 9 │         revert x();
+   │                ┬  
+   │                ╰── Error occurred here.
+───╯

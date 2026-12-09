@@ -1,12 +1,16 @@
 use serde::Serialize;
 
+use super::DeclarationKind;
 use crate::diagnostics::extensions::DiagnosticExtensions;
 use crate::diagnostics::severity::DiagnosticSeverity;
 
 /// The library name in a `using ... for` directive names a declaration that is
 /// not a library.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
-pub struct UsingClauseNotLibrary;
+pub struct UsingClauseNotLibrary {
+    /// What the identifier names instead.
+    pub found: DeclarationKind,
+}
 
 impl DiagnosticExtensions for UsingClauseNotLibrary {
     fn severity(&self) -> DiagnosticSeverity {
@@ -18,6 +22,9 @@ impl DiagnosticExtensions for UsingClauseNotLibrary {
     }
 
     fn message(&self) -> String {
-        "Identifier is not a library name.".to_owned()
+        format!(
+            "Expected a library, but found {}.",
+            self.found.with_article()
+        )
     }
 }

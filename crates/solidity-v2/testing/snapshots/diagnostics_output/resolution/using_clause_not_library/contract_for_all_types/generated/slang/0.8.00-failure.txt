@@ -2,7 +2,7 @@
 
 Diagnostics: 1
 
-[resolution/using-clause-not-library] Error: Identifier is not a library name.
+[resolution/using-clause-not-library] Error: Expected a library, but found a contract.
    ╭─[input.sol:7:11]
    │
  7 │     using Other for *;

@@ -438,6 +438,35 @@ mod resolution {
         }
     }
 
+    mod contract_not_base {
+        use super::*;
+
+        #[test]
+        fn contract_base() -> Result<()> {
+            run("resolution/contract_not_base", "contract_base")
+        }
+
+        #[test]
+        fn interface_base() -> Result<()> {
+            run("resolution/contract_not_base", "interface_base")
+        }
+
+        #[test]
+        fn own_contract() -> Result<()> {
+            run("resolution/contract_not_base", "own_contract")
+        }
+
+        #[test]
+        fn unrelated_contract() -> Result<()> {
+            run("resolution/contract_not_base", "unrelated_contract")
+        }
+
+        #[test]
+        fn unrelated_interface() -> Result<()> {
+            run("resolution/contract_not_base", "unrelated_interface")
+        }
+    }
+
     mod duplicate_event_definition {
         use super::*;
 
@@ -669,6 +698,49 @@ mod resolution {
                 "resolution/external_declaration_shadowing",
                 "yul_variable_vs_solidity_local",
             )
+        }
+    }
+
+    mod identifier_not_error {
+        use super::*;
+
+        #[test]
+        fn event() -> Result<()> {
+            run("resolution/identifier_not_error", "event")
+        }
+
+        #[test]
+        fn function() -> Result<()> {
+            run("resolution/identifier_not_error", "function")
+        }
+
+        #[test]
+        fn state_variable() -> Result<()> {
+            run("resolution/identifier_not_error", "state_variable")
+        }
+    }
+
+    mod identifier_not_event {
+        use super::*;
+
+        #[test]
+        fn error() -> Result<()> {
+            run("resolution/identifier_not_event", "error")
+        }
+
+        #[test]
+        fn function() -> Result<()> {
+            run("resolution/identifier_not_event", "function")
+        }
+
+        #[test]
+        fn overloaded_function() -> Result<()> {
+            run("resolution/identifier_not_event", "overloaded_function")
+        }
+
+        #[test]
+        fn state_variable() -> Result<()> {
+            run("resolution/identifier_not_event", "state_variable")
         }
     }
 
@@ -1140,6 +1212,49 @@ mod resolution {
         }
     }
 
+    mod identifier_not_modifier {
+        use super::*;
+
+        #[test]
+        fn base_contract() -> Result<()> {
+            run("resolution/identifier_not_modifier", "base_contract")
+        }
+
+        #[test]
+        fn event() -> Result<()> {
+            run("resolution/identifier_not_modifier", "event")
+        }
+
+        #[test]
+        fn function() -> Result<()> {
+            run("resolution/identifier_not_modifier", "function")
+        }
+
+        #[test]
+        fn library() -> Result<()> {
+            run("resolution/identifier_not_modifier", "library")
+        }
+
+        #[test]
+        fn state_variable() -> Result<()> {
+            run("resolution/identifier_not_modifier", "state_variable")
+        }
+    }
+
+    mod identifier_not_modifier_or_base {
+        use super::*;
+
+        #[test]
+        fn function() -> Result<()> {
+            run("resolution/identifier_not_modifier_or_base", "function")
+        }
+
+        #[test]
+        fn library() -> Result<()> {
+            run("resolution/identifier_not_modifier_or_base", "library")
+        }
+    }
+
     mod identifier_not_namespace {
         use super::*;
 
@@ -1197,6 +1312,96 @@ mod resolution {
                 "resolution/identifier_not_namespace",
                 "struct_qualifier_in_type_name",
             )
+        }
+    }
+
+    mod identifier_not_type_name {
+        use super::*;
+
+        #[test]
+        fn error() -> Result<()> {
+            run("resolution/identifier_not_type_name", "error")
+        }
+
+        #[test]
+        fn error_parameter_named_like_type() -> Result<()> {
+            run(
+                "resolution/identifier_not_type_name",
+                "error_parameter_named_like_type",
+            )
+        }
+
+        #[test]
+        fn event() -> Result<()> {
+            run("resolution/identifier_not_type_name", "event")
+        }
+
+        #[test]
+        fn event_parameter_named_like_type() -> Result<()> {
+            run(
+                "resolution/identifier_not_type_name",
+                "event_parameter_named_like_type",
+            )
+        }
+
+        #[test]
+        fn function() -> Result<()> {
+            run("resolution/identifier_not_type_name", "function")
+        }
+
+        #[test]
+        fn library_in_type_expression() -> Result<()> {
+            run(
+                "resolution/identifier_not_type_name",
+                "library_in_type_expression",
+            )
+        }
+
+        #[test]
+        fn library_state_variable() -> Result<()> {
+            run(
+                "resolution/identifier_not_type_name",
+                "library_state_variable",
+            )
+        }
+
+        #[test]
+        fn local_variable_shadows_struct() -> Result<()> {
+            run(
+                "resolution/identifier_not_type_name",
+                "local_variable_shadows_struct",
+            )
+        }
+
+        #[test]
+        fn modifier() -> Result<()> {
+            run("resolution/identifier_not_type_name", "modifier")
+        }
+
+        #[test]
+        fn new_library() -> Result<()> {
+            run("resolution/identifier_not_type_name", "new_library")
+        }
+
+        #[test]
+        fn parameter_shadows_struct() -> Result<()> {
+            run(
+                "resolution/identifier_not_type_name",
+                "parameter_shadows_struct",
+            )
+        }
+
+        #[test]
+        fn qualified_state_variable() -> Result<()> {
+            run(
+                "resolution/identifier_not_type_name",
+                "qualified_state_variable",
+            )
+        }
+
+        #[test]
+        fn state_variable() -> Result<()> {
+            run("resolution/identifier_not_type_name", "state_variable")
         }
     }
 
@@ -2522,6 +2727,50 @@ mod resolution {
         }
     }
 
+    mod modifier_not_in_contract_hierarchy {
+        use super::*;
+
+        #[test]
+        fn base_modifier_qualified() -> Result<()> {
+            run(
+                "resolution/modifier_not_in_contract_hierarchy",
+                "base_modifier_qualified",
+            )
+        }
+
+        #[test]
+        fn library_modifier() -> Result<()> {
+            run(
+                "resolution/modifier_not_in_contract_hierarchy",
+                "library_modifier",
+            )
+        }
+
+        #[test]
+        fn library_own_modifier() -> Result<()> {
+            run(
+                "resolution/modifier_not_in_contract_hierarchy",
+                "library_own_modifier",
+            )
+        }
+
+        #[test]
+        fn sibling_base() -> Result<()> {
+            run(
+                "resolution/modifier_not_in_contract_hierarchy",
+                "sibling_base",
+            )
+        }
+
+        #[test]
+        fn unrelated_contract() -> Result<()> {
+            run(
+                "resolution/modifier_not_in_contract_hierarchy",
+                "unrelated_contract",
+            )
+        }
+    }
+
     mod namespace_member_not_found {
         use super::*;
 
@@ -2791,6 +3040,20 @@ mod resolution {
                 "resolution/no_matching_callable_declaration",
                 "string_literal_to_calldata_internal",
             )
+        }
+    }
+
+    mod override_not_a_contract {
+        use super::*;
+
+        #[test]
+        fn function() -> Result<()> {
+            run("resolution/override_not_a_contract", "function")
+        }
+
+        #[test]
+        fn struct_definition() -> Result<()> {
+            run("resolution/override_not_a_contract", "struct_definition")
         }
     }
 

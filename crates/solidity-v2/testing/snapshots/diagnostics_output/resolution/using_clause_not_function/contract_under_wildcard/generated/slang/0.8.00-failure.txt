@@ -10,7 +10,7 @@ Diagnostics: 2
    │            ╰─── Error occurred here.
 ───╯
 
-[resolution/using-clause-not-function] Error: Identifier is not a function name.
+[resolution/using-clause-not-function] Error: Expected a function, but found a contract.
    ╭─[input.sol:8:12]
    │
  8 │     using {K} for *;

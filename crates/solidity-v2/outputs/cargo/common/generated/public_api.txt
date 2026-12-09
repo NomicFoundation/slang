@@ -276,22 +276,58 @@ pub fn slang_solidity_v2_common::diagnostics::kinds::compilation::UnresolvedImpo
 pub fn slang_solidity_v2_common::diagnostics::kinds::compilation::UnresolvedImport::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::compilation::UnresolvedImport::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub mod slang_solidity_v2_common::diagnostics::kinds::resolution
+pub enum slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::Constant
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::Contract
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::Enum
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::EnumMember
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::Error
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::Event
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::Function
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::ImportAlias
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::Interface
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::Library
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::LocalVariable
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::Modifier
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::Parameter
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::StateVariable
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::Struct
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::UserDefinedValueType
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind) -> bool
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub enum slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::AmbiguousReference(slang_solidity_v2_common::diagnostics::kinds::resolution::AmbiguousReference)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::AmbiguousYulReference(slang_solidity_v2_common::diagnostics::kinds::resolution::AmbiguousYulReference)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::BuiltInRedeclaration(slang_solidity_v2_common::diagnostics::kinds::resolution::BuiltInRedeclaration)
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::ContractNotBase(slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::DuplicateEventDefinition(slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateEventDefinition)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::DuplicateFunctionDefinition(slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateFunctionDefinition)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::ExternalDeclarationShadowing(slang_solidity_v2_common::diagnostics::kinds::resolution::ExternalDeclarationShadowing)
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::IdentifierNotError(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError)
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::IdentifierNotEvent(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::IdentifierNotFound(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound)
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::IdentifierNotModifier(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier)
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::IdentifierNotModifierOrBase(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::IdentifierNotNamespace(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace)
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::IdentifierNotTypeName(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::IdentifierRedeclaration(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::ImportedDeclarationNotFound(slang_solidity_v2_common::diagnostics::kinds::resolution::ImportedDeclarationNotFound)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::IncompatibleBuiltInTarget(slang_solidity_v2_common::diagnostics::kinds::resolution::IncompatibleBuiltInTarget)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::IncompatibleBuiltInVersion(slang_solidity_v2_common::diagnostics::kinds::resolution::IncompatibleBuiltInVersion)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::MemberNotFound(slang_solidity_v2_common::diagnostics::kinds::resolution::MemberNotFound)
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::ModifierNotInContractHierarchy(slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::NamespaceMemberNotFound(slang_solidity_v2_common::diagnostics::kinds::resolution::NamespaceMemberNotFound)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::NoMatchingCallableDeclaration(slang_solidity_v2_common::diagnostics::kinds::resolution::NoMatchingCallableDeclaration)
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::OverrideNotAContract(slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::UsingClauseFunctionNotFreeOrLibrary(slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseFunctionNotFreeOrLibrary)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::UsingClauseNotFunction(slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotFunction)
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::UsingClauseNotLibrary(slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotLibrary)
@@ -306,16 +342,28 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolutio
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::AmbiguousYulReference) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::BuiltInRedeclaration> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::BuiltInRedeclaration) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateEventDefinition> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateEventDefinition) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateFunctionDefinition> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateFunctionDefinition) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ExternalDeclarationShadowing> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ExternalDeclarationShadowing) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ImportedDeclarationNotFound> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
@@ -326,10 +374,14 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolutio
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IncompatibleBuiltInVersion) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::MemberNotFound> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::MemberNotFound) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::NamespaceMemberNotFound> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::NamespaceMemberNotFound) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::NoMatchingCallableDeclaration> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::NoMatchingCallableDeclaration) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseFunctionNotFreeOrLibrary> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
@@ -407,6 +459,27 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::BuiltInRedeclaration::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::BuiltInRedeclaration::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::BuiltInRedeclaration::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase::contract_name: alloc::string::String
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase::name: alloc::string::String
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateEventDefinition
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateEventDefinition
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateEventDefinition::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateEventDefinition
@@ -464,6 +537,46 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ExternalDeclarationShadowing::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ExternalDeclarationShadowing::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ExternalDeclarationShadowing::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError::found: slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent::found: slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound
@@ -483,6 +596,46 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier::found: slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase::found: slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace::name: alloc::string::String
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace
@@ -503,6 +656,26 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName::found: slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration
@@ -602,6 +775,25 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::MemberNotFound::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::MemberNotFound::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::MemberNotFound::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::NamespaceMemberNotFound
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::NamespaceMemberNotFound::name: alloc::string::String
 pub slang_solidity_v2_common::diagnostics::kinds::resolution::NamespaceMemberNotFound::namespace: alloc::string::String
@@ -642,6 +834,25 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::NoMatchingCallableDeclaration::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::NoMatchingCallableDeclaration::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::NoMatchingCallableDeclaration::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract> for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseFunctionNotFreeOrLibrary
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseFunctionNotFreeOrLibrary
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseFunctionNotFreeOrLibrary::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseFunctionNotFreeOrLibrary
@@ -662,6 +873,7 @@ pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseFunc
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseFunctionNotFreeOrLibrary::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseFunctionNotFreeOrLibrary::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotFunction
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotFunction::found: slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotFunction
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotFunction::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotFunction
 impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotFunction
@@ -681,6 +893,7 @@ pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotF
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotFunction::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotFunction::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotLibrary
+pub slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotLibrary::found: slang_solidity_v2_common::diagnostics::kinds::resolution::DeclarationKind
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotLibrary
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotLibrary::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotLibrary
 impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotLibrary
@@ -4968,16 +5181,28 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolutio
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::AmbiguousYulReference) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::BuiltInRedeclaration> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::BuiltInRedeclaration) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateEventDefinition> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateEventDefinition) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateFunctionDefinition> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateFunctionDefinition) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ExternalDeclarationShadowing> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ExternalDeclarationShadowing) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ImportedDeclarationNotFound> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
@@ -4988,10 +5213,14 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolutio
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::IncompatibleBuiltInVersion) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::MemberNotFound> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::MemberNotFound) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::NamespaceMemberNotFound> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::NamespaceMemberNotFound) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::NoMatchingCallableDeclaration> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::NoMatchingCallableDeclaration) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseFunctionNotFreeOrLibrary> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
@@ -5492,6 +5721,10 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::BuiltInRedeclaration::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::BuiltInRedeclaration::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::BuiltInRedeclaration::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ContractNotBase::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateEventDefinition
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateEventDefinition::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::DuplicateEventDefinition::message(&self) -> alloc::string::String
@@ -5504,14 +5737,34 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ExternalDeclarationShadowing::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ExternalDeclarationShadowing::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ExternalDeclarationShadowing::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotError::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotEvent::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifier::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotModifierOrBase::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotNamespace::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotTypeName::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration::message(&self) -> alloc::string::String
@@ -5532,6 +5785,10 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::MemberNotFound::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::MemberNotFound::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::MemberNotFound::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ModifierNotInContractHierarchy::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::NamespaceMemberNotFound
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::NamespaceMemberNotFound::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::NamespaceMemberNotFound::message(&self) -> alloc::string::String
@@ -5540,6 +5797,10 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::NoMatchingCallableDeclaration::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::NoMatchingCallableDeclaration::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::NoMatchingCallableDeclaration::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::OverrideNotAContract::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind::message(&self) -> alloc::string::String

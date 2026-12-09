@@ -2,7 +2,7 @@
 
 Diagnostics: 1
 
-[resolution/using-clause-not-function] Error: Identifier is not a function name.
+[resolution/using-clause-not-function] Error: Expected a function, but found an event.
    ╭─[input.sol:8:8]
    │
  8 │ using {E as +} for T;

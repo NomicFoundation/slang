@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[resolution/identifier-not-event] Error: Expected an event, but found a function.
+    ╭─[input.sol:10:14]
+    │
+ 10 │         emit g(1);
+    │              ┬  
+    │              ╰── Error occurred here.
+────╯

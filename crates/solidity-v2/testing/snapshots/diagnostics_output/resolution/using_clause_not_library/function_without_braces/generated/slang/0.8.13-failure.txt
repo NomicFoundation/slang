@@ -2,7 +2,7 @@
 
 Diagnostics: 1
 
-[resolution/using-clause-not-library] Error: Identifier is not a library name.
+[resolution/using-clause-not-library] Error: Expected a library, but found a function.
    ╭─[input.sol:8:7]
    │
  8 │ using f for uint256;
