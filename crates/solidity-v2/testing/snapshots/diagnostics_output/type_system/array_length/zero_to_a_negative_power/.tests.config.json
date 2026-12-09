@@ -1,0 +1,8 @@
+{
+  "expected_solc_divergence": [
+    {
+      "specifier": { "type": "From", "from": "0.8.0" },
+      "reason": "solc folds '0 ** -1' to '0', because it returns a base of zero before inverting the result for a negative exponent. '0 ** -1' is '1 / 0', so Slang rejects it as a division by zero."
+    }
+  ]
+}
