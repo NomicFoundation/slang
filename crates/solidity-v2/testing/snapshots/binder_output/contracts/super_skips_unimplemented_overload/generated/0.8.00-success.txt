@@ -1,0 +1,95 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Definitions (11):
+- Def: #1 ["A" @ input.sol:3:19] (contract)
+- Def: #2 ["f" @ input.sol:4:14] (function, type: function (uint256) returns uint256)
+- Def: #3 ["y" @ input.sol:4:24] (parameter, type: uint256)
+- Def: #4 ["B" @ input.sol:7:10] (contract)
+- Def: #5 ["f" @ input.sol:8:14] (function, type: function (uint256) returns uint256)
+- Def: #6 ["x" @ input.sol:8:24] (parameter, type: uint256)
+- Def: #7 ["f" @ input.sol:12:14] (function, type: function (string memory) returns uint256)
+- Def: #8 ["s" @ input.sol:12:30] (parameter, type: string memory)
+- Def: #9 ["C" @ input.sol:17:10] (contract)
+- Def: #10 ["f" @ input.sol:20:14] (function, type: function (uint256) returns uint256)
+- Def: #11 ["z" @ input.sol:20:24] (parameter, type: uint256)
+
+------------------------------------------------------------------------
+
+References (10):
+- Ref: ["x" @ input.sol:9:16] -> #6
+- Ref: ["s" @ input.sol:13:22] -> #8
+- Ref: ["length" @ input.sol:13:25] -> built-in
+- Ref: ["B" @ input.sol:17:15] -> #4
+- Ref: ["A" @ input.sol:17:18] -> #1
+- Ref: ["A" @ input.sol:20:45] -> #1
+- Ref: ["B" @ input.sol:20:48] -> #4
+- Ref: ["f" @ input.sol:21:22] -> #5
+- Ref: ["x" @ input.sol:21:25] -> #6
+- Ref: ["z" @ input.sol:21:28] -> #11
+
+------------------------------------------------------------------------
+
+Unbound identifiers (0):
+
+------------------------------------------------------------------------
+
+Bindings: 
+    ╭─[input.sol:1:1]
+    │
+  3 │ abstract contract A {
+    │                   ┬  
+    │                   ╰── name: 1
+  4 │     function f(uint256 y) internal virtual returns (uint256);
+    │              ┬         ┬  
+    │              ╰──────────── name: 2
+    │                        │  
+    │                        ╰── name: 3
+    │ 
+  7 │ contract B {
+    │          ┬  
+    │          ╰── name: 4
+  8 │     function f(uint256 x) internal virtual returns (uint256) {
+    │              ┬         ┬  
+    │              ╰──────────── name: 5
+    │                        │  
+    │                        ╰── name: 6
+  9 │         return x;
+    │                ┬  
+    │                ╰── ref: 6
+    │ 
+ 12 │     function f(string memory s) internal virtual returns (uint256) {
+    │              ┬               ┬  
+    │              ╰────────────────── name: 7
+    │                              │  
+    │                              ╰── name: 8
+ 13 │         return bytes(s).length;
+    │                      ┬  ───┬──  
+    │                      ╰────────── ref: 8
+    │                            │    
+    │                            ╰──── built-in
+    │ 
+ 17 │ contract C is B, A {
+    │          ┬    ┬  ┬  
+    │          ╰────────── name: 9
+    │               │  │  
+    │               ╰───── ref: 4
+    │                  │  
+    │                  ╰── ref: 1
+    │ 
+ 20 │     function f(uint256 z) internal override(A, B) returns (uint256) {
+    │              ┬         ┬                    ┬  ┬  
+    │              ╰──────────────────────────────────── name: 10
+    │                        │                    │  │  
+    │                        ╰────────────────────────── name: 11
+    │                                             │  │  
+    │                                             ╰───── ref: 1
+    │                                                │  
+    │                                                ╰── ref: 4
+ 21 │         return super.f({x: z});
+    │                      ┬  ┬  ┬  
+    │                      ╰──────── ref: 5
+    │                         │  │  
+    │                         ╰───── ref: 6
+    │                            │  
+    │                            ╰── ref: 11
+────╯
