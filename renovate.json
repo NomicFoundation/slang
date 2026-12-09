@@ -30,6 +30,11 @@
       "registryUrls": ["https://github.com/NomicFoundation/cargo-cooldown-check"]
     },
     {
+      "description": "hermit: the Hermit index carries no release dates, and minimumReleaseAge holds back any release without one by default (minimumReleaseAgeBehaviour=timestamp-required), forever: no Hermit pin would ever be bumped, and groups that pair one with another manager's (node, pnpm) would move only the other side. Let them through without a cooldown, as there is no date to count it from.",
+      "matchDatasources": ["hermit"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
       "description": "Extra cooldown for majors: 30 days instead of the 7-day default above",
       "matchUpdateTypes": ["major"],
       "minimumReleaseAge": "30 days"
