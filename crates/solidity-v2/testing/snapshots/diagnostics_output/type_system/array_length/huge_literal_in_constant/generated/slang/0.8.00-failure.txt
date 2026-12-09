@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[type-system/number-literal-beyond-precision] Error: Number literal exceeds the 4096-bit precision of a rational constant.
+   ╭─[input.sol:7:26]
+   │
+ 7 │     uint256 constant N = 1e5000;
+   │                          ───┬──  
+   │                             ╰──── Error occurred here.
+───╯

@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[syntax/incompatible-syntax-version] Error: This syntax was introduced in version '0.8.29'.
+   ╭─[input.sol:6:12]
+   │
+ 6 │ contract C layout at 1e5000 {}
+   │            ────────┬───────  
+   │                    ╰───────── Error occurred here.
+───╯
+
+[type-system/number-literal-beyond-precision] Error: Number literal exceeds the 4096-bit precision of a rational constant.
+   ╭─[input.sol:6:22]
+   │
+ 6 │ contract C layout at 1e5000 {}
+   │                      ───┬──  
+   │                         ╰──── Error occurred here.
+───╯

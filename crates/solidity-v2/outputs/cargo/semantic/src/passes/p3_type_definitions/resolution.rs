@@ -105,8 +105,8 @@ impl Pass<'_> {
                 self.push_diagnostic(expression.as_ref().unwrap_or(size_expression), kind);
                 return U256::ZERO;
             }
-            // Already reported as an unresolved identifier.
-            Err(EvaluationError::Unresolved) => return U256::ZERO,
+            // Already reported by reference resolution.
+            Err(EvaluationError::ReportedElsewhere) => return U256::ZERO,
             Err(EvaluationError::CouldNotEvaluate) => {
                 self.push_diagnostic(size_expression, ArrayLengthNotConstant);
                 return U256::ZERO;
@@ -160,8 +160,8 @@ impl Pass<'_> {
                 self.push_diagnostic(base_slot_expression, StorageLayoutBaseNotConstant);
                 return None;
             }
-            // Already reported as an unresolved identifier.
-            Err(EvaluationError::Unresolved) => {
+            // Already reported by reference resolution.
+            Err(EvaluationError::ReportedElsewhere) => {
                 return None;
             }
         };

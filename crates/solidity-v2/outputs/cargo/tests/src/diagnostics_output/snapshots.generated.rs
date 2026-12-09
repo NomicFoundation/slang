@@ -6432,6 +6432,11 @@ mod type_system {
         }
 
         #[test]
+        fn huge_literal_in_constant() -> Result<()> {
+            run("type_system/array_length", "huge_literal_in_constant")
+        }
+
+        #[test]
         fn huge_scientific_literal() -> Result<()> {
             run("type_system/array_length", "huge_scientific_literal")
         }
@@ -8970,6 +8975,11 @@ mod type_system {
         #[test]
         fn fractional() -> Result<()> {
             run("type_system/storage_layout_base_slot", "fractional")
+        }
+
+        #[test]
+        fn huge_literal() -> Result<()> {
+            run("type_system/storage_layout_base_slot", "huge_literal")
         }
 
         #[test]
