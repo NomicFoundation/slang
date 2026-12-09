@@ -13,8 +13,9 @@ interface IExt is IBase {}
 
 contract Ext is IExt, Base {}
 
-// `Impl.foo` overrides `Base.foo`, a contract function, so the interface
-// exemption doesn't apply and the `override` specifier is required.
+// Before 0.8.12 `Ext` only passes on `IBase.foo`, found first through `IExt`,
+// so from 0.8.8 `Impl.foo` needs no `override` specifier. From 0.8.12 it also
+// passes on `Base.foo`, a contract function, which needs the specifier.
 contract Impl is Ext {
     function foo() public view {}
 }

@@ -1,7 +1,6 @@
 //! The override check. Validates each member of a contract or interface
 //! against the inherited members it overrides.
 
-use slang_solidity_v2_common::collections::Map;
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::semantic::{
     MissingOverrideSpecifier, OverrideChangesModifierSignature, OverrideChangesStateMutability,
@@ -12,80 +11,98 @@ use slang_solidity_v2_common::diagnostics::kinds::semantic::{
 use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_common::versions::LanguageVersion;
 use slang_solidity_v2_ir::ir;
-use smallvec::SmallVec;
+use smallvec::{SmallVec, smallvec};
 
 use super::HierarchyChecker;
 use crate::binder::{Binder, Definition};
 use crate::passes::common::Overridable;
 
+/// The same-named overridable members inherited from the bases folded so far,
+/// each with the base declaring it. One declaration per name is the common
+/// case, and a diamond or an interface with its implementation gives two, so
+/// both stay inline.
+pub(super) type OverridablesWithOwner<'a> = SmallVec<[(NodeId, Overridable<'a>); 2]>;
+
 impl<'a> HierarchyChecker<'a> {
+    /// Records this base's overridable members for the override check.
+    pub(super) fn record_overridables(&mut self, base_id: NodeId) {
+        for member in Overridable::members_of(self.binder, base_id) {
+            self.overridables_by_name
+                .entry(member.name())
+                .or_default()
+                .push((base_id, member));
+        }
+    }
+
     /// Checks the members of this type against the inherited members they
     /// override.
     pub(super) fn check_overrides(&mut self) {
         let Some(bases) = direct_bases(self.binder, self.definition_id) else {
             return;
         };
-
-        // Nothing to check if the type has no overridable members.
-        let mut members = Overridable::members_of(self.binder, self.definition_id).peekable();
-        if members.peek().is_none() {
-            return;
-        }
-
-        // Index the members each direct base declares or inherits, nearest
-        // definition first within a name.
-        let base_members: SmallVec<[BaseMembers<'a>; 2]> = bases
-            .iter()
-            .map(|base_id| {
-                let mut by_name = BaseMembers::default();
-                for member in self
-                    .binder
-                    .get_linearised_bases(*base_id)
-                    .iter()
-                    .flat_map(|type_id| Overridable::members_of(self.binder, *type_id))
-                {
-                    by_name.entry(member.name()).or_default().push(member);
-                }
-                by_name
-            })
-            .collect();
-        if base_members.is_empty() {
-            return;
-        }
-        for overriding in members {
+        for overriding in Overridable::members_of(self.binder, self.definition_id) {
             // From 0.9.0 a modifier cannot be overridden at all:
             if overriding.is_modifier() && self.binder.language_version() >= LanguageVersion::V0_9_0
             {
                 continue;
             }
-            for overridden in self.overridden_by(&overriding, &base_members) {
-                self.check_override(&overriding, &overridden);
+            let Some(candidates) = self.overridables_by_name.get(&overriding.name()) else {
+                continue;
+            };
+            let mut overridden: SmallVec<[Overridable<'a>; 2]> = SmallVec::new();
+            for base_id in bases {
+                // A definition reached through two direct bases is checked once.
+                for member in self.find_overridden_members(&overriding, candidates, *base_id) {
+                    if !overridden
+                        .iter()
+                        .any(|known| known.node_id() == member.node_id())
+                    {
+                        overridden.push(member);
+                    }
+                }
+            }
+            for member in &overridden {
+                self.check_override(&overriding, member);
             }
         }
     }
 
-    /// Finds the members `overriding` overrides. Each direct base contributes
-    /// its nearest definition with the same signature, and a definition reached
-    /// through two bases is returned once.
-    fn overridden_by(
+    /// Finds the members `overriding` overrides through the direct base `start_base_id`.
+    /// It walks up from `start_base_id` and visits bases in the order they are listed.
+    /// A path stops at the first type that declares such a member, which hides
+    /// the ones further up.
+    fn find_overridden_members(
         &self,
         overriding: &Overridable<'a>,
-        base_members: &[BaseMembers<'a>],
+        candidates: &OverridablesWithOwner<'a>,
+        start_base_id: NodeId,
     ) -> SmallVec<[Overridable<'a>; 2]> {
-        let name = overriding.name();
-        let mut overridden: SmallVec<[Overridable<'a>; 2]> = SmallVec::new();
-        for members in base_members {
-            let nearest = members.get(&name).and_then(|candidates| {
-                candidates
-                    .iter()
-                    .find(|candidate| overriding.overrides(self.binder, self.types, candidate))
+        // Before 0.8.12 a member only overrides the first nearest definition
+        // in each direct base.
+        let first_only = self.binder.language_version() < LanguageVersion::V0_8_12;
+        let mut overridden = SmallVec::new();
+        // A depth first walk. The next base to visit is the last one in `pending`.
+        let mut pending: SmallVec<[NodeId; 8]> = smallvec![start_base_id];
+        let mut visited: SmallVec<[NodeId; 8]> = SmallVec::new();
+        while let Some(base_id) = pending.pop() {
+            // A base reached a second time has given its definitions already.
+            if visited.contains(&base_id) {
+                continue;
+            }
+            visited.push(base_id);
+            // The inherited definition a base declares that the member overrides.
+            let declared = candidates.iter().find(|(owner, candidate)| {
+                *owner == base_id && overriding.overrides(self.binder, self.types, candidate)
             });
-            if let Some(found) = nearest
-                && !overridden
-                    .iter()
-                    .any(|member| member.node_id() == found.node_id())
-            {
-                overridden.push(*found);
+            if let Some((_, candidate)) = declared {
+                overridden.push(*candidate);
+                if first_only {
+                    break;
+                }
+            } else {
+                // Pushed in reverse so that the first base is visited first.
+                let bases = direct_bases(self.binder, base_id).unwrap_or_default();
+                pending.extend(bases.iter().rev().copied());
             }
         }
         overridden
@@ -242,11 +259,6 @@ fn direct_bases(binder: &Binder, definition_id: NodeId) -> Option<&[NodeId]> {
         _ => None,
     }
 }
-
-/// The overridable members of one direct base's hierarchy, grouped by name and
-/// nearest definition first within each name. `None` is the name of a fallback
-/// or receive.
-type BaseMembers<'a> = Map<Option<&'a str>, SmallVec<[Overridable<'a>; 1]>>;
 
 /// Orders mutabilities from strictest to loosest.
 fn mutability_rank(mutability: ir::FunctionMutability) -> u8 {

@@ -16,10 +16,12 @@ use slang_solidity_v2_ir::ir::NodeIdentity;
 use self::abstractness::AbstractSlots;
 use self::duplicate_declarations::Overloads;
 use self::linearisations::compute_linearisations;
+use self::overrides::OverridablesWithOwner;
 use self::redeclarations::MemberKind;
 use self::storage_layouts::compute_storage_layouts;
 use crate::binder::{Binder, Definition};
 use crate::context::{ContractData, FileNodeMapper};
+use crate::passes::common::Overridable;
 use crate::types::TypeRegistry;
 
 /// In this pass we walk every contract's and interface's linearised bases and:
@@ -157,6 +159,14 @@ struct HierarchyChecker<'a> {
     /// duplicate-event check. Grouped by name, since only same-named events can
     /// duplicate each other.
     events_by_name: Map<&'a str, Overloads<'a>>,
+    /// The overridable members of the proper bases folded so far, for the
+    /// override check. Grouped by name, since only same-named members can
+    /// override each other.
+    overridables_by_name: Map<Option<&'a str>, OverridablesWithOwner<'a>>,
+    /// Whether the bases' overridable members are recorded. The override
+    /// check only reads them when the type has bases and declares an
+    /// overridable member.
+    records_overridables: bool,
 }
 
 impl<'a> HierarchyChecker<'a> {
@@ -184,6 +194,10 @@ impl<'a> HierarchyChecker<'a> {
         // `abstract_slots` only a non-abstract contract's — leaving a library,
         // which is neither, to pay nothing for sizing it can't use.
         let fills_abstract_slots = contract.is_some_and(|contract| !contract.is_abstract);
+        let records_overridables = linearised_bases.len() > 1
+            && Overridable::members_of(binder, definition_id)
+                .next()
+                .is_some();
         let (inherited_members, hierarchy_members) =
             if linearised_bases.len() > 1 || fills_abstract_slots {
                 let mut inherited = 0;
@@ -221,6 +235,12 @@ impl<'a> HierarchyChecker<'a> {
                 Map::default()
             },
             events_by_name: Map::default(),
+            overridables_by_name: if records_overridables {
+                Map::default_with_capacity(inherited_members)
+            } else {
+                Map::default()
+            },
+            records_overridables,
         };
 
         for base_id in linearised_bases.iter().rev() {
@@ -277,6 +297,9 @@ impl<'a> HierarchyChecker<'a> {
         // members: recording them would be dead work.
         if !declared_here {
             self.record_members(&member_definitions);
+            if self.records_overridables {
+                self.record_overridables(base_id);
+            }
         }
     }
 }

@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[TypeError 4334] Error: Trying to override non-virtual function. Did you forget to add "virtual"?
+   ╭─[input.sol:9:5]
+   │
+ 9 │     function foo() public override {}
+   │     ────────────────┬────────────────  
+   │                     ╰────────────────── Error occurred here.
+───╯
+
+[TypeError 4327] Error: Function needs to specify overridden contracts "Base" and "Root".
+    ╭─[input.sol:20:27]
+    │
+ 20 │     function foo() public override {}
+    │                           ────┬───  
+    │                               ╰───── Error occurred here.
+────╯

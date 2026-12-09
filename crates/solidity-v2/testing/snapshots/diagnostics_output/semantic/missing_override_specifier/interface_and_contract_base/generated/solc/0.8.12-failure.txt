@@ -3,17 +3,17 @@
 Diagnostics: 2
 
 [TypeError 9456] Error: Overriding function is missing "override" specifier.
-    ╭─[input.sol:19:5]
+    ╭─[input.sol:20:5]
     │
- 19 │     function foo() public view {}
+ 20 │     function foo() public view {}
     │     ──────────────┬──────────────  
     │                   ╰──────────────── Error occurred here.
 ────╯
 
 [TypeError 4327] Error: Function needs to specify overridden contracts "Base" and "IBase".
-    ╭─[input.sol:19:5]
+    ╭─[input.sol:20:5]
     │
- 19 │     function foo() public view {}
+ 20 │     function foo() public view {}
     │     ──────────────┬──────────────  
     │                   ╰──────────────── Error occurred here.
 ────╯
