@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 2657] Error: Assignment requires variable.
+   ╭─[input.sol:9:13]
+   │
+ 9 │             g := 1
+   │             ┬  
+   │             ╰── Error occurred here.
+───╯

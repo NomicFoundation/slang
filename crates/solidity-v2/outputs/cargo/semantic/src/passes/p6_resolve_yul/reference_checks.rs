@@ -2,10 +2,10 @@ use slang_solidity_v2_common::collections::Set;
 use slang_solidity_v2_common::diagnostics::kinds::semantic::{
     UnsupportedReferenceKind, YulAssignmentToConstant, YulAssignmentToNonVariable,
     YulAssignmentToOffset, YulAssignmentToStateVariable, YulCalldataArrayAccess, YulCalldataSuffix,
-    YulExternalFunctionAccess, YulForwardReferencedConstant, YulFunctionPointerSuffix,
-    YulImmutableAccess, YulInternalFunctionPointerSuffix, YulStorageSuffix,
-    YulStorageVariableAccess, YulSuffixOnConstant, YulUnsupportedConstant, YulUnsupportedReference,
-    YulUnsupportedSuffix,
+    YulExternalFunctionAccess, YulFixedPointAccess, YulForwardReferencedConstant,
+    YulFunctionPointerSuffix, YulImmutableAccess, YulInternalFunctionPointerSuffix,
+    YulLocalVariableInFunction, YulStorageSuffix, YulStorageVariableAccess, YulSuffixOnConstant,
+    YulUnsupportedConstant, YulUnsupportedReference, YulUnsupportedSuffix,
 };
 use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_ir::ir;
@@ -53,6 +53,17 @@ impl Pass<'_> {
             return;
         };
 
+        // A Yul function runs without the Solidity frame around it, so it
+        // cannot reach the function's local variables.
+        if matches!(
+            definition,
+            Definition::Variable(_) | Definition::Parameter(_)
+        ) && !self.function_clause_stack.is_empty()
+        {
+            self.push_diagnostic(identifier, YulLocalVariableInFunction);
+            return;
+        }
+
         match definition {
             // Yul locals are internal references, nothing to validate.
             Definition::YulFunction(_)
@@ -66,7 +77,12 @@ impl Pass<'_> {
                     self.check_constant_reference(identifier, definition_id, suffix, access);
                 }
                 ir::StateVariableMutability::Immutable => {
-                    self.push_diagnostic(identifier, YulImmutableAccess);
+                    // Fixed-point values have no representation in Yul yet.
+                    if self.is_fixed_point(definition_id) {
+                        self.push_diagnostic(identifier, YulFixedPointAccess);
+                    } else {
+                        self.push_diagnostic(identifier, YulImmutableAccess);
+                    }
                 }
                 ir::StateVariableMutability::Mutable | ir::StateVariableMutability::Transient => {
                     self.check_variable_reference(identifier, definition_id, suffix, access);
@@ -105,6 +121,11 @@ impl Pass<'_> {
         );
 
         let variable_type = self.types.get_type_by_id(*type_id);
+        // Fixed-point values have no representation in Yul yet.
+        if matches!(variable_type, Type::FixedPointNumber(_)) {
+            self.push_diagnostic(identifier, YulFixedPointAccess);
+            return;
+        }
         if is_state_variable || variable_type.data_location() == Some(DataLocation::Storage) {
             match suffix {
                 None => self.push_diagnostic(identifier, YulStorageVariableAccess),
@@ -248,7 +269,26 @@ impl Pass<'_> {
             && self.is_forward_reference(identifier, root_id, root.identifier().range.start)
         {
             self.push_diagnostic(identifier, YulForwardReferencedConstant);
+            return;
         }
+
+        // Fixed-point values have no representation in Yul yet.
+        if self.is_fixed_point(root_id) {
+            self.push_diagnostic(identifier, YulFixedPointAccess);
+        }
+    }
+
+    // Whether the definition has a fixed-point type.
+    fn is_fixed_point(&self, definition_id: NodeId) -> bool {
+        self.binder
+            .node_typing(definition_id)
+            .as_type_id()
+            .is_some_and(|type_id| {
+                matches!(
+                    self.types.get_type_by_id(type_id),
+                    Type::FixedPointNumber(_)
+                )
+            })
     }
 
     // Whether the constant holds a number that assembly can push on the

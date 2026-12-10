@@ -7,6 +7,7 @@ use slang_solidity_v2_ir::ir::visitor::Visitor;
 
 use super::Pass;
 use super::reference_checks::AccessKind;
+use super::resolution::YulIdentifierUse;
 use super::structure_checks::YulForLoopClause;
 use crate::binder::{Definition, Reference, Resolution, Scope};
 
@@ -81,21 +82,21 @@ impl Visitor for Pass<'_> {
         &mut self,
         node: &ir::YulVariableDeclarationStatement,
     ) -> bool {
-        for variable in node.variables.iter() {
-            let definition = Definition::new_yul_variable(variable);
-            self.insert_definition_in_current_scope(definition);
-        }
-
-        // Descend into the children so references in the initializer value
-        // (`let v := <value>`) get resolved. The declared variable identifiers
-        // themselves are not `YulPath` nodes, so they create no references.
+        // Resolve the initializer value (`let v := <value>`) before declaring
+        // the variables: the value cannot read the variables it declares.
         //
         // Contrary to Solidity variable declarations that need chained scopes
         // to ensure they are only visible after their declaration, we don't
         // need that here because we're collecting definitions and resolving
         // references on the same pass.
-
-        true
+        if let Some(value) = &node.value {
+            ir::visitor::accept_yul_expression(&value.expression, self);
+        }
+        for variable in node.variables.iter() {
+            let definition = Definition::new_yul_variable(variable);
+            self.insert_definition_in_current_scope(definition);
+        }
+        false
     }
 
     fn enter_yul_for_statement(&mut self, node: &ir::YulForStatement) -> bool {
@@ -164,7 +165,7 @@ impl Visitor for Pass<'_> {
         // Only the paths on the left are assigned to, so visit them and the
         // assigned expression separately.
         for path in node.variables.iter() {
-            self.resolve_yul_path(path, AccessKind::Write);
+            self.resolve_yul_path(path, YulIdentifierUse::AssignmentTarget);
         }
         ir::visitor::accept_yul_expression(&node.expression, self);
 
@@ -172,8 +173,21 @@ impl Visitor for Pass<'_> {
         false
     }
 
+    fn enter_yul_function_call_expression(&mut self, node: &ir::YulFunctionCallExpression) -> bool {
+        // The callee is resolved as a function, the arguments as values.
+        if let ir::YulExpression::YulPath(path) = &node.operand {
+            self.resolve_yul_path(path, YulIdentifierUse::Call);
+        } else {
+            ir::visitor::accept_yul_expression(&node.operand, self);
+        }
+        ir::visitor::accept_yul_arguments(&node.arguments, self);
+
+        // We already visited our children
+        false
+    }
+
     fn enter_yul_path(&mut self, items: &ir::YulPath) -> bool {
-        self.resolve_yul_path(items, AccessKind::Read);
+        self.resolve_yul_path(items, YulIdentifierUse::Value);
 
         // We already visited our children
         false
@@ -181,9 +195,13 @@ impl Visitor for Pass<'_> {
 }
 
 impl Pass<'_> {
-    // Resolves the identifiers of a Yul path and records a reference for each
-    // one.
-    fn resolve_yul_path(&mut self, items: &ir::YulPath, access: AccessKind) {
+    // Resolves the identifiers of a Yul path used as `usage` and records a
+    // reference for each one.
+    fn resolve_yul_path(&mut self, items: &ir::YulPath, usage: YulIdentifierUse) {
+        let access = match usage {
+            YulIdentifierUse::AssignmentTarget => AccessKind::Write,
+            YulIdentifierUse::Value | YulIdentifierUse::Call => AccessKind::Read,
+        };
         if items.is_empty() {
             return;
         }
@@ -220,6 +238,14 @@ impl Pass<'_> {
                 },
             );
         }
+        if suffix.is_none() && matches!(resolution, Resolution::Unresolved) {
+            self.unresolved_identifiers.push((
+                Arc::clone(identifier),
+                self.current_scope_id(),
+                usage,
+            ));
+        }
+        self.check_yul_identifier_use(identifier, &resolution, usage);
 
         self.record_solidity_reference(&resolution);
         let reference = Reference::new(Arc::clone(identifier), resolution.clone());
@@ -231,7 +257,11 @@ impl Pass<'_> {
             Reference::new(Arc::clone(suffix), suffix_resolution)
         });
 
-        self.check_solidity_reference(identifier, &resolution, suffix.as_ref(), access);
+        // A callee that is not a Yul function is reported by
+        // `check_yul_identifier_use` alone.
+        if !matches!(usage, YulIdentifierUse::Call) {
+            self.check_solidity_reference(identifier, &resolution, suffix.as_ref(), access);
+        }
 
         if let Some(suffix) = suffix {
             self.binder.insert_reference(suffix);

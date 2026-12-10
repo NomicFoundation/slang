@@ -954,17 +954,26 @@ pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKi
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::RecursiveStruct(slang_solidity_v2_common::diagnostics::kinds::semantic::RecursiveStruct)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::RecursiveStructValidatorExhausted(slang_solidity_v2_common::diagnostics::kinds::semantic::RecursiveStructValidatorExhausted)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::UnimplementedOverrideOfImplemented(slang_solidity_v2_common::diagnostics::kinds::semantic::UnimplementedOverrideOfImplemented)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulAssignmentRequiresVariable(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulAssignmentTargetNotFound(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulAssignmentToBuiltIn(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulAssignmentToConstant(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToConstant)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulAssignmentToNonVariable(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToNonVariable)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulAssignmentToOffset(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToOffset)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulAssignmentToStateVariable(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToStateVariable)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulBuiltInNotCalled(slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulCallToVariable(slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulCalldataArrayAccess(slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataArrayAccess)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulCalldataSuffix(slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataSuffix)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulExternalFunctionAccess(slang_solidity_v2_common::diagnostics::kinds::semantic::YulExternalFunctionAccess)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulFixedPointAccess(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulForwardReferencedConstant(slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulFunctionNotCalled(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulFunctionNotFound(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulFunctionPointerSuffix(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionPointerSuffix)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulImmutableAccess(slang_solidity_v2_common::diagnostics::kinds::semantic::YulImmutableAccess)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulInternalFunctionPointerSuffix(slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulLocalVariableInFunction(slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulMultipleSuffixes(slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulReservedIdentifier(slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulStorageSuffix(slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix)
@@ -973,6 +982,7 @@ pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKi
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulUnsupportedConstant(slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedConstant)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulUnsupportedReference(slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedReference)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulUnsupportedSuffix(slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedSuffix)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulUsedBeforeDeclared(slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared)
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
@@ -1022,6 +1032,12 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic:
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::UnimplementedOverrideOfImplemented> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::UnimplementedOverrideOfImplemented) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToConstant> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToConstant) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToNonVariable> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
@@ -1030,20 +1046,32 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic:
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToOffset) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToStateVariable> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToStateVariable) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataArrayAccess> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataArrayAccess) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataSuffix> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataSuffix) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulExternalFunctionAccess> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulExternalFunctionAccess) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionPointerSuffix> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionPointerSuffix) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulImmutableAccess> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulImmutableAccess) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
@@ -1060,6 +1088,8 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic:
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedReference) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedSuffix> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedSuffix) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared) -> Self
 impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
@@ -1515,6 +1545,64 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::UnimplementedOverrideOfImplemented::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::UnimplementedOverrideOfImplemented::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::UnimplementedOverrideOfImplemented::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn::name: alloc::string::String
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToConstant
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToConstant
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToConstant::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToConstant
@@ -1591,6 +1679,45 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToStateVariable::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToStateVariable::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToStateVariable::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled::name: alloc::string::String
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataArrayAccess
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataArrayAccess
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataArrayAccess::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataArrayAccess
@@ -1648,6 +1775,25 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulExternalFunctionAccess::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulExternalFunctionAccess::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulExternalFunctionAccess::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant
@@ -1667,6 +1813,46 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled::name: alloc::string::String
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound::name: alloc::string::String
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionPointerSuffix
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionPointerSuffix
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionPointerSuffix::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionPointerSuffix
@@ -1724,6 +1910,25 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes
@@ -1878,6 +2083,26 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedSuffix::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedSuffix::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedSuffix::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared::name: alloc::string::String
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub mod slang_solidity_v2_common::diagnostics::kinds::structure
 pub enum slang_solidity_v2_common::diagnostics::kinds::structure::CatchClauseKind
 pub slang_solidity_v2_common::diagnostics::kinds::structure::CatchClauseKind::Error
@@ -5300,6 +5525,12 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic:
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::UnimplementedOverrideOfImplemented> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::UnimplementedOverrideOfImplemented) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToConstant> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToConstant) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToNonVariable> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
@@ -5308,20 +5539,32 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic:
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToOffset) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToStateVariable> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToStateVariable) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataArrayAccess> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataArrayAccess) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataSuffix> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataSuffix) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulExternalFunctionAccess> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulExternalFunctionAccess) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionPointerSuffix> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionPointerSuffix) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulImmutableAccess> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulImmutableAccess) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
@@ -5338,6 +5581,8 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic:
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedReference) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedSuffix> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedSuffix) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure::AbstractContractPublicConstructor> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::structure::AbstractContractPublicConstructor) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure::AnonymousEventWithTooManyIndexedParameters> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
@@ -5934,6 +6179,18 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::UnimplementedOverrideOfImplemented::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::UnimplementedOverrideOfImplemented::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::UnimplementedOverrideOfImplemented::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentRequiresVariable::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentTargetNotFound::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToBuiltIn::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToConstant
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToConstant::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToConstant::message(&self) -> alloc::string::String
@@ -5950,6 +6207,14 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToStateVariable::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToStateVariable::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulAssignmentToStateVariable::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulBuiltInNotCalled::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCallToVariable::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataArrayAccess
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataArrayAccess::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulCalldataArrayAccess::message(&self) -> alloc::string::String
@@ -5962,10 +6227,22 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulExternalFunctionAccess::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulExternalFunctionAccess::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulExternalFunctionAccess::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFixedPointAccess::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulForwardReferencedConstant::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotCalled::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionNotFound::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionPointerSuffix
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionPointerSuffix::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulFunctionPointerSuffix::message(&self) -> alloc::string::String
@@ -5978,6 +6255,10 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulLocalVariableInFunction::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes::message(&self) -> alloc::string::String
@@ -6010,6 +6291,10 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedSuffix::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedSuffix::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUnsupportedSuffix::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulUsedBeforeDeclared::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::structure::AbstractContractPublicConstructor
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::AbstractContractPublicConstructor::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::AbstractContractPublicConstructor::message(&self) -> alloc::string::String
