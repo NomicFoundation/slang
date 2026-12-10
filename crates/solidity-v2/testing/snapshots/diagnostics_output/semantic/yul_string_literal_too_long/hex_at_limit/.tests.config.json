@@ -1,0 +1,6 @@
+{
+  "override_language_versions": {
+    "specifier": { "type": "From", "from": "0.8.4" },
+    "reason": "Inline assembly accepts hex string literals from 0.8.4; before it, solc's parser rejects them (SDR 1016)."
+  }
+}

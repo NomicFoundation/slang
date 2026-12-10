@@ -33,6 +33,7 @@ mod yul_call_to_variable;
 mod yul_calldata_array_access;
 mod yul_calldata_suffix;
 mod yul_declaration_count_mismatch;
+mod yul_duplicate_assignment_target;
 mod yul_expected_single_value;
 mod yul_external_function_access;
 mod yul_fixed_point_access;
@@ -47,6 +48,7 @@ mod yul_multiple_suffixes;
 mod yul_reserved_identifier;
 mod yul_storage_suffix;
 mod yul_storage_variable_access;
+mod yul_string_literal_too_long;
 mod yul_suffix_on_constant;
 mod yul_unsupported_constant;
 mod yul_unsupported_reference;
@@ -91,6 +93,7 @@ pub use yul_call_to_variable::YulCallToVariable;
 pub use yul_calldata_array_access::YulCalldataArrayAccess;
 pub use yul_calldata_suffix::YulCalldataSuffix;
 pub use yul_declaration_count_mismatch::YulDeclarationCountMismatch;
+pub use yul_duplicate_assignment_target::YulDuplicateAssignmentTarget;
 pub use yul_expected_single_value::YulExpectedSingleValue;
 pub use yul_external_function_access::YulExternalFunctionAccess;
 pub use yul_fixed_point_access::YulFixedPointAccess;
@@ -105,6 +108,7 @@ pub use yul_multiple_suffixes::YulMultipleSuffixes;
 pub use yul_reserved_identifier::YulReservedIdentifier;
 pub use yul_storage_suffix::YulStorageSuffix;
 pub use yul_storage_variable_access::YulStorageVariableAccess;
+pub use yul_string_literal_too_long::YulStringLiteralTooLong;
 pub use yul_suffix_on_constant::YulSuffixOnConstant;
 pub use yul_unsupported_constant::YulUnsupportedConstant;
 pub use yul_unsupported_reference::{UnsupportedReferenceKind, YulUnsupportedReference};
@@ -219,6 +223,8 @@ define_diagnostic_kind! {
         YulDeclarationCountMismatch(YulDeclarationCountMismatch),
         /// A Yul assignment has a different number of targets than values.
         YulAssignmentCountMismatch(YulAssignmentCountMismatch),
+        /// A Yul assignment targets a variable twice.
+        YulDuplicateAssignmentTarget(YulDuplicateAssignmentTarget),
         /// A Yul assignment targets a function.
         YulAssignmentRequiresVariable(YulAssignmentRequiresVariable),
         /// A Yul assignment targets a built-in.
@@ -227,6 +233,8 @@ define_diagnostic_kind! {
         YulAssignmentTargetNotFound(YulAssignmentTargetNotFound),
         /// A Yul declaration takes a reserved name.
         YulReservedIdentifier(YulReservedIdentifier),
+        /// A Yul string literal is longer than a word.
+        YulStringLiteralTooLong(YulStringLiteralTooLong),
         /// A Yul function references a local Solidity variable.
         YulLocalVariableInFunction(YulLocalVariableInFunction),
         /// Inline assembly references a fixed-point variable.

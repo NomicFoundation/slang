@@ -163,6 +163,8 @@ impl Visitor for Pass<'_> {
         &mut self,
         node: &ir::YulVariableAssignmentStatement,
     ) -> bool {
+        self.check_duplicate_assignment_targets(node);
+
         // Only the paths on the left are assigned to, so visit them and the
         // assigned expression separately.
         for path in node.variables.iter() {

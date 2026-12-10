@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-string-literal-too-long] Error: This string literal is 33 bytes long, more than the 32 bytes a word holds.
+   ╭─[input.sol:8:22]
+   │
+ 8 │             let x := hex"414141414141414141414141414141414141414141414141414141414141414141"
+   │                      ───────────────────────────────────┬───────────────────────────────────  
+   │                                                         ╰───────────────────────────────────── Error occurred here.
+───╯

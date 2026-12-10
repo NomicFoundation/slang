@@ -5060,6 +5060,20 @@ mod semantic {
         }
     }
 
+    mod yul_duplicate_assignment_target {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_duplicate_assignment_target", "accepted")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_duplicate_assignment_target", "rejected")
+        }
+    }
+
     mod yul_expected_single_value {
         use super::*;
 
@@ -5415,6 +5429,40 @@ mod semantic {
         #[test]
         fn yul_function_return() -> Result<()> {
             run("semantic/yul_reserved_identifier", "yul_function_return")
+        }
+    }
+
+    mod yul_string_literal_too_long {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "accepted")
+        }
+
+        #[test]
+        fn escaped_at_limit() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "escaped_at_limit")
+        }
+
+        #[test]
+        fn escaped_over_limit() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "escaped_over_limit")
+        }
+
+        #[test]
+        fn hex_at_limit() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "hex_at_limit")
+        }
+
+        #[test]
+        fn hex_over_limit() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "hex_over_limit")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "rejected")
         }
     }
 
