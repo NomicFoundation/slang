@@ -5,7 +5,7 @@
 Slang is a modular Solidity compiler tooling suite built by the Nomic Foundation. It provides a full-fidelity concrete syntax tree (CST) parser, semantic analysis, and binding computation for Solidity source code. It is **not** a replacement for solc — it focuses on code analysis and developer tooling, not bytecode generation.
 
 - **Language**: Rust workspace with TypeScript/npm bindings via WASM
-- **Supports**: Solidity versions 0.4.11 to latest 0.8.+
+- **Supports**: Solidity versions 0.4.11 to latest 0.9.+
 - **Published as**: `slang_solidity` (crates.io), `@nomicfoundation/slang` (npm)
 
 Additionally, the repository also contains the crates for the under-development Slang v2, which for now is written in Rust (no TypeScript) and supports only versions starting from 0.8.0. The v2 implementation is a complete rewrite of the v1 codebase, with a new LALRPOP-based parser and redesigned architecture. Both v1 and v2 live in the same branch, in adjacent crates/packages.

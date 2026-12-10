@@ -129,14 +129,17 @@ fn unify_function_types(mutator: &mut IrModelMutator) {
         true,
         "parameters",
     );
-    mutator.remove_sequence_field("FunctionDefinition", "body");
-    mutator.add_sequence_field("FunctionDefinition", "body", "Block", true);
 
     // `function receive()` and `function fallback()` are regular functions named after the
     // keyword, so every `FunctionName` variant becomes an `Identifier`
     mutator.collapse_choice("FunctionName", "Identifier");
-    // We don't need FunctionBody anymore
+
+    // Flatten 'FunctionBody' into an optional 'Block':
     mutator.remove_type("FunctionBody");
+    mutator.add_sequence_field("FunctionDefinition", "body", "Block", true);
+
+    // Flatten 'ModifierBody' into an optional 'Block':
+    mutator.remove_type("ModifierBody");
     mutator.add_sequence_field("ModifierDefinition", "body", "Block", true);
 }
 

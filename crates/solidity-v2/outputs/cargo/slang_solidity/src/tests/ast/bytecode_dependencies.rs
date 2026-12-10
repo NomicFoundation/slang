@@ -6,7 +6,7 @@ define_fixture!(
     BytecodeDependencies,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 contract Created {}
 contract Deployed {}

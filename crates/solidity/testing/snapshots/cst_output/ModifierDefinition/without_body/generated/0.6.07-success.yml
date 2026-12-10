@@ -1,0 +1,24 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Source: >
+  1  │ modifier mod(uint a);                                                            │ 0..21
+
+Errors: []
+
+Tree:
+  - (root꞉ ModifierDefinition): # "modifier mod(uint a);\n" (0..22)
+      - (modifier_keyword꞉ ModifierKeyword): "modifier" # (0..8)
+      - (leading_trivia꞉ Whitespace): " " # (8..9)
+      - (name꞉ Identifier): "mod" # (9..12)
+      - (parameters꞉ ParametersDeclaration): # "(uint a)" (12..20)
+          - (open_paren꞉ OpenParen): "(" # (12..13)
+          - (parameters꞉ Parameters): # "uint a" (13..19)
+              - (item꞉ Parameter): # "uint a" (13..19)
+                  - (type_name꞉ TypeName) ► (variant꞉ ElementaryType) ► (variant꞉ UintKeyword): "uint" # (13..17)
+                  - (leading_trivia꞉ Whitespace): " " # (17..18)
+                  - (name꞉ Identifier): "a" # (18..19)
+          - (close_paren꞉ CloseParen): ")" # (19..20)
+      - (attributes꞉ ModifierAttributes): [] # (20..20)
+      - (body꞉ ModifierBody): # ";\n" (20..22)
+          - (variant꞉ Semicolon): ";" # (20..21)
+          - (trailing_trivia꞉ EndOfLine): "\n" # (21..22)

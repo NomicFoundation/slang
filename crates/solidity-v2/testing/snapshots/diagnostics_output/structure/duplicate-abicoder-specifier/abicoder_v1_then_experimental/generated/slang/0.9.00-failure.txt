@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:7:17]
+   │
+ 7 │ pragma abicoder v1;
+   │                 ─┬  
+   │                  ╰── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:8:21]
+   │
+ 8 │ pragma experimental ABIEncoderV2;
+   │                     ──────┬─────  
+   │                           ╰─────── Error occurred here.
+───╯

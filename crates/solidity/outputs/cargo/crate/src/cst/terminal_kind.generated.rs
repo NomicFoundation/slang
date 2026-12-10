@@ -32,7 +32,7 @@ pub enum TerminalKind {
     /// Represents a node with kind `ABIEncoderV2Keyword`, having the following structure:
     ///
     /// ```ebnf
-    /// (* Introduced in 0.4.16 *)
+    /// (* Introduced in 0.4.16 and deprecated in 0.9.0. *)
     /// (* Never reserved *)
     /// ABI_ENCODER_V2_KEYWORD = "ABIEncoderV2";
     /// ```
@@ -48,7 +48,7 @@ pub enum TerminalKind {
     /// Represents a node with kind `AbicoderV1Keyword`, having the following structure:
     ///
     /// ```ebnf
-    /// (* Introduced in 0.7.5 *)
+    /// (* Introduced in 0.7.5 and deprecated in 0.9.0. *)
     /// (* Never reserved *)
     /// ABICODER_V1_KEYWORD = "v1";
     /// ```
@@ -993,7 +993,7 @@ pub enum TerminalKind {
     /// Represents a node with kind `SMTCheckerKeyword`, having the following structure:
     ///
     /// ```ebnf
-    /// (* Introduced in 0.4.16 *)
+    /// (* Introduced in 0.4.16 and deprecated in 0.9.0. *)
     /// (* Never reserved *)
     /// SMT_CHECKER_KEYWORD = "SMTChecker";
     /// ```

@@ -1437,6 +1437,15 @@ impl TextEnd for ModifierAttribute {
     }
 }
 
+impl TextEnd for ModifierBody {
+    fn calculate_text_end(&self) -> Option<usize> {
+        match self {
+            ModifierBody::Block(child) => child.calculate_text_end(),
+            ModifierBody::Semicolon(child) => child.calculate_text_end(),
+        }
+    }
+}
+
 impl TextEnd for NumberUnit {
     fn calculate_text_end(&self) -> Option<usize> {
         match self {

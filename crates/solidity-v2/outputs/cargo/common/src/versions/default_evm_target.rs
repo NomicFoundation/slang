@@ -43,7 +43,8 @@ impl LanguageVersion {
             | Self::V0_8_36
             | Self::V0_8_37
             | Self::V0_8_38
-            | Self::V0_8_39 => EvmTarget::Osaka,
+            | Self::V0_8_39
+            | Self::V0_9_0 => EvmTarget::Osaka,
         }
     }
 }

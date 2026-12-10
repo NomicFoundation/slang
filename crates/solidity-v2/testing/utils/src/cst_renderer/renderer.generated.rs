@@ -2158,9 +2158,9 @@ pub fn render_modifier_definition(
     {
         let body = &node.body;
 
-        let rendered = render_function_body(source, body, depth + 1);
+        let rendered = render_modifier_body(source, body, depth + 1);
 
-        acc.add("body", "FunctionBody", rendered);
+        acc.add("body", "ModifierBody", rendered);
     }
 
     acc.finish()
@@ -6410,6 +6410,32 @@ pub fn render_modifier_attribute(
                     " \u{25ba} {}",
                     format_label_kind("virtual_keyword", "VirtualKeyword")
                 ),
+            );
+            (range, frags)
+        }
+    }
+}
+
+pub fn render_modifier_body(source: &str, node: &ModifierBody, depth: usize) -> RenderedOutput {
+    match node {
+        ModifierBody::Block(element) => {
+            let (range, mut frags) = render_block(source, element, depth);
+
+            // U+25BA (►) marks the selected variant of this choice node (see mod.rs legend).
+            frags.insert(
+                0,
+                format!(" \u{25ba} {}", format_label_kind("block", "Block")),
+            );
+            (range, frags)
+        }
+
+        ModifierBody::Semicolon(element) => {
+            let (range, mut frags) = render_terminal(source, &element.range);
+
+            // U+25BA (►) marks the selected variant of this choice node (see mod.rs legend).
+            frags.insert(
+                0,
+                format!(" \u{25ba} {}", format_label_kind("semicolon", "Semicolon")),
             );
             (range, frags)
         }

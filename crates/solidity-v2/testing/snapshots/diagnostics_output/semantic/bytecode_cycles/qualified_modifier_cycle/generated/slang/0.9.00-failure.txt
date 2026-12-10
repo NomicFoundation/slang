@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:8:18]
+   │
+ 8 │     modifier m() virtual {
+   │                  ───┬───  
+   │                     ╰───── Error occurred here.
+───╯
+
+[semantic/cyclic-bytecode-dependency] Error: Circular contract bytecode dependency.
+   ╭─[input.sol:9:9]
+   │
+ 9 │         new B();
+   │         ──┬──  
+   │           ╰──── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:15:18]
+    │
+ 15 │     modifier m() override {
+    │                  ────┬───  
+    │                      ╰───── Error occurred here.
+────╯
+
+[semantic/cyclic-bytecode-dependency] Error: Circular contract bytecode dependency.
+    ╭─[input.sol:24:9]
+    │
+ 24 │         new C();
+    │         ──┬──  
+    │           ╰──── Error occurred here.
+────╯

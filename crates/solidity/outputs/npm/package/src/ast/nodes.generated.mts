@@ -2284,7 +2284,7 @@ export class ReceiveFunctionDefinition {
  *                      (* name: *) IDENTIFIER
  *                      (* parameters: *) ParametersDeclaration?
  *                      (* attributes: *) ModifierAttributes
- *                      (* body: *) FunctionBody;
+ *                      (* body: *) ModifierBody;
  * ```
  */
 export class ModifierDefinition {
@@ -2296,7 +2296,7 @@ export class ModifierDefinition {
       name: $name as TerminalNode,
       parameters: $parameters === undefined ? undefined : new ParametersDeclaration($parameters as NonterminalNode),
       attributes: new ModifierAttributes($attributes as NonterminalNode),
-      body: new FunctionBody($body as NonterminalNode),
+      body: new ModifierBody($body as NonterminalNode),
     };
   });
 
@@ -2343,7 +2343,7 @@ export class ModifierDefinition {
   /**
    * Returns the child node that has the label `body`.
    */
-  public get body(): FunctionBody {
+  public get body(): ModifierBody {
     return this.fetch().body;
   }
 }
@@ -7611,7 +7611,7 @@ export class Pragma {
  *
  * ```ebnf
  * (* Introduced in 0.7.5 *)
- * AbicoderVersion = (* variant: *) ABICODER_V1_KEYWORD
+ * AbicoderVersion = (* variant: *) ABICODER_V1_KEYWORD (* Introduced in 0.7.5 and deprecated in 0.9.0. *)
  *                 | (* variant: *) ABICODER_V2_KEYWORD;
  * ```
  */
@@ -7647,8 +7647,8 @@ export class AbicoderVersion {
  *
  * ```ebnf
  * (* Introduced in 0.4.16 *)
- * ExperimentalFeature = (* variant: *) ABI_ENCODER_V2_KEYWORD
- *                     | (* variant: *) SMT_CHECKER_KEYWORD
+ * ExperimentalFeature = (* variant: *) ABI_ENCODER_V2_KEYWORD (* Introduced in 0.4.16 and deprecated in 0.9.0. *)
+ *                     | (* variant: *) SMT_CHECKER_KEYWORD (* Introduced in 0.4.16 and deprecated in 0.9.0. *)
  *                     | (* variant: *) SOLIDITY_KEYWORD (* Introduced in 0.8.21 and deprecated in 0.8.37. *)
  *                     | (* variant: *) StringLiteral;
  * ```
@@ -8542,8 +8542,8 @@ export class ReceiveFunctionAttribute {
  * This node represents a `ModifierAttribute` nonterminal, with the following structure:
  *
  * ```ebnf
- * ModifierAttribute = (* variant: *) OverrideSpecifier (* Introduced in 0.6.0 *)
- *                   | (* variant: *) VIRTUAL_KEYWORD; (* Introduced in 0.6.0 *)
+ * ModifierAttribute = (* variant: *) OverrideSpecifier (* Introduced in 0.6.0 and deprecated in 0.9.0. *)
+ *                   | (* variant: *) VIRTUAL_KEYWORD; (* Introduced in 0.6.0 and deprecated in 0.9.0. *)
  * ```
  */
 export class ModifierAttribute {
@@ -8579,6 +8579,51 @@ export class ModifierAttribute {
    * Returns the child node that has the label `variant`.
    */
   public get variant(): OverrideSpecifier | TerminalNode {
+    return this.fetch();
+  }
+}
+
+/**
+ * This node represents a `ModifierBody` nonterminal, with the following structure:
+ *
+ * ```ebnf
+ * ModifierBody = (* variant: *) Block
+ *              | (* variant: *) SEMICOLON; (* Introduced in 0.6.7 and deprecated in 0.9.0. *)
+ * ```
+ */
+export class ModifierBody {
+  private readonly fetch: () => Block | TerminalNode = once(() => {
+    const variant = wasm.ast.Selectors.choice(this.cst);
+
+    if (variant.isTerminalNode()) {
+      return variant;
+    }
+
+    switch (variant.kind) {
+      case NonterminalKind.Block:
+        return new Block(variant as NonterminalNode);
+
+      default:
+        throw new Error(`Unexpected variant: '${variant.kind}'.`);
+    }
+  });
+
+  /**
+   * Constructs a new AST node of type `ModifierBody`, given a nonterminal CST node of the same kind.
+   */
+  public constructor(
+    /**
+     * The underlying nonterminal CST node of kind `ModifierBody`.
+     */
+    public readonly cst: NonterminalNode,
+  ) {
+    assertKind(this.cst.kind, NonterminalKind.ModifierBody);
+  }
+
+  /**
+   * Returns the child node that has the label `variant`.
+   */
+  public get variant(): Block | TerminalNode {
     return this.fetch();
   }
 }

@@ -41,7 +41,7 @@ define_fixture!(
     FullAbi,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 interface ITest {
     error SomethingWrong(string);
@@ -116,7 +116,7 @@ library L {
 define_fixture!(
     LibraryMembers,
     file: "main.sol", r#"
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 library LJ {
     uint256 public constant X = 1;
     error E();
@@ -130,7 +130,7 @@ library LJ {
 define_fixture!(
     AbstractContract,
     file: "main.sol", r#"
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 abstract contract AB {
     constructor(uint256 seed) {}
     function extra() external virtual;
@@ -141,7 +141,7 @@ abstract contract AB {
 define_fixture!(
     LibraryStorageSignature,
     file: "main.sol", r#"
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 library L {
     struct S { uint256 x; }
     function slot(uint256 k) external view returns (S storage s) { assembly { s.slot := k } }
@@ -155,7 +155,7 @@ library L {
 define_fixture!(
     NamedMappings,
     file: "main.sol", r#"
-pragma solidity ^0.8.18;
+pragma solidity >=0.8.18;
 contract Named {
     struct S { uint256 x; uint256[] ys; }
     mapping(address funder => uint256 amountFunded) public addressToAmountFunded;
@@ -176,7 +176,7 @@ contract Named {
 define_fixture!(
     FunctionsNamedReceiveAndFallback,
     file: "main.sol", r#"
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 contract C {
     receive() external payable {}
     fallback() external {}
@@ -189,7 +189,7 @@ contract C {
 define_fixture!(
     InterfaceHierarchy,
     file: "main.sol", r#"
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 interface IBase {
     error Denied(address who);
     event Moved(uint256 indexed amount);
@@ -209,7 +209,7 @@ interface IDerived is IBase {
 define_fixture!(
     ReachedErrorsAndEvents,
     file: "main.sol", r#"
-pragma solidity ^0.8.27;
+pragma solidity >=0.8.27;
 error SelectorOnly();
 error Unreached();
 error ViaPointer();
@@ -247,7 +247,7 @@ contract C {
 define_fixture!(
     ReachedFromAbstractBase,
     file: "main.sol", r#"
-pragma solidity ^0.8.27;
+pragma solidity >=0.8.27;
 error FromAbstract();
 error FromBaseUsedByChild();
 event EvAbstract();

@@ -22,8 +22,17 @@ impl ImportResolver for TestImportResolver {
 /// Compiles the given sources at the latest language version and EVM target,
 /// resolving imports with [`TestImportResolver`].
 pub(super) fn compile<'s>(sources: impl IntoIterator<Item = (FileId, &'s str)>) -> CompilationUnit {
+    compile_at(LanguageVersion::LATEST, sources)
+}
+
+/// As [`compile`], at the given language version: for sources that use syntax
+/// a later version removes.
+pub(super) fn compile_at<'s>(
+    language_version: LanguageVersion,
+    sources: impl IntoIterator<Item = (FileId, &'s str)>,
+) -> CompilationUnit {
     CompilationUnit::create(Configuration {
-        language_version: LanguageVersion::LATEST,
+        language_version,
         evm_target: EvmTarget::LATEST,
         sources,
         resolver: TestImportResolver,
@@ -39,5 +48,5 @@ pub(super) fn file_with_empty_contract(name: &str, imports: &[&str]) -> String {
         text
     });
 
-    format!("pragma solidity ^0.8.0;\n{imports}\ncontract {name} {{}}\n")
+    format!("pragma solidity >=0.8.0;\n{imports}\ncontract {name} {{}}\n")
 }

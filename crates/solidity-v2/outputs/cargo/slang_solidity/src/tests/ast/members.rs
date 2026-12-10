@@ -43,7 +43,7 @@ define_fixture!(
     LibraryMembers,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 library L {
     uint256 public constant PUBLIC_CONSTANT = 21;

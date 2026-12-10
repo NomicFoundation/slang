@@ -1,0 +1,23 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[TypeError 9456] Error: Overriding modifier is missing "override" specifier.
+    ╭─[input.sol:13:5]
+    │
+ 13 │ ╭─▶     modifier m() {
+    ┆ ┆   
+ 15 │ ├─▶     }
+    │ │           
+    │ ╰─────────── Error occurred here.
+────╯
+
+[TypeError 4334] Error: Trying to override non-virtual modifier. Did you forget to add "virtual"?
+   ╭─[input.sol:5:5]
+   │
+ 5 │ ╭─▶     modifier m() {
+   ┆ ┆   
+ 7 │ ├─▶     }
+   │ │           
+   │ ╰─────────── Error occurred here.
+───╯

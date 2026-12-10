@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[ParserError 2785] Error: Modifiers cannot be marked 'virtual' or 'override'. Virtual modifiers have been removed.
+   ╭─[input.sol:8:18]
+   │
+ 8 │     modifier m() virtual {
+   │                  ───┬───  
+   │                     ╰───── Error occurred here.
+───╯

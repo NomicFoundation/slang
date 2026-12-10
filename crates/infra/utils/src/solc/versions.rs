@@ -45,6 +45,8 @@ pub fn default_evm_version(version: &Version) -> &'static str {
         (0, 8, 30) => "prague",
         (0, 8, 31..=39) => "osaka",
 
+        (0, 9, 0) => "osaka",
+
         _ => panic!(
             "Unrecognized solc version '{version}'. Please add it to `default_evm_version()`."
         ),

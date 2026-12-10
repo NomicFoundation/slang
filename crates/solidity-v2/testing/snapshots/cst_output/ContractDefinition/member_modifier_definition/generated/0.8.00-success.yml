@@ -26,7 +26,7 @@ Tree:
                           - (parameters꞉ Parameters): []
                           - (close_paren꞉ CloseParen): ")" # (153..154)
                       - (attributes꞉ ModifierAttributes): []
-                      - (body꞉ FunctionBody) ► (block꞉ Block): # "{\n    _;\n  }" (155..167)
+                      - (body꞉ ModifierBody) ► (block꞉ Block): # "{\n    _;\n  }" (155..167)
                           - (open_brace꞉ OpenBrace): "{" # (155..156)
                           - (statements꞉ Statements): # "_;" (161..163)
                               - (item꞉ Statement) ► (expression_statement꞉ ExpressionStatement): # "_;" (161..163)

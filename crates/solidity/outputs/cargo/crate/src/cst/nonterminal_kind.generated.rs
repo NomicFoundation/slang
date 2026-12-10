@@ -33,7 +33,7 @@ pub enum NonterminalKind {
     ///
     /// ```ebnf
     /// (* Introduced in 0.7.5 *)
-    /// AbicoderVersion = (* variant: *) ABICODER_V1_KEYWORD
+    /// AbicoderVersion = (* variant: *) ABICODER_V1_KEYWORD (* Introduced in 0.7.5 and deprecated in 0.9.0. *)
     ///                 | (* variant: *) ABICODER_V2_KEYWORD;
     /// ```
     AbicoderVersion,
@@ -529,8 +529,8 @@ pub enum NonterminalKind {
     ///
     /// ```ebnf
     /// (* Introduced in 0.4.16 *)
-    /// ExperimentalFeature = (* variant: *) ABI_ENCODER_V2_KEYWORD
-    ///                     | (* variant: *) SMT_CHECKER_KEYWORD
+    /// ExperimentalFeature = (* variant: *) ABI_ENCODER_V2_KEYWORD (* Introduced in 0.4.16 and deprecated in 0.9.0. *)
+    ///                     | (* variant: *) SMT_CHECKER_KEYWORD (* Introduced in 0.4.16 and deprecated in 0.9.0. *)
     ///                     | (* variant: *) SOLIDITY_KEYWORD (* Introduced in 0.8.21 and deprecated in 0.8.37. *)
     ///                     | (* variant: *) StringLiteral;
     /// ```
@@ -970,8 +970,8 @@ pub enum NonterminalKind {
     /// Represents a node with kind `ModifierAttribute`, having the following structure:
     ///
     /// ```ebnf
-    /// ModifierAttribute = (* variant: *) OverrideSpecifier (* Introduced in 0.6.0 *)
-    ///                   | (* variant: *) VIRTUAL_KEYWORD; (* Introduced in 0.6.0 *)
+    /// ModifierAttribute = (* variant: *) OverrideSpecifier (* Introduced in 0.6.0 and deprecated in 0.9.0. *)
+    ///                   | (* variant: *) VIRTUAL_KEYWORD; (* Introduced in 0.6.0 and deprecated in 0.9.0. *)
     /// ```
     ModifierAttribute,
     /// Represents a node with kind `ModifierAttributes`, having the following structure:
@@ -980,6 +980,13 @@ pub enum NonterminalKind {
     /// ModifierAttributes = (* item: *) ModifierAttribute*;
     /// ```
     ModifierAttributes,
+    /// Represents a node with kind `ModifierBody`, having the following structure:
+    ///
+    /// ```ebnf
+    /// ModifierBody = (* variant: *) Block
+    ///              | (* variant: *) SEMICOLON; (* Introduced in 0.6.7 and deprecated in 0.9.0. *)
+    /// ```
+    ModifierBody,
     /// Represents a node with kind `ModifierDefinition`, having the following structure:
     ///
     /// ```ebnf
@@ -987,7 +994,7 @@ pub enum NonterminalKind {
     ///                      (* name: *) IDENTIFIER
     ///                      (* parameters: *) ParametersDeclaration?
     ///                      (* attributes: *) ModifierAttributes
-    ///                      (* body: *) FunctionBody;
+    ///                      (* body: *) ModifierBody;
     /// ```
     ModifierDefinition,
     /// Represents a node with kind `ModifierInvocation`, having the following structure:

@@ -312,6 +312,9 @@ export abstract class BaseRewriter {
       case NonterminalKind.ModifierAttributes:
         return this.rewriteModifierAttributes(node);
 
+      case NonterminalKind.ModifierBody:
+        return this.rewriteModifierBody(node);
+
       case NonterminalKind.ModifierDefinition:
         return this.rewriteModifierDefinition(node);
 
@@ -2071,6 +2074,11 @@ export abstract class BaseRewriter {
 
   /** @virtual Rewrites a `ModifierAttributes` node, recursively traversing the children (unless overriden). */
   public rewriteModifierAttributes(node: NonterminalNode): Node | undefined {
+    return this.rewriteChildren(node);
+  }
+
+  /** @virtual Rewrites a `ModifierBody` node, recursively traversing the children (unless overriden). */
+  public rewriteModifierBody(node: NonterminalNode): Node | undefined {
     return this.rewriteChildren(node);
   }
 

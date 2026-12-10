@@ -42,7 +42,7 @@ fn library_serializes() {
 define_fixture!(
     InternalTypeSpellings,
     file: "main.sol", r#"
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 interface IFoo { function f() external; }
 type Wad is uint256;
 enum E { A }
@@ -95,7 +95,7 @@ fn internal_types_serialize() {
 define_fixture!(
     Overloads,
     file: "main.sol", r#"
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 contract Overloaded {
     function safeTransferFrom(address from, address to, uint256 tokenId, bytes calldata data) external {}
     function safeTransferFrom(address from, address to, uint256 tokenId) external {}
@@ -128,7 +128,7 @@ fn overloads_follow_selector_order() {
 define_fixture!(
     GetterOverload,
     file: "main.sol", r#"
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 contract Base { function balanceOf(address owner) public view virtual returns (uint256) {} }
 contract Token is Base { mapping(address => mapping(address => uint256)) public balanceOf; }
 "#,
@@ -173,7 +173,7 @@ fn getters_carry_mapping_names() {
 define_fixture!(
     LibraryOverloads,
     file: "main.sol", r#"
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 library L {
     enum E { A }
     function f2(E e) external pure {}
@@ -201,7 +201,7 @@ fn library_overloads_follow_library_selector_order() {
 define_fixture!(
     LibraryTypeSpellings,
     file: "main.sol", r#"
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 interface I { function f() external; }
 contract C {}
 type W is uint64;

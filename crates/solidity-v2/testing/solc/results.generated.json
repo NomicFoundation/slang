@@ -318,5 +318,13 @@
     "expected_failures": 35,
     "unexpected_failures": 0,
     "unexpected_failures_paths": []
+  },
+  "0.9.0": {
+    "commit": "e1c1dafd1e6d72a1381810a75912492fea602ea1",
+    "executed": 1702,
+    "passed": 1700,
+    "expected_failures": 2,
+    "unexpected_failures": 0,
+    "unexpected_failures_paths": []
   }
 }

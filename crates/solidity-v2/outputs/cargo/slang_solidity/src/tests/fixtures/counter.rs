@@ -4,7 +4,7 @@ define_fixture!(
     Counter,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 import {Ownable} from "ownable.sol";
 import {Activatable} from "activatable.sol";
@@ -29,7 +29,7 @@ contract Counter is Ownable, Activatable {
 "#,
     file: "ownable.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 abstract contract Ownable {
     address _owner;
@@ -44,7 +44,7 @@ abstract contract Ownable {
 "#,
     file: "activatable.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 import {Ownable} from "ownable.sol";
 

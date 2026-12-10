@@ -272,6 +272,12 @@ impl<F: SemanticFile> Pass<'_, F> {
             self.report(node, ModifierInInterface);
         }
 
+        // From 0.9.0 a modifier can neither be `virtual` nor lack a body. Both
+        // are then invalid syntax for the version, which is already reported.
+        if self.binder.language_version() >= LanguageVersion::V0_9_0 {
+            return;
+        }
+
         // A modifier without an implementation body must be marked `virtual`.
         if node.body.is_none() && !node.attributes.is_virtual {
             self.report(node, UnimplementedModifierMustBeVirtual);

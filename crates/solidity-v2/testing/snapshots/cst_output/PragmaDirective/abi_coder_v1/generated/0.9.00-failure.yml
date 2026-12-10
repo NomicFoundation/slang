@@ -1,0 +1,26 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Source: >
+  1  │ // >>> Copied from crates/solidity/testing/snapshots/cst_output/PragmaDirective/abi_coder_v1/input.sol │ 0..102
+  2  │ pragma abicoder v1;                                                                                    │ 103..122
+  3  │                                                                                                        │ 123..123
+  4  │ // <<<                                                                                                 │ 124..130
+
+Diagnostics: # 1 total
+  - >
+    [syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+       ╭─[crates/solidity-v2/testing/snapshots/cst_output/PragmaDirective/abi_coder_v1/input.sol:2:17]
+       │
+     2 │ pragma abicoder v1;
+       │                 ─┬  
+       │                  ╰── Error occurred here.
+    ───╯
+Tree:
+  - (root꞉ SourceUnit): # "pragma abicoder v1;" (103..122)
+      - (members꞉ SourceUnitMembers): # "pragma abicoder v1;" (103..122)
+          - (item꞉ SourceUnitMember) ► (pragma_directive꞉ PragmaDirective): # "pragma abicoder v1;" (103..122)
+              - (pragma_keyword꞉ PragmaKeyword): "pragma" # (103..109)
+              - (pragma꞉ Pragma) ► (abicoder_pragma꞉ AbicoderPragma): # "abicoder v1" (110..121)
+                  - (abicoder_keyword꞉ AbicoderKeyword): "abicoder" # (110..118)
+                  - (version꞉ AbicoderVersion) ► (abicoder_v1_keyword꞉ AbicoderV1Keyword): "v1" # (119..121)
+              - (semicolon꞉ PragmaSemicolon): ";" # (121..122)

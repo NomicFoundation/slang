@@ -237,6 +237,8 @@ pub trait BaseRewriter {
 
             NonterminalKind::ModifierAttributes => self.rewrite_modifier_attributes(node),
 
+            NonterminalKind::ModifierBody => self.rewrite_modifier_body(node),
+
             NonterminalKind::ModifierDefinition => self.rewrite_modifier_definition(node),
 
             NonterminalKind::ModifierInvocation => self.rewrite_modifier_invocation(node),
@@ -1661,6 +1663,11 @@ pub trait BaseRewriter {
 
     /// Rewrites a `ModifierAttributes` node, recursively traversing the children (unless overriden).
     fn rewrite_modifier_attributes(&mut self, node: &Rc<NonterminalNode>) -> Option<Node> {
+        Some(self.rewrite_children(node))
+    }
+
+    /// Rewrites a `ModifierBody` node, recursively traversing the children (unless overriden).
+    fn rewrite_modifier_body(&mut self, node: &Rc<NonterminalNode>) -> Option<Node> {
         Some(self.rewrite_children(node))
     }
 

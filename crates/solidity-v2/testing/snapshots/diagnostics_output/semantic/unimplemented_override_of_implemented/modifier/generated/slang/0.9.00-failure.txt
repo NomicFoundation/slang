@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:5:18]
+   │
+ 5 │     modifier m() virtual {
+   │                  ───┬───  
+   │                     ╰───── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:13:18]
+    │
+ 13 │     modifier m() virtual override;
+    │                  ───┬───  
+    │                     ╰───── Error occurred here.
+────╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:13:26]
+    │
+ 13 │     modifier m() virtual override;
+    │                          ────┬───  
+    │                              ╰───── Error occurred here.
+────╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:13:34]
+    │
+ 13 │     modifier m() virtual override;
+    │                                  ┬  
+    │                                  ╰── Error occurred here.
+────╯

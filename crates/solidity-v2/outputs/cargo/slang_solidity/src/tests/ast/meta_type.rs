@@ -9,7 +9,7 @@ define_fixture!(
     MetaTypes,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 contract C {
     struct S { uint a; }

@@ -7,7 +7,7 @@ define_fixture!(
     Shapes,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 struct Plain { uint256 a; }
 struct ThroughArray { ThroughArray[] kids; }

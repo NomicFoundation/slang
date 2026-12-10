@@ -94,7 +94,9 @@ fn mixed_sources() -> Vec<(FileId, String)> {
                 1 => file_with_empty_contract(&format!("C{index}"), &["absent.sol"]),
                 // Fails to parse, while also declaring an import.
                 2 => {
-                    format!("pragma solidity ^0.8.0;\nimport \"absent.sol\";\ncontract C{index} {{")
+                    format!(
+                        "pragma solidity >=0.8.0;\nimport \"absent.sol\";\ncontract C{index} {{"
+                    )
                 }
                 _ => file_with_empty_contract(&format!("C{index}"), &[]),
             };

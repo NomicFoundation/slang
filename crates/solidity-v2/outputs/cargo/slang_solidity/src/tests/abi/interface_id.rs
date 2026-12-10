@@ -6,7 +6,7 @@ define_fixture!(
     InterfaceIds,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 interface IERC165 {
     function supportsInterface(bytes4 interfaceId) external view returns (bool);

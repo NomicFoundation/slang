@@ -317,6 +317,7 @@ pub slang_solidity::cst::NonterminalKind::MappingValue
 pub slang_solidity::cst::NonterminalKind::MemberAccessExpression
 pub slang_solidity::cst::NonterminalKind::ModifierAttribute
 pub slang_solidity::cst::NonterminalKind::ModifierAttributes
+pub slang_solidity::cst::NonterminalKind::ModifierBody
 pub slang_solidity::cst::NonterminalKind::ModifierDefinition
 pub slang_solidity::cst::NonterminalKind::ModifierInvocation
 pub slang_solidity::cst::NonterminalKind::MultiplicativeExpression
@@ -1038,6 +1039,7 @@ pub fn slang_solidity::cst::BaseRewriter::rewrite_minutes_keyword(&mut self, &al
 pub fn slang_solidity::cst::BaseRewriter::rewrite_missing(&mut self, &alloc::rc::Rc<slang_solidity::cst::TerminalNode>) -> core::option::Option<slang_solidity::cst::Node>
 pub fn slang_solidity::cst::BaseRewriter::rewrite_modifier_attribute(&mut self, &alloc::rc::Rc<slang_solidity::cst::NonterminalNode>) -> core::option::Option<slang_solidity::cst::Node>
 pub fn slang_solidity::cst::BaseRewriter::rewrite_modifier_attributes(&mut self, &alloc::rc::Rc<slang_solidity::cst::NonterminalNode>) -> core::option::Option<slang_solidity::cst::Node>
+pub fn slang_solidity::cst::BaseRewriter::rewrite_modifier_body(&mut self, &alloc::rc::Rc<slang_solidity::cst::NonterminalNode>) -> core::option::Option<slang_solidity::cst::Node>
 pub fn slang_solidity::cst::BaseRewriter::rewrite_modifier_definition(&mut self, &alloc::rc::Rc<slang_solidity::cst::NonterminalNode>) -> core::option::Option<slang_solidity::cst::Node>
 pub fn slang_solidity::cst::BaseRewriter::rewrite_modifier_invocation(&mut self, &alloc::rc::Rc<slang_solidity::cst::NonterminalNode>) -> core::option::Option<slang_solidity::cst::Node>
 pub fn slang_solidity::cst::BaseRewriter::rewrite_modifier_keyword(&mut self, &alloc::rc::Rc<slang_solidity::cst::TerminalNode>) -> core::option::Option<slang_solidity::cst::Node>
