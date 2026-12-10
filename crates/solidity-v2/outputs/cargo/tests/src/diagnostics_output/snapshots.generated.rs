@@ -4954,6 +4954,20 @@ mod semantic {
         }
     }
 
+    mod yul_assignment_count_mismatch {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_assignment_count_mismatch", "accepted")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_assignment_count_mismatch", "rejected")
+        }
+    }
+
     mod yul_assignment_requires_variable {
         use super::*;
 
@@ -5029,6 +5043,70 @@ mod semantic {
         #[test]
         fn rejected() -> Result<()> {
             run("semantic/yul_call_to_variable", "rejected")
+        }
+    }
+
+    mod yul_declaration_count_mismatch {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_declaration_count_mismatch", "accepted")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_declaration_count_mismatch", "rejected")
+        }
+    }
+
+    mod yul_expected_single_value {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_expected_single_value", "accepted")
+        }
+
+        #[test]
+        fn for_condition() -> Result<()> {
+            run("semantic/yul_expected_single_value", "for_condition")
+        }
+
+        #[test]
+        fn if_condition() -> Result<()> {
+            run("semantic/yul_expected_single_value", "if_condition")
+        }
+
+        #[test]
+        fn multi_value_argument() -> Result<()> {
+            run("semantic/yul_expected_single_value", "multi_value_argument")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_expected_single_value", "rejected")
+        }
+
+        #[test]
+        fn statement_conditions_one_value() -> Result<()> {
+            run(
+                "semantic/yul_expected_single_value",
+                "statement_conditions_one_value",
+            )
+        }
+
+        #[test]
+        fn switch_expression() -> Result<()> {
+            run("semantic/yul_expected_single_value", "switch_expression")
+        }
+
+        #[test]
+        fn with_wrong_argument_count() -> Result<()> {
+            run(
+                "semantic/yul_expected_single_value",
+                "with_wrong_argument_count",
+            )
         }
     }
 
@@ -5340,6 +5418,20 @@ mod semantic {
         }
     }
 
+    mod yul_unused_values {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_unused_values", "accepted")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_unused_values", "rejected")
+        }
+    }
+
     mod yul_used_before_declared {
         use super::*;
 
@@ -5367,6 +5459,20 @@ mod semantic {
         #[test]
         fn rejected() -> Result<()> {
             run("semantic/yul_used_before_declared", "rejected")
+        }
+    }
+
+    mod yul_wrong_argument_count {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_wrong_argument_count", "accepted")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_wrong_argument_count", "rejected")
         }
     }
 }

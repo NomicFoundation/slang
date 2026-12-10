@@ -9,6 +9,7 @@ use super::Pass;
 use super::reference_checks::AccessKind;
 use super::resolution::YulIdentifierUse;
 use super::structure_checks::YulForLoopClause;
+use super::values::YulNameValues;
 use crate::binder::{Definition, Reference, Resolution, Scope};
 
 impl Visitor for Pass<'_> {
@@ -175,19 +176,32 @@ impl Visitor for Pass<'_> {
 
     fn enter_yul_function_call_expression(&mut self, node: &ir::YulFunctionCallExpression) -> bool {
         // The callee is resolved as a function, the arguments as values.
-        if let ir::YulExpression::YulPath(path) = &node.operand {
-            self.resolve_yul_path(path, YulIdentifierUse::Call);
+        let callee = if let ir::YulExpression::YulPath(path) = &node.operand {
+            self.resolve_yul_path(path, YulIdentifierUse::Call)
         } else {
             ir::visitor::accept_yul_expression(&node.operand, self);
-        }
+            // Only a name gives a function to check the call against.
+            self.expression_values.pop();
+            YulNameValues::Unresolved
+        };
         ir::visitor::accept_yul_arguments(&node.arguments, self);
+        self.check_call_values(node, callee);
 
         // We already visited our children
         false
     }
 
+    fn leave_yul_expression(&mut self, node: &ir::YulExpression) {
+        self.record_literal_values(node);
+    }
+
+    fn leave_yul_statement(&mut self, node: &ir::YulStatement) {
+        self.check_statement_values(node);
+    }
+
     fn enter_yul_path(&mut self, items: &ir::YulPath) -> bool {
-        self.resolve_yul_path(items, YulIdentifierUse::Value);
+        let name = self.resolve_yul_path(items, YulIdentifierUse::Value);
+        self.record_path_values(items, name);
 
         // We already visited our children
         false
@@ -196,14 +210,14 @@ impl Visitor for Pass<'_> {
 
 impl Pass<'_> {
     // Resolves the identifiers of a Yul path used as `usage` and records a
-    // reference for each one.
-    fn resolve_yul_path(&mut self, items: &ir::YulPath, usage: YulIdentifierUse) {
+    // reference for each one. Returns what its name gives when read or called.
+    fn resolve_yul_path(&mut self, items: &ir::YulPath, usage: YulIdentifierUse) -> YulNameValues {
         let access = match usage {
             YulIdentifierUse::AssignmentTarget => AccessKind::Write,
             YulIdentifierUse::Value | YulIdentifierUse::Call => AccessKind::Read,
         };
         if items.is_empty() {
-            return;
+            return YulNameValues::Unresolved;
         }
 
         let mut item_iter = items.iter().peekable();
@@ -245,7 +259,8 @@ impl Pass<'_> {
                 usage,
             ));
         }
-        self.check_yul_identifier_use(identifier, &resolution, usage);
+        let values = self.name_values(&resolution);
+        self.check_yul_identifier_use(identifier, &resolution, values, usage);
 
         self.record_solidity_reference(&resolution);
         let reference = Reference::new(Arc::clone(identifier), resolution.clone());
@@ -275,5 +290,7 @@ impl Pass<'_> {
                 Resolution::Unresolved,
             ));
         }
+
+        values
     }
 }

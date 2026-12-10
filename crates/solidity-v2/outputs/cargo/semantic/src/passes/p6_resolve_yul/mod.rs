@@ -19,6 +19,7 @@ mod literal_checks;
 mod reference_checks;
 mod resolution;
 mod structure_checks;
+mod values;
 mod visitor;
 
 use conflicts::YulConflict;
@@ -55,6 +56,8 @@ pub fn run(
     // in place (recording its referenced definitions) while still holding a
     // mutable borrow of the rest of the binder. They're returned afterwards.
     let mut assembly_blocks = binder.take_assembly_blocks();
+    // Shared by every block, which leaves it empty, to allocate it once.
+    let mut expression_values = Vec::new();
     for block in assembly_blocks.values_mut() {
         Pass::visit_assembly_statement(
             binder,
@@ -62,6 +65,7 @@ pub fn run(
             types,
             file_node_mapper,
             diagnostics,
+            &mut expression_values,
             block,
         );
     }
@@ -90,17 +94,22 @@ struct Pass<'a> {
     function_clause_stack: Vec<YulForLoopClause>,
     /// Unresolved Yul identifiers, reported after the traversal.
     unresolved_identifiers: Vec<(ir::Identifier, ScopeId, YulIdentifierUse)>,
+    /// The number of values each expression visited gives, `None` for one
+    /// that is no value, until the call or statement using it is checked.
+    expression_values: &'a mut Vec<Option<usize>>,
 }
 
 impl<'a> Pass<'a> {
     /// Processes a single `assembly` block, recording the distinct Solidity
     /// definitions it references directly into the block.
+    #[allow(clippy::too_many_arguments)]
     fn visit_assembly_statement(
         binder: &'a mut Binder,
         evm_target: EvmTarget,
         types: &'a TypeRegistry,
         file_node_mapper: &'a FileNodeMapper,
         diagnostics: &'a mut DiagnosticCollection,
+        expression_values: &'a mut Vec<Option<usize>>,
         block: &'a mut AssemblyBlock,
     ) {
         // Split the borrow of the block: we traverse the (immutable) Yul body
@@ -124,10 +133,12 @@ impl<'a> Pass<'a> {
             for_loop_clause: YulForLoopClause::None,
             function_clause_stack: Vec::new(),
             unresolved_identifiers: Vec::new(),
+            expression_values,
         };
         ir::visitor::accept_yul_block(&ir_node.body, &mut pass);
         // Only the seeded enclosing scope should remain.
         assert_eq!(pass.scope_stack.len(), 1);
+        assert!(pass.expression_values.is_empty());
         pass.report_unresolved_yul_identifiers();
     }
 
