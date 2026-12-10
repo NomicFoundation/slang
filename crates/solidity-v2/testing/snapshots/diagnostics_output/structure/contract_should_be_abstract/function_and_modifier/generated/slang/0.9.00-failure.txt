@@ -1,0 +1,63 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 7
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:7:20]
+   │
+ 7 │     modifier mod() virtual;
+   │                    ───┬───  
+   │                       ╰───── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:7:27]
+   │
+ 7 │     modifier mod() virtual;
+   │                           ┬  
+   │                           ╰── Error occurred here.
+───╯
+
+[structure/contract-should-be-abstract] Error: Contract "B" should be marked as abstract.
+    ╭─[input.sol:11:1]
+    │
+ 11 │ ╭─▶ contract B is A {
+    ┆ ┆   
+ 14 │ ├─▶ }
+    │ │       
+    │ ╰─────── Error occurred here.
+────╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:13:20]
+    │
+ 13 │     modifier mod() override { _; }
+    │                    ────┬───  
+    │                        ╰───── Error occurred here.
+────╯
+
+[structure/contract-should-be-abstract] Error: Contract "C" should be marked as abstract.
+    ╭─[input.sol:17:1]
+    │
+ 17 │ ╭─▶ contract C is A {
+    ┆ ┆   
+ 20 │ ├─▶ }
+    │ │       
+    │ ╰─────── Error occurred here.
+────╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:19:20]
+    │
+ 19 │     modifier mod() override { _; }
+    │                    ────┬───  
+    │                        ╰───── Error occurred here.
+────╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:32:20]
+    │
+ 32 │     modifier mod() override { _; }
+    │                    ────┬───  
+    │                        ╰───── Error occurred here.
+────╯

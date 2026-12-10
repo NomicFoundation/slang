@@ -510,6 +510,13 @@ impl<S: Source> CstToIrBuilder<'_, S> {
         }
     }
 
+    fn build_modifier_body(&mut self, source: &input::ModifierBody) -> Option<output::Block> {
+        match source {
+            input::ModifierBody::Block(block) => Some(self.build_block(block)),
+            input::ModifierBody::Semicolon(_) => None,
+        }
+    }
+
     //
     // Constructor / Fallback / Receive → FunctionDefinition
     //
@@ -605,7 +612,7 @@ impl<S: Source> CstToIrBuilder<'_, S> {
             .map(|parameter| self.build_parameters_declaration(parameter))
             .unwrap_or_default();
         let attributes = self.build_modifier_attributes(&source.attributes);
-        let body = self.build_function_body(&source.body);
+        let body = self.build_modifier_body(&source.body);
 
         Arc::new(output::ModifierDefinitionStruct {
             id,

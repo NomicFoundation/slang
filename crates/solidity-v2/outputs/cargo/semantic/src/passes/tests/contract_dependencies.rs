@@ -19,16 +19,22 @@ use crate::context::{SemanticContext, VirtualTarget};
 /// the oldest supported target keeps any target-gated built-in out of the way.
 const TARGET: EvmTarget = EvmTarget::Istanbul;
 
+/// The last version in which a modifier can be overridden.
+const LAST_VERSION_WITH_VIRTUAL_MODIFIERS: LanguageVersion = LanguageVersion::V0_8_39;
+
 /// Runs the pipeline to compute a `SemanticContext`. The full `Analysis` is
 /// returned so callers can assert on diagnostics if required.
-fn analyse(source: &str) -> Analysis {
+fn analyse(source: &str, language_version: LanguageVersion) -> Analysis {
     Analysis::of_source(source)
         .target(TARGET)
+        .version(language_version)
         .run(Analyse::Context)
 }
 
 fn build_context(source: &str) -> SemanticContext {
-    analyse(source).expect_no_diagnostics().into_context()
+    analyse(source, LanguageVersion::LATEST)
+        .expect_no_diagnostics()
+        .into_context()
 }
 
 fn contract_id(context: &SemanticContext, name: &str) -> NodeId {
@@ -260,7 +266,9 @@ fn bare_modifier_invocation_runs_the_override() {
             modifier m() override { new B(); _; }
         }
         contract B {}";
-    let context = build_context(source);
+    let context = analyse(source, LAST_VERSION_WITH_VIRTUAL_MODIFIERS)
+        .expect_no_diagnostics()
+        .into_context();
 
     let a = contract_id(&context, "A");
     let c = contract_id(&context, "C");
@@ -283,7 +291,9 @@ fn qualified_modifier_invocation_runs_the_named_modifier() {
             function f() public A.m {}
         }
         contract B {}";
-    let context = build_context(source);
+    let context = analyse(source, LAST_VERSION_WITH_VIRTUAL_MODIFIERS)
+        .expect_no_diagnostics()
+        .into_context();
 
     let c = contract_id(&context, "C");
     let b = contract_id(&context, "B");
@@ -305,9 +315,33 @@ fn qualified_modifier_invocation_skips_the_override() {
             function f() public A.m {}
         }
         contract B {}";
-    let context = build_context(source);
+    let context = analyse(source, LAST_VERSION_WITH_VIRTUAL_MODIFIERS)
+        .expect_no_diagnostics()
+        .into_context();
 
     assert!(context.contract_dependencies().is_empty());
+}
+
+#[test]
+fn inherited_modifier_invocation_runs_the_base_modifier() {
+    // C does not define `m`, so the bare `m` on its `f` runs A's.
+    let source = "
+        pragma solidity *;
+        contract A {
+            modifier m() { new B(); _; }
+        }
+        contract C is A {
+            function f() public m {}
+        }
+        contract B {}";
+    let context = build_context(source);
+
+    let a = contract_id(&context, "A");
+    let c = contract_id(&context, "C");
+    let b = contract_id(&context, "B");
+
+    assert!(context.deployed_bytecode_dependencies()[&c].contains_key(&b));
+    assert!(!context.deployed_bytecode_dependencies().contains_key(&a));
 }
 
 #[test]
@@ -516,7 +550,7 @@ fn code_access_records_a_deployed_dependency_for_the_library() {
                 return type(L).creationCode;
             }
         }";
-    let analysis = analyse(source);
+    let analysis = analyse(source, LanguageVersion::LATEST);
     let context = analysis.context();
     // The self dependency is reported as a cycle at the code access.
     let diagnostic = only_diagnostic(&analysis.diagnostics);
@@ -578,7 +612,7 @@ fn a_constant_embedding_the_reader_records_a_self_dependency() {
         contract A {
             function f() public pure returns (bytes memory) { return B.CODE; }
         }";
-    let analysis = analyse(source);
+    let analysis = analyse(source, LanguageVersion::LATEST);
     let context = analysis.context();
     // The self dependency is reported as a cycle at the code access.
     let diagnostic = only_diagnostic(&analysis.diagnostics);
@@ -995,6 +1029,7 @@ fn resolve_virtual_of_an_unimplemented_interface_member_is_the_declaration() {
             function f() external;
         }
         abstract contract A is I {}",
+        LanguageVersion::LATEST,
     )
     .expect_no_diagnostics();
     let context = analysis.context();
@@ -1062,7 +1097,7 @@ fn dispatch_rejects_invalid_contract_ids_and_unrelated_declarations() {
     let source = "contract A { function f() public virtual {} }
         contract B is A { function f() public override {} }
         contract Unrelated { function f() public virtual {} }";
-    let analysis = analyse(source).expect_no_diagnostics();
+    let analysis = analyse(source, LanguageVersion::LATEST).expect_no_diagnostics();
     let context = analysis.context();
     let a = contract_id(context, "A");
     let b = contract_id(context, "B");
@@ -1090,6 +1125,7 @@ fn resolve_modifier_of_a_virtual_modifier_is_its_override() {
         contract Derived is Base {
             modifier m() override { _; }
         }",
+        LAST_VERSION_WITH_VIRTUAL_MODIFIERS,
     )
     .expect_no_diagnostics();
     let context = analysis.context();
@@ -1131,7 +1167,7 @@ fn resolve_modifier_rejects_invalid_contract_ids() {
         }
         contract B is A { modifier m() override { _; } }";
 
-    let analysis = analyse(source).expect_no_diagnostics();
+    let analysis = analyse(source, LAST_VERSION_WITH_VIRTUAL_MODIFIERS).expect_no_diagnostics();
     let context = analysis.context();
 
     let b = contract_id(context, "B");

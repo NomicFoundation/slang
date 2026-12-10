@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[ParserError 8063] Error: Modifiers without implementation are not allowed.
+   ╭─[input.sol:6:16]
+   │
+ 6 │     modifier m1;
+   │                ┬  
+   │                ╰── Error occurred here.
+───╯

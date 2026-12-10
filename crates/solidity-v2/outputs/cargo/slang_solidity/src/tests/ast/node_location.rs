@@ -46,7 +46,7 @@ fn test_get_file_id_and_text_range() {
 
 const MAIN: &str = r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 import {Base} from "base.sol";
 
@@ -66,7 +66,7 @@ contract Test is Base {
 
 const BASE: &str = r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 contract Base {
     function g() public {}

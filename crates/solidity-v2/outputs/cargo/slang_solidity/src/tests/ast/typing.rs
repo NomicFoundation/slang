@@ -12,7 +12,7 @@ define_fixture!(
     NewDynamic,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract C {
     function f() public pure {
@@ -169,7 +169,7 @@ impl<'a> Visitor<'a> for ConditionalTypes<'a> {
 fn test_conditional_function_type_has_no_associated_definition() {
     let source = r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract C {
     function f() internal {}
@@ -206,7 +206,7 @@ define_fixture!(
     MappingGetters,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract C {
     mapping(string => uint256) public balances;
@@ -270,7 +270,7 @@ define_fixture!(
     StructGetters,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract C {
     struct Account {
@@ -343,7 +343,7 @@ define_fixture!(
     LiteralPlusInteger,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract C {
     function f(uint8 i) internal pure returns (uint256) {
@@ -357,7 +357,7 @@ define_fixture!(
     CalldataSlice,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract C {
     function f(string calldata s, bytes calldata b, uint[] calldata u) external pure {
@@ -427,7 +427,7 @@ define_fixture!(
     BinaryOperatorCommonType,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract C {
     function mul(uint8 i) internal pure returns (uint256) {
@@ -608,7 +608,7 @@ define_fixture!(
     ConditionalTernary,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract C {
     function pair() internal pure returns (uint256, uint256) {
@@ -688,7 +688,7 @@ define_fixture!(
     LibraryTypes,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 library L {
     uint256 public constant PUBLIC_CONSTANT = 21;
@@ -769,7 +769,7 @@ define_fixture!(
     NamelessExternals,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract C {
     fallback() external {}
@@ -806,7 +806,7 @@ define_fixture!(
     EncodeCallShapes,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 interface I {
     function f(bytes calldata data) external returns (uint256);
@@ -936,7 +936,7 @@ fn test_encode_call_internal_reference_callee_has_no_type() {
         "main.sol".into(),
         r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract C {
     function publicFn(bytes calldata data) public pure returns (uint256) {
@@ -964,7 +964,7 @@ define_fixture!(
     EncodeCallPointerWithEmptyTuple,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract C {
     function encode(function() external p) external pure returns (bytes memory) {
@@ -991,7 +991,7 @@ define_fixture!(
     ModifierSignature,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract C {
     modifier m(uint256 x, bool y) {

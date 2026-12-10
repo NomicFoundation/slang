@@ -9,7 +9,7 @@ use crate::{ast, define_fixture};
 
 const SOURCE: &str = r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 type Wrapped is int128;
 using {add as +, eq as ==, lt as <} for Wrapped global;

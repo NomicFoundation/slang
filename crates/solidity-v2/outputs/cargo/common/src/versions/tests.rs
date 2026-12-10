@@ -19,7 +19,7 @@ fn test_older_version() {
 
 #[test]
 fn test_newer_version() {
-    let unsupported_version = semver::Version::new(0, 9, 0);
+    let unsupported_version = semver::Version::new(1, 0, 0);
     let version = LanguageVersion::try_from(unsupported_version.clone());
     assert_eq!(
         version,

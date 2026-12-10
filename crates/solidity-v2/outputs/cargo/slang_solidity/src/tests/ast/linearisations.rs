@@ -6,7 +6,7 @@ define_fixture!(
     Overrides,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 contract Base
 {
@@ -55,7 +55,7 @@ define_fixture!(
     InterfaceDiamond,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 interface A {}
 interface B is A {}
@@ -89,7 +89,7 @@ fn test_interface_compute_linearised_bases() {
 fn test_interface_inheriting_a_contract_keeps_the_contract_base() {
     let unit = crate::tests::support::compile([(
         "main.sol".into(),
-        "pragma solidity ^0.8.0;\ncontract C { function c() external {} }\ninterface I is C { function i() external; }\n",
+        "pragma solidity >=0.8.0;\ncontract C { function c() external {} }\ninterface I is C { function i() external; }\n",
     )]);
 
     let bases = fixtures::find_interface(&unit, "I").linearised_bases();
@@ -193,7 +193,7 @@ define_fixture!(
     FallbackOverride,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 contract Base {
     fallback(bytes calldata input) external virtual returns (bytes memory) { return input; }

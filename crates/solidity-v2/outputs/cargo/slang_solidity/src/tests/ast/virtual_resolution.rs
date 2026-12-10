@@ -10,9 +10,12 @@ use crate::ast::{
 };
 use crate::compilation::CompilationUnit;
 use crate::define_fixture;
+use crate::utils::LanguageVersion;
 
 define_fixture!(
     Hierarchy,
+    // The last version in which a modifier can be overridden.
+    language_version: LanguageVersion::V0_8_39,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.29;
@@ -389,7 +392,7 @@ define_fixture!(
     Getter,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 interface I {
     function value() external view returns (uint256);
@@ -421,7 +424,7 @@ define_fixture!(
     InterfaceEntrypoints,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 interface I {
     fallback() external;

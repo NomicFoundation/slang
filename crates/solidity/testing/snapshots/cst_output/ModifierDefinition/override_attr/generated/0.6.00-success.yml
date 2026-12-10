@@ -22,7 +22,7 @@ Tree:
           - (item꞉ ModifierAttribute) ► (variant꞉ OverrideSpecifier): # " override" (20..29)
               - (leading_trivia꞉ Whitespace): " " # (20..21)
               - (override_keyword꞉ OverrideKeyword): "override" # (21..29)
-      - (body꞉ FunctionBody) ► (variant꞉ Block): # " { _; }\n" (29..37)
+      - (body꞉ ModifierBody) ► (variant꞉ Block): # " { _; }\n" (29..37)
           - (leading_trivia꞉ Whitespace): " " # (29..30)
           - (open_brace꞉ OpenBrace): "{" # (30..31)
           - (statements꞉ Statements): # " _;" (31..34)

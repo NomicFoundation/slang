@@ -932,6 +932,12 @@ impl TextRange for ModifierAttribute {
     }
 }
 
+impl TextRange for ModifierBody {
+    fn calculate_text_range(&self) -> Option<Range<usize>> {
+        Some(self.calculate_text_start()?..self.calculate_text_end()?)
+    }
+}
+
 impl TextRange for NumberUnit {
     fn calculate_text_range(&self) -> Option<Range<usize>> {
         Some(self.calculate_text_start()?..self.calculate_text_end()?)

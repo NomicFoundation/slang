@@ -30,7 +30,7 @@ define_fixture!(
     EnclosingScopes,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 struct Top { uint256 x; }
 

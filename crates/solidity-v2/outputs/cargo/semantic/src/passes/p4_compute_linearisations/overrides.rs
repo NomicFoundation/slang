@@ -52,6 +52,11 @@ impl<'a> HierarchyChecker<'a> {
             return;
         }
         for overriding in members {
+            // From 0.9.0 a modifier cannot be overridden at all:
+            if overriding.is_modifier() && self.binder.language_version() >= LanguageVersion::V0_9_0
+            {
+                continue;
+            }
             for overridden in self.overridden_by(&overriding, &base_members) {
                 self.check_override(&overriding, &overridden);
             }
