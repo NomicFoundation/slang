@@ -35,3 +35,33 @@ pub(crate) fn built_in_specifiers(
         _ => (None, None),
     }
 }
+{% for context in model.language.built_ins %}
+    {%- if context.reserved_names | length > 0 %}
+
+/// The language version and EVM target ranges `symbol` is listed as reserved for
+/// in the {{ context.name }} context, `None` for a name not on that list. `None`
+/// on an axis means the name is reserved along all of it.
+#[allow(clippy::match_same_arms, clippy::too_many_lines)]
+pub(crate) fn reserved_{{ context.name | snake_case }}_name_specifiers(
+    symbol: &str,
+) -> Option<(Option<LanguageVersionSpecifier>, Option<EvmTargetSpecifier>)> {
+    match symbol {
+        {%- for reserved_name in context.reserved_names %}
+            "{{ reserved_name.spelling }}" => Some((
+                {%- if reserved_name.enabled %}
+                    Some({{<v2.versions.specifier s={reserved_name.enabled} />}}),
+                {%- else %}
+                    None,
+                {%- endif %}
+                {%- if reserved_name.evm_enabled %}
+                    Some({{<v2.evm_targets.specifier s={reserved_name.evm_enabled} />}}),
+                {%- else %}
+                    None,
+                {%- endif %}
+            )),
+        {%- endfor %}
+        _ => None,
+    }
+}
+    {%- endif %}
+{%- endfor %}

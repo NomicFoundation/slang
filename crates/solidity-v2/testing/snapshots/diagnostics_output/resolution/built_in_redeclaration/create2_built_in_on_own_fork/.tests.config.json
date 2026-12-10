@@ -1,0 +1,6 @@
+{
+  "override_evm_target": {
+    "value": "Constantinople",
+    "reason": "Constantinople introduces `create2` and is accepted by every supported solc."
+  }
+}

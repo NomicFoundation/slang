@@ -1,0 +1,5 @@
+error: 'Never' reserves the name in no version: remove the entry instead.
+  --> src/fail/p2_specifiers/reserved_name_never/test.rs:24:73
+   |
+24 |         reserved_names = [ReservedName(spelling = "reserved", enabled = Never)]
+   |                                                                         ^^^^^

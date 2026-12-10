@@ -12,8 +12,8 @@ use crate::model::{
     SpannedEnumItem, SpannedEnumVariant, SpannedEvmTargetSpecifier, SpannedField,
     SpannedFragmentItem, SpannedItem, SpannedKeywordItem, SpannedPrecedenceExpression,
     SpannedPrecedenceItem, SpannedPrecedenceOperator, SpannedPrimaryExpression,
-    SpannedRepeatedItem, SpannedSeparatedItem, SpannedStructItem, SpannedTokenItem,
-    SpannedVersionSpecifier,
+    SpannedRepeatedItem, SpannedReservedName, SpannedSeparatedItem, SpannedStructItem,
+    SpannedTokenItem, SpannedVersionSpecifier,
 };
 
 pub(crate) fn run(analysis: &mut Analysis) {
@@ -218,11 +218,38 @@ fn check_fragment(analysis: &mut Analysis, item: &SpannedFragmentItem) {
 }
 
 fn check_built_in_context(analysis: &mut Analysis, context: &SpannedBuiltInContext) {
-    let SpannedBuiltInContext { name: _, scopes } = context;
+    let SpannedBuiltInContext {
+        name: _,
+        scopes,
+        reserved_names,
+    } = context;
 
     for scope in scopes {
         check_built_in_scope(analysis, scope);
     }
+
+    for reserved_name in reserved_names.iter().flatten() {
+        check_reserved_name(analysis, reserved_name);
+    }
+}
+
+fn check_reserved_name(analysis: &mut Analysis, reserved_name: &SpannedReservedName) {
+    let SpannedReservedName {
+        spelling: _,
+        enabled,
+        evm_enabled,
+    } = reserved_name;
+
+    if let Some(enabled) = enabled
+        && matches!(**enabled, SpannedVersionSpecifier::Never)
+    {
+        analysis
+            .errors
+            .add(enabled, &ReservedNameErrors::NeverReserved);
+    }
+
+    check_version_specifier(analysis, enabled.as_ref());
+    check_evm_target_specifier(analysis, evm_enabled.as_ref());
 }
 
 fn check_built_in_scope(analysis: &mut Analysis, scope: &SpannedBuiltInScope) {
@@ -423,4 +450,10 @@ enum EvmTargetErrors<'err> {
         "'Range' starting from the first supported EVM target '{0}' can be simplified to 'Till'."
     )]
     RedundantRangeFrom(&'err Identifier),
+}
+
+#[derive(thiserror::Error, Debug)]
+enum ReservedNameErrors {
+    #[error("'Never' reserves the name in no version: remove the entry instead.")]
+    NeverReserved,
 }

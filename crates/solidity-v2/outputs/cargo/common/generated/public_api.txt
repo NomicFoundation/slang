@@ -966,6 +966,7 @@ pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKi
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulImmutableAccess(slang_solidity_v2_common::diagnostics::kinds::semantic::YulImmutableAccess)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulInternalFunctionPointerSuffix(slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulMultipleSuffixes(slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulReservedIdentifier(slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulStorageSuffix(slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulStorageVariableAccess(slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageVariableAccess)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::YulSuffixOnConstant(slang_solidity_v2_common::diagnostics::kinds::semantic::YulSuffixOnConstant)
@@ -1045,6 +1046,8 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic:
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageVariableAccess> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
@@ -1740,6 +1743,26 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier::name: alloc::string::String
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix
@@ -5301,6 +5324,8 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic:
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulInternalFunctionPointerSuffix) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageVariableAccess> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
@@ -5957,6 +5982,10 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulMultipleSuffixes::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::YulStorageSuffix::message(&self) -> alloc::string::String
