@@ -1,0 +1,15 @@
+{
+  "override_evm_target": {
+    "value": "Byzantium",
+    "reason": "`shl` needs a Constantinople target, and Byzantium is pre-Constantinople and accepted by every supported solc, so the built-in is unavailable at every language version."
+  },
+  "expected_solc_divergence": [
+    {
+      "specifier": {
+        "type": "From",
+        "from": "0.8.0"
+      },
+      "reason": "TODO(validation) SDR[1180, 1077]: solc rejects this twice, because `shl` is reserved on every target (`DeclarationError 5017`) and a variable can't be called (`TypeError 4202`). Slang implements neither check yet, so it accepts the call to the Yul variable."
+    }
+  ]
+}

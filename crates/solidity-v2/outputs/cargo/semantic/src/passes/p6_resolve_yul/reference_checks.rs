@@ -16,11 +16,12 @@ use crate::binder::{Binder, Definition, Reference, Resolution, Typing};
 use crate::built_ins::InternalBuiltIn;
 use crate::types::{ArrayType, BytesType, DataLocation, LiteralKind, StringType, Type};
 
-// Whether a path is read or assigned to.
+// Whether a path is read, assigned to, or called.
 #[derive(Clone, Copy, Eq, PartialEq)]
 pub(super) enum AccessKind {
     Read,
     Write,
+    Call,
 }
 
 // What the end of the chain from a referenced constant holds.

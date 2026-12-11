@@ -351,6 +351,30 @@ mod resolution {
         use super::*;
 
         #[test]
+        fn call_to_available_built_in_shadowed_by_solidity_variable() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "call_to_available_built_in_shadowed_by_solidity_variable",
+            )
+        }
+
+        #[test]
+        fn call_to_yul_function_named_after_unavailable_built_in() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "call_to_yul_function_named_after_unavailable_built_in",
+            )
+        }
+
+        #[test]
+        fn call_to_yul_variable_named_after_unavailable_built_in() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "call_to_yul_variable_named_after_unavailable_built_in",
+            )
+        }
+
+        #[test]
         fn not_reserved_before_own_version() -> Result<()> {
             run(
                 "resolution/built_in_redeclaration",
@@ -2180,6 +2204,30 @@ mod resolution {
             run(
                 "resolution/incompatible_built_in_target",
                 "yul_difficulty_pre_paris",
+            )
+        }
+
+        #[test]
+        fn yul_returndatasize_pre_byzantium() -> Result<()> {
+            run(
+                "resolution/incompatible_built_in_target",
+                "yul_returndatasize_pre_byzantium",
+            )
+        }
+
+        #[test]
+        fn yul_returndatasize_shadowed_by_overloads_pre_byzantium() -> Result<()> {
+            run(
+                "resolution/incompatible_built_in_target",
+                "yul_returndatasize_shadowed_by_overloads_pre_byzantium",
+            )
+        }
+
+        #[test]
+        fn yul_returndatasize_shadowed_pre_byzantium() -> Result<()> {
+            run(
+                "resolution/incompatible_built_in_target",
+                "yul_returndatasize_shadowed_pre_byzantium",
             )
         }
 
