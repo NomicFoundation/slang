@@ -343,10 +343,114 @@ mod resolution {
         use super::*;
 
         #[test]
+        fn basefee_not_yet_reserved_on_last_pre_fork_target() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "basefee_not_yet_reserved_on_last_pre_fork_target",
+            )
+        }
+
+        #[test]
+        fn basefee_not_yet_reserved_on_pre_fork_target() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "basefee_not_yet_reserved_on_pre_fork_target",
+            )
+        }
+
+        #[test]
+        fn basefee_not_yet_reserved_until_fork() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "basefee_not_yet_reserved_until_fork",
+            )
+        }
+
+        #[test]
+        fn basefee_reserved_on_own_fork() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "basefee_reserved_on_own_fork",
+            )
+        }
+
+        #[test]
+        fn chainid_built_in_on_own_fork() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "chainid_built_in_on_own_fork",
+            )
+        }
+
+        #[test]
+        fn clz_not_reserved_before_own_version() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "clz_not_reserved_before_own_version",
+            )
+        }
+
+        #[test]
+        fn clz_not_yet_reserved_on_last_pre_fork_target() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "clz_not_yet_reserved_on_last_pre_fork_target",
+            )
+        }
+
+        #[test]
+        fn clz_not_yet_reserved_on_pre_fork_target() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "clz_not_yet_reserved_on_pre_fork_target",
+            )
+        }
+
+        #[test]
+        fn clz_not_yet_reserved_until_fork() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "clz_not_yet_reserved_until_fork",
+            )
+        }
+
+        #[test]
+        fn create2_built_in_on_own_fork() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "create2_built_in_on_own_fork",
+            )
+        }
+
+        #[test]
+        fn create2_reserved_before_own_fork() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "create2_reserved_before_own_fork",
+            )
+        }
+
+        #[test]
+        fn create2_reserved_on_last_pre_fork_target() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "create2_reserved_on_last_pre_fork_target",
+            )
+        }
+
+        #[test]
         fn not_reserved_before_own_version() -> Result<()> {
             run(
                 "resolution/built_in_redeclaration",
                 "not_reserved_before_own_version",
+            )
+        }
+
+        #[test]
+        fn not_yet_reserved_on_last_pre_cancun_target() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "not_yet_reserved_on_last_pre_cancun_target",
             )
         }
 
@@ -383,6 +487,38 @@ mod resolution {
         }
 
         #[test]
+        fn prevrandao_not_yet_reserved_on_last_pre_fork_target() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "prevrandao_not_yet_reserved_on_last_pre_fork_target",
+            )
+        }
+
+        #[test]
+        fn prevrandao_not_yet_reserved_on_pre_fork_target() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "prevrandao_not_yet_reserved_on_pre_fork_target",
+            )
+        }
+
+        #[test]
+        fn prevrandao_not_yet_reserved_until_fork() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "prevrandao_not_yet_reserved_until_fork",
+            )
+        }
+
+        #[test]
+        fn prevrandao_reserved_on_own_fork() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "prevrandao_reserved_on_own_fork",
+            )
+        }
+
+        #[test]
         fn reference_to_unavailable_built_in_name() -> Result<()> {
             run(
                 "resolution/built_in_redeclaration",
@@ -411,6 +547,30 @@ mod resolution {
             run(
                 "resolution/built_in_redeclaration",
                 "reserved_on_amsterdam_target",
+            )
+        }
+
+        #[test]
+        fn staticcall_built_in_on_own_fork() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "staticcall_built_in_on_own_fork",
+            )
+        }
+
+        #[test]
+        fn staticcall_reserved_before_own_fork() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "staticcall_reserved_before_own_fork",
+            )
+        }
+
+        #[test]
+        fn staticcall_reserved_on_last_pre_fork_target() -> Result<()> {
+            run(
+                "resolution/built_in_redeclaration",
+                "staticcall_reserved_on_last_pre_fork_target",
             )
         }
 
@@ -705,6 +865,38 @@ mod resolution {
             run(
                 "resolution/external_declaration_shadowing",
                 "yul_variable_shadows_inherited_member",
+            )
+        }
+
+        #[test]
+        fn yul_variable_shadows_now() -> Result<()> {
+            run(
+                "resolution/external_declaration_shadowing",
+                "yul_variable_shadows_now",
+            )
+        }
+
+        #[test]
+        fn yul_variable_shadows_sha3() -> Result<()> {
+            run(
+                "resolution/external_declaration_shadowing",
+                "yul_variable_shadows_sha3",
+            )
+        }
+
+        #[test]
+        fn yul_variable_shadows_suicide() -> Result<()> {
+            run(
+                "resolution/external_declaration_shadowing",
+                "yul_variable_shadows_suicide",
+            )
+        }
+
+        #[test]
+        fn yul_variable_shadows_type() -> Result<()> {
+            run(
+                "resolution/external_declaration_shadowing",
+                "yul_variable_shadows_type",
             )
         }
 
@@ -4743,6 +4935,207 @@ mod semantic {
         #[test]
         fn modifier() -> Result<()> {
             run("semantic/unimplemented_override_of_implemented", "modifier")
+        }
+    }
+
+    mod yul_reserved_identifier {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "accepted")
+        }
+
+        #[test]
+        fn dup_before_first() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "dup_before_first")
+        }
+
+        #[test]
+        fn dup_first() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "dup_first")
+        }
+
+        #[test]
+        fn dup_last() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "dup_last")
+        }
+
+        #[test]
+        fn dup_past_last() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "dup_past_last")
+        }
+
+        #[test]
+        fn eof_built_in() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "eof_built_in")
+        }
+
+        #[test]
+        fn jump_instruction() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "jump_instruction")
+        }
+
+        #[test]
+        fn object_built_in() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "object_built_in")
+        }
+
+        #[test]
+        fn pc_instruction() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "pc_instruction")
+        }
+
+        #[test]
+        fn push_first() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "push_first")
+        }
+
+        #[test]
+        fn push_from_0_8_20() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "push_from_0_8_20")
+        }
+
+        #[test]
+        fn push_from_0_8_20_on_pre_shanghai_target() -> Result<()> {
+            run(
+                "semantic/yul_reserved_identifier",
+                "push_from_0_8_20_on_pre_shanghai_target",
+            )
+        }
+
+        #[test]
+        fn push_from_0_8_20_on_shanghai_target() -> Result<()> {
+            run(
+                "semantic/yul_reserved_identifier",
+                "push_from_0_8_20_on_shanghai_target",
+            )
+        }
+
+        #[test]
+        fn push_last() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "push_last")
+        }
+
+        #[test]
+        fn push_past_last() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "push_past_last")
+        }
+
+        #[test]
+        fn referenced_after_declaration() -> Result<()> {
+            run(
+                "semantic/yul_reserved_identifier",
+                "referenced_after_declaration",
+            )
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "rejected")
+        }
+
+        #[test]
+        fn retired_built_in() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "retired_built_in")
+        }
+
+        #[test]
+        fn retired_built_in_on_paris_target() -> Result<()> {
+            run(
+                "semantic/yul_reserved_identifier",
+                "retired_built_in_on_paris_target",
+            )
+        }
+
+        #[test]
+        fn retired_built_in_on_pre_paris_target() -> Result<()> {
+            run(
+                "semantic/yul_reserved_identifier",
+                "retired_built_in_on_pre_paris_target",
+            )
+        }
+
+        #[test]
+        fn shadows_solidity_local() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "shadows_solidity_local")
+        }
+
+        #[test]
+        fn solidity_global_as_yul_function() -> Result<()> {
+            run(
+                "semantic/yul_reserved_identifier",
+                "solidity_global_as_yul_function",
+            )
+        }
+
+        #[test]
+        fn solidity_global_as_yul_parameter() -> Result<()> {
+            run(
+                "semantic/yul_reserved_identifier",
+                "solidity_global_as_yul_parameter",
+            )
+        }
+
+        #[test]
+        fn solidity_global_as_yul_return() -> Result<()> {
+            run(
+                "semantic/yul_reserved_identifier",
+                "solidity_global_as_yul_return",
+            )
+        }
+
+        #[test]
+        fn suffix_name() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "suffix_name")
+        }
+
+        #[test]
+        fn swap_before_first() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "swap_before_first")
+        }
+
+        #[test]
+        fn swap_last() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "swap_last")
+        }
+
+        #[test]
+        fn swap_past_last() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "swap_past_last")
+        }
+
+        #[test]
+        fn unreserved_object_built_in() -> Result<()> {
+            run(
+                "semantic/yul_reserved_identifier",
+                "unreserved_object_built_in",
+            )
+        }
+
+        #[test]
+        fn uppercase_instruction() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "uppercase_instruction")
+        }
+
+        #[test]
+        fn verbatim_built_in() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "verbatim_built_in")
+        }
+
+        #[test]
+        fn yul_function_name() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "yul_function_name")
+        }
+
+        #[test]
+        fn yul_function_parameter() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "yul_function_parameter")
+        }
+
+        #[test]
+        fn yul_function_return() -> Result<()> {
+            run("semantic/yul_reserved_identifier", "yul_function_return")
         }
     }
 }

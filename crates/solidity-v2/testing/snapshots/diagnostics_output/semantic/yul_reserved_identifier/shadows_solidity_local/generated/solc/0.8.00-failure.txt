@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[Warning 8261] Warning: Variable is shadowed in inline assembly by an instruction of the same name
+   ╭─[input.sol:8:9]
+   │
+ 8 │         uint256 jumpdest;
+   │         ────────┬───────  
+   │                 ╰───────── Warning occurred here.
+───╯
+
+[DeclarationError 3859] Error: This declaration shadows a declaration outside the inline assembly block.
+    ╭─[input.sol:10:17]
+    │
+ 10 │             let jumpdest := 0
+    │                 ────┬───  
+    │                     ╰───── Error occurred here.
+────╯

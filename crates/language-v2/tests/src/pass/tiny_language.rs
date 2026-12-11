@@ -153,6 +153,7 @@ fn definition() {
                         yul_arity: None,
                     }],
                 }],
+                reserved_names: None,
             }],
         }
         .into(),

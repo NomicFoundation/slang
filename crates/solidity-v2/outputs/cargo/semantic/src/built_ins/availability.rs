@@ -2,7 +2,9 @@ use slang_solidity_v2_common::evm_targets::EvmTarget;
 use slang_solidity_v2_common::versions::LanguageVersion;
 
 use crate::built_ins::InternalBuiltIn;
-use crate::built_ins::availability_specifiers::built_in_specifiers;
+use crate::built_ins::availability_specifiers::{
+    built_in_specifiers, reserved_yul_name_specifiers,
+};
 
 /// Whether `built_in` exists as a usable built-in for the given language version
 /// and EVM target.
@@ -20,4 +22,17 @@ pub(crate) fn is_built_in_available(
 
     versions.is_none_or(|versions| versions.contains(language_version))
         && targets.is_none_or(|targets| targets.contains(evm_target))
+}
+
+/// Whether `symbol` is listed as a reserved Yul identifier for the given
+/// language version and EVM target.
+pub(crate) fn is_reserved_yul_identifier(
+    symbol: &str,
+    language_version: LanguageVersion,
+    evm_target: EvmTarget,
+) -> bool {
+    reserved_yul_name_specifiers(symbol).is_some_and(|(versions, targets)| {
+        versions.is_none_or(|versions| versions.contains(language_version))
+            && targets.is_none_or(|targets| targets.contains(evm_target))
+    })
 }
