@@ -1303,6 +1303,11 @@ mod variables {
     }
 
     #[test]
+    fn initializer_shadowing() -> Result<()> {
+        run("variables", "initializer_shadowing")
+    }
+
+    #[test]
     fn local_vars() -> Result<()> {
         run("variables", "local_vars")
     }
@@ -1429,6 +1434,11 @@ mod yul {
     #[test]
     fn legacy_built_ins() -> Result<()> {
         run("yul", "legacy_built_ins")
+    }
+
+    #[test]
+    fn local_after_assembly() -> Result<()> {
+        run("yul", "local_after_assembly")
     }
 
     #[test]

@@ -1923,6 +1923,12 @@ inherit .star_extension
 [Statements @left_stmt [Statement] . @right_stmt [Statement]] {
   if (version-matches ">= 0.5.0") {
     edge @right_stmt.lexical_scope -> @left_stmt.lexical_scope
+    ;; For Solidity >= 0.5.0 (C99-style scoping), local variable definitions
+    ;; enter scope starting from the statement *after* their declaration, not
+    ;; inside the declaration's own initializer expression.
+    edge @right_stmt.lexical_scope -> @left_stmt.defs
+    attr (@right_stmt.lexical_scope -> @left_stmt.defs) precedence = 1
+    edge @right_stmt.lexical_scope -> @left_stmt.yul_locals
   }
 }
 
@@ -1931,12 +1937,9 @@ inherit .star_extension
   node @stmt.defs
 
   if (version-matches ">= 0.5.0") {
-    ;; For Solidity >= 0.5.0, definitions are immediately available in the
-    ;; statement scope. For < 0.5.0 this is also true, but resolved through the
-    ;; enclosing block's lexical scope.
-    edge @stmt.lexical_scope -> @stmt.defs
-    ;; Statement definitions shadow other declarations in its scope
-    attr (@stmt.lexical_scope -> @stmt.defs) precedence = 1
+    node @stmt.yul_locals
+    attr (@stmt.yul_locals) pop_symbol = "@yul_locals"
+    edge @stmt.yul_locals -> @stmt.defs
   }
 }
 
@@ -1979,12 +1982,6 @@ inherit .star_extension
 @stmt [Statement @var_decl [VariableDeclarationStatement]] {
   edge @var_decl.lexical_scope -> @stmt.lexical_scope
   edge @stmt.defs -> @var_decl.def
-
-  ;; Make the variable available to Yul assembly blocks through a guarded path
-  node yul_locals
-  attr (yul_locals) pop_symbol = "@yul_locals"
-  edge @stmt.lexical_scope -> yul_locals
-  edge yul_locals -> @var_decl.def
 }
 
 @var_decl [VariableDeclarationStatement] {
@@ -2030,12 +2027,6 @@ inherit .star_extension
 @stmt [Statement @tuple_decon [TupleDeconstructionStatement]] {
   edge @tuple_decon.lexical_scope -> @stmt.lexical_scope
   edge @stmt.defs -> @tuple_decon.defs
-
-  ;; Make any variables available to Yul assembly blocks through a guarded path
-  node yul_locals
-  attr (yul_locals) pop_symbol = "@yul_locals"
-  edge @stmt.lexical_scope -> yul_locals
-  edge yul_locals -> @tuple_decon.defs
 }
 
 @tuple_decon [TupleDeconstructionStatement] {
