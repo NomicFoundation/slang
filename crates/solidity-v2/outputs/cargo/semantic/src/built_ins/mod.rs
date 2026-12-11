@@ -415,8 +415,9 @@ impl<'a> BuiltInsResolver<'a> {
             // The meta-type of a named user definition exposes the built-in
             // members of that definition (eg. `MyError.selector`,
             // `MyUDVT.wrap`). Its *namespace* members (eg. enum variants,
-            // library functions) are resolved in `resolve_symbol_in_type`,
-            // which has the scope-resolution machinery this resolver lacks.
+            // library functions) are resolved in `resolve_member`, in
+            // `p5_resolve_references`, which has the scope-resolution machinery
+            // this resolver lacks.
             Type::UserMetaType(UserMetaType { definition_id }) => self
                 .binder
                 .find_definition_by_id(*definition_id)
