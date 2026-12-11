@@ -132,6 +132,10 @@ pub struct Binder {
     definitions_by_identifier: Map<NodeId, NodeId>,
     /// `Reference` objects (identifier + `Resolution`), indexed by identifier `NodeId`
     references: Map<NodeId, Reference>,
+    /// What a reference names when its position cannot use it, indexed by
+    /// identifier `NodeId`. Its `Reference` is left unresolved so the analysis
+    /// does not build on it, but tooling can still navigate to what it names.
+    rejected_references: Map<NodeId, Resolution>,
     /// User-defined operator functions, indexed by the `NodeId` of the
     /// operator expression that invokes them
     operator_functions: Map<NodeId, NodeId>,
@@ -146,7 +150,9 @@ pub struct Binder {
     /// Linearisations, as a vector of definitions, indexed by the
     /// contract/interface definition's `NodeId`
     linearisations: Map<NodeId, Vec<NodeId>>,
-    /// Reverse mapping from definition `NodeId` to the set of references that bind to it
+    /// Reverse mapping from definition `NodeId` to the set of references that
+    /// bind to it, including rejected ones (see `rejected_references`), so
+    /// tooling can navigate from a declaration to every use naming it
     definitions_to_references: Map<NodeId, Vec<NodeId>>,
     /// `assembly` statements collected in `p1_collect_definitions`, indexed by
     /// the `AssemblyStatement`'s `NodeId`, and processed in `p6_resolve_yul`
@@ -177,6 +183,7 @@ impl Binder {
             linearisations: Map::default_with_capacity(capacities.linearisations),
             assembly_blocks: Map::default_with_capacity(capacities.assembly_blocks),
             scopes_by_file_id: Map::default(),
+            rejected_references: Map::default(),
             global_using_directives: Vec::new(),
             operator_functions: Map::default(),
             definitions_to_references: Map::default(),
@@ -335,16 +342,79 @@ impl Binder {
 
     pub(crate) fn insert_reference(&mut self, reference: Reference) {
         let node_id = reference.node_id();
-        self.references.insert(node_id, reference);
+        if self.references.insert(node_id, reference).is_some() {
+            unreachable!("attempt to insert duplicate reference on node {node_id:?}");
+        }
     }
 
+    /// Narrows the reference at `node_id` down to the single declaration or
+    /// built-in its use selects, eg. the overload its arguments match. A
+    /// reference whose position cannot use what it names goes through
+    /// `Self::reject_reference` instead. As a rejected reference is always
+    /// unresolved, this never touches one.
     pub(crate) fn fixup_reference(&mut self, node_id: NodeId, resolution: Resolution) {
+        assert!(
+            matches!(
+                resolution,
+                Resolution::Definition(_) | Resolution::BuiltIn(_)
+            ),
+            "attempt to fix up reference on node {node_id:?} to {resolution:?}"
+        );
         let reference = self.references.get_mut(&node_id).unwrap();
+        assert!(
+            !matches!(reference.resolution, Resolution::Unresolved),
+            "attempt to fix up unresolved reference on node {node_id:?}"
+        );
         reference.resolution = resolution;
+    }
+
+    /// Leaves the reference at `node_id` unresolved, as its position cannot use
+    /// what it names, which is reported. What it names, if anything, stays
+    /// available to tooling, see `Self::find_resolution_including_rejected`.
+    pub(crate) fn reject_reference(&mut self, node_id: NodeId) {
+        let reference = self.references.get_mut(&node_id).unwrap();
+        let resolution = std::mem::replace(&mut reference.resolution, Resolution::Unresolved);
+        if !matches!(resolution, Resolution::Unresolved)
+            && self
+                .rejected_references
+                .insert(node_id, resolution)
+                .is_some()
+        {
+            unreachable!("attempt to reject reference on node {node_id:?} twice");
+        }
     }
 
     pub fn find_reference_by_identifier_node_id(&self, node_id: NodeId) -> Option<&Reference> {
         self.references.get(&node_id)
+    }
+
+    /// Whether the position of the reference at `node_id` rejects what it
+    /// names, which is reported.
+    pub fn is_rejected_reference(&self, node_id: NodeId) -> bool {
+        self.rejected_references.contains_key(&node_id)
+    }
+
+    /// What the reference at `node_id` names, even when its position rejects
+    /// it. The analysis reads `Reference::resolution` instead.
+    pub(crate) fn find_resolution_including_rejected(
+        &self,
+        node_id: NodeId,
+    ) -> Option<&Resolution> {
+        let resolution = &self.references.get(&node_id)?.resolution;
+        Some(self.resolution_or_rejected(resolution, node_id))
+    }
+
+    /// `resolution`, or what the reference at `node_id` names if its position
+    /// rejected it. Only an unresolved reference can have been rejected.
+    fn resolution_or_rejected<'a>(
+        &'a self,
+        resolution: &'a Resolution,
+        node_id: NodeId,
+    ) -> &'a Resolution {
+        match resolution {
+            Resolution::Unresolved => self.rejected_references.get(&node_id).unwrap_or(resolution),
+            _ => resolution,
+        }
     }
 
     pub fn references(&self) -> &Map<NodeId, Reference> {
@@ -361,12 +431,13 @@ impl Binder {
         self.operator_functions.get(&node_id).copied()
     }
 
+    /// Builds the reverse mapping from definitions to the references that name
+    /// them, rejected ones included.
     pub(crate) fn update_definitions_to_references_index(&mut self) {
-        // Build reverse mapping from definitions to references
         let mut definitions: Map<NodeId, Vec<NodeId>> =
             Map::default_with_capacity(self.definitions.len());
         for (reference_id, reference) in &self.references {
-            match &reference.resolution {
+            match self.resolution_or_rejected(&reference.resolution, *reference_id) {
                 Resolution::Definition(node_id) => {
                     if let Some(references) = definitions.get_mut(node_id) {
                         references.push(*reference_id);
@@ -380,6 +451,8 @@ impl Binder {
         self.definitions_to_references = definitions;
     }
 
+    /// The references that name the definition `node_id`, including those
+    /// whose position rejects it, which are left unresolved for the analysis.
     pub fn get_references_by_definition_id(&self, node_id: NodeId) -> Vec<NodeId> {
         self.definitions_to_references
             .get(&node_id)

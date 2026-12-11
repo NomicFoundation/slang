@@ -1,0 +1,59 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics:
+[resolution/member-not-found] Error: Member 'x' not found or not visible after argument-dependent lookup.
+    ╭─[input.sol:11:11]
+    │
+ 11 │         a.x;
+    │           ┬  
+    │           ╰── Error occurred here.
+────╯
+
+------------------------------------------------------------------------
+
+Definitions (5):
+- Def: #1 ["A" @ input.sol:5:10] (contract)
+- Def: #2 ["x" @ input.sol:6:22] (state var, type: uint256)
+- Def: #3 ["B" @ input.sol:9:10] (contract)
+- Def: #4 ["f" @ input.sol:10:14] (function, type: function (A) returns ())
+- Def: #5 ["a" @ input.sol:10:18] (parameter, type: A)
+
+------------------------------------------------------------------------
+
+References (3):
+- Ref: ["A" @ input.sol:10:16] -> #1
+- Ref: ["a" @ input.sol:11:9] -> #5
+- Ref: ["x" @ input.sol:11:11] -> #2 (rejected)
+
+------------------------------------------------------------------------
+
+Unbound identifiers (0):
+
+------------------------------------------------------------------------
+
+Bindings: 
+    ╭─[input.sol:1:1]
+    │
+  5 │ contract A {
+    │          ┬  
+    │          ╰── name: 1
+  6 │     uint256 internal x;
+    │                      ┬  
+    │                      ╰── name: 2
+    │ 
+  9 │ contract B {
+    │          ┬  
+    │          ╰── name: 3
+ 10 │     function f(A a) public view {
+    │              ┬ ┬ ┬  
+    │              ╰────── name: 4
+    │                │ │  
+    │                ╰──── ref: 1
+    │                  │  
+    │                  ╰── name: 5
+ 11 │         a.x;
+    │         ┬ ┬  
+    │         ╰──── ref: 5
+    │           │  
+    │           ╰── ref: 2 (rejected)
+────╯
