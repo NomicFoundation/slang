@@ -73,6 +73,22 @@ mod resolution {
         }
 
         #[test]
+        fn bare_call_memory_argument_with_calldata_override() -> Result<()> {
+            run(
+                "resolution/ambiguous_reference",
+                "bare_call_memory_argument_with_calldata_override",
+            )
+        }
+
+        #[test]
+        fn bare_call_through_location_changing_override() -> Result<()> {
+            run(
+                "resolution/ambiguous_reference",
+                "bare_call_through_location_changing_override",
+            )
+        }
+
+        #[test]
         fn call_through_return_type_changing_override() -> Result<()> {
             run(
                 "resolution/ambiguous_reference",
@@ -8316,6 +8332,22 @@ mod type_system {
             run(
                 "type_system/incompatible_conditional_branches",
                 "distinct_library_functions",
+            )
+        }
+
+        #[test]
+        fn fixed_size_reference_array_across_locations() -> Result<()> {
+            run(
+                "type_system/incompatible_conditional_branches",
+                "fixed_size_reference_array_across_locations",
+            )
+        }
+
+        #[test]
+        fn function_visibility_and_mutability() -> Result<()> {
+            run(
+                "type_system/incompatible_conditional_branches",
+                "function_visibility_and_mutability",
             )
         }
 

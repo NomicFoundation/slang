@@ -1,0 +1,62 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Definitions (6):
+- Def: #1 ["A" @ input.sol:3:10] (contract)
+- Def: #2 ["f" @ input.sol:4:14] (function, type: function (uint256) returns uint256)
+- Def: #3 ["x" @ input.sol:4:24] (parameter, type: uint256)
+- Def: #4 ["f" @ input.sol:8:14] (function, type: function () returns uint256)
+- Def: #5 ["B" @ input.sol:13:10] (contract)
+- Def: #6 ["s" @ input.sol:16:14] (function, type: function () returns bytes4)
+
+------------------------------------------------------------------------
+
+References (5):
+- Ref: ["x" @ input.sol:5:16] -> #3
+- Ref: ["f" @ input.sol:9:16] -> #2
+- Ref: ["A" @ input.sol:17:16] -> #1
+- Ref: ["f" @ input.sol:17:18] -> #4
+- Ref: ["selector" @ input.sol:17:20] -> built-in
+
+------------------------------------------------------------------------
+
+Unbound identifiers (0):
+
+------------------------------------------------------------------------
+
+Bindings: 
+    ╭─[input.sol:1:1]
+    │
+  3 │ contract A {
+    │          ┬  
+    │          ╰── name: 1
+  4 │     function f(uint256 x) private pure returns (uint256) {
+    │              ┬         ┬  
+    │              ╰──────────── name: 2
+    │                        │  
+    │                        ╰── name: 3
+  5 │         return x;
+    │                ┬  
+    │                ╰── ref: 3
+    │ 
+  8 │     function f() public pure returns (uint256) {
+    │              ┬  
+    │              ╰── name: 4
+  9 │         return f(1);
+    │                ┬  
+    │                ╰── ref: 2
+    │ 
+ 13 │ contract B {
+    │          ┬  
+    │          ╰── name: 5
+    │ 
+ 16 │     function s() public pure returns (bytes4) {
+    │              ┬  
+    │              ╰── name: 6
+ 17 │         return A.f.selector;
+    │                ┬ ┬ ────┬───  
+    │                ╰───────────── ref: 1
+    │                  │     │     
+    │                  ╰─────────── ref: 4
+    │                        │     
+    │                        ╰───── built-in
+────╯

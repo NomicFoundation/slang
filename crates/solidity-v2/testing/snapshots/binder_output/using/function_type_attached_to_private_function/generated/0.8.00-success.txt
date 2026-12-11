@@ -1,0 +1,87 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Definitions (10):
+- Def: #1 ["Cast" @ input.sol:3:9] (library)
+- Def: #2 ["widen" @ input.sol:4:14] (function, type: function (function (uint256) returns uint256) returns function (uint256, uint256) returns uint256)
+- Def: #3 ["fn" @ input.sol:4:70] (parameter, type: function (uint256) returns uint256)
+- Def: #4 ["widened" @ input.sol:7:77] (parameter, type: function (uint256, uint256) returns uint256)
+- Def: #5 ["C" @ input.sol:15:10] (contract)
+- Def: #6 ["one" @ input.sol:18:14] (function, type: function (uint256) returns uint256)
+- Def: #7 ["a" @ input.sol:18:26] (parameter, type: uint256)
+- Def: #8 ["f" @ input.sol:24:14] (function, type: function (uint256, uint256) returns uint256)
+- Def: #9 ["a" @ input.sol:24:24] (parameter, type: uint256)
+- Def: #10 ["b" @ input.sol:24:35] (parameter, type: uint256)
+
+------------------------------------------------------------------------
+
+References (8):
+- Ref: ["widened" @ input.sol:10:13] -> #4
+- Ref: ["fn" @ input.sol:10:24] -> #3
+- Ref: ["Cast" @ input.sol:16:11] -> #1
+- Ref: ["a" @ input.sol:19:16] -> #7
+- Ref: ["one" @ input.sol:25:16] -> #6
+- Ref: ["widen" @ input.sol:25:20] -> #2
+- Ref: ["a" @ input.sol:25:28] -> #9
+- Ref: ["b" @ input.sol:25:31] -> #10
+
+------------------------------------------------------------------------
+
+Unbound identifiers (0):
+
+------------------------------------------------------------------------
+
+Bindings: 
+    ╭─[input.sol:1:1]
+    │
+  3 │ library Cast {
+    │         ──┬─  
+    │           ╰─── name: 1
+  4 │     function widen(function(uint256) internal pure returns (uint256) fn)
+    │              ──┬──                                                   ─┬  
+    │                ╰───────────────────────────────────────────────────────── name: 2
+    │                                                                       │  
+    │                                                                       ╰── name: 3
+    │ 
+  7 │         returns (function(uint256, uint256) internal pure returns (uint256) widened)
+    │                                                                             ───┬───  
+    │                                                                                ╰───── name: 4
+    │ 
+ 10 │             widened := fn
+    │             ───┬───    ─┬  
+    │                ╰─────────── ref: 4
+    │                         │  
+    │                         ╰── ref: 3
+    │ 
+ 15 │ contract C {
+    │          ┬  
+    │          ╰── name: 5
+ 16 │     using Cast for function(uint256) internal pure returns (uint256);
+    │           ──┬─  
+    │             ╰─── ref: 1
+    │ 
+ 18 │     function one(uint256 a) private pure returns (uint256) {
+    │              ─┬─         ┬  
+    │               ╰───────────── name: 6
+    │                          │  
+    │                          ╰── name: 7
+ 19 │         return a;
+    │                ┬  
+    │                ╰── ref: 7
+    │ 
+ 24 │     function f(uint256 a, uint256 b) external pure returns (uint256) {
+    │              ┬         ┬          ┬  
+    │              ╰─────────────────────── name: 8
+    │                        │          │  
+    │                        ╰───────────── name: 9
+    │                                   │  
+    │                                   ╰── name: 10
+ 25 │         return one.widen()(a, b);
+    │                ─┬─ ──┬──   ┬  ┬  
+    │                 ╰──────────────── ref: 6
+    │                      │     │  │  
+    │                      ╰─────────── ref: 2
+    │                            │  │  
+    │                            ╰───── ref: 9
+    │                               │  
+    │                               ╰── ref: 10
+────╯
