@@ -16,12 +16,15 @@ on:
     branches:
       - "main"
 
-  # Run on every pull request (full benchmark, non-blocking):
+  # Run on every pull request (only the PR benchmark, on the PR's base and head).
+  # With the 'ci:perf:v2' or 'ci:perf' label, the whole suite also runs
+  # (next to main's results, never alerting):
   pull_request:
     types:
       - "opened"
       - "synchronize"
       - "reopened"
+      - "labeled"
 
 permissions: {}
 
@@ -31,7 +34,16 @@ concurrency:
   cancel-in-progress: "${{ github.event_name == 'pull_request' }}"
 
 jobs:
+  # Main pushes and manual runs: record every benchmark of the suite on the dashboard. On pull requests with the
+  # 'ci:perf:v2' or 'ci:perf' label: run every benchmark of the suite.
   benchmark:
+    if: >-
+      ${{
+        github.event_name != 'pull_request'
+        || contains(github.event.pull_request.labels.*.name, 'ci:perf:v2')
+        || contains(github.event.pull_request.labels.*.name, 'ci:perf')
+      }}
+
     permissions:
       contents: "read"
       pull-requests: "write"
@@ -42,8 +54,90 @@ jobs:
       infra-command: "cargo"
       infra-suite: "slang-v2"
       setup-args: "setup:cargo setup:pipenv"
-      pr-benchmark: true # Every PR runs the full benchmark.
-      pr-benchmark-flag: "--pr-benchmark=full"
+      extras: "${{ github.event_name == 'pull_request' }}"
       dry-run: "${{ inputs.dryRun == true }}"
     secrets:
       bencher-api-key: "${{ secrets.BENCHER_API_KEY__CARGO_SLANG_V2 }}"
+
+  # Pull requests: measure only the PR benchmark ('user_workflow'), first on the PR's base commit and then
+  # on its own, in this one job, and alert on the difference.
+  pr-benchmark:
+    runs-on: "ubuntu-24.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
+
+    permissions:
+      contents: "read"
+      pull-requests: "write"
+      checks: "write"
+
+    # Skip fork PRs (can't access GitHub Actions secrets).
+    if: >-
+      ${{
+        github.event_name == 'pull_request'
+        && github.event.pull_request.head.repo.full_name == github.repository
+      }}
+
+    steps:
+      - name: "Checkout Repository"
+        uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # Full history is needed by 'git/restore-mtime' to find each file's last commit time.
+
+      - name: "Setup"
+        uses: "./.github/actions/common-setup"
+        with:
+          task-setup-args: "setup:cargo setup:pipenv"
+          sfw-optional: "true"
+
+      # HEAD is GitHub's test merge commit of the PR's head into its base: its first parent is the PR's base,
+      # i.e. everything but this PR.
+      - name: "Checkout the PR's base"
+        run: |
+          if [[ "$(git rev-parse HEAD^2)" != "${PR_HEAD_SHA}" ]]; then
+            echo "::error::HEAD is not GitHub's test merge of this PR (its second parent is not ${PR_HEAD_SHA}), so HEAD^1 is not the PR's base."
+            exit 1
+          fi
+          git diff --exit-code HEAD
+          git checkout --detach HEAD^1
+        env:
+          PR_HEAD_SHA: "${{ github.event.pull_request.head.sha }}"
+
+      # Each arm is set up from its own commit: its toolchains, its Cargo dependencies, and its Pipenv environment.
+      - name: "Setup the PR's base > task setup:cargo setup:pipenv"
+        run: "${SFW_PREFIX:-} ./bin/task setup:cargo setup:pipenv"
+
+      - name: "Benchmark the PR's base > infra perf cargo --pr-benchmark=base slang-v2"
+        run: "./scripts/bin/infra perf cargo --pr-benchmark=base slang-v2"
+        env:
+          BENCHER_API_KEY: "${{ secrets.BENCHER_API_KEY__CARGO_SLANG_V2 }}"
+
+      - name: "Upload the base's benchmarking data"
+        uses: "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" # v7.0.2
+        with:
+          name: "benchmarking-data-base"
+          path: "target/gungraun"
+          if-no-files-found: "error"
+
+      - name: "Checkout the PR"
+        run: |
+          # The base arm's results are uploaded above, and would otherwise be picked up by gungraun as the head arm's
+          # previous run.
+          rm -rf target/gungraun
+          git diff --exit-code HEAD
+          git checkout --detach "${GITHUB_SHA}"
+
+      - name: "Setup the PR > task setup:cargo setup:pipenv"
+        run: "${SFW_PREFIX:-} ./bin/task setup:cargo setup:pipenv"
+
+      - name: "Benchmark the PR > infra perf cargo --pr-benchmark=head slang-v2"
+        run: "./scripts/bin/infra perf cargo --pr-benchmark=head slang-v2"
+        env:
+          BENCHER_API_KEY: "${{ secrets.BENCHER_API_KEY__CARGO_SLANG_V2 }}"
+          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: "Upload the PR's benchmarking data"
+        uses: "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" # v7.0.2
+        with:
+          name: "benchmarking-data-head"
+          path: "target/gungraun"
+          if-no-files-found: "error"

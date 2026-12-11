@@ -44,6 +44,23 @@ impl GitHub {
         result
     }
 
+    /// Reports a warning: as an annotation on the GitHub Actions run when running in CI, or on stderr
+    /// otherwise.
+    pub fn warning(message: impl AsRef<str>) {
+        let message = message.as_ref();
+
+        if Self::is_running_in_ci() {
+            // An annotation ends at the first newline, unless it is escaped:
+            let message = message
+                .replace('%', "%25")
+                .replace('\r', "%0D")
+                .replace('\n', "%0A");
+            eprintln!("::warning::{message}");
+        } else {
+            eprintln!("warning: {message}");
+        }
+    }
+
     pub fn latest_release_version() -> Result<Version> {
         #[derive(Debug, Deserialize)]
         struct Release {

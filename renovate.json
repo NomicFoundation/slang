@@ -138,9 +138,9 @@
     },
     {
       "description": "Benchmark comparison deps: grouped so version changes that affect perf baselines land in one PR. Must come after per-manager grouping rules so this groupName takes precedence.",
-      "matchPackageNames": ["tree-sitter", "tree-sitter-solidity", "solar", "solar-compiler"],
+      "matchPackageNames": ["tree-sitter", "tree-sitter-solidity", "solar", "solar-compiler", "solar-parse"],
       "groupName": "benchmark deps",
-      "labels": ["ci:perf"]
+      "labels": ["ci:perf:cmp"]
     },
     {
       "description": "node: keep engines.node (package.json) and Hermit-pinned Node in lockstep — group across npm + hermit so a Node bump always lands in one PR. Must come after per-manager grouping rules so this groupName takes precedence.",
@@ -168,7 +168,7 @@
     {
       "description": "strum: used in CST hot path via derive macros; flag for perf review",
       "matchPackageNames": ["strum"],
-      "labels": ["ci:perf"]
+      "labels": ["ci:perf:slang", "ci:perf:v2", "ci:perf:npm"]
     },
     {
       "description": "bencher_cli: handled by customManagers entry below that tracks release tags — disable built-in cargo digest updates so the two don't fight. Note: matches on depName (Cargo.toml key), not packageName (which is the git URL for git-source deps).",
@@ -177,12 +177,12 @@
       "enabled": false
     },
     {
-      "description": "gungraun/gungraun-runner: the perf-measurement harness itself (bench-only tooling), not a shipped dep. Give it its own group with a ci:perf label so a bump triggers the full benchmark rather than only the default smoke test — a harness change can shift instruction counts under identical code, and that drift must be caught before it's baked into the main baseline. Also bump the manifest range (not just the lockfile): infra installs the gungraun-runner binary at the Cargo.toml-declared version and it must match the gungraun library the harness links, else the runner stays stale and the bench aborts (runner < lib).",
+      "description": "gungraun/gungraun-runner: the perf-measurement harness itself (bench-only tooling), not a shipped dep. Give it its own group with the ci:perf:* labels so a bump runs every suite rather than only the v2 PR benchmark and the other suites' smoke tests — a harness change can shift instruction counts under identical code, and that drift must be caught before it's baked into the main baseline. Also bump the manifest range (not just the lockfile): infra installs the gungraun-runner binary at the Cargo.toml-declared version and it must match the gungraun library the harness links, else the runner stays stale and the bench aborts (runner < lib).",
       "matchManagers": ["cargo"],
       "matchPackageNames": ["gungraun", "gungraun-runner"],
       "rangeStrategy": "bump",
       "groupName": "gungraun",
-      "labels": ["ci:perf"]
+      "labels": ["ci:perf:v2", "ci:perf:slang", "ci:perf:cmp"]
     }
   ],
   "customManagers": [
