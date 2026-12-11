@@ -1437,6 +1437,11 @@ mod yul {
     }
 
     #[test]
+    fn local_after_assembly() -> Result<()> {
+        run("yul", "local_after_assembly")
+    }
+
+    #[test]
     fn loops() -> Result<()> {
         run("yul", "loops")
     }

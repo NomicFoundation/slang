@@ -10,4 +10,12 @@ contract T {
         (int256 pair, int256 other) = (pair, locked);
         return locked + pair + other;
     }
+
+    function outer_local_shadowing() public returns (uint) {
+        uint x = 1;
+        {
+            uint x = x + 1;
+            return x;
+        }
+    }
 }

@@ -1935,9 +1935,12 @@ inherit .star_extension
 @stmt [Statement] {
   node @stmt.lexical_scope
   node @stmt.defs
-  node @stmt.yul_locals
-  attr (@stmt.yul_locals) pop_symbol = "@yul_locals"
-  edge @stmt.yul_locals -> @stmt.defs
+
+  if (version-matches ">= 0.5.0") {
+    node @stmt.yul_locals
+    attr (@stmt.yul_locals) pop_symbol = "@yul_locals"
+    edge @stmt.yul_locals -> @stmt.defs
+  }
 }
 
 ;; Statements of type block
