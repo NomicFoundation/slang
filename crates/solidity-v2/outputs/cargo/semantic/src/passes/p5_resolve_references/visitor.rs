@@ -9,7 +9,7 @@ use slang_solidity_v2_common::diagnostics::kinds::structure::{
 };
 use slang_solidity_v2_common::diagnostics::kinds::type_system::{
     CallOptionsAlreadySet, CallOptionsNotAllowed, CompoundAssignmentToTuple, EmptyArrayLiteral,
-    ModifierOutsideFunctionHeader, WrongReturnValueCount,
+    ModifierOutsideFunctionHeader, NumberLiteralBeyondPrecision, WrongReturnValueCount,
 };
 use slang_solidity_v2_ir::ir;
 use slang_solidity_v2_ir::ir::NodeIdentity;
@@ -270,11 +270,17 @@ impl Visitor for Pass<'_> {
     }
 
     fn leave_decimal_number_expression(&mut self, node: &ir::DecimalNumberExpression) {
-        let type_id = Number::from_decimal_number_expression(node).map(|number| {
-            self.types
-                .register_type(Type::Literal(number.to_literal_kind()))
-        });
-        self.binder.set_node_type(node.id(), type_id);
+        let Some(number) = Number::from_decimal_number_expression(node) else {
+            // Beyond the limits.
+            self.push_diagnostic(node, NumberLiteralBeyondPrecision);
+            self.binder.set_node_type(node.id(), None);
+            return;
+        };
+
+        let type_id = self
+            .types
+            .register_type(Type::Literal(number.to_literal_kind()));
+        self.binder.set_node_type(node.id(), Some(type_id));
     }
 
     fn leave_string_expression(&mut self, node: &ir::StringExpression) {

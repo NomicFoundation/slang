@@ -33,9 +33,11 @@ pub(crate) enum EvaluationError {
     /// Evaluation did not produce a constant value (e.g. the expression is
     /// not a compile-time constant).
     CouldNotEvaluate,
-    /// An identifier cannot be resolved. Reference resolution reports it, so
-    /// the caller should not report the expression as non-constant too.
-    Unresolved,
+    /// The expression is invalid for a reason that reference resolution
+    /// reports (an unresolved identifier, or a number literal beyond the
+    /// precision of a rational constant), so the caller should not report the
+    /// expression as non-constant too.
+    ReportedElsewhere,
 }
 
 impl From<DiagnosticKind> for EvaluationError {
@@ -327,7 +329,7 @@ impl<Scope> CompileConstantEvaluator<'_, Scope> {
             ir::Expression::DecimalNumberExpression(decimal_number_expression) => {
                 Number::from_decimal_number_expression(decimal_number_expression)
                     .map(TypedValue::Literal)
-                    .ok_or(EvaluationError::CouldNotEvaluate)
+                    .ok_or(EvaluationError::ReportedElsewhere)
             }
             ir::Expression::Identifier(identifier) => self.evaluate_identifier(identifier),
             ir::Expression::TupleExpression(tuple_expression) => {
@@ -398,7 +400,7 @@ impl<Scope> CompileConstantEvaluator<'_, Scope> {
                 target_scope,
                 integer_type,
             } => (value, target_scope, integer_type),
-            ComptimeResolution::Unresolved => return Err(EvaluationError::Unresolved),
+            ComptimeResolution::Unresolved => return Err(EvaluationError::ReportedElsewhere),
             ComptimeResolution::NotConstant | ComptimeResolution::BuiltIn(_) => {
                 return Err(EvaluationError::CouldNotEvaluate);
             }
@@ -444,7 +446,7 @@ impl<Scope> CompileConstantEvaluator<'_, Scope> {
             ComptimeResolution::BuiltIn(InternalBuiltIn::Erc7201) => {
                 self.evaluate_erc7201_built_in_call(&call.arguments)
             }
-            ComptimeResolution::Unresolved => Err(EvaluationError::Unresolved),
+            ComptimeResolution::Unresolved => Err(EvaluationError::ReportedElsewhere),
             _ => Err(EvaluationError::CouldNotEvaluate),
         }
     }
@@ -510,7 +512,7 @@ impl<Scope> CompileConstantEvaluator<'_, Scope> {
                 target_scope,
                 ..
             } => (value, target_scope),
-            ComptimeResolution::Unresolved => return Err(EvaluationError::Unresolved),
+            ComptimeResolution::Unresolved => return Err(EvaluationError::ReportedElsewhere),
             ComptimeResolution::NotConstant | ComptimeResolution::BuiltIn(_) => {
                 return Err(EvaluationError::CouldNotEvaluate);
             }

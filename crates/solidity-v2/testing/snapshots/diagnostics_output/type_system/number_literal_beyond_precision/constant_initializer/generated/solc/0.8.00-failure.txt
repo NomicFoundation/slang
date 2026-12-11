@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 2826] Error: Invalid literal value.
+   ╭─[input.sol:5:26]
+   │
+ 5 │     uint256 constant K = 1e1234;
+   │                          ───┬──  
+   │                             ╰──── Error occurred here.
+───╯
