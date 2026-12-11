@@ -210,7 +210,7 @@ tree-sitter-solidity = { version = "1.2.11" }
 tree-sitter = { version = "0.27.0" }
 trybuild = { version = "1.0.104" }
 url = { version = "2.5.4", features = ["serde"] }
-wit-bindgen = { version = "0.62.0" }
+wit-bindgen = { version = "0.64.0" }
 
 [workspace.lints.rust]
 unused_crate_dependencies = "warn"
