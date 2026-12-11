@@ -239,9 +239,11 @@ fn check_built_in_scope(analysis: &mut Analysis, scope: &SpannedBuiltInScope) {
 fn check_built_in_definition(analysis: &mut Analysis, definition: &SpannedBuiltInDefinition) {
     let SpannedBuiltInDefinition {
         name: _,
+        spelling: _,
         enabled,
         evm_enabled,
         internal_parameter: _,
+        yul_arity: _,
     } = definition;
 
     check_version_specifier(analysis, enabled.as_ref());

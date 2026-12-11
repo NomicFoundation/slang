@@ -22,6 +22,9 @@ pub struct BuiltInScope {
 pub struct BuiltInDefinition {
     pub name: Identifier,
 
+    /// How the built-in is spelled in source.
+    pub spelling: String,
+
     /// The version range this built-in is available.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub enabled: Option<VersionSpecifier>,
@@ -34,4 +37,16 @@ pub struct BuiltInDefinition {
     /// internal enum if required for correct resolution or typing.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub internal_parameter: Option<Code>,
+
+    /// The number of arguments and of return values of a Yul built-in
+    /// function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub yul_arity: Option<YulArity>,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[derive_spanned_type(Clone, Debug, ParseInputTokens, WriteOutputTokens)]
+pub struct YulArity {
+    pub parameters: u8,
+    pub returns: u8,
 }

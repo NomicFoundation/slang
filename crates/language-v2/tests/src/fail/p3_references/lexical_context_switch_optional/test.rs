@@ -41,7 +41,7 @@ language_v2_macros::compile!(Language(
         name = Globals,
         scopes = [BuiltInScope(
             name = Global,
-            definitions = [BuiltInDefinition(name = MyBuiltIn)]
+            definitions = [BuiltInDefinition(name = MyBuiltIn, spelling = "myBuiltIn")]
         )]
     )]
 ));

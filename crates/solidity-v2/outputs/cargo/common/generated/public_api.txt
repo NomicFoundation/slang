@@ -118,7 +118,11 @@ pub slang_solidity_v2_common::built_ins::BuiltIn::YulInvalid
 pub slang_solidity_v2_common::built_ins::BuiltIn::YulIszero
 pub slang_solidity_v2_common::built_ins::BuiltIn::YulKeccak256
 pub slang_solidity_v2_common::built_ins::BuiltIn::YulLengthField
-pub slang_solidity_v2_common::built_ins::BuiltIn::YulLog
+pub slang_solidity_v2_common::built_ins::BuiltIn::YulLog0
+pub slang_solidity_v2_common::built_ins::BuiltIn::YulLog1
+pub slang_solidity_v2_common::built_ins::BuiltIn::YulLog2
+pub slang_solidity_v2_common::built_ins::BuiltIn::YulLog3
+pub slang_solidity_v2_common::built_ins::BuiltIn::YulLog4
 pub slang_solidity_v2_common::built_ins::BuiltIn::YulLt
 pub slang_solidity_v2_common::built_ins::BuiltIn::YulMcopy
 pub slang_solidity_v2_common::built_ins::BuiltIn::YulMload

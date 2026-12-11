@@ -1,6 +1,6 @@
 use super::Pass;
 use crate::binder::{Resolution, ScopeId};
-use crate::built_ins::{BuiltInsResolver, is_built_in_available};
+use crate::built_ins::{BuiltInsResolver, InternalBuiltIn, is_built_in_available};
 use crate::passes::common::filter_overridden_definitions;
 
 impl Pass<'_> {
@@ -27,7 +27,9 @@ impl Pass<'_> {
         scope_id: ScopeId,
         symbol: &str,
     ) -> Resolution {
-        let built_in = BuiltInsResolver::lookup_yul_global(symbol);
+        // TODO(validation) SDR[18]: Yul built-in function names should be considered reserved words.
+        // They're currently parsed as Identifiers to facilitate their manipulation.
+        let built_in = InternalBuiltIn::lookup_yul_global(symbol);
 
         // An *available* built-in resolves first, since strictly speaking its
         // name is a reserved keyword. Declaring it is reported as a built-in
