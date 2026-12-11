@@ -236,10 +236,28 @@ impl Number {
         ))
     }
 
+    /// Raises to a whole exponent. An exponent of zero gives one, and a base
+    /// of zero, one or minus one gives zero, one, or plus or minus one,
+    /// whatever the exponent. Any other base takes an
+    /// exponent whose magnitude fits in 32 bits, and a negative exponent
+    /// inverts the result.
     pub(crate) fn pow(&self, exponent: &Self) -> Option<Self> {
-        // TODO(validation) SDR[1738]: validate range of exponent
         let exponent = exponent.as_integer()?;
-        let exp_abs = exponent.abs().to_u32()?;
+        if exponent.is_zero() {
+            return Some(Self::Integer(BigInt::one()));
+        }
+        if let Self::Integer(base) = self {
+            if base.is_zero() || base.is_one() {
+                return Some(self.clone());
+            }
+            if *base == -BigInt::one() {
+                let sign = if exponent.is_odd() { -1 } else { 1 };
+                return Some(Self::Integer(BigInt::from(sign)));
+            }
+        }
+
+        // TODO(validation) SDR[1738]: validate range of exponent
+        let exp_abs = exponent.magnitude().to_u32()?;
         let raised = match self {
             Self::Integer(base) => Self::Integer(base.pow(exp_abs)),
             Self::Rational(base) => {
@@ -248,13 +266,9 @@ impl Number {
             }
         };
         if exponent.is_negative() {
-            if raised.is_zero() {
-                // TODO(validation) SDR[1737]: division by zero
-                return None;
-            }
-            Some(Self::from_rational(
-                BigRational::one() / raised.to_rational(),
-            ))
+            // The base isn't zero, so neither is `raised`, and `recip` can't
+            // divide by zero.
+            Some(Self::from_rational(raised.to_rational().recip()))
         } else {
             Some(raised)
         }
@@ -658,6 +672,38 @@ mod tests {
     fn rejects_exponents_beyond_i32() {
         assert!(decimal("1e2147483648").is_none());
         assert!(decimal("1e-2147483649").is_none());
+    }
+
+    #[test]
+    fn pow_to_zero() {
+        // Any base raised to zero is one, a fraction included.
+        assert_eq!(integer(5).pow(&integer(0)), Some(integer(1)));
+        assert_eq!(rational(1, 2).pow(&integer(0)), Some(integer(1)));
+    }
+
+    #[test]
+    fn pow_of_zero_one_and_minus_one() {
+        // Zero, one and minus one raise to any exponent, negative or beyond
+        // 32 bits.
+        let huge = Number::Integer(BigInt::from(u64::from(u32::MAX) + 1));
+        assert_eq!(integer(0).pow(&integer(-1)), Some(integer(0)));
+        assert_eq!(integer(0).pow(&huge), Some(integer(0)));
+        assert_eq!(integer(1).pow(&huge), Some(integer(1)));
+        assert_eq!(integer(-1).pow(&huge), Some(integer(1)));
+        assert_eq!(integer(-1).pow(&integer(-3)), Some(integer(-1)));
+        // The exponent must still be whole.
+        assert_eq!(integer(1).pow(&rational(1, 2)), None);
+    }
+
+    #[test]
+    fn pow_of_other_bases() {
+        // Any other base takes an exponent within 32 bits, and a negative one
+        // inverts the result.
+        let huge = Number::Integer(BigInt::from(u64::from(u32::MAX) + 1));
+        assert_eq!(integer(2).pow(&huge), None);
+        assert_eq!(integer(2).pow(&integer(-2)), Some(rational(1, 4)));
+        // The exponent must be whole, even when the result would be (`4 ** 0.5`).
+        assert_eq!(integer(4).pow(&rational(1, 2)), None);
     }
 
     #[test]

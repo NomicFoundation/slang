@@ -6882,6 +6882,14 @@ mod type_system {
         }
 
         #[test]
+        fn powers_of_zero_one_and_minus_one() -> Result<()> {
+            run(
+                "type_system/array_length",
+                "powers_of_zero_one_and_minus_one",
+            )
+        }
+
+        #[test]
         fn public_constant_forward_reference() -> Result<()> {
             run(
                 "type_system/array_length",
