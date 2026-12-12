@@ -1,5 +1,11 @@
 # changelog
 
+## 1.3.12
+
+### Patch Changes
+
+- [#2441](https://github.com/NomicFoundation/slang/pull/2441) [`3f2f69f`](https://github.com/NomicFoundation/slang/commit/3f2f69fdb0cf7e8e9b5a5e6e5e3b200d3b2f92d4) Thanks [@zaidrain06](https://github.com/zaidrain06)! - Bug fix: introduce local variable declarations after their statement in Solidity `>= 0.5.0` so that references inside a variable's own initializer do not bind to the variable being declared.
+
 ## 1.3.11
 
 ### Patch Changes
