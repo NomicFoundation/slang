@@ -27,9 +27,10 @@ Definitions (5):
 
 ------------------------------------------------------------------------
 
-References (4):
+References (5):
 - Ref: ["_" @ input.sol:4:28] -> built-in
 - Ref: ["Base" @ input.sol:7:18] -> #1
+- Ref: ["Base" @ input.sol:8:27] -> #1
 - Ref: ["_" @ input.sol:8:35] -> built-in
 - Ref: ["foo" @ input.sol:9:28] -> #4
 
@@ -57,8 +58,10 @@ Bindings:
    │                    │   
    │                    ╰─── ref: 1
  8 │     modifier foo override(Base) { _; }
-   │              ─┬─                  ┬  
+   │              ─┬─          ──┬─    ┬  
    │               ╰────────────────────── name: 4
+   │                             │     │  
+   │                             ╰──────── ref: 1
    │                                   │  
    │                                   ╰── built-in
  9 │     function test() public foo {}
