@@ -25,17 +25,18 @@ pub(crate) fn is_built_in_available(
 /// Whether a declaration named after `built_in` shadows it, for the given
 /// language version and EVM target.
 ///
-/// That's every available built-in, plus the ones that are never available,
-/// whose names still can't be taken: the removed `now`, `sha3` and `suicide`,
-/// and `type`.
-pub(crate) fn is_built_in_declared(
+/// That's every available built-in, plus the deprecated ones (e.g. `now`).
+pub(crate) fn is_built_in_name_reserved(
     built_in: InternalBuiltIn,
     language_version: LanguageVersion,
     evm_target: EvmTarget,
 ) -> bool {
-    is_built_in_available(built_in, language_version, evm_target)
-        || matches!(
-            built_in_specifiers(built_in),
-            (Some(LanguageVersionSpecifier::Never), _)
-        )
+    let (versions, targets) = built_in_specifiers(built_in);
+
+    versions.is_none_or(|versions| match versions {
+        LanguageVersionSpecifier::From { from } => from <= language_version,
+        LanguageVersionSpecifier::Till { .. } => true,
+        LanguageVersionSpecifier::Range { from, .. } => from <= language_version,
+        LanguageVersionSpecifier::Never => true,
+    }) && targets.is_none_or(|targets| targets.contains(evm_target))
 }
