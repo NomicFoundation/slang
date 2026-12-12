@@ -6,7 +6,6 @@ use slang_solidity_v2_common::diagnostics::kinds::syntax::{
     MultipleVirtualSpecifiers, MultipleVisibilitySpecifiers,
 };
 use slang_solidity_v2_common::terminals::TerminalKind;
-use slang_solidity_v2_common::versions::LanguageVersion;
 use slang_solidity_v2_cst::structured_cst::nodes as input;
 use slang_solidity_v2_cst::structured_cst::text_range::TextRange;
 
@@ -260,16 +259,10 @@ impl<S: Source> CstToIrBuilder<'_, S> {
         for attribute in &attributes.elements {
             match attribute {
                 input::ModifierAttribute::VirtualKeyword(node) => {
-                    // modifiers no longer support 'virtual' since '0.9.0':
-                    if self.language_version < LanguageVersion::V0_9_0 {
-                        self.record_virtual(&mut is_virtual, node);
-                    }
+                    self.record_virtual(&mut is_virtual, node);
                 }
                 input::ModifierAttribute::OverrideSpecifier(node) => {
-                    // modifiers no longer support 'override' since '0.9.0':
-                    if self.language_version < LanguageVersion::V0_9_0 {
-                        self.record_override(&mut override_specifier, node);
-                    }
+                    self.record_override(&mut override_specifier, node);
                 }
             }
         }
