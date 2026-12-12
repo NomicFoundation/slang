@@ -1,0 +1,6 @@
+{
+  "override_evm_target": {
+    "value": "Byzantium",
+    "reason": "`<address>.codehash` needs a Constantinople target, and Byzantium is pre-Constantinople and accepted by every supported solc, so the target gate fires at every language version."
+  }
+}

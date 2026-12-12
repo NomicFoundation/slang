@@ -1,0 +1,6 @@
+{
+  "override_evm_target": {
+    "value": "Petersburg",
+    "reason": "`block.chainid` needs an Istanbul target, and Petersburg is pre-Istanbul and accepted by every supported solc, so the target gate fires at every language version."
+  }
+}

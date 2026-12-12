@@ -1,0 +1,13 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[Warning <no-code>] Warning: Support for EVM versions older than constantinople is deprecated and will be removed in the future.
+
+[TypeError 5052] Error: "staticcall" is not supported by the VM version.
+   ╭─[input.sol:8:28]
+   │
+ 8 │         (bool success, ) = address(10).staticcall{gas: 3}("");
+   │                            ─────────────────┬────────────────  
+   │                                             ╰────────────────── Error occurred here.
+───╯

@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 7598] Error: "codehash" is not supported by the VM version.
+   ╭─[input.sol:8:16]
+   │
+ 8 │         return address(this).codehash;
+   │                ───────────┬──────────  
+   │                           ╰──────────── Error occurred here.
+───╯

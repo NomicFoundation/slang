@@ -1803,6 +1803,14 @@ mod resolution {
         }
 
         #[test]
+        fn public_state_variable_and_inherited_overload() -> Result<()> {
+            run(
+                "resolution/identifier_redeclaration",
+                "public_state_variable_and_inherited_overload",
+            )
+        }
+
+        #[test]
         fn return_parameter() -> Result<()> {
             run("resolution/identifier_redeclaration", "return_parameter")
         }
@@ -2118,6 +2126,22 @@ mod resolution {
         use super::*;
 
         #[test]
+        fn address_codehash_pre_constantinople() -> Result<()> {
+            run(
+                "resolution/incompatible_built_in_target",
+                "address_codehash_pre_constantinople",
+            )
+        }
+
+        #[test]
+        fn address_staticcall_pre_byzantium() -> Result<()> {
+            run(
+                "resolution/incompatible_built_in_target",
+                "address_staticcall_pre_byzantium",
+            )
+        }
+
+        #[test]
         fn blobhash() -> Result<()> {
             run("resolution/incompatible_built_in_target", "blobhash")
         }
@@ -2127,6 +2151,14 @@ mod resolution {
             run(
                 "resolution/incompatible_built_in_target",
                 "blobhash_pre_cancun",
+            )
+        }
+
+        #[test]
+        fn block_chainid_pre_istanbul() -> Result<()> {
+            run(
+                "resolution/incompatible_built_in_target",
+                "block_chainid_pre_istanbul",
             )
         }
 
@@ -2373,6 +2405,19 @@ mod resolution {
         }
 
         #[test]
+        fn internal_function_via_this() -> Result<()> {
+            run("resolution/member_not_found", "internal_function_via_this")
+        }
+
+        #[test]
+        fn internal_state_variable_via_this() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "internal_state_variable_via_this",
+            )
+        }
+
+        #[test]
         fn length_on_calldata_slice() -> Result<()> {
             run("resolution/member_not_found", "length_on_calldata_slice")
         }
@@ -2522,6 +2567,11 @@ mod resolution {
                 "resolution/member_not_found",
                 "private_function_via_own_library_name",
             )
+        }
+
+        #[test]
+        fn private_function_via_this() -> Result<()> {
+            run("resolution/member_not_found", "private_function_via_this")
         }
 
         #[test]
@@ -4439,6 +4489,14 @@ mod semantic {
             run(
                 "semantic/missing_override_specifier",
                 "public_state_variable",
+            )
+        }
+
+        #[test]
+        fn public_state_variable_over_internal_function() -> Result<()> {
+            run(
+                "semantic/missing_override_specifier",
+                "public_state_variable_over_internal_function",
             )
         }
     }
