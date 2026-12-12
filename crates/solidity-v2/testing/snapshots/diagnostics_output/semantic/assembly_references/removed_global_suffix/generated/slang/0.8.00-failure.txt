@@ -1,6 +1,6 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
-Diagnostics: 4
+Diagnostics: 8
 
 [resolution/incompatible-built-in-version] Error: This built-in is not available in any supported version.
    ╭─[input.sol:9:22]
@@ -8,6 +8,14 @@ Diagnostics: 4
  9 │             let a := now.slot
    │                      ─┬─  
    │                       ╰─── Error occurred here.
+───╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+   ╭─[input.sol:9:26]
+   │
+ 9 │             let a := now.slot
+   │                          ──┬─  
+   │                            ╰─── Error occurred here.
 ───╯
 
 [resolution/incompatible-built-in-version] Error: This built-in is not available in any supported version.
@@ -18,6 +26,14 @@ Diagnostics: 4
     │                        ╰─── Error occurred here.
 ────╯
 
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+    ╭─[input.sol:10:27]
+    │
+ 10 │             let b := sha3.slot
+    │                           ──┬─  
+    │                             ╰─── Error occurred here.
+────╯
+
 [resolution/incompatible-built-in-version] Error: This built-in is not available in any supported version.
     ╭─[input.sol:11:22]
     │
@@ -26,10 +42,26 @@ Diagnostics: 4
     │                         ╰───── Error occurred here.
 ────╯
 
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+    ╭─[input.sol:11:30]
+    │
+ 11 │             let c := suicide.slot
+    │                              ──┬─  
+    │                                ╰─── Error occurred here.
+────╯
+
 [resolution/incompatible-built-in-version] Error: This built-in is not available in any supported version.
     ╭─[input.sol:12:22]
     │
  12 │             let d := type.slot
     │                      ──┬─  
     │                        ╰─── Error occurred here.
+────╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+    ╭─[input.sol:12:27]
+    │
+ 12 │             let d := type.slot
+    │                           ──┬─  
+    │                             ╰─── Error occurred here.
 ────╯

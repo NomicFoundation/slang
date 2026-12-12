@@ -1,6 +1,6 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
-Diagnostics: 1
+Diagnostics: 2
 
 [resolution/incompatible-built-in-version] Error: This built-in was introduced in version '0.8.35'.
    ╭─[input.sol:9:22]
@@ -8,4 +8,12 @@ Diagnostics: 1
  9 │             let a := erc7201.slot
    │                      ───┬───  
    │                         ╰───── Error occurred here.
+───╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+   ╭─[input.sol:9:30]
+   │
+ 9 │             let a := erc7201.slot
+   │                              ──┬─  
+   │                                ╰─── Error occurred here.
 ───╯
