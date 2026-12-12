@@ -45,11 +45,11 @@ impl LanguageVersionSpecifier {
         }
     }
 
-    pub fn intersect(&self, other: &Self) -> Option<Self> {
+    pub fn intersect(&self, other: &Self) -> Self {
         let (Some((self_from, self_till)), Some((other_from, other_till))) =
             (self.bounds(), other.bounds())
         else {
-            return None;
+            return Self::Never;
         };
 
         let from = self_from.max(other_from);
@@ -57,14 +57,14 @@ impl LanguageVersionSpecifier {
             (Some(self_till), Some(other_till)) => self_till.min(other_till),
             (Some(till), None) | (None, Some(till)) => till,
             (None, None) => {
-                return Some(Self::From { from });
+                return Self::From { from };
             }
         };
 
         if from < till {
-            Some(Self::Range { from, till })
+            Self::Range { from, till }
         } else {
-            None
+            Self::Never
         }
     }
 
