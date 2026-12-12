@@ -61,8 +61,8 @@ catalogs:
       specifier: ^0.20.0
       version: 0.20.2
     solc:
-      specifier: ^0.8.36
-      version: 0.8.39
+      specifier: ^0.9.0
+      version: 0.9.0
     ts-jest:
       specifier: ^29.4.11
       version: 29.4.15
@@ -124,7 +124,7 @@ importers:
         version: 0.20.2(prettier@3.10.1)
       solc:
         specifier: 'catalog:'
-        version: 0.8.39(debug@4.4.3(supports-color@8.1.1))
+        version: 0.9.0(debug@4.4.3(supports-color@8.1.1))
       ts-jest:
         specifier: 'catalog:'
         version: 29.4.15(@babel/core@7.29.7(supports-color@8.1.1))(@jest/transform@30.5.2(supports-color@8.1.1))(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(esbuild@0.28.2)(jest-util@30.5.1)(jest@30.5.2(@types/node@24.19.4)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@24.19.4)(typescript@6.0.3)))(typescript@6.0.3)
@@ -3611,8 +3611,8 @@ packages:
     resolution: {integrity: sha512-LJhUYUvItdQ0LkJTmPeaEObWXAqFyfmP85x0tch/ez9cahmhlBBLbIqDFnvBnUJGagb0JbIQrkBs1wJ+yRYpEw==}
     engines: {node: '>= 10.0.0', npm: '>= 3.0.0'}
 
-  solc@0.8.39:
-    resolution: {integrity: sha512-DZgQzDMLd0U+DhaIi9o+W1Kb1GxySJgQRVRHMhbSzfQ5sp6a8sA8ePiAc9ZbgzUxGclUJtjFGcuiGF5X0pt4YA==}
+  solc@0.9.0:
+    resolution: {integrity: sha512-4rpj1xL4sORxnQcnuf5A73niG/BNGXRbsDlDi/2EV2hgVVJUMFoHBFHwLppn1NHdPSZSFWgR4tPd4SmuKODjTA==}
     engines: {node: '>=16.0.0'}
     hasBin: true
 
@@ -7719,7 +7719,7 @@ snapshots:
       ip-address: 10.7.6
       smart-buffer: 4.2.0
 
-  solc@0.8.39(debug@4.4.3(supports-color@8.1.1)):
+  solc@0.9.0(debug@4.4.3(supports-color@8.1.1)):
     dependencies:
       command-exists: 1.2.9
       commander: 8.3.0

@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[SyntaxError 2745] Error: Expected "pragma abicoder v2".
+   ╭─[input.sol:7:1]
+   │
+ 7 │ pragma abicoder v1;
+   │ ─────────┬─────────  
+   │          ╰─────────── Error occurred here.
+───╯

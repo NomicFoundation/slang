@@ -55,7 +55,7 @@ fn test_ast_visitor() {
     assert_eq!(activatable_visitor.references, 22);
 }
 
-const NONTERMINALS: &str = "pragma solidity ^0.8.0;
+const NONTERMINALS: &str = "pragma solidity >=0.8.0;
 contract C { uint public x; function f(uint a) public view returns (uint) { return a + x; } }";
 
 define_fixture!(
@@ -95,11 +95,11 @@ fn test_enter_nonterminal_order() {
         [
             Some(NONTERMINALS), // SourceUnit
             Some(NONTERMINALS), // SourceUnitMembers
-            Some("pragma solidity ^0.8.0;"),
-            Some("solidity ^0.8.0"),
-            Some("^0.8.0"), // VersionPragmaExpressionSets
-            Some("^0.8.0"), // VersionPragmaExpressionSet
-            Some("^0.8.0"), // VersionPragmaComparator
+            Some("pragma solidity >=0.8.0;"),
+            Some("solidity >=0.8.0"),
+            Some(">=0.8.0"), // VersionPragmaExpressionSets
+            Some(">=0.8.0"), // VersionPragmaExpressionSet
+            Some(">=0.8.0"), // VersionPragmaComparator
             None, // VersionPragmaSpecifier: its components are parsed numbers, so it has no range
             Some(contract),
             None, // InheritanceTypes

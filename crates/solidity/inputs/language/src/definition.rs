@@ -28,7 +28,7 @@ language_macros::compile!(Language(
         "0.8.12", "0.8.13", "0.8.14", "0.8.15", "0.8.16", "0.8.17", "0.8.18", "0.8.19", "0.8.20",
         "0.8.21", "0.8.22", "0.8.23", "0.8.24", "0.8.25", "0.8.26", "0.8.27", "0.8.28", "0.8.29",
         "0.8.30", "0.8.31", "0.8.32", "0.8.33", "0.8.34", "0.8.35", "0.8.36", "0.8.37", "0.8.38",
-        "0.8.39"
+        "0.8.39", "0.9.0"
     ],
     sections = [
         Section(
@@ -119,7 +119,10 @@ language_macros::compile!(Language(
                             name = AbicoderVersion,
                             enabled = From("0.7.5"),
                             variants = [
-                                EnumVariant(reference = AbicoderV1Keyword),
+                                EnumVariant(
+                                    reference = AbicoderV1Keyword,
+                                    enabled = Range(from = "0.7.5", till = "0.9.0")
+                                ),
                                 EnumVariant(reference = AbicoderV2Keyword)
                             ]
                         ),
@@ -127,8 +130,14 @@ language_macros::compile!(Language(
                             name = ExperimentalFeature,
                             enabled = From("0.4.16"),
                             variants = [
-                                EnumVariant(reference = ABIEncoderV2Keyword),
-                                EnumVariant(reference = SMTCheckerKeyword),
+                                EnumVariant(
+                                    reference = ABIEncoderV2Keyword,
+                                    enabled = Range(from = "0.4.16", till = "0.9.0")
+                                ),
+                                EnumVariant(
+                                    reference = SMTCheckerKeyword,
+                                    enabled = Range(from = "0.4.16", till = "0.9.0")
+                                ),
                                 EnumVariant(
                                     reference = SolidityKeyword,
                                     enabled = Range(from = "0.8.21", till = "0.8.37")
@@ -479,7 +488,7 @@ language_macros::compile!(Language(
                             name = AbicoderV1Keyword,
                             identifier = Identifier,
                             definitions = [KeywordDefinition(
-                                enabled = From("0.7.5"),
+                                enabled = Range(from = "0.7.5", till = "0.9.0"),
                                 reserved = Never,
                                 value = Atom("v1")
                             )]
@@ -497,7 +506,7 @@ language_macros::compile!(Language(
                             name = ABIEncoderV2Keyword,
                             identifier = Identifier,
                             definitions = [KeywordDefinition(
-                                enabled = From("0.4.16"),
+                                enabled = Range(from = "0.4.16", till = "0.9.0"),
                                 reserved = Never,
                                 value = Atom("ABIEncoderV2")
                             )]
@@ -1429,7 +1438,7 @@ language_macros::compile!(Language(
                             name = SMTCheckerKeyword,
                             identifier = Identifier,
                             definitions = [KeywordDefinition(
-                                enabled = From("0.4.16"),
+                                enabled = Range(from = "0.4.16", till = "0.9.0"),
                                 reserved = Never,
                                 value = Atom("SMTChecker")
                             )]
@@ -2671,7 +2680,7 @@ language_macros::compile!(Language(
                                 name = Required(Identifier),
                                 parameters = Optional(reference = ParametersDeclaration),
                                 attributes = Required(ModifierAttributes),
-                                body = Required(FunctionBody)
+                                body = Required(ModifierBody)
                             )
                         ),
                         Repeated(
@@ -2682,8 +2691,24 @@ language_macros::compile!(Language(
                         Enum(
                             name = ModifierAttribute,
                             variants = [
-                                EnumVariant(reference = OverrideSpecifier, enabled = From("0.6.0")),
-                                EnumVariant(reference = VirtualKeyword, enabled = From("0.6.0"))
+                                EnumVariant(
+                                    reference = OverrideSpecifier,
+                                    enabled = Range(from = "0.6.0", till = "0.9.0")
+                                ),
+                                EnumVariant(
+                                    reference = VirtualKeyword,
+                                    enabled = Range(from = "0.6.0", till = "0.9.0")
+                                )
+                            ]
+                        ),
+                        Enum(
+                            name = ModifierBody,
+                            variants = [
+                                EnumVariant(reference = Block),
+                                EnumVariant(
+                                    reference = Semicolon,
+                                    enabled = Range(from = "0.6.7", till = "0.9.0")
+                                )
                             ]
                         ),
                         Struct(

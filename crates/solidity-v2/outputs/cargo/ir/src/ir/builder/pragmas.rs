@@ -32,10 +32,12 @@ impl<S: Source> CstToIrBuilder<'_, S> {
                 // Unsupported/unrecognized features. Skip reporting redundant diagnostics.
             }
             output::ExperimentalFeature::ABIEncoderV2 => {
-                if self.is_abicoder_specified {
-                    self.report(&source.feature, DuplicateAbicoderSpecifier);
-                } else {
-                    self.is_abicoder_specified = true;
+                if self.language_version < LanguageVersion::V0_9_0 {
+                    if self.is_abicoder_specified {
+                        self.report(&source.feature, DuplicateAbicoderSpecifier);
+                    } else {
+                        self.is_abicoder_specified = true;
+                    }
                 }
             }
         }
@@ -52,7 +54,9 @@ impl<S: Source> CstToIrBuilder<'_, S> {
                 output::ExperimentalFeature::ABIEncoderV2
             }
             input::ExperimentalFeature::SMTCheckerKeyword(node) => {
-                self.report(node, UnsupportedExperimentalSmtChecker);
+                if self.language_version < LanguageVersion::V0_9_0 {
+                    self.report(node, UnsupportedExperimentalSmtChecker);
+                }
                 output::ExperimentalFeature::SMTChecker
             }
             input::ExperimentalFeature::SolidityKeyword(node) => {
@@ -66,8 +70,10 @@ impl<S: Source> CstToIrBuilder<'_, S> {
             input::ExperimentalFeature::PragmaStringLiteral(literal) => {
                 let text = self.unparse_range(literal.range.clone());
                 match strip_string_literal_quotes(&text) {
-                    "ABIEncoderV2" => output::ExperimentalFeature::ABIEncoderV2,
-                    "SMTChecker" => {
+                    "ABIEncoderV2" if self.language_version < LanguageVersion::V0_9_0 => {
+                        output::ExperimentalFeature::ABIEncoderV2
+                    }
+                    "SMTChecker" if self.language_version < LanguageVersion::V0_9_0 => {
                         self.report(literal, UnsupportedExperimentalSmtChecker);
                         output::ExperimentalFeature::SMTChecker
                     }
@@ -117,7 +123,9 @@ impl<S: Source> CstToIrBuilder<'_, S> {
     ) -> output::AbicoderVersion {
         match source {
             input::AbicoderVersion::AbicoderV1Keyword(node) => {
-                self.report(node, UnsupportedAbicoderV1);
+                if self.language_version < LanguageVersion::V0_9_0 {
+                    self.report(node, UnsupportedAbicoderV1);
+                }
                 output::AbicoderVersion::V1
             }
             input::AbicoderVersion::AbicoderV2Keyword(_) => output::AbicoderVersion::V2,

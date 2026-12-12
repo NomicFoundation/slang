@@ -660,7 +660,7 @@ BracedContractMembers: (OpenBrace, ContractMembers, CloseBrace) =
 // Rules for topic Modifiers
     #[inline]
     ModifierDefinitionUndocumented: ModifierDefinition = {
-        <modifier_keyword: ModifierKeyword>  <name: Identifier>  <parameters: (ParametersDeclaration)?>  <attributes: ModifierAttributes>  <body: FunctionBody>  => new_modifier_definition(<>),
+        <modifier_keyword: ModifierKeyword>  <name: Identifier>  <parameters: (ParametersDeclaration)?>  <attributes: ModifierAttributes>  <body: ModifierBody>  => new_modifier_definition(<>),
         
     };
     ModifierDefinition: ModifierDefinition = {
@@ -674,6 +674,11 @@ BracedContractMembers: (OpenBrace, ContractMembers, CloseBrace) =
     ModifierAttribute: ModifierAttribute = {
         <override_specifier: OverrideSpecifier>  => new_modifier_attribute_override_specifier(<>),
         <virtual_keyword: VirtualKeyword>  => new_modifier_attribute_virtual_keyword(<>),
+        
+    };
+    ModifierBody: ModifierBody = {
+        <block: Block>  => new_modifier_body_block(<>),
+        <semicolon: Semicolon>  => new_modifier_body_semicolon(<>),
         
     };
     ModifierInvocation: ModifierInvocation = {

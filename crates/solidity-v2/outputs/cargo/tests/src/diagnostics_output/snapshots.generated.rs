@@ -4575,6 +4575,14 @@ mod semantic {
         }
 
         #[test]
+        fn modifier_without_specifiers() -> Result<()> {
+            run(
+                "semantic/overriding_non_virtual_member",
+                "modifier_without_specifiers",
+            )
+        }
+
+        #[test]
         fn public_state_variable() -> Result<()> {
             run(
                 "semantic/overriding_non_virtual_member",
@@ -5845,6 +5853,32 @@ mod syntax {
         #[test]
         fn error_definition() -> Result<()> {
             run("syntax/incompatible_syntax_version", "error_definition")
+        }
+
+        #[test]
+        fn modifier_override() -> Result<()> {
+            run("syntax/incompatible_syntax_version", "modifier_override")
+        }
+
+        #[test]
+        fn modifier_virtual() -> Result<()> {
+            run("syntax/incompatible_syntax_version", "modifier_virtual")
+        }
+
+        #[test]
+        fn modifier_virtual_without_body() -> Result<()> {
+            run(
+                "syntax/incompatible_syntax_version",
+                "modifier_virtual_without_body",
+            )
+        }
+
+        #[test]
+        fn modifier_without_body() -> Result<()> {
+            run(
+                "syntax/incompatible_syntax_version",
+                "modifier_without_body",
+            )
         }
 
         #[test]

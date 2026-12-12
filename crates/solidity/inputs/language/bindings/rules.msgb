@@ -1847,7 +1847,7 @@ inherit .star_extension
 }
 
 @modifier [ModifierDefinition
-    body: [FunctionBody @body [Block]]
+    body: [ModifierBody @body [Block]]
 ] {
   edge @body.lexical_scope -> @modifier.lexical_scope
 

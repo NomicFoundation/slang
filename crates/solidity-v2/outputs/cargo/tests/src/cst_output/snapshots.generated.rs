@@ -1579,6 +1579,11 @@ mod modifier_definition {
     fn single_parameter_trailing_comma() -> Result<()> {
         run("ModifierDefinition", "single_parameter_trailing_comma")
     }
+
+    #[test]
+    fn without_body() -> Result<()> {
+        run("ModifierDefinition", "without_body")
+    }
 }
 
 mod new_expression {

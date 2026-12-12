@@ -2,6 +2,7 @@
 //! function or modifier (its own or inherited) unimplemented.
 
 use slang_solidity_v2_common::diagnostics::kinds::structure::ContractShouldBeAbstract;
+use slang_solidity_v2_common::versions::LanguageVersion;
 use slang_solidity_v2_ir::ir;
 use smallvec::SmallVec;
 
@@ -28,6 +29,10 @@ impl<'a> HierarchyChecker<'a> {
             let Some(candidate) = Overridable::of(member, in_interface) else {
                 continue;
             };
+            // From 0.9.0 every modifier must have a body:
+            if candidate.is_modifier() && binder.language_version() >= LanguageVersion::V0_9_0 {
+                continue;
+            }
             let slots = abstract_slots.entry(candidate.name()).or_default();
             for slot in slots.iter_mut() {
                 if candidate.overrides(binder, types, slot) {

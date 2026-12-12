@@ -11,7 +11,7 @@ use crate::define_fixture;
 define_fixture!(
     InternalTypes,
     file: "main.sol", r#"
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 interface IFoo { function f() external; }
 type Wad is uint256;
 enum E { A }

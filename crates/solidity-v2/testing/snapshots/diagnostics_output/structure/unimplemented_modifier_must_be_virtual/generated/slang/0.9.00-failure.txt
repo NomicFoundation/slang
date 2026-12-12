@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:6:16]
+   │
+ 6 │     modifier m1;
+   │                ┬  
+   │                ╰── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:9:17]
+   │
+ 9 │     modifier m2 virtual;
+   │                 ───┬───  
+   │                    ╰───── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:9:24]
+   │
+ 9 │     modifier m2 virtual;
+   │                        ┬  
+   │                        ╰── Error occurred here.
+───╯

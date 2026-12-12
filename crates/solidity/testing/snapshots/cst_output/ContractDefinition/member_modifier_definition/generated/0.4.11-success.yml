@@ -29,7 +29,7 @@ Tree:
                   - (parameters꞉ Parameters): [] # (33..33)
                   - (close_paren꞉ CloseParen): ")" # (33..34)
               - (attributes꞉ ModifierAttributes): [] # (34..34)
-              - (body꞉ FunctionBody) ► (variant꞉ Block): # " {\n    _;\n  }\n" (34..48)
+              - (body꞉ ModifierBody) ► (variant꞉ Block): # " {\n    _;\n  }\n" (34..48)
                   - (leading_trivia꞉ Whitespace): " " # (34..35)
                   - (open_brace꞉ OpenBrace): "{" # (35..36)
                   - (trailing_trivia꞉ EndOfLine): "\n" # (36..37)

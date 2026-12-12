@@ -61,9 +61,14 @@ fn exact_version() {
 
 #[test]
 fn caret() {
+    // In a `0.x` version, the caret pins the minor component as well.
     assert_eq!(
         infer("pragma solidity ^0.8.20;"),
-        from(LanguageVersion::V0_8_20),
+        range(LanguageVersion::V0_8_20, LanguageVersion::V0_9_0),
+    );
+    assert_eq!(
+        infer("pragma solidity ^0.9.0;"),
+        from(LanguageVersion::V0_9_0),
     );
 }
 
@@ -71,7 +76,7 @@ fn caret() {
 fn tilde() {
     assert_eq!(
         infer("pragma solidity ~0.8.30;"),
-        from(LanguageVersion::V0_8_30),
+        range(LanguageVersion::V0_8_30, LanguageVersion::V0_9_0),
     );
 }
 
@@ -115,9 +120,11 @@ fn alternatives_can_leave_gaps() {
 
 #[test]
 fn wildcards() {
-    assert_eq!(infer("pragma solidity 0.8.x;"), all_versions());
-    assert_eq!(infer("pragma solidity 0.8.*;"), all_versions());
-    assert_eq!(infer("pragma solidity 0.8;"), all_versions());
+    let every_0_8 = range(LanguageVersion::V0_8_0, LanguageVersion::V0_9_0);
+
+    assert_eq!(infer("pragma solidity 0.8.x;"), every_0_8);
+    assert_eq!(infer("pragma solidity 0.8.*;"), every_0_8);
+    assert_eq!(infer("pragma solidity 0.8;"), every_0_8);
     assert_eq!(infer("pragma solidity *;"), all_versions());
     // A wildcard frees its own component, but not the ones after it.
     assert_eq!(
@@ -253,7 +260,7 @@ fn other_pragmas_are_ignored() {
 #[test]
 fn unsupported_versions_admit_no_supported_version() {
     assert_eq!(infer("pragma solidity ^0.6.0;"), vec![]);
-    assert_eq!(infer("pragma solidity >=0.9.0;"), vec![]);
+    assert_eq!(infer("pragma solidity >=1.0.0;"), vec![]);
 }
 
 // Versions outside of the supported ones
@@ -357,7 +364,7 @@ fn old_syntax_does_not_get_in_the_way() {
     assert_eq!(infer(&format!("pragma solidity ^0.4.24;\n{body}")), vec![]);
     assert_eq!(
         infer(&format!("pragma solidity >=0.4.22 <0.9.0;\n{body}")),
-        all_versions(),
+        range(LanguageVersion::V0_8_0, LanguageVersion::V0_9_0),
     );
 }
 

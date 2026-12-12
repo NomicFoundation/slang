@@ -1,0 +1,11 @@
+{
+  "expected_solc_divergence": [
+    {
+      "specifier": {
+        "type": "From",
+        "from": "0.9.0"
+      },
+      "reason": "TODO(validation): From '0.9.0' a modifier cannot be overridden, and solc rejects one that has the name of an inherited modifier (5827). Slang does not check for that yet, and the rules on how a modifier may override no longer apply, so it reports nothing."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics:
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:4:18]
+   │
+ 4 │     modifier foo virtual { _; }
+   │                  ───┬───  
+   │                     ╰───── Error occurred here.
+───╯
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:8:18]
+   │
+ 8 │     modifier foo override(Base) { _; }
+   │                  ───────┬──────  
+   │                         ╰──────── Error occurred here.
+───╯
+
+------------------------------------------------------------------------
+
+Definitions (5):
+- Def: #1 ["Base" @ input.sol:3:10] (contract)
+- Def: #2 ["foo" @ input.sol:4:14] (modifier)
+- Def: #3 ["Test" @ input.sol:7:10] (contract)
+- Def: #4 ["foo" @ input.sol:8:14] (modifier)
+- Def: #5 ["test" @ input.sol:9:14] (function, type: function () returns ())
+
+------------------------------------------------------------------------
+
+References (5):
+- Ref: ["_" @ input.sol:4:28] -> built-in
+- Ref: ["Base" @ input.sol:7:18] -> #1
+- Ref: ["Base" @ input.sol:8:27] -> #1
+- Ref: ["_" @ input.sol:8:35] -> built-in
+- Ref: ["foo" @ input.sol:9:28] -> #4
+
+------------------------------------------------------------------------
+
+Unbound identifiers (0):
+
+------------------------------------------------------------------------
+
+Bindings: 
+   ╭─[input.sol:1:1]
+   │
+ 3 │ contract Base {
+   │          ──┬─  
+   │            ╰─── name: 1
+ 4 │     modifier foo virtual { _; }
+   │              ─┬─           ┬  
+   │               ╰─────────────── name: 2
+   │                            │  
+   │                            ╰── built-in
+   │ 
+ 7 │ contract Test is Base {
+   │          ──┬─    ──┬─  
+   │            ╰─────────── name: 3
+   │                    │   
+   │                    ╰─── ref: 1
+ 8 │     modifier foo override(Base) { _; }
+   │              ─┬─          ──┬─    ┬  
+   │               ╰────────────────────── name: 4
+   │                             │     │  
+   │                             ╰──────── ref: 1
+   │                                   │  
+   │                                   ╰── built-in
+ 9 │     function test() public foo {}
+   │              ──┬─          ─┬─  
+   │                ╰──────────────── name: 5
+   │                             │   
+   │                             ╰─── ref: 4
+───╯

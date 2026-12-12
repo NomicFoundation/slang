@@ -282,35 +282,41 @@ const EXPECTED_FAILURES: &[ExpectedFailures] = {
                     V0_8_5,
                     V0_8_36,
                 ),
-                ExpectedCase::from("abicoder/abi_encode_empty_string_v1.sol", V0_8_36),
-                ExpectedCase::from(
+                ExpectedCase::range("abicoder/abi_encode_empty_string_v1.sol", V0_8_36, V0_9_0),
+                ExpectedCase::range(
                     "abicoder/abi_encode_memory_dynamic_array_and_calldata_bytes_v1.sol",
                     V0_8_36,
+                    V0_9_0,
                 ),
-                ExpectedCase::from(
+                ExpectedCase::range(
                     "abicoder/abi_encode_v2_in_function_inherited_in_v1_contract.sol",
                     V0_8_36,
+                    V0_9_0,
                 ),
-                ExpectedCase::from(
+                ExpectedCase::range(
                     "abicoder/abi_encode_v2_in_modifier_used_in_v1_contract.sol",
                     V0_8_36,
+                    V0_9_0,
                 ),
-                ExpectedCase::from("abicoder/abi_encode_with_selector_v1.sol", V0_8_36),
-                ExpectedCase::from("abicoder/abi_encode_with_signature_v1.sol", V0_8_36),
-                ExpectedCase::from(
+                ExpectedCase::range("abicoder/abi_encode_with_selector_v1.sol", V0_8_36, V0_9_0),
+                ExpectedCase::range("abicoder/abi_encode_with_signature_v1.sol", V0_8_36, V0_9_0),
+                ExpectedCase::range(
                     "abicoder/calldataDecoding/array/calldata_bytes_bytes32_arrays_v1.sol",
                     V0_8_36,
+                    V0_9_0,
                 ),
-                ExpectedCase::from("abicoder/cleanup/bool_v1.sol", V0_8_36),
-                ExpectedCase::from("abicoder/cleanup/cleanup_v1.sol", V0_8_36),
-                ExpectedCase::from("abicoder/cleanup/enum_v1.sol", V0_8_36),
-                ExpectedCase::from(
+                ExpectedCase::range("abicoder/cleanup/bool_v1.sol", V0_8_36, V0_9_0),
+                ExpectedCase::range("abicoder/cleanup/cleanup_v1.sol", V0_8_36, V0_9_0),
+                ExpectedCase::range("abicoder/cleanup/enum_v1.sol", V0_8_36, V0_9_0),
+                ExpectedCase::range(
                     "abicoder/validation/array_exceeds_calldatasize_v1.sol",
                     V0_8_36,
+                    V0_9_0,
                 ),
-                ExpectedCase::from(
+                ExpectedCase::range(
                     "abicoder/validation/array_exceeds_size_limit_for_calldata_types_v1.sol",
                     V0_8_36,
+                    V0_9_0,
                 ),
                 ExpectedCase::range(
                     "abiencodedecode/abi_encode_empty_string_v1.sol",
@@ -327,39 +333,67 @@ const EXPECTED_FAILURES: &[ExpectedFailures] = {
                     V0_8_1,
                     V0_8_29,
                 ),
-                ExpectedCase::from("arithmetics/checked_add_v1.sol", V0_8_5),
-                ExpectedCase::from("cleanup/bool_conversion_v1.sol", V0_8_5),
-                ExpectedCase::from("cleanup/cleanup_address_types_v1.sol", V0_8_5),
-                ExpectedCase::from("cleanup/cleanup_bytes_types_v1.sol", V0_8_5),
-                ExpectedCase::from("operators/shifts/shift_right_garbled_signed_v1.sol", V0_8_5),
-                ExpectedCase::from("operators/shifts/shift_right_garbled_v1.sol", V0_8_5),
-                ExpectedCase::from(
+                ExpectedCase::range("arithmetics/checked_add_v1.sol", V0_8_5, V0_9_0),
+                ExpectedCase::range("cleanup/bool_conversion_v1.sol", V0_8_5, V0_9_0),
+                ExpectedCase::range("cleanup/cleanup_address_types_v1.sol", V0_8_5, V0_9_0),
+                ExpectedCase::range("cleanup/cleanup_bytes_types_v1.sol", V0_8_5, V0_9_0),
+                ExpectedCase::range(
+                    "operators/shifts/shift_right_garbled_signed_v1.sol",
+                    V0_8_5,
+                    V0_9_0,
+                ),
+                ExpectedCase::range(
+                    "operators/shifts/shift_right_garbled_v1.sol",
+                    V0_8_5,
+                    V0_9_0,
+                ),
+                ExpectedCase::range(
                     "operators/shifts/shift_right_negative_lvalue_signextend_int16_v1.sol",
                     V0_8_5,
+                    V0_9_0,
                 ),
-                ExpectedCase::from(
+                ExpectedCase::range(
                     "operators/shifts/shift_right_negative_lvalue_signextend_int32_v1.sol",
                     V0_8_5,
+                    V0_9_0,
                 ),
-                ExpectedCase::from(
+                ExpectedCase::range(
                     "operators/shifts/shift_right_negative_lvalue_signextend_int8_v1.sol",
                     V0_8_5,
+                    V0_9_0,
                 ),
-                ExpectedCase::from("revertStrings/calldata_too_short_v1.sol", V0_8_5),
-                ExpectedCase::from("revertStrings/empty_v1.sol", V0_8_0),
-                ExpectedCase::from("revertStrings/enum_v1.sol", V0_8_5),
-                ExpectedCase::from("revertStrings/function_entry_checks_v1.sol", V0_8_0),
-                ExpectedCase::from("revertStrings/invalid_abi_decoding_calldata_v1.sol", V0_8_5),
-                ExpectedCase::from("revertStrings/invalid_abi_decoding_memory_v1.sol", V0_8_5),
-                ExpectedCase::from("types/mapping_enum_key_getter_v1.sol", V0_8_5),
-                ExpectedCase::from("types/mapping_enum_key_library_v1.sol", V0_8_5),
-                ExpectedCase::from("types/mapping_enum_key_v1.sol", V0_8_5),
-                ExpectedCase::from(
+                ExpectedCase::range("revertStrings/calldata_too_short_v1.sol", V0_8_5, V0_9_0),
+                ExpectedCase::range("revertStrings/empty_v1.sol", V0_8_0, V0_9_0),
+                ExpectedCase::range("revertStrings/enum_v1.sol", V0_8_5, V0_9_0),
+                ExpectedCase::range("revertStrings/function_entry_checks_v1.sol", V0_8_0, V0_9_0),
+                ExpectedCase::range(
+                    "revertStrings/invalid_abi_decoding_calldata_v1.sol",
+                    V0_8_5,
+                    V0_9_0,
+                ),
+                ExpectedCase::range(
+                    "revertStrings/invalid_abi_decoding_memory_v1.sol",
+                    V0_8_5,
+                    V0_9_0,
+                ),
+                ExpectedCase::range("types/mapping_enum_key_getter_v1.sol", V0_8_5, V0_9_0),
+                ExpectedCase::range("types/mapping_enum_key_library_v1.sol", V0_8_5, V0_9_0),
+                ExpectedCase::range("types/mapping_enum_key_v1.sol", V0_8_5, V0_9_0),
+                ExpectedCase::range(
                     "userDefinedValueType/assembly_access_bytes2_abicoder_v1.sol",
                     V0_8_9,
+                    V0_9_0,
                 ),
-                ExpectedCase::from("userDefinedValueType/cleanup_abicoderv1.sol", V0_8_8),
-                ExpectedCase::from("userDefinedValueType/conversion_abicoderv1.sol", V0_8_8),
+                ExpectedCase::range(
+                    "userDefinedValueType/cleanup_abicoderv1.sol",
+                    V0_8_8,
+                    V0_9_0,
+                ),
+                ExpectedCase::range(
+                    "userDefinedValueType/conversion_abicoderv1.sol",
+                    V0_8_8,
+                    V0_9_0,
+                ),
             ],
         },
         ExpectedFailures {
