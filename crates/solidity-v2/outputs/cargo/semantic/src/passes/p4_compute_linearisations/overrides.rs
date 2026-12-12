@@ -36,10 +36,11 @@ impl<'a> HierarchyChecker<'a> {
         // definition first within a name.
         let base_members: SmallVec<[BaseMembers<'a>; 2]> = bases
             .iter()
-            .filter_map(|base_id| self.binder.get_linearised_bases(*base_id))
-            .map(|linearised_bases| {
+            .map(|base_id| {
                 let mut by_name = BaseMembers::default();
-                for member in linearised_bases
+                for member in self
+                    .binder
+                    .get_linearised_bases(*base_id)
                     .iter()
                     .flat_map(|type_id| Overridable::members_of(self.binder, *type_id))
                 {

@@ -127,42 +127,41 @@ impl DependencyCollector<'_> {
     /// a stored pointer.
     fn collect_creation_code(&mut self) -> (Dependencies, IndirectCalls) {
         let mut units = Vec::new();
-        if let Some(bases) = self.binder.get_linearised_bases(self.contract_id) {
-            for base_id in bases.iter().rev() {
-                let Some(Definition::Contract(base)) = self.binder.find_definition_by_id(*base_id)
-                else {
-                    continue;
-                };
-                // Initializers run before the constructor even when it is
-                // declared above them, so the constructor is pushed after
-                // them. All units share one queue, so a base's constructor
-                // is walked before the next base's initializers.
-                let mut constructor = None;
-                for member in base.ir_node.members.iter() {
-                    match member {
-                        ir::ContractMember::StateVariableDefinition(state_variable)
-                            if !matches!(
-                                state_variable.attributes.mutability,
-                                ir::StateVariableMutability::Constant
-                            ) =>
-                        {
-                            units.push(state_variable.id());
-                        }
-                        ir::ContractMember::FunctionDefinition(function)
-                            if matches!(function.kind, ir::FunctionKind::Constructor) =>
-                        {
-                            constructor = Some(function.id());
-                        }
-                        _ => {}
+        let bases = self.binder.get_linearised_bases(self.contract_id);
+        for base_id in bases.iter().rev() {
+            let Some(Definition::Contract(base)) = self.binder.find_definition_by_id(*base_id)
+            else {
+                continue;
+            };
+            // Initializers run before the constructor even when it is
+            // declared above them, so the constructor is pushed after
+            // them. All units share one queue, so a base's constructor
+            // is walked before the next base's initializers.
+            let mut constructor = None;
+            for member in base.ir_node.members.iter() {
+                match member {
+                    ir::ContractMember::StateVariableDefinition(state_variable)
+                        if !matches!(
+                            state_variable.attributes.mutability,
+                            ir::StateVariableMutability::Constant
+                        ) =>
+                    {
+                        units.push(state_variable.id());
                     }
-                }
-                if let Some(constructor) = constructor {
-                    units.push(constructor);
-                }
-                for inheritance_type in base.ir_node.inheritance_types.iter() {
-                    if inheritance_type.arguments.is_some() {
-                        units.push(inheritance_type.id());
+                    ir::ContractMember::FunctionDefinition(function)
+                        if matches!(function.kind, ir::FunctionKind::Constructor) =>
+                    {
+                        constructor = Some(function.id());
                     }
+                    _ => {}
+                }
+            }
+            if let Some(constructor) = constructor {
+                units.push(constructor);
+            }
+            for inheritance_type in base.ir_node.inheritance_types.iter() {
+                if inheritance_type.arguments.is_some() {
+                    units.push(inheritance_type.id());
                 }
             }
         }
@@ -332,9 +331,7 @@ impl DependencyCollector<'_> {
         modifier_target(
             self.binder,
             self.types,
-            self.binder
-                .get_linearised_bases(self.contract_id)
-                .expect("p2 linearises every contract"),
+            self.binder.get_linearised_bases(self.contract_id),
             overridden,
         )
         .map(|target| target.id())
@@ -356,9 +353,7 @@ impl DependencyCollector<'_> {
         super_target(
             self.binder,
             self.types,
-            self.binder
-                .get_linearised_bases(self.contract_id)
-                .expect("p2 linearises every contract"),
+            self.binder.get_linearised_bases(self.contract_id),
             enclosing_contract,
             overridden,
         )

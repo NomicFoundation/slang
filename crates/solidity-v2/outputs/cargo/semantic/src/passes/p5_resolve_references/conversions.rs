@@ -185,10 +185,7 @@ impl Pass<'_> {
     /// Share one predicate over the linearised functions once `ContractData`
     /// is available to this pass.
     fn is_payable_contract(&self, definition_id: NodeId) -> bool {
-        let bases = self
-            .binder
-            .get_linearised_bases(definition_id)
-            .map_or(std::slice::from_ref(&definition_id), Vec::as_slice);
+        let bases = self.binder.get_linearised_bases(definition_id);
         bases.iter().any(|base_id| {
             let members = match self.binder.find_definition_by_id(*base_id) {
                 Some(Definition::Contract(contract)) => &contract.ir_node.members,

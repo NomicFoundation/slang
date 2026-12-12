@@ -14,7 +14,8 @@ use crate::context::SemanticFile;
 mod c3;
 
 /// In this pass we collect all bases of contracts and interfaces and then
-/// compute the linearisation for each of them.
+/// compute the linearisation for each of them. A library can't have bases,
+/// so its linearisation is just itself.
 pub fn run(
     files: &[impl SemanticFile],
     binder: &mut Binder,
@@ -138,6 +139,11 @@ impl<'a> Pass<'a> {
                     interface_definition.id(),
                     interface_definition.range.clone(),
                 ),
+                ir::SourceUnitMember::LibraryDefinition(library_definition) => {
+                    let node_id = library_definition.id();
+                    self.binder.insert_linearised_bases(node_id, vec![node_id]);
+                    continue;
+                }
                 _ => continue,
             };
             let parents = self.find_contract_bases_recursively(node_id);

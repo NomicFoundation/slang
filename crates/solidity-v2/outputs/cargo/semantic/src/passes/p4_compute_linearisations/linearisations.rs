@@ -20,9 +20,7 @@ pub(super) fn compute_linearisations(
     types: &TypeRegistry,
     contract_id: NodeId,
 ) -> ContractLinearisations {
-    let Some(linearised_bases) = binder.get_linearised_bases(contract_id) else {
-        return ContractLinearisations::default();
-    };
+    let linearised_bases = binder.get_linearised_bases(contract_id);
 
     // The members of each base, gathered most-base-first, so the hierarchy's
     // functions can be flattened most-derived-first at the end. Interface

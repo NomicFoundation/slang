@@ -218,7 +218,12 @@ impl Pass<'_> {
         }
     }
 
-    pub(super) fn register_super_types(&mut self, type_id: TypeId, bases: &[NodeId]) {
+    pub(super) fn register_super_types(&mut self, type_id: TypeId, definition_id: NodeId) {
+        let bases = self.binder.get_linearised_bases(definition_id);
+        if bases.is_empty() {
+            return;
+        }
+
         // register super types in the type registry
         let super_types: Vec<_> = bases
             .iter()
@@ -238,6 +243,7 @@ impl Pass<'_> {
                 Some(self.types.register_type(base_type))
             })
             .collect();
+
         self.types.register_super_types(type_id, &super_types);
     }
 }

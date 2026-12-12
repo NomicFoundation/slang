@@ -148,10 +148,7 @@ impl SemanticContext {
         ) {
             return None;
         }
-        let bases = self
-            .binder
-            .get_linearised_bases(contract_id)
-            .expect("p2 linearises every contract");
+        let bases = self.binder.get_linearised_bases(contract_id);
         let scope_id = self.binder.scope_id_for_node_id(member_id)?;
         let parent_scope_id = match self.binder.get_scope_by_id(scope_id) {
             Scope::Function(function_scope) => function_scope.parent_scope_id,
