@@ -13,7 +13,7 @@ use slang_solidity_v2_ir::ir::NodeIdentity;
 
 use super::Pass;
 use crate::binder::{Binder, Definition, Reference, Resolution, Typing};
-use crate::built_ins::{InternalBuiltIn, is_built_in_available};
+use crate::built_ins::InternalBuiltIn;
 use crate::types::{ArrayType, BytesType, DataLocation, LiteralKind, StringType, Type};
 
 // Whether a path is read or assigned to.
@@ -42,8 +42,9 @@ impl Pass<'_> {
         suffix: Option<&Reference>,
         access: AccessKind,
     ) {
-        if let Some(suffix) = suffix {
-            self.check_solidity_suffix(suffix, resolution);
+        if let Resolution::BuiltIn(_) = resolution {
+            self.check_solidity_built_in(suffix);
+            return;
         }
 
         let Some(definition_id) = self
@@ -83,12 +84,9 @@ impl Pass<'_> {
         }
     }
 
-    fn check_solidity_suffix(&mut self, suffix: &Reference, resolution: &Resolution) {
-        if matches!(
-            resolution,
-            Resolution::BuiltIn(built_in)
-                if is_built_in_available(*built_in, self.binder.language_version(), self.evm_target)
-        ) {
+    fn check_solidity_built_in(&mut self, suffix: Option<&Reference>) {
+        if let Some(suffix) = suffix {
+            // Suffixes can only be used with variables, never built-ins:
             self.push_diagnostic(&suffix.identifier, YulUnsupportedSuffix);
         }
     }

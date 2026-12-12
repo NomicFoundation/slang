@@ -1,6 +1,6 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
-Diagnostics: 2
+Diagnostics: 3
 
 [resolution/incompatible-built-in-target] Error: This built-in was introduced in EVM target 'Cancun'.
    ╭─[input.sol:9:22]
@@ -16,4 +16,12 @@ Diagnostics: 2
  9 │             let a := blobhash.slot
    │                      ────┬───  
    │                          ╰───── Error occurred here.
+───╯
+
+[semantic/yul-unsupported-suffix] Error: The suffix is not supported by this variable or type.
+   ╭─[input.sol:9:31]
+   │
+ 9 │             let a := blobhash.slot
+   │                               ──┬─  
+   │                                 ╰─── Error occurred here.
 ───╯
