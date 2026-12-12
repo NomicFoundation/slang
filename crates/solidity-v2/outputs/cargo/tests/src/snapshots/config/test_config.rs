@@ -142,7 +142,7 @@ impl TestConfig {
             // Check for overlap between different entries:
             for other in &entries[index + 1..] {
                 ensure!(
-                    entry.intersect(other).is_none(),
+                    entry.intersect(other) == LanguageVersionSpecifier::Never,
                     "`expected_solc_divergence` entries '{entry:?}' and '{other:?}' overlap."
                 );
             }

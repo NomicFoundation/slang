@@ -16,7 +16,7 @@ mod availability_specifiers;
 mod internal;
 
 pub(crate) use arguments::BuiltInOverloadMatch;
-pub(crate) use availability::is_built_in_available;
+pub(crate) use availability::{is_built_in_available, is_built_in_name_reserved};
 pub(crate) use availability_specifiers::built_in_specifiers;
 pub use internal::InternalBuiltIn;
 
@@ -57,12 +57,16 @@ impl<'a> BuiltInsResolver<'a> {
             "keccak256" => Some(InternalBuiltIn::Keccak256),
             "msg" => Some(InternalBuiltIn::Msg),
             "mulmod" => Some(InternalBuiltIn::Mulmod),
+            "now" => Some(InternalBuiltIn::Now),
             "require" => Some(InternalBuiltIn::Require),
             "revert" => Some(InternalBuiltIn::Revert),
             "ripemd160" => Some(InternalBuiltIn::Ripemd160),
             "selfdestruct" => Some(InternalBuiltIn::Selfdestruct),
             "sha256" => Some(InternalBuiltIn::Sha256),
+            "sha3" => Some(InternalBuiltIn::Sha3),
+            "suicide" => Some(InternalBuiltIn::Suicide),
             "tx" => Some(InternalBuiltIn::Tx),
+            "type" => Some(InternalBuiltIn::TypeGlobal),
             _ => None,
         }
     }
@@ -486,6 +490,7 @@ impl<'a> BuiltInsResolver<'a> {
             InternalBuiltIn::MsgSender => Typing::Resolved(self.types.address()),
             InternalBuiltIn::MsgSig => Typing::Resolved(self.types.bytes4()),
             InternalBuiltIn::MsgValue => Typing::Resolved(self.types.uint256()),
+            InternalBuiltIn::Now => Typing::Resolved(self.types.uint256()),
             InternalBuiltIn::ErrorSelector | InternalBuiltIn::FunctionSelector => {
                 Typing::Resolved(self.types.bytes4())
             }
@@ -536,7 +541,9 @@ impl<'a> BuiltInsResolver<'a> {
             | InternalBuiltIn::Ripemd160
             | InternalBuiltIn::Selfdestruct
             | InternalBuiltIn::Sha256
+            | InternalBuiltIn::Sha3
             | InternalBuiltIn::StringConcat
+            | InternalBuiltIn::Suicide
             | InternalBuiltIn::Tx
             | InternalBuiltIn::Wrap(_)
             | InternalBuiltIn::Unwrap(_) => Typing::BuiltIn(*built_in),
@@ -603,7 +610,9 @@ impl<'a> BuiltInsResolver<'a> {
             InternalBuiltIn::Ripemd160 => self.types.bytes20(),
             InternalBuiltIn::Selfdestruct => self.types.void(),
             InternalBuiltIn::Sha256 => self.types.bytes32(),
+            InternalBuiltIn::Sha3 => self.types.bytes32(),
             InternalBuiltIn::StringConcat => self.types.string_memory(),
+            InternalBuiltIn::Suicide => self.types.void(),
             InternalBuiltIn::Unwrap(definition_id) => {
                 let Some(Definition::UserDefinedValueType(udvt)) =
                     self.binder.find_definition_by_id(*definition_id)

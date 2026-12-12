@@ -21,6 +21,10 @@ pub(crate) fn built_in_specifiers(
             Some(LanguageVersionSpecifier::from(LanguageVersion::V0_8_35)),
             None,
         ),
+        InternalBuiltIn::Now => (Some(LanguageVersionSpecifier::Never), None),
+        InternalBuiltIn::Sha3 => (Some(LanguageVersionSpecifier::Never), None),
+        InternalBuiltIn::Suicide => (Some(LanguageVersionSpecifier::Never), None),
+        InternalBuiltIn::TypeGlobal => (Some(LanguageVersionSpecifier::Never), None),
         InternalBuiltIn::AbiEncodeCall => (
             Some(LanguageVersionSpecifier::from(LanguageVersion::V0_8_11)),
             None,

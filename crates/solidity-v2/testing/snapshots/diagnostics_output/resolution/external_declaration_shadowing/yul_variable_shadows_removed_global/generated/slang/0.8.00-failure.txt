@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[resolution/external-declaration-shadowing] Error: This declaration shadows a declaration outside the inline assembly block.
+    ╭─[input.sol:10:17]
+    │
+ 10 │             let now := 1
+    │                 ─┬─  
+    │                  ╰─── Error occurred here.
+────╯
+
+[resolution/external-declaration-shadowing] Error: This declaration shadows a declaration outside the inline assembly block.
+    ╭─[input.sol:11:17]
+    │
+ 11 │             let sha3 := 2
+    │                 ──┬─  
+    │                   ╰─── Error occurred here.
+────╯
+
+[resolution/external-declaration-shadowing] Error: This declaration shadows a declaration outside the inline assembly block.
+    ╭─[input.sol:12:17]
+    │
+ 12 │             let suicide := 3
+    │                 ───┬───  
+    │                    ╰───── Error occurred here.
+────╯
+
+[resolution/external-declaration-shadowing] Error: This declaration shadows a declaration outside the inline assembly block.
+    ╭─[input.sol:13:17]
+    │
+ 13 │             let type := 4
+    │                 ──┬─  
+    │                   ╰─── Error occurred here.
+────╯

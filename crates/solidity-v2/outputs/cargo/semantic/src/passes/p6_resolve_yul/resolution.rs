@@ -62,6 +62,7 @@ impl Pass<'_> {
             self.binder
                 .resolve_in_scope(self.current_solidity_scope_id(), symbol),
         )
+        .or_else(|| BuiltInsResolver::lookup_global(symbol).into())
     }
 
     pub(super) fn resolve_yul_suffix(

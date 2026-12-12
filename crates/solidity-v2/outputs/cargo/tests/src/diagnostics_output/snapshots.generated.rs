@@ -717,6 +717,14 @@ mod resolution {
         }
 
         #[test]
+        fn yul_variable_shadows_removed_global() -> Result<()> {
+            run(
+                "resolution/external_declaration_shadowing",
+                "yul_variable_shadows_removed_global",
+            )
+        }
+
+        #[test]
         fn yul_variable_vs_solidity_local() -> Result<()> {
             run(
                 "resolution/external_declaration_shadowing",
@@ -2204,6 +2212,21 @@ mod resolution {
         fn event_selector() -> Result<()> {
             run("resolution/incompatible_built_in_version", "event_selector")
         }
+
+        #[test]
+        fn now() -> Result<()> {
+            run("resolution/incompatible_built_in_version", "now")
+        }
+
+        #[test]
+        fn sha3() -> Result<()> {
+            run("resolution/incompatible_built_in_version", "sha3")
+        }
+
+        #[test]
+        fn suicide() -> Result<()> {
+            run("resolution/incompatible_built_in_version", "suicide")
+        }
     }
 
     mod member_not_found {
@@ -3459,6 +3482,16 @@ mod semantic {
         }
 
         #[test]
+        fn blobhash_suffix() -> Result<()> {
+            run("semantic/assembly_references", "blobhash_suffix")
+        }
+
+        #[test]
+        fn blobhash_suffix_pre_cancun() -> Result<()> {
+            run("semantic/assembly_references", "blobhash_suffix_pre_cancun")
+        }
+
+        #[test]
         fn calldata_array_read() -> Result<()> {
             run("semantic/assembly_references", "calldata_array_read")
         }
@@ -3567,6 +3600,11 @@ mod semantic {
         }
 
         #[test]
+        fn erc7201_suffix() -> Result<()> {
+            run("semantic/assembly_references", "erc7201_suffix")
+        }
+
+        #[test]
         fn event_read() -> Result<()> {
             run("semantic/assembly_references", "event_read")
         }
@@ -3629,6 +3667,11 @@ mod semantic {
         #[test]
         fn function_slot_suffix() -> Result<()> {
             run("semantic/assembly_references", "function_slot_suffix")
+        }
+
+        #[test]
+        fn global_function_suffix() -> Result<()> {
+            run("semantic/assembly_references", "global_function_suffix")
         }
 
         #[test]
@@ -3719,6 +3762,14 @@ mod semantic {
         }
 
         #[test]
+        fn magic_variable_suffix_assignment() -> Result<()> {
+            run(
+                "semantic/assembly_references",
+                "magic_variable_suffix_assignment",
+            )
+        }
+
+        #[test]
         fn mapping_pointer_read() -> Result<()> {
             run("semantic/assembly_references", "mapping_pointer_read")
         }
@@ -3749,11 +3800,26 @@ mod semantic {
         }
 
         #[test]
+        fn overloaded_global_suffix() -> Result<()> {
+            run("semantic/assembly_references", "overloaded_global_suffix")
+        }
+
+        #[test]
+        fn removed_global_suffix() -> Result<()> {
+            run("semantic/assembly_references", "removed_global_suffix")
+        }
+
+        #[test]
         fn return_parameter_assignment() -> Result<()> {
             run(
                 "semantic/assembly_references",
                 "return_parameter_assignment",
             )
+        }
+
+        #[test]
+        fn shadowed_global_suffix() -> Result<()> {
+            run("semantic/assembly_references", "shadowed_global_suffix")
         }
 
         #[test]

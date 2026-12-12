@@ -42,6 +42,11 @@ impl Pass<'_> {
         suffix: Option<&Reference>,
         access: AccessKind,
     ) {
+        if let Resolution::BuiltIn(_) = resolution {
+            self.check_solidity_built_in(suffix);
+            return;
+        }
+
         let Some(definition_id) = self
             .binder
             .follow_symbol_aliases(resolution.clone())
@@ -76,6 +81,13 @@ impl Pass<'_> {
                 self.check_variable_reference(identifier, definition_id, suffix, access);
             }
             _ => self.check_declaration_reference(identifier, definition_id, suffix, access),
+        }
+    }
+
+    fn check_solidity_built_in(&mut self, suffix: Option<&Reference>) {
+        if let Some(suffix) = suffix {
+            // Suffixes can only be used with variables, never built-ins:
+            self.push_diagnostic(&suffix.identifier, YulUnsupportedSuffix);
         }
     }
 
