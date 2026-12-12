@@ -45,6 +45,7 @@ impl LanguageVersionSpecifier {
         }
     }
 
+    #[must_use]
     pub fn intersect(&self, other: &Self) -> Self {
         let (Some((self_from, self_till)), Some((other_from, other_till))) =
             (self.bounds(), other.bounds())
