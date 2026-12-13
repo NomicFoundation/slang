@@ -1,0 +1,25 @@
+version: "3"
+
+tasks:
+  "default":
+    desc: "Publish the prebuilt NPM tarball 'TARBALL=<path>' to <https://www.npmjs.com>. Requires 'DRY_RUN=true' to only validate it, or 'DRY_RUN=false' to publish it."
+    requires:
+      vars:
+        - "TARBALL"
+        - name: "DRY_RUN"
+          enum:
+            - "true"
+            - "false"
+    preconditions:
+      # A directory would make 'pnpm publish' pack and upload its sources, instead of the reviewed tarball:
+      - sh: "test -f {{shellQuote .TARBALL}}"
+        msg: "'TARBALL' must be the path to an existing tarball file, but found: '{{.TARBALL}}'"
+    cmds:
+      # CI checkout is detached HEAD; pnpm's branch check would reject it.
+      # The workflow's `branches:` filter and the slang-release environment
+      # gate are what actually authorize a release.
+      - >-
+        pnpm publish {{shellQuote .TARBALL}}
+        --access public
+        --no-git-checks
+        {{if eq .DRY_RUN "true"}}--dry-run{{end}}

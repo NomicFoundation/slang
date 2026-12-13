@@ -58,12 +58,6 @@
       "allowedVersions": "<0.3.0 || >0.6.0"
     },
     {
-      "description": "markdown: 1.0 rewrote the API and dropped the `generate_markdown` serializer that infra_cli's release-notes extraction depends on. Stay on 0.3.0 until that code is rewritten or the crate is dropped.",
-      "matchPackageNames": ["markdown"],
-      "matchManagers": ["cargo"],
-      "allowedVersions": "<1.0.0"
-    },
-    {
       "description": "num-bigint: 0.5 is ahead of its ecosystem — num-rational (latest 0.4.2) and ruint's num-bigint feature still bind to num-bigint 0.4, so bumping leaves two incompatible majors in the tree and the Ratio<BigInt>/Uint<->BigInt conversions in solidity-v2 fail to compile. Stay on 0.4.x until num-rational and ruint publish 0.5-compatible releases. See PR #1940.",
       "matchPackageNames": ["num-bigint"],
       "matchManagers": ["cargo"],

@@ -1,0 +1,9 @@
+version: "3"
+
+# No 'default' task: each artifact is published by a separate CI job, with its own credentials.
+includes:
+  cargo: "./cargo/Taskfile.yml"
+  changesets: "./changesets/Taskfile.yml"
+  github-release: "./github-release/Taskfile.yml"
+  mkdocs: "./mkdocs/Taskfile.yml"
+  npm: "./npm/Taskfile.yml"

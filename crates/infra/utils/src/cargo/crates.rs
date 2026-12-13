@@ -4,6 +4,7 @@ use strum::{Display, EnumIter};
 #[allow(non_camel_case_types)]
 pub enum UserFacingV1Crate {
     // Sorted by dependency order (from dependencies to dependents):
+    // __USER_FACING_V1_CRATES__ (keep in sync)
     metaslang_cst,
     metaslang_graph_builder,
     metaslang_stack_graphs,
