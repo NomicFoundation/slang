@@ -2385,7 +2385,6 @@ dependencies = [
  "infra_utils",
  "language_definition",
  "language_macros",
- "rayon",
  "semver 1.0.28",
  "trybuild",
 ]
@@ -2433,7 +2432,6 @@ dependencies = [
  "infra_utils",
  "language_v2_definition",
  "language_v2_macros",
- "rayon",
  "semver 1.0.28",
  "trybuild",
 ]

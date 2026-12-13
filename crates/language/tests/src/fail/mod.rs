@@ -2,7 +2,6 @@
 /// Instead, they are individually picked up during runtime, and each is compiled separately, checking any errors they produce.
 /// For more info: <https://crates.io/crates/trybuild>
 use infra_utils::{cargo::CargoWorkspace, github::GitHub, paths::FileWalker};
-use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
 
 #[test]
 fn run_trybuild() {
@@ -28,8 +27,10 @@ fn run_trybuild() {
 
     assert!(!tests.is_empty(), "No tests found.");
 
-    tests.par_iter().for_each(|test| {
-        let relative_path = test.strip_prefix(crate_dir).unwrap();
-        trybuild::TestCases::new().compile_fail(relative_path);
-    });
+    // Register every case on a single runner, so that 'trybuild' can execute them
+    // using a single 'cargo check' invocation, which runs in parallel under the hood:
+    let test_cases = trybuild::TestCases::new();
+    for test in &tests {
+        test_cases.compile_fail(test.strip_prefix(crate_dir).unwrap());
+    }
 }
