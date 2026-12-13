@@ -93,8 +93,8 @@ jobs:
         uses: "./.github/actions/common-setup"
 
       # Consume the changesets, and create a git stash, to be popped by the next step:
-      - name: "infra publish changesets"
-        run: "./scripts/bin/infra publish changesets"
+      - name: "task publish:changesets"
+        run: "./bin/task publish:changesets"
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
 
@@ -104,8 +104,8 @@ jobs:
         with:
           pr-title: "Bump Slang Version"
           commit-message: "Bump Slang Version"
-          version-script: "git stash pop" # Stash created by 'infra publish changesets'
-          # Tags and releases come from 'infra publish github-release' below, never from the action.
+          version-script: "git stash pop" # Stash created by 'task publish:changesets'
+          # Tags and releases come from 'task publish:github-release' below, never from the action.
           create-github-releases: false
           push-git-tags: false
           github-token: "${{ secrets.GITHUB_TOKEN }}"
@@ -114,7 +114,7 @@ jobs:
         id: "checkVersion"
         if: "${{ steps.runChangesets.outputs.has-changesets == 'false' }}"
         run: |
-          RESULT="$(./scripts/bin/infra publish github-release --check-only)"
+          RESULT="$(./bin/task publish:github-release:check-if-needed)"
           echo "publishNeeded=${RESULT}" >> "$GITHUB_OUTPUT"
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
@@ -122,14 +122,14 @@ jobs:
       - name: "gh auth setup-git"
         run: "./bin/gh auth setup-git --hostname github.com --force"
 
-      - name: "infra publish mkdocs --target main-branch"
-        run: "./scripts/bin/infra publish mkdocs --target main-branch"
+      - name: "task publish:mkdocs:main-branch"
+        run: "./bin/task publish:mkdocs:main-branch DRY_RUN=false"
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
 
-      - name: "infra publish mkdocs --target latest-release"
+      - name: "task publish:mkdocs:latest-release"
         if: "${{ steps.runChangesets.outputs.has-changesets == 'false' }}"
-        run: "./scripts/bin/infra publish mkdocs --target latest-release"
+        run: "./bin/task publish:mkdocs:latest-release DRY_RUN=false"
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
 
@@ -177,8 +177,8 @@ jobs:
         id: "prepare"
         uses: "./.github/actions/publish/prepare"
 
-      - name: "infra publish mkdocs --dry-run"
-        run: "./scripts/bin/infra publish mkdocs --target main-branch --dry-run"
+      - name: "task publish:mkdocs:main-branch DRY_RUN=true"
+        run: "./bin/task publish:mkdocs:main-branch DRY_RUN=true"
 
       - name: "Upload publish artifacts"
         uses: "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" # v7.0.2
@@ -224,15 +224,15 @@ jobs:
           name: "${{ needs.prepare.outputs.artifact-name }}"
           path: "target/publish-artifacts/"
 
-      - name: "infra publish npm --dry-run"
+      - name: "task publish:npm DRY_RUN=true"
         # No tarball means prepare packed nothing (version already on npm) — nothing to validate.
         if: "${{ needs.prepare.outputs.tarball-name != '' }}"
         env:
           TARBALL_NAME: "${{ needs.prepare.outputs.tarball-name }}"
-        run: './scripts/bin/infra publish npm --dry-run --tarball "target/publish-artifacts/${TARBALL_NAME}"'
+        run: './bin/task publish:npm DRY_RUN=true TARBALL="target/publish-artifacts/${TARBALL_NAME}"'
 
-      - name: "infra publish cargo --dry-run"
-        run: "./scripts/bin/infra publish cargo --dry-run"
+      - name: "task publish:cargo DRY_RUN=true"
+        run: "./bin/task publish:cargo DRY_RUN=true"
 
       - name: "Publish review summary"
         env:
@@ -385,28 +385,29 @@ jobs:
           # the published bytes were already fetched behind SFW there.
           optional: "true"
 
-      # Compile infra_cli with no registry token in scope. The infra publish
-      # steps below upload with auth, left unwrapped.
-      - name: "Build infra_cli (before any token)"
-        run: "${SFW_PREFIX:-} ./scripts/bin/infra --help"
+      # Install every tool the 'task publish' steps below run, with no registry token in scope.
+      - name: "Install tools (before any token)"
+        run: |
+          ${SFW_PREFIX:-} ./bin/hermit install
+          ${SFW_PREFIX:-} ./scripts/bin/with-hermit cargo --version
 
-      - name: "infra publish npm"
+      - name: "task publish:npm"
         # No tarball means prepare packed nothing (version already on npm) — nothing to publish.
         if: "${{ needs.prepare.outputs.tarball-name != '' }}"
         env:
           TARBALL_NAME: "${{ needs.prepare.outputs.tarball-name }}"
-        run: './scripts/bin/infra publish npm --tarball "target/publish-artifacts/${TARBALL_NAME}"'
+        run: './bin/task publish:npm DRY_RUN=false TARBALL="target/publish-artifacts/${TARBALL_NAME}"'
 
       - name: "Exchange Cargo Token"
         id: "exchangeCargoToken"
         uses: "rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9" # v1.0.6
 
-      - name: "infra publish cargo"
-        run: "./scripts/bin/infra publish cargo"
+      - name: "task publish:cargo"
+        run: "./bin/task publish:cargo DRY_RUN=false"
         env:
           CARGO_REGISTRY_TOKEN: "${{ steps.exchangeCargoToken.outputs.token }}"
 
-      - name: "infra publish github-release"
-        run: "./scripts/bin/infra publish github-release"
+      - name: "task publish:github-release"
+        run: "./bin/task publish:github-release DRY_RUN=false"
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"

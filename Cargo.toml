@@ -136,7 +136,6 @@ solidity_v2_cargo_tests = { path = "crates/solidity-v2/outputs/cargo/tests", ver
 anyhow = { version = "1.0.102", features = ["backtrace", "std"] }
 ariadne = { version = "0.2.0" }
 bitvec = { version = "1.0.1" }
-cargo-edit = { version = "0.13.0" }
 clap = { version = "4.5.40", features = ["derive", "wrap_help"] }
 clap_complete = { version = "4.5.54" }
 console = { version = "0.16.3" }
@@ -164,7 +163,6 @@ libc = { version = "0.2.0" }
 log = { version = "0.4.27" }
 logos = { version = "0.16.0" }
 lsp-positions = { version = "0.3.0" } 
-markdown = { version = "0.3.0" }
 nom = { version = "8.0.0" }
 num-bigint = { version = "0.4.6" }
 num-format = { version = "0.4.4" }

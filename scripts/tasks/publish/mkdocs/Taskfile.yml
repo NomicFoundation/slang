@@ -1,0 +1,47 @@
+version: "3"
+
+tasks:
+  "main-branch":
+    desc: "Publish the documentation of the 'main' branch to GitHub Pages. Requires 'DRY_RUN=true' to only build it, or 'DRY_RUN=false' to also push it."
+    dir: "documentation"
+    vars:
+      # 'mike deploy' commits to the 'gh-pages' branch, and CI runners have no git identity configured.
+      # Assigned inline rather than via the 'env' key, because 'task' lets the ambient environment
+      # take precedence over it.
+      MIKE_DEPLOY: &mike_deploy >-
+        GIT_COMMITTER_NAME='github-actions[bot]'
+        GIT_COMMITTER_EMAIL='github-actions[bot]@users.noreply.github.com'
+        python3 -m pipenv run mike deploy
+    requires:
+      vars:
+        - name: "DRY_RUN"
+          enum:
+            - "true"
+            - "false"
+    cmds:
+      - "git fetch origin gh-pages --depth 1"
+      - '{{.MIKE_DEPLOY}} main {{if eq .DRY_RUN "false"}}--push{{end}}'
+
+  "latest-release":
+    desc: "Publish the documentation of the workspace version to GitHub Pages, as the 'latest' release. Requires 'DRY_RUN=true' to only build it, or 'DRY_RUN=false' to also push it."
+    dir: "documentation"
+    vars:
+      MIKE_DEPLOY: *mike_deploy
+
+      VERSION:
+        sh: "{{.ROOT_DIR}}/scripts/tasks/_utils/workspace-version.sh"
+    requires:
+      vars:
+        - name: "DRY_RUN"
+          enum:
+            - "true"
+            - "false"
+    cmds:
+      - "git fetch origin gh-pages --depth 1"
+      - |
+        if python3 -m pipenv run mike list "{{.VERSION}}" > /dev/null 2>&1; then
+          echo "Version '{{.VERSION}}' is already published."
+          exit 0
+        fi
+
+        {{.MIKE_DEPLOY}} "{{.VERSION}}" latest --update-aliases {{if eq .DRY_RUN "false"}}--push{{end}}

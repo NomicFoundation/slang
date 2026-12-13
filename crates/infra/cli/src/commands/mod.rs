@@ -48,7 +48,7 @@ pub enum AppCommand {
     Watch(WatchController),
     /// Report the 'task' command that runs performance benchmarks instead.
     Perf(PerfController),
-    /// Publish different artifacts from this repository.
+    /// Report the 'task' commands that publish artifacts instead.
     Publish(PublishController),
     /// Generate shell completions for this CLI.
     Completions(CompletionController),
@@ -71,7 +71,7 @@ impl AppCommand {
             AppCommand::Run(controller) => controller.execute(),
             AppCommand::Watch(controller) => controller.execute()?,
             AppCommand::Perf(_) => PerfController::execute(),
-            AppCommand::Publish(controller) => controller.execute()?,
+            AppCommand::Publish(_) => PublishController::execute(),
             AppCommand::Completions(controller) => controller.execute(),
         }
 
