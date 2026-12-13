@@ -1,0 +1,48 @@
+version: "3"
+
+includes:
+  bencher:
+    taskfile: "../bencher/Taskfile.yml"
+    internal: true
+
+vars:
+  # How to run the benchmarks, and where to report their results. One of:
+  # - dry-run: run them locally, without reporting them anywhere (the default).
+  # - smoke: build them, without running them.
+  # - pr: report them to a temporary Bencher branch of the current PR, compared against its base branch.
+  # - main: report them to the main branch of the Bencher dashboard.
+  MODE: '{{.MODE | default "dry-run"}}'
+
+  NPM_PERF_PACKAGE: "solidity_testing_perf_npm"
+
+tasks:
+  "default":
+    desc: "Run the NPM benchmarks, with 'MODE=dry-run|smoke|pr|main'. Arguments after '--' are passed to the benchmark runner."
+    requires:
+      vars:
+        - name: "MODE"
+          enum:
+            - "dry-run"
+            - "smoke"
+            - "pr"
+            - "main"
+    cmds:
+      # Resolve the Hermit-managed 'bencher' that a full run uses, so that a broken pin fails here rather than
+      # on 'main', and its package is downloaded into the dependencies cache:
+      - cmd: "bencher --version"
+        if: '{{eq .MODE "smoke"}}'
+
+      - cmd: "cargo build --package {{.NPM_PERF_PACKAGE}}"
+        if: '{{eq .MODE "smoke"}}'
+
+      - task: "bencher:run"
+        if: '{{ne .MODE "smoke"}}'
+        vars:
+          ADAPTER: "json"
+          PROJECT: "slang-dashboard-npm"
+          COMMAND: "cargo run --package {{.NPM_PERF_PACKAGE}} -- {{.CLI_ARGS}}"
+          # 15% threshold: NPM benchmarks use wall-clock duration which has natural variance,
+          # so a tighter threshold would produce noisy alerts.
+          THRESHOLDS:
+            map:
+              duration: "0.15"

@@ -135,8 +135,6 @@ solidity_v2_cargo_tests = { path = "crates/solidity-v2/outputs/cargo/tests", ver
 #
 anyhow = { version = "1.0.102", features = ["backtrace", "std"] }
 ariadne = { version = "0.2.0" }
-# __SLANG_BENCHER_CLI_RELEASE__ (keep in sync) https://github.com/bencherdev/bencher/releases/tag/v0.6.16
-bencher_cli = { git = "https://github.com/bencherdev/bencher", rev = "7de3c69a85380826613050826b4bce062be2f07d" } # __SLANG_BENCHER_CLI_RELEASE__
 bitvec = { version = "1.0.1" }
 cargo-edit = { version = "0.13.0" }
 clap = { version = "4.5.40", features = ["derive", "wrap_help"] }
@@ -151,8 +149,9 @@ env_logger = { version = "0.11.9" }
 fxhash = { version = "0.2.0" }
 rustc-hash = { version = "2.1.1" }
 httpdate = { version = "1.0.3" }
+# Keep in sync with the Hermit 'gungraun' package pinned in '$REPO_ROOT/crates/solidity/testing/perf/cargo/bin',
+# which provides the runner binary this harness shells out to: the runner rejects any other version of it.
 gungraun = { version = "0.20.0" }
-gungraun-runner = { version = "0.20.0" }
 ignore = { version = "0.4.25" }
 indexmap = { version = "2.10.0", features = ["serde"] }
 indicatif = { version = "0.18.0", features = ["in_memory"] }

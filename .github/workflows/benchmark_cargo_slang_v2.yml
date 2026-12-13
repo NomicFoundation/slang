@@ -39,11 +39,10 @@ jobs:
 
     uses: "./.github/workflows/benchmark_suite.yml"
     with:
-      infra-command: "cargo"
-      infra-suite: "slang-v2"
+      perf-task: "perf:cargo:slang-v2"
       setup-args: "setup:cargo setup:pipenv"
       pr-benchmark: true # Every PR runs the full benchmark.
-      pr-benchmark-flag: "--pr-benchmark=full"
+      pr-mode: "pr-full"
       dry-run: "${{ inputs.dryRun == true }}"
     secrets:
       bencher-api-key: "${{ secrets.BENCHER_API_KEY__CARGO_SLANG_V2 }}"

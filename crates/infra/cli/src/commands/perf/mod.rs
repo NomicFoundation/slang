@@ -1,40 +1,16 @@
-mod archive;
-mod binaries;
-mod cargo;
-mod npm;
+use clap::Parser;
 
-use anyhow::Result;
-use clap::{Parser, Subcommand};
-
-use crate::commands::perf::archive::{ArchiveController, UnarchiveController};
-use crate::commands::perf::cargo::CargoController;
-use crate::commands::perf::npm::NpmController;
-
-#[derive(Clone, Debug, Parser)]
-pub struct PerfController {
-    #[command(subcommand)]
-    command: PerfCommand,
-}
-
-#[derive(Clone, Debug, Subcommand)]
-enum PerfCommand {
-    /// Run benchmark tests for the rust api, and report the results to <https://bencher.dev/console>
-    Cargo(CargoController),
-    /// Run benchmark tests for the typescript api, and report the results to <https://bencher.dev/console>
-    Npm(NpmController),
-    /// Archive bencher PR branches (cleanup after PR close)
-    Archive(ArchiveController),
-    /// Restore archived bencher PR branches
-    Unarchive(UnarchiveController),
-}
+#[derive(Clone, Debug, Default, Parser)]
+pub struct PerfController {}
 
 impl PerfController {
-    pub fn execute(&self) -> Result<()> {
-        match &self.command {
-            PerfCommand::Cargo(controller) => controller.execute(),
-            PerfCommand::Npm(controller) => controller.execute(),
-            PerfCommand::Archive(controller) => controller.execute(),
-            PerfCommand::Unarchive(controller) => controller.execute(),
-        }
+    pub fn execute() {
+        eprintln!(
+            "'infra perf' has been migrated to 'task perf'. Run 'task --list' for the full list of migrated tasks."
+        );
+
+        // Exit directly, to skip printing an irrelevant backtrace for an expected failure:
+        #[allow(clippy::exit)]
+        std::process::exit(1);
     }
 }

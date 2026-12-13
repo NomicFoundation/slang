@@ -17,43 +17,43 @@ jobs:
     # Only run for same-repo PRs (fork PRs never created bencher branches):
     if: "${{ github.event.pull_request.head.repo.full_name == github.repository }}"
 
+    env:
+      BRANCH: "${{ github.head_ref }}"
+
     steps:
       - name: "Checkout Repository"
         uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0 # Full history is needed by 'git/restore-mtime' to find each file's last commit time.
 
       - name: "Setup"
         uses: "./.github/actions/common-setup"
         with:
-          task-setup-args: "setup:cargo"
+          task-setup: "false"
+          restore-mtime: "false"
+          restore-target-cache: "false"
           sfw-optional: "true"
 
-      - name: "infra perf archive slang-dashboard-cargo-cmp"
+      - name: "task perf:bencher:archive PROJECT=slang-dashboard-cargo-cmp"
         continue-on-error: true
         env:
           BENCHER_API_KEY: "${{ secrets.BENCHER_API_KEY__CARGO_CMP }}"
-          HEAD_REF: "${{ github.head_ref }}"
-        run: './scripts/bin/infra perf archive --project "slang-dashboard-cargo-cmp" --branch "${HEAD_REF}"'
+        run: './bin/task perf:bencher:archive PROJECT="slang-dashboard-cargo-cmp"'
 
-      - name: "infra perf archive slang-dashboard-cargo-slang-v2"
+      - name: "task perf:bencher:archive PROJECT=slang-dashboard-cargo-slang-v2"
         continue-on-error: true
         env:
           BENCHER_API_KEY: "${{ secrets.BENCHER_API_KEY__CARGO_SLANG_V2 }}"
-          HEAD_REF: "${{ github.head_ref }}"
-        run: './scripts/bin/infra perf archive --project "slang-dashboard-cargo-slang-v2" --branch "${HEAD_REF}"'
+        run: './bin/task perf:bencher:archive PROJECT="slang-dashboard-cargo-slang-v2"'
 
-      - name: "infra perf archive slang-dashboard-cargo-slang"
+      - name: "task perf:bencher:archive PROJECT=slang-dashboard-cargo-slang"
         continue-on-error: true
         env:
           BENCHER_API_KEY: "${{ secrets.BENCHER_API_KEY__CARGO_SLANG }}"
-          HEAD_REF: "${{ github.head_ref }}"
-        run: './scripts/bin/infra perf archive --project "slang-dashboard-cargo-slang" --branch "${HEAD_REF}"'
+        run: './bin/task perf:bencher:archive PROJECT="slang-dashboard-cargo-slang"'
 
-      - name: "infra perf archive slang-dashboard-npm"
+      - name: "task perf:bencher:archive PROJECT=slang-dashboard-npm"
         continue-on-error: true
         env:
           BENCHER_API_KEY: "${{ secrets.BENCHER_API_KEY__NPM }}"
-          HEAD_REF: "${{ github.head_ref }}"
-        run: './scripts/bin/infra perf archive --project "slang-dashboard-npm" --branch "${HEAD_REF}"'
+        run: './bin/task perf:bencher:archive PROJECT="slang-dashboard-npm"'

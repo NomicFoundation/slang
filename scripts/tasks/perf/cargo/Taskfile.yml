@@ -1,0 +1,179 @@
+version: "3"
+
+includes:
+  bencher:
+    taskfile: "../bencher/Taskfile.yml"
+    internal: true
+
+vars:
+  # How to run the benchmarks, and where to report their results. One of:
+  # - dry-run: run them locally, without reporting them anywhere (the default).
+  # - smoke: install their dependencies, and build them, without running them.
+  # - pr: report them to a temporary Bencher branch of the current PR, compared against its base branch.
+  # - pr-full: same as 'pr', but also runs DHAT, which 'pr' skips for being much slower than Callgrind.
+  # - main: report them to the main branch of the Bencher dashboard.
+  MODE: '{{.MODE | default "dry-run"}}'
+
+  # Whether to install the APT packages that Valgrind-based suites need, when running on CI or in the devcontainer.
+  APT_DEPS: '{{.APT_DEPS | default "true"}}'
+
+  # The package holding every cargo benchmark suite.
+  CARGO_PERF_PACKAGE: "solidity_testing_perf_cargo"
+
+tasks:
+  "comparison":
+    desc: "Run a comparison of parsing Solidity with different crates, with 'MODE=dry-run|smoke|pr|pr-full|main'."
+    cmds:
+      - task: "gungraun"
+        vars:
+          BENCH: "comparison"
+          PROJECT: "slang-dashboard-cargo-cmp"
+
+  "slang":
+    desc: "Run the Slang benchmarks, with 'MODE=dry-run|smoke|pr|pr-full|main'."
+    cmds:
+      - task: "gungraun"
+        vars:
+          BENCH: "slang"
+          PROJECT: "slang-dashboard-cargo-slang"
+
+  "slang-v2":
+    desc: "Run the Slang V2 benchmarks, with 'MODE=dry-run|smoke|pr|pr-full|main'."
+    cmds:
+      - task: "gungraun"
+        vars:
+          BENCH: "slang_v2"
+          PROJECT: "slang-dashboard-cargo-slang-v2"
+
+  "slang-v2-wall-clock":
+    desc: "Run the wall-clock ('divan') benchmarks of the Slang V2 pipeline, with 'MODE=dry-run|smoke'. Arguments after '--' are passed to 'divan'."
+    # Unlike its sibling suites, this one is not measured under Valgrind, so its numbers are wall time
+    # rather than deterministic counters, and nothing is reported to the Bencher dashboard: wall time on
+    # shared runners is too noisy to alert on.
+    requires:
+      vars:
+        - name: "MODE"
+          enum:
+            - "dry-run"
+            - "smoke"
+    cmds:
+      - cmd: "cargo build --package {{.CARGO_PERF_PACKAGE}} --bench slang_v2_wall_clock"
+        if: '{{eq .MODE "smoke"}}'
+
+      # 'cargo bench' builds with the 'bench' profile (optimized), which is what wall-clock measurements need.
+      - cmd: "cargo bench --package {{.CARGO_PERF_PACKAGE}} --bench slang_v2_wall_clock -- {{.CLI_ARGS}}"
+        if: '{{ne .MODE "smoke"}}'
+
+  "gungraun":
+    desc: "Run the Valgrind-based 'gungraun' benchmark 'BENCH', and report its results to 'PROJECT'."
+    internal: true
+    requires:
+      vars:
+        - "BENCH"
+        - "PROJECT"
+        - name: "MODE"
+          enum:
+            - "dry-run"
+            - "smoke"
+            - "pr"
+            - "pr-full"
+            - "main"
+        - name: "APT_DEPS"
+          enum:
+            - "true"
+            - "false"
+    vars:
+      REPORTS_DIR: "{{.ROOT_DIR}}/target/gungraun/{{.CARGO_PERF_PACKAGE}}/{{.BENCH}}"
+    cmds:
+      - task: "install-apt-deps"
+        if: '{{eq .APT_DEPS "true"}}'
+
+      - cmd: "bencher --version"
+        if: '{{eq .MODE "smoke"}}'
+
+      - cmd: '"{{.ROOT_DIR}}/crates/solidity/testing/perf/cargo/bin/gungraun-runner" --version'
+        if: '{{eq .MODE "smoke"}}'
+
+      - cmd: "cargo build --package {{.CARGO_PERF_PACKAGE}} --bench {{.BENCH}}"
+        if: '{{eq .MODE "smoke"}}'
+
+      - cmd: "python3 -m pipenv run gprof2dot --help > /dev/null"
+        if: '{{eq .MODE "smoke"}}'
+
+      - task: "bencher:run"
+        if: '{{ne .MODE "smoke"}}'
+        vars:
+          ADAPTER: "rust_gungraun"
+          PROJECT: "{{.PROJECT}}"
+          # DHAT is much slower than Callgrind, so fast PR benchmarks skip it, and run Callgrind only.
+          # __SLANG_PERF_SKIP_DHAT_ENV__ (keep in sync)
+          COMMAND: '{{if eq .MODE "pr"}}SLANG_PERF_SKIP_DHAT=1 {{end}}cargo bench --package {{.CARGO_PERF_PACKAGE}} --bench {{.BENCH}}'
+          # gungraun's metrics come from Valgrind's simulation, so they're deterministic: any change reflects a
+          # real code change, not noise. We also keep the window small (only 1 measurement), for the same reason.
+          THRESHOLD_MAX_SAMPLE_SIZE: "1"
+          # The upper boundary of each measure:
+          THRESHOLDS:
+            map:
+              # Most measures use a tight 1% threshold:
+              estimated-cycles: "0.01"
+              instructions: "0.01"
+              global-bus-events: "0.01"
+              total-read-write: "0.01"
+              total-bytes: "0.01"
+              total-blocks: "0.01"
+              at-t-end-bytes: "0.01"
+              at-t-end-blocks: "0.01"
+              # The following metrics are alerted at 100% rather than 1%,
+              # we still track them, but only alert on drastic (2x) regressions.
+              #
+              # These metrics are not particularly meaningful to us:
+              #  - `t-gmax` is a whole-process instant; if the global heap peak happens outside our
+              #    benchmarking function (e.g. during `setup`), none of our blocks are alive then and
+              #    the filtered value is 0.
+              #  - `reads-bytes` and `writes-bytes` are attributed by allocation site, not access site,
+              #    so they miss reads/writes to memory allocated outside the benchmark and include those
+              #    done in `setup`/`teardown` to memory the benchmark allocated.
+              at-t-gmax-bytes: "1"
+              at-t-gmax-blocks: "1"
+              reads-bytes: "1"
+              writes-bytes: "1"
+              # l1-hits, ll-hits, and ram-hits have no simple
+              # rule that could catch all cases (ie more l1-hits is better if total bytes read remains the same,
+              # but less l1-hits is also better if it decreases total bytes read).
+              l1-hits: "1"
+              ll-hits: "1"
+              ram-hits: "1"
+
+      - cmd: |
+          find "{{.REPORTS_DIR}}" -type f -name "callgrind.*.out" | while read -r output; do
+            python3 -m pipenv run gprof2dot -f callgrind -o "${output}.callgraph.dot" "${output}"
+            dot -Tsvg -o "${output}.callgraph.svg" "${output}.callgraph.dot"
+          done
+
+          echo ""
+          echo "Reports/Logs: {{.REPORTS_DIR}}"
+          echo "- Callgrind flamegraphs (callgrind.*.svg) can be viewed directly in the browser."
+          echo "- DHAT traces (dhat.*.out) can be viewed using the [dhat/dh_view.html] tool from the Valgrind release [https://valgrind.org/downloads/]."
+        if: '{{ne .MODE "smoke"}}'
+
+  "install-apt-deps":
+    desc: "Install 'valgrind' and 'graphviz' on CI or in the devcontainer, and check that they are available."
+    internal: true
+    cmds:
+      - |
+        if [[ -n "${CI:-}" || -n "${IS_INSIDE_SLANG_DEVCONTAINER:-}" ]]; then
+          sudo apt-get update
+          sudo apt-get install --yes "valgrind=1:3.22.0-0ubuntu3" "graphviz=2.42.2-9ubuntu0.1"
+        fi
+
+        if ! command -v valgrind > /dev/null; then
+          echo >&2 "'valgrind' needs to be installed on this machine to run the perf tests."
+          echo >&2 "Supported Platforms: https://valgrind.org/downloads/current.html"
+          exit 1
+        fi
+
+        if ! command -v dot > /dev/null; then
+          echo >&2 "'graphviz' needs to be installed on this machine to generate callgraphs."
+          echo >&2 "Supported Platforms: https://graphviz.org/download/"
+          exit 1
+        fi
