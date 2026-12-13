@@ -9,9 +9,9 @@ use slang_solidity_v2_parser::{LexemeKind, Lexer, ParseOutput, Parser};
 /// Infers the language versions that `source` can be compiled with, from the
 /// `pragma solidity` directives it holds.
 ///
-/// The result is exact for valid 0.8.x source files. Anything else, older code
-/// or invalid Solidity, is best effort: the directives are still looked for,
-/// but some may be missed or misread.
+/// The result is exact for valid source files written for Solidity 0.8.0 or
+/// later. Anything else, older code or invalid Solidity, is best effort: the
+/// directives are still looked for, but some may be missed or misread.
 pub fn infer_language_versions(source: &str) -> VersionConstraint {
     VersionConstraint {
         pragmas: find_version_pragmas(source),
@@ -20,11 +20,11 @@ pub fn infer_language_versions(source: &str) -> VersionConstraint {
 
 /// The version that directives are lexed, parsed, and built with.
 ///
-/// The pragma grammar is the same in every version, so any of them reads a
-/// directive the same way, but the lexer, parser, and IR builder should all agree
-/// on it.
+/// The grammar of a version pragma is the same in every version, so any of
+/// them reads one the same way, but the lexer, parser, and IR builder should
+/// all agree on it.
 ///
-/// Should the grammar ever start to differ between versions, a single
+/// Should that grammar ever start to differ between versions, a single
 /// version would no longer do, and each directive would have to be read with
 /// every version it could be meant for.
 const SCAN_LANGUAGE_VERSION: LanguageVersion = LanguageVersion::LATEST;

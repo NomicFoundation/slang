@@ -83,6 +83,7 @@ pub struct Parser {
     pub(crate) version_is_at_least_0_8_27: bool,
     pub(crate) version_is_at_least_0_8_29: bool,
     pub(crate) version_is_at_least_0_8_37: bool,
+    pub(crate) version_is_at_least_0_9_0: bool,
     language_version: Version,
 }
 
@@ -138,6 +139,7 @@ impl Parser {
                 version_is_at_least_0_8_27: Version::new(0, 8, 27) <= language_version,
                 version_is_at_least_0_8_29: Version::new(0, 8, 29) <= language_version,
                 version_is_at_least_0_8_37: Version::new(0, 8, 37) <= language_version,
+                version_is_at_least_0_9_0: Version::new(0, 9, 0) <= language_version,
                 language_version,
             })
         } else {
@@ -346,6 +348,7 @@ impl Parser {
             NonterminalKind::ModifierAttributes => {
                 Self::modifier_attributes.parse(self, input, kind)
             }
+            NonterminalKind::ModifierBody => Self::modifier_body.parse(self, input, kind),
             NonterminalKind::ModifierDefinition => {
                 Self::modifier_definition.parse(self, input, kind)
             }
@@ -606,11 +609,13 @@ impl Parser {
     fn abicoder_version(&self, input: &mut ParserContext<'_>) -> ParserResult {
         if self.version_is_at_least_0_7_5 {
             ChoiceHelper::run(input, |mut choice, input| {
-                let result = self.parse_terminal_with_trivia::<LexicalContextType::Pragma>(
-                    input,
-                    TerminalKind::AbicoderV1Keyword,
-                );
-                choice.consider(input, result)?;
+                if self.version_is_at_least_0_7_5 && !self.version_is_at_least_0_9_0 {
+                    let result = self.parse_terminal_with_trivia::<LexicalContextType::Pragma>(
+                        input,
+                        TerminalKind::AbicoderV1Keyword,
+                    );
+                    choice.consider(input, result)?;
+                }
                 let result = self.parse_terminal_with_trivia::<LexicalContextType::Pragma>(
                     input,
                     TerminalKind::AbicoderV2Keyword,
@@ -2024,16 +2029,20 @@ impl Parser {
     fn experimental_feature(&self, input: &mut ParserContext<'_>) -> ParserResult {
         if self.version_is_at_least_0_4_16 {
             ChoiceHelper::run(input, |mut choice, input| {
-                let result = self.parse_terminal_with_trivia::<LexicalContextType::Pragma>(
-                    input,
-                    TerminalKind::ABIEncoderV2Keyword,
-                );
-                choice.consider(input, result)?;
-                let result = self.parse_terminal_with_trivia::<LexicalContextType::Pragma>(
-                    input,
-                    TerminalKind::SMTCheckerKeyword,
-                );
-                choice.consider(input, result)?;
+                if self.version_is_at_least_0_4_16 && !self.version_is_at_least_0_9_0 {
+                    let result = self.parse_terminal_with_trivia::<LexicalContextType::Pragma>(
+                        input,
+                        TerminalKind::ABIEncoderV2Keyword,
+                    );
+                    choice.consider(input, result)?;
+                }
+                if self.version_is_at_least_0_4_16 && !self.version_is_at_least_0_9_0 {
+                    let result = self.parse_terminal_with_trivia::<LexicalContextType::Pragma>(
+                        input,
+                        TerminalKind::SMTCheckerKeyword,
+                    );
+                    choice.consider(input, result)?;
+                }
                 if self.version_is_at_least_0_8_21 && !self.version_is_at_least_0_8_37 {
                     let result = self.parse_terminal_with_trivia::<LexicalContextType::Pragma>(
                         input,
@@ -3940,11 +3949,11 @@ impl Parser {
     #[allow(unused_assignments, unused_parens)]
     fn modifier_attribute(&self, input: &mut ParserContext<'_>) -> ParserResult {
         ChoiceHelper::run(input, |mut choice, input| {
-            if self.version_is_at_least_0_6_0 {
+            if self.version_is_at_least_0_6_0 && !self.version_is_at_least_0_9_0 {
                 let result = self.override_specifier(input);
                 choice.consider(input, result)?;
             }
-            if self.version_is_at_least_0_6_0 {
+            if self.version_is_at_least_0_6_0 && !self.version_is_at_least_0_9_0 {
                 let result = self.parse_terminal_with_trivia::<LexicalContextType::Default>(
                     input,
                     TerminalKind::VirtualKeyword,
@@ -3963,6 +3972,24 @@ impl Parser {
             self.modifier_attribute(input).with_label(EdgeLabel::Item)
         })
         .with_kind(NonterminalKind::ModifierAttributes)
+    }
+
+    #[allow(unused_assignments, unused_parens)]
+    fn modifier_body(&self, input: &mut ParserContext<'_>) -> ParserResult {
+        ChoiceHelper::run(input, |mut choice, input| {
+            let result = self.block(input);
+            choice.consider(input, result)?;
+            if self.version_is_at_least_0_6_7 && !self.version_is_at_least_0_9_0 {
+                let result = self.parse_terminal_with_trivia::<LexicalContextType::Default>(
+                    input,
+                    TerminalKind::Semicolon,
+                );
+                choice.consider(input, result)?;
+            }
+            choice.finish(input)
+        })
+        .with_label(EdgeLabel::Variant)
+        .with_kind(NonterminalKind::ModifierBody)
     }
 
     #[allow(unused_assignments, unused_parens)]
@@ -3987,7 +4014,7 @@ impl Parser {
                 OptionalHelper::transform(self.parameters_declaration(input)),
             )?;
             seq.elem_labeled(EdgeLabel::Attributes, self.modifier_attributes(input))?;
-            seq.elem_labeled(EdgeLabel::Body, self.function_body(input))?;
+            seq.elem_labeled(EdgeLabel::Body, self.modifier_body(input))?;
             seq.finish()
         })
         .with_kind(NonterminalKind::ModifierDefinition)
@@ -9530,7 +9557,9 @@ impl Lexer for Parser {
                             if scan_chars!(
                                 input, 'B', 'I', 'E', 'n', 'c', 'o', 'd', 'e', 'r', 'V', '2'
                             ) {
-                                if self.version_is_at_least_0_4_16 {
+                                if self.version_is_at_least_0_4_16
+                                    && !self.version_is_at_least_0_9_0
+                                {
                                     KeywordScan::Present(TerminalKind::ABIEncoderV2Keyword)
                                 } else {
                                     KeywordScan::Absent
@@ -9541,7 +9570,9 @@ impl Lexer for Parser {
                         }
                         Some('S') => {
                             if scan_chars!(input, 'M', 'T', 'C', 'h', 'e', 'c', 'k', 'e', 'r') {
-                                if self.version_is_at_least_0_4_16 {
+                                if self.version_is_at_least_0_4_16
+                                    && !self.version_is_at_least_0_9_0
+                                {
                                     KeywordScan::Present(TerminalKind::SMTCheckerKeyword)
                                 } else {
                                     KeywordScan::Absent
@@ -10781,7 +10812,8 @@ impl Lexer for Parser {
                         },
                         Some('v') => match input.next() {
                             Some('1') => {
-                                if self.version_is_at_least_0_7_5 {
+                                if self.version_is_at_least_0_7_5 && !self.version_is_at_least_0_9_0
+                                {
                                     KeywordScan::Present(TerminalKind::AbicoderV1Keyword)
                                 } else {
                                     KeywordScan::Absent
@@ -10971,7 +11003,9 @@ impl Lexer for Parser {
                             if scan_chars!(
                                 input, 'B', 'I', 'E', 'n', 'c', 'o', 'd', 'e', 'r', 'V', '2'
                             ) {
-                                if self.version_is_at_least_0_4_16 {
+                                if self.version_is_at_least_0_4_16
+                                    && !self.version_is_at_least_0_9_0
+                                {
                                     KeywordScan::Present(TerminalKind::ABIEncoderV2Keyword)
                                 } else {
                                     KeywordScan::Absent
@@ -10982,7 +11016,9 @@ impl Lexer for Parser {
                         }
                         Some('S') => {
                             if scan_chars!(input, 'M', 'T', 'C', 'h', 'e', 'c', 'k', 'e', 'r') {
-                                if self.version_is_at_least_0_4_16 {
+                                if self.version_is_at_least_0_4_16
+                                    && !self.version_is_at_least_0_9_0
+                                {
                                     KeywordScan::Present(TerminalKind::SMTCheckerKeyword)
                                 } else {
                                     KeywordScan::Absent
@@ -11031,7 +11067,8 @@ impl Lexer for Parser {
                         }
                         Some('v') => match input.next() {
                             Some('1') => {
-                                if self.version_is_at_least_0_7_5 {
+                                if self.version_is_at_least_0_7_5 && !self.version_is_at_least_0_9_0
+                                {
                                     KeywordScan::Present(TerminalKind::AbicoderV1Keyword)
                                 } else {
                                     KeywordScan::Absent

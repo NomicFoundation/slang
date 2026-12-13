@@ -121,7 +121,8 @@
     "0.8.36",
     "0.8.37",
     "0.8.38",
-    "0.8.39"
+    "0.8.39",
+    "0.9.0"
   ],
   "sections": [
     {
@@ -225,7 +226,10 @@
                 "item": {
                   "name": "AbicoderVersion",
                   "enabled": { "From": { "from": "0.7.5" } },
-                  "variants": [{ "reference": "AbicoderV1Keyword" }, { "reference": "AbicoderV2Keyword" }]
+                  "variants": [
+                    { "reference": "AbicoderV1Keyword", "enabled": { "Range": { "from": "0.7.5", "till": "0.9.0" } } },
+                    { "reference": "AbicoderV2Keyword" }
+                  ]
                 }
               }
             },
@@ -235,8 +239,11 @@
                   "name": "ExperimentalFeature",
                   "enabled": { "From": { "from": "0.4.16" } },
                   "variants": [
-                    { "reference": "ABIEncoderV2Keyword" },
-                    { "reference": "SMTCheckerKeyword" },
+                    {
+                      "reference": "ABIEncoderV2Keyword",
+                      "enabled": { "Range": { "from": "0.4.16", "till": "0.9.0" } }
+                    },
+                    { "reference": "SMTCheckerKeyword", "enabled": { "Range": { "from": "0.4.16", "till": "0.9.0" } } },
                     { "reference": "SolidityKeyword", "enabled": { "Range": { "from": "0.8.21", "till": "0.8.37" } } },
                     { "reference": "StringLiteral" }
                   ]
@@ -815,7 +822,7 @@
                   "identifier": "Identifier",
                   "definitions": [
                     {
-                      "enabled": { "From": { "from": "0.7.5" } },
+                      "enabled": { "Range": { "from": "0.7.5", "till": "0.9.0" } },
                       "reserved": "Never",
                       "value": { "Atom": { "atom": "v1" } }
                     }
@@ -845,7 +852,7 @@
                   "identifier": "Identifier",
                   "definitions": [
                     {
-                      "enabled": { "From": { "from": "0.4.16" } },
+                      "enabled": { "Range": { "from": "0.4.16", "till": "0.9.0" } },
                       "reserved": "Never",
                       "value": { "Atom": { "atom": "ABIEncoderV2" } }
                     }
@@ -2237,7 +2244,7 @@
                   "identifier": "Identifier",
                   "definitions": [
                     {
-                      "enabled": { "From": { "from": "0.4.16" } },
+                      "enabled": { "Range": { "from": "0.4.16", "till": "0.9.0" } },
                       "reserved": "Never",
                       "value": { "Atom": { "atom": "SMTChecker" } }
                     }
@@ -3749,7 +3756,7 @@
                     ["name", { "Required": { "reference": "Identifier" } }],
                     ["parameters", { "Optional": { "reference": "ParametersDeclaration" } }],
                     ["attributes", { "Required": { "reference": "ModifierAttributes" } }],
-                    ["body", { "Required": { "reference": "FunctionBody" } }]
+                    ["body", { "Required": { "reference": "ModifierBody" } }]
                   ]
                 }
               }
@@ -3764,8 +3771,19 @@
                 "item": {
                   "name": "ModifierAttribute",
                   "variants": [
-                    { "reference": "OverrideSpecifier", "enabled": { "From": { "from": "0.6.0" } } },
-                    { "reference": "VirtualKeyword", "enabled": { "From": { "from": "0.6.0" } } }
+                    { "reference": "OverrideSpecifier", "enabled": { "Range": { "from": "0.6.0", "till": "0.9.0" } } },
+                    { "reference": "VirtualKeyword", "enabled": { "Range": { "from": "0.6.0", "till": "0.9.0" } } }
+                  ]
+                }
+              }
+            },
+            {
+              "Enum": {
+                "item": {
+                  "name": "ModifierBody",
+                  "variants": [
+                    { "reference": "Block" },
+                    { "reference": "Semicolon", "enabled": { "Range": { "from": "0.6.7", "till": "0.9.0" } } }
                   ]
                 }
               }

@@ -7,7 +7,8 @@ language_v2_macros::compile!(Language(
         "0.8.0",  "0.8.1",  "0.8.2",  "0.8.3",  "0.8.4",  "0.8.5",  "0.8.6",  "0.8.7",  "0.8.8",  "0.8.9",
         "0.8.10", "0.8.11", "0.8.12", "0.8.13", "0.8.14", "0.8.15", "0.8.16", "0.8.17", "0.8.18", "0.8.19",
         "0.8.20", "0.8.21", "0.8.22", "0.8.23", "0.8.24", "0.8.25", "0.8.26", "0.8.27", "0.8.28", "0.8.29",
-        "0.8.30", "0.8.31", "0.8.32", "0.8.33", "0.8.34", "0.8.35", "0.8.36", "0.8.37", "0.8.38", "0.8.39"
+        "0.8.30", "0.8.31", "0.8.32", "0.8.33", "0.8.34", "0.8.35", "0.8.36", "0.8.37", "0.8.38", "0.8.39",
+        "0.9.0"
     ],
     evm_targets = [
         Frontier, Homestead, TangerineWhistle, SpuriousDragon, Byzantium, Constantinople, Petersburg,
@@ -48,15 +49,15 @@ language_v2_macros::compile!(Language(
                             Enum(
                                 name = AbicoderVersion,
                                 variants = [
-                                    EnumVariant(reference = AbicoderV1Keyword),
+                                    EnumVariant(reference = AbicoderV1Keyword, enabled = Till("0.9.0")),
                                     EnumVariant(reference = AbicoderV2Keyword)
                                 ]
                             ),
                             Enum(
                                 name = ExperimentalFeature,
                                 variants = [
-                                    EnumVariant(reference = ABIEncoderV2Keyword),
-                                    EnumVariant(reference = SMTCheckerKeyword),
+                                    EnumVariant(reference = ABIEncoderV2Keyword, enabled = Till("0.9.0")),
+                                    EnumVariant(reference = SMTCheckerKeyword, enabled = Till("0.9.0")),
                                     EnumVariant(
                                         reference = SolidityKeyword,
                                         enabled = Range(from = "0.8.21", till = "0.8.37")
@@ -167,10 +168,22 @@ language_v2_macros::compile!(Language(
                         items = [
                             Keyword(name = AbicoderKeyword, scanner = Atom("abicoder")),
                             Keyword(name = ExperimentalKeyword, scanner = Atom("experimental")),
-                            Keyword(name = AbicoderV1Keyword, scanner = Atom("v1")),
+                            Keyword(
+                                name = AbicoderV1Keyword,
+                                enabled = Till("0.9.0"),
+                                scanner = Atom("v1")
+                            ),
                             Keyword(name = AbicoderV2Keyword, scanner = Atom("v2")),
-                            Keyword(name = ABIEncoderV2Keyword, scanner = Atom("ABIEncoderV2")),
-                            Keyword(name = SMTCheckerKeyword, scanner = Atom("SMTChecker")),
+                            Keyword(
+                                name = ABIEncoderV2Keyword,
+                                enabled = Till("0.9.0"),
+                                scanner = Atom("ABIEncoderV2")
+                            ),
+                            Keyword(
+                                name = SMTCheckerKeyword,
+                                enabled = Till("0.9.0"),
+                                scanner = Atom("SMTChecker")
+                            ),
                             Keyword(name = SolidityKeyword, scanner = Atom("solidity"))
                         ]
                     ),
@@ -2371,7 +2384,7 @@ SpecialStateVariableAttribute: StateVariableAttribute = {
                                         name = Required(Identifier),
                                         parameters = Optional(reference = ParametersDeclaration),
                                         attributes = Required(ModifierAttributes),
-                                        body = Required(FunctionBody)
+                                        body = Required(ModifierBody)
                                     )
                                 ),
                                 Repeated(
@@ -2382,8 +2395,15 @@ SpecialStateVariableAttribute: StateVariableAttribute = {
                                 Enum(
                                     name = ModifierAttribute,
                                     variants = [
-                                        EnumVariant(reference = OverrideSpecifier),
-                                        EnumVariant(reference = VirtualKeyword)
+                                        EnumVariant(reference = OverrideSpecifier, enabled = Till("0.9.0")),
+                                        EnumVariant(reference = VirtualKeyword, enabled = Till("0.9.0"))
+                                    ]
+                                ),
+                                Enum(
+                                    name = ModifierBody,
+                                    variants = [
+                                        EnumVariant(reference = Block),
+                                        EnumVariant(reference = Semicolon, enabled = Till("0.9.0"))
                                     ]
                                 ),
                                 Struct(

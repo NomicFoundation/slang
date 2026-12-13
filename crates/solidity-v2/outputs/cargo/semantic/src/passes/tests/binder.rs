@@ -56,9 +56,8 @@ fn get_contract_to_bases_map(binder: &Binder) -> Map<String, Vec<String>> {
 #[test]
 fn test_valid_linearisations() {
     const CONTENTS: &str = r#"
-pragma solidity *;
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity *;
 
 contract D is A, B {}
 interface C {}

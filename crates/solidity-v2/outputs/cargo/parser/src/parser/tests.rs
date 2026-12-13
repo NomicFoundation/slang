@@ -5,7 +5,7 @@
 use slang_solidity_v2_common::versions::LanguageVersion;
 use slang_solidity_v2_cst::structured_cst::natspec::NatSpec;
 use slang_solidity_v2_cst::structured_cst::nodes::{
-    Block, ContractMember, FunctionBody, SourceUnitMember, Statement,
+    Block, ContractMember, FunctionBody, ModifierBody, SourceUnitMember, Statement,
 };
 use slang_solidity_v2_cst::structured_cst::text_range::TextRange;
 
@@ -86,7 +86,7 @@ fn contract_members(members: &[ContractMember], push: &mut Push<'_>) {
             }
             ContractMember::ModifierDefinition(modifier) => {
                 push(modifier, &modifier.natspec);
-                function_body(&modifier.body, push);
+                modifier_body(&modifier.body, push);
             }
             ContractMember::StateVariableDefinition(variable) => {
                 push(variable, &variable.natspec);
@@ -102,6 +102,12 @@ fn contract_members(members: &[ContractMember], push: &mut Push<'_>) {
 
 fn function_body(body: &FunctionBody, push: &mut Push<'_>) {
     if let FunctionBody::Block(body) = body {
+        block(body, push);
+    }
+}
+
+fn modifier_body(body: &ModifierBody, push: &mut Push<'_>) {
+    if let ModifierBody::Block(body) = body {
         block(body, push);
     }
 }

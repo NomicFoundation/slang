@@ -23,7 +23,7 @@ catalog:
   "markdownlint-cli2": "^0.24.0"
   "prettier-plugin-sh": "^0.20.0"
   "prettier": "^3.8.3"
-  "solc": "^0.8.36"
+  "solc": "^0.9.0"
   "ts-jest-resolver": "^2.0.1"
   "ts-jest": "^29.4.11"
   "tsx": "^4.22.4"

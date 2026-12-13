@@ -12,7 +12,7 @@
 
 ```
 
-<pre ebnf-snippet="AbicoderV1Keyword" style="display: none;"><span class="cm">(* Introduced in 0.7.5 *)</span><br /><span class="cm">(* Never reserved *)</span><br /><a href="#AbicoderV1Keyword"><span class="k">ABICODER_V1_KEYWORD</span></a><span class="o"> = </span><span class="s2">"v1"</span><span class="o">;</span></pre>
+<pre ebnf-snippet="AbicoderV1Keyword" style="display: none;"><span class="cm">(* Introduced in 0.7.5 and deprecated in 0.9.0. *)</span><br /><span class="cm">(* Never reserved *)</span><br /><a href="#AbicoderV1Keyword"><span class="k">ABICODER_V1_KEYWORD</span></a><span class="o"> = </span><span class="s2">"v1"</span><span class="o">;</span></pre>
 
 ```{ .ebnf #AbicoderV2Keyword }
 
@@ -24,7 +24,7 @@
 
 ```
 
-<pre ebnf-snippet="ABIEncoderV2Keyword" style="display: none;"><span class="cm">(* Introduced in 0.4.16 *)</span><br /><span class="cm">(* Never reserved *)</span><br /><a href="#ABIEncoderV2Keyword"><span class="k">ABI_ENCODER_V2_KEYWORD</span></a><span class="o"> = </span><span class="s2">"ABIEncoderV2"</span><span class="o">;</span></pre>
+<pre ebnf-snippet="ABIEncoderV2Keyword" style="display: none;"><span class="cm">(* Introduced in 0.4.16 and deprecated in 0.9.0. *)</span><br /><span class="cm">(* Never reserved *)</span><br /><a href="#ABIEncoderV2Keyword"><span class="k">ABI_ENCODER_V2_KEYWORD</span></a><span class="o"> = </span><span class="s2">"ABIEncoderV2"</span><span class="o">;</span></pre>
 
 ```{ .ebnf #AbstractKeyword }
 
@@ -558,7 +558,7 @@
 
 ```
 
-<pre ebnf-snippet="SMTCheckerKeyword" style="display: none;"><span class="cm">(* Introduced in 0.4.16 *)</span><br /><span class="cm">(* Never reserved *)</span><br /><a href="#SMTCheckerKeyword"><span class="k">SMT_CHECKER_KEYWORD</span></a><span class="o"> = </span><span class="s2">"SMTChecker"</span><span class="o">;</span></pre>
+<pre ebnf-snippet="SMTCheckerKeyword" style="display: none;"><span class="cm">(* Introduced in 0.4.16 and deprecated in 0.9.0. *)</span><br /><span class="cm">(* Never reserved *)</span><br /><a href="#SMTCheckerKeyword"><span class="k">SMT_CHECKER_KEYWORD</span></a><span class="o"> = </span><span class="s2">"SMTChecker"</span><span class="o">;</span></pre>
 
 ```{ .ebnf #SolidityKeyword }
 

@@ -9,10 +9,11 @@
     },
     {
       "specifier": {
-        "type": "From",
-        "from": "0.8.31"
+        "type": "Range",
+        "from": "0.8.31",
+        "till": "0.9.0"
       },
-      "reason": "solc from '0.8.31' warns that 'Virtual modifiers are deprecated and scheduled for removal'. Slang has no equivalent deprecation warning, so it reports nothing at all on these versions."
+      "reason": "solc from '0.8.31' warns that 'Virtual modifiers are deprecated and scheduled for removal'. Slang has no equivalent deprecation warning, so it reports nothing at all on these versions. From '0.9.0' virtual modifiers are removed, so both reject them."
     }
   ]
 }

@@ -1,0 +1,37 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[structure/modifier-body-without-placeholder] Error: Modifier body does not contain '_'.
+   ╭─[input.sol:6:5]
+   │
+ 6 │     modifier m1() {}
+   │     ────────┬───────  
+   │             ╰───────── Error occurred here.
+───╯
+
+[structure/modifier-body-without-placeholder] Error: Modifier body does not contain '_'.
+    ╭─[input.sol:9:5]
+    │
+  9 │ ╭─▶     modifier m2() {
+    ┆ ┆   
+ 11 │ ├─▶     }
+    │ │           
+    │ ╰─────────── Error occurred here.
+────╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:26:19]
+    │
+ 26 │     modifier m5() virtual;
+    │                   ───┬───  
+    │                      ╰───── Error occurred here.
+────╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:26:26]
+    │
+ 26 │     modifier m5() virtual;
+    │                          ┬  
+    │                          ╰── Error occurred here.
+────╯

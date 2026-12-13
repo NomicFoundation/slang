@@ -51,6 +51,10 @@ impl SyntaxVersionValidator<'_> {
     // Sequence validators
     //
 
+    fn check_abicoder_pragma(&mut self, node: &AbicoderPragma) {
+        self.check_abicoder_version(&node.version);
+    }
+
     fn check_additive_expression(&mut self, node: &AdditiveExpression) {
         self.check_expression(&node.left_operand);
 
@@ -374,7 +378,9 @@ impl SyntaxVersionValidator<'_> {
             self.check_parameters_declaration(child);
         }
 
-        self.check_function_body(&node.body);
+        self.check_modifier_attributes(&node.attributes);
+
+        self.check_modifier_body(&node.body);
     }
 
     fn check_modifier_invocation(&mut self, node: &ModifierInvocation) {
@@ -649,6 +655,20 @@ impl SyntaxVersionValidator<'_> {
     // Choice validators
     //
 
+    fn check_abicoder_version(&mut self, node: &AbicoderVersion) {
+        match node {
+            AbicoderVersion::AbicoderV1Keyword(child) => {
+                if !self.check(
+                    child,
+                    LanguageVersionSpecifier::till(LanguageVersion::V0_9_0),
+                ) {
+                    return;
+                }
+            }
+            AbicoderVersion::AbicoderV2Keyword(_) => {}
+        }
+    }
+
     fn check_arguments_declaration(&mut self, node: &ArgumentsDeclaration) {
         match node {
             ArgumentsDeclaration::PositionalArgumentsDeclaration(child) => {
@@ -741,8 +761,22 @@ impl SyntaxVersionValidator<'_> {
 
     fn check_experimental_feature(&mut self, node: &ExperimentalFeature) {
         match node {
-            ExperimentalFeature::ABIEncoderV2Keyword(_) => {}
-            ExperimentalFeature::SMTCheckerKeyword(_) => {}
+            ExperimentalFeature::ABIEncoderV2Keyword(child) => {
+                if !self.check(
+                    child,
+                    LanguageVersionSpecifier::till(LanguageVersion::V0_9_0),
+                ) {
+                    return;
+                }
+            }
+            ExperimentalFeature::SMTCheckerKeyword(child) => {
+                if !self.check(
+                    child,
+                    LanguageVersionSpecifier::till(LanguageVersion::V0_9_0),
+                ) {
+                    return;
+                }
+            }
             ExperimentalFeature::SolidityKeyword(child) => {
                 if !self.check(
                     child,
@@ -903,10 +937,49 @@ impl SyntaxVersionValidator<'_> {
         }
     }
 
+    fn check_modifier_attribute(&mut self, node: &ModifierAttribute) {
+        match node {
+            ModifierAttribute::OverrideSpecifier(child) => {
+                if !self.check(
+                    child,
+                    LanguageVersionSpecifier::till(LanguageVersion::V0_9_0),
+                ) {
+                    return;
+                }
+            }
+            ModifierAttribute::VirtualKeyword(child) => {
+                if !self.check(
+                    child,
+                    LanguageVersionSpecifier::till(LanguageVersion::V0_9_0),
+                ) {
+                    return;
+                }
+            }
+        }
+    }
+
+    fn check_modifier_body(&mut self, node: &ModifierBody) {
+        match node {
+            ModifierBody::Block(child) => {
+                self.check_block(child);
+            }
+            ModifierBody::Semicolon(child) => {
+                if !self.check(
+                    child,
+                    LanguageVersionSpecifier::till(LanguageVersion::V0_9_0),
+                ) {
+                    return;
+                }
+            }
+        }
+    }
+
     fn check_pragma(&mut self, node: &Pragma) {
         match node {
             Pragma::VersionPragma(_) => {}
-            Pragma::AbicoderPragma(_) => {}
+            Pragma::AbicoderPragma(child) => {
+                self.check_abicoder_pragma(child);
+            }
             Pragma::ExperimentalPragma(child) => {
                 self.check_experimental_pragma(child);
             }
@@ -1223,6 +1296,12 @@ impl SyntaxVersionValidator<'_> {
     fn check_library_members(&mut self, node: &LibraryMembers) {
         for child in &node.elements {
             self.check_contract_member(child);
+        }
+    }
+
+    fn check_modifier_attributes(&mut self, node: &ModifierAttributes) {
+        for child in &node.elements {
+            self.check_modifier_attribute(child);
         }
     }
 

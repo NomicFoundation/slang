@@ -373,6 +373,16 @@ pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierAttribute::fmt(&sel
 impl core::marker::StructuralPartialEq for slang_solidity_v2_cst::structured_cst::nodes::ModifierAttribute
 impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst::structured_cst::nodes::ModifierAttribute
 pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierAttribute::calculate_text_range(&self) -> core::option::Option<core::ops::range::Range<usize>>
+pub enum slang_solidity_v2_cst::structured_cst::nodes::ModifierBody
+pub slang_solidity_v2_cst::structured_cst::nodes::ModifierBody::Block(slang_solidity_v2_cst::structured_cst::nodes::Block)
+pub slang_solidity_v2_cst::structured_cst::nodes::ModifierBody::Semicolon(slang_solidity_v2_cst::structured_cst::nodes::Semicolon)
+impl core::cmp::PartialEq for slang_solidity_v2_cst::structured_cst::nodes::ModifierBody
+pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierBody::eq(&self, &slang_solidity_v2_cst::structured_cst::nodes::ModifierBody) -> bool
+impl core::fmt::Debug for slang_solidity_v2_cst::structured_cst::nodes::ModifierBody
+pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierBody::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_cst::structured_cst::nodes::ModifierBody
+impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst::structured_cst::nodes::ModifierBody
+pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierBody::calculate_text_range(&self) -> core::option::Option<core::ops::range::Range<usize>>
 pub enum slang_solidity_v2_cst::structured_cst::nodes::NumberUnit
 pub slang_solidity_v2_cst::structured_cst::nodes::NumberUnit::DaysKeyword(slang_solidity_v2_cst::structured_cst::nodes::DaysKeyword)
 pub slang_solidity_v2_cst::structured_cst::nodes::NumberUnit::EtherKeyword(slang_solidity_v2_cst::structured_cst::nodes::EtherKeyword)
@@ -2462,7 +2472,7 @@ impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst:
 pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierAttributes::calculate_text_range(&self) -> core::option::Option<core::ops::range::Range<usize>>
 pub struct slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinitionStruct
 pub slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinitionStruct::attributes: slang_solidity_v2_cst::structured_cst::nodes::ModifierAttributes
-pub slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinitionStruct::body: slang_solidity_v2_cst::structured_cst::nodes::FunctionBody
+pub slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinitionStruct::body: slang_solidity_v2_cst::structured_cst::nodes::ModifierBody
 pub slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinitionStruct::modifier_keyword: slang_solidity_v2_cst::structured_cst::nodes::ModifierKeyword
 pub slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinitionStruct::name: slang_solidity_v2_cst::structured_cst::nodes::Identifier
 pub slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinitionStruct::natspec: core::option::Option<slang_solidity_v2_cst::structured_cst::natspec::NatSpec>
@@ -4709,7 +4719,9 @@ pub fn slang_solidity_v2_cst::structured_cst::nodes::new_minutes_keyword(core::o
 pub fn slang_solidity_v2_cst::structured_cst::nodes::new_modifier_attribute_override_specifier(slang_solidity_v2_cst::structured_cst::nodes::OverrideSpecifier) -> slang_solidity_v2_cst::structured_cst::nodes::ModifierAttribute
 pub fn slang_solidity_v2_cst::structured_cst::nodes::new_modifier_attribute_virtual_keyword(slang_solidity_v2_cst::structured_cst::nodes::VirtualKeyword) -> slang_solidity_v2_cst::structured_cst::nodes::ModifierAttribute
 pub fn slang_solidity_v2_cst::structured_cst::nodes::new_modifier_attributes(alloc::vec::Vec<slang_solidity_v2_cst::structured_cst::nodes::ModifierAttribute>) -> slang_solidity_v2_cst::structured_cst::nodes::ModifierAttributes
-pub fn slang_solidity_v2_cst::structured_cst::nodes::new_modifier_definition(slang_solidity_v2_cst::structured_cst::nodes::ModifierKeyword, slang_solidity_v2_cst::structured_cst::nodes::Identifier, core::option::Option<slang_solidity_v2_cst::structured_cst::nodes::ParametersDeclaration>, slang_solidity_v2_cst::structured_cst::nodes::ModifierAttributes, slang_solidity_v2_cst::structured_cst::nodes::FunctionBody) -> slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinition
+pub fn slang_solidity_v2_cst::structured_cst::nodes::new_modifier_body_block(slang_solidity_v2_cst::structured_cst::nodes::Block) -> slang_solidity_v2_cst::structured_cst::nodes::ModifierBody
+pub fn slang_solidity_v2_cst::structured_cst::nodes::new_modifier_body_semicolon(slang_solidity_v2_cst::structured_cst::nodes::Semicolon) -> slang_solidity_v2_cst::structured_cst::nodes::ModifierBody
+pub fn slang_solidity_v2_cst::structured_cst::nodes::new_modifier_definition(slang_solidity_v2_cst::structured_cst::nodes::ModifierKeyword, slang_solidity_v2_cst::structured_cst::nodes::Identifier, core::option::Option<slang_solidity_v2_cst::structured_cst::nodes::ParametersDeclaration>, slang_solidity_v2_cst::structured_cst::nodes::ModifierAttributes, slang_solidity_v2_cst::structured_cst::nodes::ModifierBody) -> slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinition
 pub fn slang_solidity_v2_cst::structured_cst::nodes::new_modifier_invocation(slang_solidity_v2_cst::structured_cst::nodes::IdentifierPath, core::option::Option<slang_solidity_v2_cst::structured_cst::nodes::ArgumentsDeclaration>) -> slang_solidity_v2_cst::structured_cst::nodes::ModifierInvocation
 pub fn slang_solidity_v2_cst::structured_cst::nodes::new_modifier_keyword(core::ops::range::Range<usize>, &str) -> slang_solidity_v2_cst::structured_cst::nodes::ModifierKeyword
 pub fn slang_solidity_v2_cst::structured_cst::nodes::new_multi_typed_declaration(slang_solidity_v2_cst::structured_cst::nodes::OpenParen, slang_solidity_v2_cst::structured_cst::nodes::MultiTypedDeclarationElements, slang_solidity_v2_cst::structured_cst::nodes::CloseParen, slang_solidity_v2_cst::structured_cst::nodes::VariableDeclarationValue) -> slang_solidity_v2_cst::structured_cst::nodes::MultiTypedDeclaration
@@ -5573,6 +5585,8 @@ impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst:
 pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierAttribute::calculate_text_range(&self) -> core::option::Option<core::ops::range::Range<usize>>
 impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst::structured_cst::nodes::ModifierAttributes
 pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierAttributes::calculate_text_range(&self) -> core::option::Option<core::ops::range::Range<usize>>
+impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst::structured_cst::nodes::ModifierBody
+pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierBody::calculate_text_range(&self) -> core::option::Option<core::ops::range::Range<usize>>
 impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinitionStruct
 pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinitionStruct::calculate_text_range(&self) -> core::option::Option<core::ops::range::Range<usize>>
 impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst::structured_cst::nodes::ModifierInvocationStruct
@@ -6439,6 +6453,8 @@ impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst:
 pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierAttribute::calculate_text_range(&self) -> core::option::Option<core::ops::range::Range<usize>>
 impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst::structured_cst::nodes::ModifierAttributes
 pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierAttributes::calculate_text_range(&self) -> core::option::Option<core::ops::range::Range<usize>>
+impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst::structured_cst::nodes::ModifierBody
+pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierBody::calculate_text_range(&self) -> core::option::Option<core::ops::range::Range<usize>>
 impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinitionStruct
 pub fn slang_solidity_v2_cst::structured_cst::nodes::ModifierDefinitionStruct::calculate_text_range(&self) -> core::option::Option<core::ops::range::Range<usize>>
 impl slang_solidity_v2_cst::structured_cst::TextRange for slang_solidity_v2_cst::structured_cst::nodes::ModifierInvocationStruct

@@ -30,7 +30,7 @@ Tree:
                       - (attributes꞉ ModifierAttributes): # "override" (141..149)
                           - (item꞉ ModifierAttribute) ► (override_specifier꞉ OverrideSpecifier): # "override" (141..149)
                               - (override_keyword꞉ OverrideKeyword): "override" # (141..149)
-                      - (body꞉ FunctionBody) ► (block꞉ Block): # "{ _; }" (150..156)
+                      - (body꞉ ModifierBody) ► (block꞉ Block): # "{ _; }" (150..156)
                           - (open_brace꞉ OpenBrace): "{" # (150..151)
                           - (statements꞉ Statements): # "_;" (152..154)
                               - (item꞉ Statement) ► (expression_statement꞉ ExpressionStatement): # "_;" (152..154)

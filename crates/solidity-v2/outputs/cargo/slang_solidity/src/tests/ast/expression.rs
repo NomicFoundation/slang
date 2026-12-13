@@ -6,7 +6,7 @@ use crate::{ast, define_fixture};
 
 const SOURCE: &str = r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 contract C {
     function f(uint256 x, uint256 y) public pure {

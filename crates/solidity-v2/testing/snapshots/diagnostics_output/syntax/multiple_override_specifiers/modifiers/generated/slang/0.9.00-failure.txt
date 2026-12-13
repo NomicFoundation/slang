@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:5:18]
+   │
+ 5 │     modifier f() override override { _; }
+   │                  ────┬───  
+   │                      ╰───── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:5:27]
+   │
+ 5 │     modifier f() override override { _; }
+   │                           ────┬───  
+   │                               ╰───── Error occurred here.
+───╯
+
+[syntax/multiple-override-specifiers] Error: Only a single override specifier can be provided.
+   ╭─[input.sol:5:27]
+   │
+ 5 │     modifier f() override override { _; }
+   │                           ────┬───  
+   │                               ╰───── Error occurred here.
+───╯

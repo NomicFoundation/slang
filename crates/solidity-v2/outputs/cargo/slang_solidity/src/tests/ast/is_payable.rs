@@ -4,7 +4,7 @@ define_fixture!(
     Payable,
     file: "main.sol", r#"
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.29;
+pragma solidity >=0.8.29;
 
 contract WithReceive {
     receive() external payable {}

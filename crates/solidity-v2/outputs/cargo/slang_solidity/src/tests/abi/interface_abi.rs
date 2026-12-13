@@ -72,7 +72,7 @@ fn a_derived_interface_lists_the_hierarchy_once() {
 fn an_interface_inheriting_a_contract_has_no_abi() {
     let unit = support::compile([(
         "main.sol".into(),
-        "pragma solidity ^0.8.0;\ncontract C { function c() external {} }\ninterface I is C { function i() external; }\n",
+        "pragma solidity >=0.8.0;\ncontract C { function c() external {} }\ninterface I is C { function i() external; }\n",
     )]);
     assert!(fixtures::find_interface(&unit, "I").compute_abi().is_none());
 }

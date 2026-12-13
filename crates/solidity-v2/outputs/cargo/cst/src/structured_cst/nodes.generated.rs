@@ -1304,7 +1304,7 @@ pub struct ModifierDefinitionStruct {
     pub name: Identifier,
     pub parameters: Option<ParametersDeclaration>,
     pub attributes: ModifierAttributes,
-    pub body: FunctionBody,
+    pub body: ModifierBody,
     pub natspec: Option<NatSpec>,
 }
 
@@ -1313,7 +1313,7 @@ pub fn new_modifier_definition(
     name: Identifier,
     parameters: Option<ParametersDeclaration>,
     attributes: ModifierAttributes,
-    body: FunctionBody,
+    body: ModifierBody,
 ) -> ModifierDefinition {
     Box::new(ModifierDefinitionStruct {
         modifier_keyword,
@@ -3563,6 +3563,20 @@ pub fn new_modifier_attribute_override_specifier(element: OverrideSpecifier) -> 
 
 pub fn new_modifier_attribute_virtual_keyword(element: VirtualKeyword) -> ModifierAttribute {
     ModifierAttribute::VirtualKeyword(element)
+}
+
+#[derive(Debug, PartialEq)]
+pub enum ModifierBody {
+    Block(Block),
+    Semicolon(Semicolon),
+}
+
+pub fn new_modifier_body_block(element: Block) -> ModifierBody {
+    ModifierBody::Block(element)
+}
+
+pub fn new_modifier_body_semicolon(element: Semicolon) -> ModifierBody {
+    ModifierBody::Semicolon(element)
 }
 
 #[derive(Debug, PartialEq)]

@@ -1198,6 +1198,11 @@ mod modifier_definition {
     fn override_attr() -> Result<()> {
         run("ModifierDefinition", "override_attr")
     }
+
+    #[test]
+    fn without_body() -> Result<()> {
+        run("ModifierDefinition", "without_body")
+    }
 }
 
 mod new_expression {

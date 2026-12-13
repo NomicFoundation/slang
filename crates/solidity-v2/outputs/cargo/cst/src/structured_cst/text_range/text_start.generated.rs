@@ -1447,6 +1447,15 @@ impl TextStart for ModifierAttribute {
     }
 }
 
+impl TextStart for ModifierBody {
+    fn calculate_text_start(&self) -> Option<usize> {
+        match self {
+            ModifierBody::Block(child) => child.calculate_text_start(),
+            ModifierBody::Semicolon(child) => child.calculate_text_start(),
+        }
+    }
+}
+
 impl TextStart for NumberUnit {
     fn calculate_text_start(&self) -> Option<usize> {
         match self {
