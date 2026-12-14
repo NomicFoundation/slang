@@ -78,8 +78,10 @@ impl<'a> HierarchyChecker<'a> {
         start_base_id: NodeId,
     ) -> SmallVec<[Overridable<'a>; 2]> {
         // Before 0.8.12 a member only overrides the first nearest definition
-        // in each direct base.
-        let first_only = self.binder.language_version() < LanguageVersion::V0_8_12;
+        // in each direct base. Modifiers keep that rule until 0.9.0, where
+        // they can no longer be overridden.
+        let first_only =
+            overriding.is_modifier() || self.binder.language_version() < LanguageVersion::V0_8_12;
         let mut overridden = SmallVec::new();
         // A depth first walk. The next base to visit is the last one in `pending`.
         let mut pending: SmallVec<[NodeId; 8]> = smallvec![start_base_id];

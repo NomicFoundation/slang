@@ -1,0 +1,29 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[Warning 8429] Warning: Virtual modifiers are deprecated and scheduled for removal.
+   ╭─[input.sol:5:5]
+   │
+ 5 │     modifier m() virtual;
+   │     ──────────┬──────────  
+   │               ╰──────────── Warning occurred here.
+───╯
+
+[Warning 8429] Warning: Virtual modifiers are deprecated and scheduled for removal.
+    ╭─[input.sol:9:5]
+    │
+  9 │ ╭─▶     modifier m() virtual override {
+    ┆ ┆   
+ 11 │ ├─▶     }
+    │ │           
+    │ ╰─────────── Warning occurred here.
+────╯
+
+[Warning 8429] Warning: Virtual modifiers are deprecated and scheduled for removal.
+    ╭─[input.sol:21:5]
+    │
+ 21 │     modifier m() virtual override;
+    │     ───────────────┬──────────────  
+    │                    ╰──────────────── Warning occurred here.
+────╯
