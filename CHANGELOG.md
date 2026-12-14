@@ -1,5 +1,13 @@
 # changelog
 
+## 1.3.12
+
+### Patch Changes
+
+- [#2460](https://github.com/NomicFoundation/slang/pull/2460) [`6b6b7bc`](https://github.com/NomicFoundation/slang/commit/6b6b7bcbe721e337601144b9fe582201ba75fc99) Thanks [@OmarTawfik](https://github.com/OmarTawfik)! - Add support for Solidity `0.9.0`, which removes `virtual` and `override` from modifiers, modifiers without a body, `pragma abicoder v1`, and the `ABIEncoderV2` and `SMTChecker` experimental pragmas.
+
+- [#2441](https://github.com/NomicFoundation/slang/pull/2441) [`3f2f69f`](https://github.com/NomicFoundation/slang/commit/3f2f69fdb0cf7e8e9b5a5e6e5e3b200d3b2f92d4) Thanks [@zaidrain06](https://github.com/zaidrain06)! - Bug fix: introduce local variable declarations after their statement in Solidity `>= 0.5.0` so that references inside a variable's own initializer do not bind to the variable being declared.
+
 ## 1.3.11
 
 ### Patch Changes
