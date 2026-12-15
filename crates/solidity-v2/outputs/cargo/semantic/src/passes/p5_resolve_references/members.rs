@@ -23,7 +23,8 @@ use crate::types::{
 /// | `BuiltIn`       | none                 |                            | no       | yes      | by selector |
 /// | `Super`         | the contract's bases | implemented functions      | no       | no       | as declared |
 /// | `ContractValue` | the linearisation    | externally visible members | yes      | no       | by selector |
-/// | `ContractName`  | the contract itself  | all, or fewer if foreign   | no       | no       | by selector |
+/// | `ContractName`  | the contract itself  | non-private, fewer foreign | no       | no       | by selector |
+/// | `LibraryName`   | the library          | non-private                | no       | no       | by selector |
 /// | `Namespace`     | the enum or file     | all                        | no       | no       | by selector |
 /// | `TypeName`      | none                 |                            | no       | yes      | by selector |
 /// | `Value`         | the struct, if any   | all                        | yes      | yes      | by selector |
@@ -62,15 +63,21 @@ pub(super) enum MemberContext {
     /// the contract: functions as external, and state variables as their
     /// getters.
     ContractValue { type_id: TypeId, is_this: bool },
-    /// The operand is the name of a contract, interface or library, used as a
-    /// value. The access names a member that the contract declares itself.
-    /// When the name is of a contract or interface outside the hierarchy of
-    /// the code naming it, `is_foreign` is set and fewer of its members are
-    /// reached.
+    /// The operand is the name of a contract or interface, used as a value.
+    /// The access names a member that the contract declares itself. When the
+    /// contract is outside the hierarchy of the code naming it, `is_foreign`
+    /// is set and fewer of its members are reached.
     ContractName {
         type_id: TypeId,
         definition_id: NodeId,
         is_foreign: bool,
+    },
+    /// The operand is the name of a library, used as a value. The access names
+    /// a member of the library, the same ones from any code. Its `public` and
+    /// `external` functions are typed as called by a delegate call.
+    LibraryName {
+        type_id: TypeId,
+        definition_id: NodeId,
     },
     /// The operand is the name of an enum or of an imported file, used as a
     /// value. The access names a member declared in `scope_id`.
@@ -91,6 +98,7 @@ impl MemberContext {
         match self {
             Self::ContractValue { type_id, .. }
             | Self::ContractName { type_id, .. }
+            | Self::LibraryName { type_id, .. }
             | Self::Namespace { type_id, .. }
             | Self::TypeName { type_id }
             | Self::Value { type_id } => Some(type_id),
@@ -147,10 +155,9 @@ impl Pass<'_> {
                     is_foreign: self.is_foreign_contract(definition_id),
                 }
             }
-            Some(Definition::Library(_)) => MemberContext::ContractName {
+            Some(Definition::Library(_)) => MemberContext::LibraryName {
                 type_id,
                 definition_id,
-                is_foreign: false,
             },
             _ => match find_definition_namespace_scope_id(self.binder, definition_id) {
                 Some(scope_id) => MemberContext::Namespace { type_id, scope_id },
@@ -190,7 +197,9 @@ impl Pass<'_> {
             // This resolves `super` against the linearisation of the contract
             // it is written in; which function runs depends on the contract
             // being compiled, see `SemanticContext::resolve_super`.
-            MemberContext::Super { .. } | MemberContext::ContractName { .. } => {
+            MemberContext::Super { .. }
+            | MemberContext::ContractName { .. }
+            | MemberContext::LibraryName { .. } => {
                 Resolution::from(self.find_contract_members(context, symbol))
             }
             // A contract type has no built-in members.
@@ -277,7 +286,8 @@ impl Pass<'_> {
                 let scope_id = self.binder.scope_id_for_node_id(*definition_id).unwrap();
                 Some((scope_id, ContractsToSearch::All))
             }
-            MemberContext::ContractName { definition_id, .. } => {
+            MemberContext::ContractName { definition_id, .. }
+            | MemberContext::LibraryName { definition_id, .. } => {
                 let scope_id = self
                     .binder
                     .scope_id_for_node_id(definition_id)
@@ -315,6 +325,11 @@ impl Pass<'_> {
                 !definition.is_private()
                     && definition.is_contract_member_usable_in_expression()
                     && (!is_foreign || self.is_reachable_from_outside_hierarchy(definition))
+            }
+            // A library's name reaches no private member, not even within the
+            // library.
+            MemberContext::LibraryName { .. } => {
+                !definition.is_private() && definition.is_contract_member_usable_in_expression()
             }
             MemberContext::None
             | MemberContext::BuiltIn(_)
@@ -479,40 +494,25 @@ impl Pass<'_> {
                     .function_type_with_call_mode(function_type.clone(), call_mode);
             }
 
-            if is_delegate_called && self.is_library_type_name(receiver_type_id) {
-                return self.types.function_type_with_call_mode(
-                    function_type.clone(),
-                    CallMode::Delegate { bound: false },
-                );
-            }
-
-            if let MemberContext::ContractName {
-                definition_id,
-                is_foreign,
-                ..
-            } = context
-                && let Some(declaration_type_id) = self.as_foreign_function_declaration_type(
-                    definition_id,
-                    is_foreign,
-                    function_type.definition_id,
-                )
-            {
-                return declaration_type_id;
+            match context {
+                MemberContext::LibraryName { .. } if is_delegate_called => {
+                    return self.types.function_type_with_call_mode(
+                        function_type.clone(),
+                        CallMode::Delegate { bound: false },
+                    );
+                }
+                MemberContext::ContractName { is_foreign, .. } => {
+                    if let Some(declaration_type_id) = self.as_foreign_function_declaration_type(
+                        is_foreign,
+                        function_type.definition_id,
+                    ) {
+                        return declaration_type_id;
+                    }
+                }
+                _ => {}
             }
         }
         type_id
-    }
-
-    /// Whether `type_id` is the type of a library's name, eg. `L` in `L.f`.
-    fn is_library_type_name(&self, type_id: TypeId) -> bool {
-        matches!(
-            self.types.get_type_by_id(type_id),
-            Type::UserMetaType(UserMetaType { definition_id })
-                if matches!(
-                    self.binder.find_definition_by_id(*definition_id),
-                    Some(Definition::Library(_))
-                )
-        )
     }
 
     /// Returns the user meta type of a function's definition when reaching the
@@ -520,20 +520,12 @@ impl Pass<'_> {
     /// a non-callable declaration with no mobile type: external functions
     /// always, and public functions of a *foreign* contract. Internal/private
     /// functions reached the same way stay normal callables (qualified base
-    /// calls), as do members of library type names (`L.f`).
+    /// calls).
     fn as_foreign_function_declaration_type(
         &mut self,
-        type_name_id: NodeId,
         is_foreign: bool,
         function_definition_id: Option<NodeId>,
     ) -> Option<TypeId> {
-        if !matches!(
-            self.binder.find_definition_by_id(type_name_id),
-            Some(Definition::Contract(_) | Definition::Interface(_))
-        ) {
-            return None;
-        }
-
         let definition_id = function_definition_id?;
         let Some(Definition::Function(function_definition)) =
             self.binder.find_definition_by_id(definition_id)
