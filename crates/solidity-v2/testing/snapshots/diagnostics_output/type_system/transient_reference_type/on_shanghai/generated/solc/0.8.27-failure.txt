@@ -1,0 +1,5 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[UnimplementedFeatureError 1834] Error: Transient data location is only supported for value types.

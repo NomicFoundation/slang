@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[Warning 5159] Warning: "selfdestruct" has been deprecated. The underlying opcode will eventually undergo breaking changes, and its use is not recommended.
+   ╭─[input.sol:9:9]
+   │
+ 9 │         selfdestruct(beneficiary);
+   │         ──────┬─────  
+   │               ╰─────── Warning occurred here.
+───╯

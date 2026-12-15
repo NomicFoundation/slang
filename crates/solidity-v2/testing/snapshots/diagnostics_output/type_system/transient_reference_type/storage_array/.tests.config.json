@@ -1,0 +1,9 @@
+{
+  "override_language_versions": {
+    "specifier": {
+      "type": "From",
+      "from": "0.8.27"
+    },
+    "reason": "The `transient` location parses from 0.8.27, so older versions only repeat the syntax-version error."
+  }
+}

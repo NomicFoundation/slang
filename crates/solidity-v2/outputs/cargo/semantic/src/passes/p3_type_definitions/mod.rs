@@ -1,6 +1,9 @@
 use slang_solidity_v2_common::collections::Set;
 use slang_solidity_v2_common::diagnostics::DiagnosticCollection;
-use slang_solidity_v2_common::diagnostics::kinds::type_system::TypeTooLargeForStorage;
+use slang_solidity_v2_common::diagnostics::kinds::type_system::{
+    TransientReferenceType, TransientStorageUnsupportedTarget, TypeTooLargeForStorage,
+};
+use slang_solidity_v2_common::evm_targets::EvmTarget;
 use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_common::versions::LanguageVersion;
 use slang_solidity_v2_ir::ir;
@@ -30,6 +33,7 @@ pub fn run(
     files: &[impl SemanticFile],
     binder: &mut Binder,
     language_version: LanguageVersion,
+    evm_target: EvmTarget,
     types: &mut TypeRegistry,
     file_node_mapper: &FileNodeMapper,
     diagnostics: &mut DiagnosticCollection,
@@ -39,6 +43,7 @@ pub fn run(
             file,
             binder,
             language_version,
+            evm_target,
             types,
             file_node_mapper,
             diagnostics,
@@ -55,6 +60,7 @@ pub fn run(
             file,
             binder,
             language_version,
+            evm_target,
             types,
             file_node_mapper,
             diagnostics,
@@ -67,6 +73,7 @@ struct Pass<'a> {
     scope_stack: ScopeStack,
     binder: &'a mut Binder,
     language_version: LanguageVersion,
+    evm_target: EvmTarget,
     types: &'a mut TypeRegistry,
     file_node_mapper: &'a FileNodeMapper,
     diagnostics: &'a mut DiagnosticCollection,
@@ -91,6 +98,7 @@ impl<'a> Pass<'a> {
         file: &'a impl SemanticFile,
         binder: &'a mut Binder,
         language_version: LanguageVersion,
+        evm_target: EvmTarget,
         types: &'a mut TypeRegistry,
         file_node_mapper: &'a FileNodeMapper,
         diagnostics: &'a mut DiagnosticCollection,
@@ -99,6 +107,7 @@ impl<'a> Pass<'a> {
             scope_stack: ScopeStack::default(),
             binder,
             language_version,
+            evm_target,
             types,
             file_node_mapper,
             diagnostics,
@@ -116,10 +125,12 @@ impl<'a> Pass<'a> {
     // fields typed already, thus why this cannot happen concurrently with the
     // typing of the definitions in the main pass. `storage_registered_structs`
     // carries the structs already handled across files.
+    #[allow(clippy::too_many_arguments)]
     fn visit_file_state_variables(
         file: &'a impl SemanticFile,
         binder: &'a mut Binder,
         language_version: LanguageVersion,
+        evm_target: EvmTarget,
         types: &'a mut TypeRegistry,
         file_node_mapper: &'a FileNodeMapper,
         diagnostics: &'a mut DiagnosticCollection,
@@ -129,6 +140,7 @@ impl<'a> Pass<'a> {
             scope_stack: ScopeStack::default(),
             binder,
             language_version,
+            evm_target,
             types,
             file_node_mapper,
             diagnostics,
@@ -167,6 +179,32 @@ impl<'a> Pass<'a> {
                 let Some(type_id) = self.binder.node_typing(node_id).as_type_id() else {
                     continue;
                 };
+
+                let is_transient = matches!(
+                    state_var_definition.attributes.mutability,
+                    ir::StateVariableMutability::Transient
+                );
+                // Below 0.8.27 the `transient` keyword is not parsed yet
+                // (__TRANSIENT_KEYWORD_VERSION__), so the declaration already
+                // failed the syntax-version check and gets no extra error.
+                if is_transient && self.language_version >= LanguageVersion::V0_8_27 {
+                    if self.evm_target < EvmTarget::Cancun {
+                        // The transient storage opcodes exist only from
+                        // Cancun on (__TRANSIENT_STORAGE_EVM_TARGET__), so
+                        // the declaration itself is an error on an older
+                        // target.
+                        self.push_diagnostic(
+                            state_var_definition,
+                            TransientStorageUnsupportedTarget,
+                        );
+                    }
+
+                    if self.types.get_type_by_id(type_id).is_reference_type() {
+                        // Transient storage holds single words, so only
+                        // value types live there.
+                        self.push_diagnostic(state_var_definition, TransientReferenceType);
+                    }
+                }
 
                 if matches!(
                     state_var_definition.attributes.mutability,

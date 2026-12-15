@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/deprecated-selfdestruct] Warning: 'selfdestruct' is deprecated, and the underlying opcode will eventually undergo breaking changes.
+   ╭─[input.sol:6:9]
+   │
+ 6 │         selfdestruct(address(0));
+   │         ──────┬─────  
+   │               ╰─────── Warning occurred here.
+───╯
+
+[type-system/invalid-argument-type] Error: Invalid type for argument: it does not implicitly convert to the parameter's type.
+   ╭─[input.sol:6:22]
+   │
+ 6 │         selfdestruct(address(0));
+   │                      ─────┬────  
+   │                           ╰────── Error occurred here.
+───╯

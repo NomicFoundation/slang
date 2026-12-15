@@ -1954,26 +1954,10 @@ mod resolution {
         }
 
         #[test]
-        fn block_difficulty() -> Result<()> {
-            run(
-                "resolution/incompatible_built_in_target",
-                "block_difficulty",
-            )
-        }
-
-        #[test]
         fn block_prevrandao() -> Result<()> {
             run(
                 "resolution/incompatible_built_in_target",
                 "block_prevrandao",
-            )
-        }
-
-        #[test]
-        fn block_prevrandao_pre_paris() -> Result<()> {
-            run(
-                "resolution/incompatible_built_in_target",
-                "block_prevrandao_pre_paris",
             )
         }
 
@@ -3564,6 +3548,15 @@ mod semantic {
         }
     }
 
+    mod block_prevrandao_not_supported {
+        use super::*;
+
+        #[test]
+        fn basic() -> Result<()> {
+            run("semantic/block_prevrandao_not_supported", "basic")
+        }
+    }
+
     mod bytecode_cycles {
         use super::*;
 
@@ -4021,6 +4014,29 @@ mod semantic {
         #[test]
         fn self_inheritance() -> Result<()> {
             run("semantic/cyclic_inheritance", "self_inheritance")
+        }
+    }
+
+    mod deprecated_block_difficulty {
+        use super::*;
+
+        #[test]
+        fn basic() -> Result<()> {
+            run("semantic/deprecated_block_difficulty", "basic")
+        }
+
+        #[test]
+        fn on_london() -> Result<()> {
+            run("semantic/deprecated_block_difficulty", "on_london")
+        }
+    }
+
+    mod deprecated_selfdestruct {
+        use super::*;
+
+        #[test]
+        fn basic() -> Result<()> {
+            run("semantic/deprecated_selfdestruct", "basic")
         }
     }
 
@@ -9020,6 +9036,48 @@ mod type_system {
         #[test]
         fn abi_encode_with_signature() -> Result<()> {
             run("type_system/too_few_arguments", "abi_encode_with_signature")
+        }
+    }
+
+    mod transient_reference_type {
+        use super::*;
+
+        #[test]
+        fn on_shanghai() -> Result<()> {
+            run("type_system/transient_reference_type", "on_shanghai")
+        }
+
+        #[test]
+        fn other_reference_types() -> Result<()> {
+            run(
+                "type_system/transient_reference_type",
+                "other_reference_types",
+            )
+        }
+
+        #[test]
+        fn storage_array() -> Result<()> {
+            run("type_system/transient_reference_type", "storage_array")
+        }
+    }
+
+    mod transient_storage_unsupported_target {
+        use super::*;
+
+        #[test]
+        fn value_type() -> Result<()> {
+            run(
+                "type_system/transient_storage_unsupported_target",
+                "value_type",
+            )
+        }
+
+        #[test]
+        fn value_type_on_cancun() -> Result<()> {
+            run(
+                "type_system/transient_storage_unsupported_target",
+                "value_type_on_cancun",
+            )
         }
     }
 

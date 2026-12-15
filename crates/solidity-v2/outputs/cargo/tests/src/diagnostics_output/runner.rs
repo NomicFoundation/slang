@@ -109,6 +109,21 @@ fn compare_outcomes(
         assert_eq!(slang.version, solc.version);
         assert_eq!(slang.target, solc.target);
 
+        // A target beyond what the version can select is rejected by solc
+        // outright, so slang's behavior at such a cell is pinned on its own.
+        // The assertion keeps `newest_selectable_evm_target` honest against
+        // the solc run.
+        if case.evm_target > case.language_version.newest_selectable_evm_target() {
+            assert_eq!(
+                solc.status,
+                crate::snapshots::SnapshotStatus::Failure,
+                "solc accepted EVM target {target} at {version}, which \
+                 `newest_selectable_evm_target` claims is not selectable.",
+                target = case.evm_target,
+                version = case.language_version,
+            );
+        }
+
         let expected_divergence = case.expected_solc_divergence;
         let found_divergence = slang.status != solc.status;
 

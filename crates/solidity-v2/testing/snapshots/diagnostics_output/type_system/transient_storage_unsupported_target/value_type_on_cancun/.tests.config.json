@@ -1,0 +1,13 @@
+{
+  "override_language_versions": {
+    "specifier": {
+      "type": "From",
+      "from": "0.8.27"
+    },
+    "reason": "The `transient` location parses from 0.8.27, so older versions cannot run this matrix."
+  },
+  "override_evm_target": {
+    "value": "Cancun",
+    "reason": "Cancun is the oldest target with transient storage, so the declaration is accepted at every cell."
+  }
+}

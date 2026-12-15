@@ -8,6 +8,13 @@ Diagnostics:
     │                      ────┬───  
     │                          ╰───── Error occurred here.
 ────╯
+[semantic/deprecated-selfdestruct] Warning: 'selfdestruct' is deprecated. Since EIP-6780 the opcode only transfers the contract's Ether and no longer deletes its code and data, unless executed in the transaction that created the contract.
+    ╭─[input.sol:31:9]
+    │
+ 31 │         selfdestruct(payable(address(0x0)));
+    │         ──────┬─────  
+    │               ╰─────── Warning occurred here.
+────╯
 
 ------------------------------------------------------------------------
 

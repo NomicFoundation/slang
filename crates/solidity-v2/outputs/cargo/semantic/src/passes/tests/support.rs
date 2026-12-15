@@ -241,6 +241,7 @@ impl<'a> AnalysisBuilder<'a> {
                 files,
                 &mut binder,
                 self.language_version,
+                self.evm_target,
                 &mut types,
                 &file_node_mapper,
                 diagnostics,

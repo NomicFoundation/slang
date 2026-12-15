@@ -1,10 +1,13 @@
 mod base_constructor_call_without_parentheses;
+mod block_prevrandao_not_supported;
 mod bytecode_dependency_validator_exhausted;
 mod cyclic_bytecode_dependency;
 mod cyclic_constant_definition;
 mod cyclic_constant_dependency;
 mod cyclic_dependency_validator_exhausted;
 mod cyclic_inheritance;
+mod deprecated_block_difficulty;
+mod deprecated_selfdestruct;
 mod linearisation_impossible;
 mod missing_override_specifier;
 mod overridable_kind;
@@ -40,12 +43,15 @@ mod yul_unsupported_reference;
 mod yul_unsupported_suffix;
 
 pub use base_constructor_call_without_parentheses::BaseConstructorCallWithoutParentheses;
+pub use block_prevrandao_not_supported::BlockPrevrandaoNotSupported;
 pub use bytecode_dependency_validator_exhausted::BytecodeDependencyValidatorExhausted;
 pub use cyclic_bytecode_dependency::CyclicBytecodeDependency;
 pub use cyclic_constant_definition::CyclicConstantDefinition;
 pub use cyclic_constant_dependency::CyclicConstantDependency;
 pub use cyclic_dependency_validator_exhausted::CyclicDependencyValidatorExhausted;
 pub use cyclic_inheritance::CyclicInheritance;
+pub use deprecated_block_difficulty::DeprecatedBlockDifficulty;
+pub use deprecated_selfdestruct::DeprecatedSelfdestruct;
 pub use linearisation_impossible::LinearisationImpossible;
 pub use missing_override_specifier::MissingOverrideSpecifier;
 pub use overridable_kind::OverridableKind;
@@ -93,6 +99,9 @@ define_diagnostic_kind! {
         /// A base constructor is invoked in a constructor's modifier list
         /// without parentheses.
         BaseConstructorCallWithoutParentheses(BaseConstructorCallWithoutParentheses),
+        /// `block.prevrandao` on an EVM target older than Paris, where the
+        /// opcode still returns the difficulty.
+        BlockPrevrandaoNotSupported(BlockPrevrandaoNotSupported),
         /// Contract bytecode dependency graph traversal exceeded the depth
         /// limit.
         BytecodeDependencyValidatorExhausted(BytecodeDependencyValidatorExhausted),
@@ -108,6 +117,12 @@ define_diagnostic_kind! {
         CyclicDependencyValidatorExhausted(CyclicDependencyValidatorExhausted),
         /// A contract's or interface's inheritance hierarchy contains a cycle.
         CyclicInheritance(CyclicInheritance),
+        /// `block.difficulty` on a Paris or newer EVM target, where the
+        /// opcode returns the beacon-chain randomness.
+        DeprecatedBlockDifficulty(DeprecatedBlockDifficulty),
+        /// A reference to the deprecated `selfdestruct` built-in, emitted
+        /// from 0.8.18.
+        DeprecatedSelfdestruct(DeprecatedSelfdestruct),
         /// The inheritance hierarchy cannot be linearised into a consistent
         /// method resolution order.
         LinearisationImpossible(LinearisationImpossible),

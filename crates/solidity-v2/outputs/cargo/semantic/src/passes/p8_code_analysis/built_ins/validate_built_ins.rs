@@ -5,6 +5,9 @@ use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
     IncompatibleBuiltInTarget, IncompatibleBuiltInVersion,
 };
+use slang_solidity_v2_common::diagnostics::kinds::semantic::{
+    BlockPrevrandaoNotSupported, DeprecatedBlockDifficulty, DeprecatedSelfdestruct,
+};
 use slang_solidity_v2_common::evm_targets::EvmTarget;
 use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_common::versions::LanguageVersion;
@@ -48,16 +51,45 @@ impl<'a> BuiltInValidator<'a> {
     ) {
         let (versions, targets) = built_in_specifiers(built_in);
 
+        let mut is_available = true;
         if let Some(compatible_in) = versions
             && !compatible_in.contains(self.language_version)
         {
             self.report(node_id, range, IncompatibleBuiltInVersion { compatible_in });
+            is_available = false;
         }
 
         if let Some(compatible_in) = targets
             && !compatible_in.contains(self.evm_target)
         {
             self.report(node_id, range, IncompatibleBuiltInTarget { compatible_in });
+        }
+
+        // Deprecation warnings keyed on the two axes. They complement the
+        // availability checks above: an available built-in can still be
+        // deprecated or behave differently on the configured target. A
+        // reference that already failed availability gets no extra warning.
+        if !is_available {
+            return;
+        }
+
+        match built_in {
+            InternalBuiltIn::Selfdestruct if self.language_version >= LanguageVersion::V0_8_18 => {
+                self.report(
+                    node_id,
+                    range,
+                    DeprecatedSelfdestruct {
+                        eip6780: self.language_version >= LanguageVersion::V0_8_24,
+                    },
+                );
+            }
+            InternalBuiltIn::BlockDifficulty if self.evm_target >= EvmTarget::Paris => {
+                self.report(node_id, range, DeprecatedBlockDifficulty);
+            }
+            InternalBuiltIn::BlockPrevrandao if self.evm_target < EvmTarget::Paris => {
+                self.report(node_id, range, BlockPrevrandaoNotSupported);
+            }
+            _ => {}
         }
     }
 

@@ -1,0 +1,13 @@
+{
+  "override_language_versions": {
+    "specifier": {
+      "type": "From",
+      "from": "0.8.27"
+    },
+    "reason": "The `transient` location parses from 0.8.27, and the overridden Shanghai target is not selectable before 0.8.20, so older versions cannot run this matrix."
+  },
+  "override_evm_target": {
+    "value": "Shanghai",
+    "reason": "Every version from 0.8.27 accepts Shanghai, and it is the newest target without transient storage, so both errors fire at every cell."
+  }
+}

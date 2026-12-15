@@ -717,12 +717,15 @@ impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub enum slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::BaseConstructorCallWithoutParentheses(slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::BlockPrevrandaoNotSupported(slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::BytecodeDependencyValidatorExhausted(slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::CyclicBytecodeDependency(slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicBytecodeDependency)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::CyclicConstantDefinition(slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicConstantDefinition)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::CyclicConstantDependency(slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicConstantDependency)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::CyclicDependencyValidatorExhausted(slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicDependencyValidatorExhausted)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::CyclicInheritance(slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicInheritance)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::DeprecatedBlockDifficulty(slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::DeprecatedSelfdestruct(slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::LinearisationImpossible(slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::MissingOverrideSpecifier(slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::OverrideChangesModifierSignature(slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature)
@@ -762,6 +765,8 @@ impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::sema
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind) -> bool
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicBytecodeDependency> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
@@ -774,6 +779,10 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic:
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicDependencyValidatorExhausted) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicInheritance> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicInheritance) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
@@ -906,6 +915,25 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted
@@ -1022,6 +1050,45 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicInheritance::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicInheritance::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicInheritance::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct::eip6780: bool
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible
@@ -3760,6 +3827,8 @@ pub slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnos
 pub slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::StringIndexAccess(slang_solidity_v2_common::diagnostics::kinds::type_system::StringIndexAccess)
 pub slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::StructWithMappingConstructed(slang_solidity_v2_common::diagnostics::kinds::type_system::StructWithMappingConstructed)
 pub slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::TooFewArguments(slang_solidity_v2_common::diagnostics::kinds::type_system::TooFewArguments)
+pub slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::TransientReferenceType(slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType)
+pub slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::TransientStorageUnsupportedTarget(slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget)
 pub slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::TypeTooLargeForStorage(slang_solidity_v2_common::diagnostics::kinds::type_system::TypeTooLargeForStorage)
 pub slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::UnknownNamedArgument(slang_solidity_v2_common::diagnostics::kinds::type_system::UnknownNamedArgument)
 pub slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::WriteToCalldata(slang_solidity_v2_common::diagnostics::kinds::type_system::WriteToCalldata)
@@ -3858,6 +3927,10 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_syst
 pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::StructWithMappingConstructed) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TooFewArguments> for slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::TooFewArguments) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType> for slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget> for slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TypeTooLargeForStorage> for slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind
@@ -4709,6 +4782,44 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TooFewArguments::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TooFewArguments::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TooFewArguments::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType> for slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget> for slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::type_system::TypeTooLargeForStorage
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::type_system::TypeTooLargeForStorage
 pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TypeTooLargeForStorage::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::type_system::TypeTooLargeForStorage
@@ -4912,6 +5023,8 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolutio
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::ResolutionDiagnosticKind) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicBytecodeDependency> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
@@ -4924,6 +5037,10 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic:
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicDependencyValidatorExhausted) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicInheritance> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicInheritance) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
@@ -5260,6 +5377,10 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_syst
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::StructWithMappingConstructed) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TooFewArguments> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::TooFewArguments) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::type_system::TypeTooLargeForStorage> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
@@ -5462,6 +5583,10 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BlockPrevrandaoNotSupported::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted::message(&self) -> alloc::string::String
@@ -5486,6 +5611,14 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicInheritance::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicInheritance::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicInheritance::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedBlockDifficulty::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::DeprecatedSelfdestruct::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible::message(&self) -> alloc::string::String
@@ -6158,6 +6291,14 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TooFewArguments::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TooFewArguments::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TooFewArguments::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientReferenceType::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TransientStorageUnsupportedTarget::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind::message(&self) -> alloc::string::String
@@ -6618,6 +6759,8 @@ pub const slang_solidity_v2_common::versions::LanguageVersion::EARLIEST: Self
 pub const slang_solidity_v2_common::versions::LanguageVersion::LATEST: Self
 impl slang_solidity_v2_common::versions::LanguageVersion
 pub const fn slang_solidity_v2_common::versions::LanguageVersion::default_evm_target(self) -> slang_solidity_v2_common::evm_targets::EvmTarget
+impl slang_solidity_v2_common::versions::LanguageVersion
+pub const fn slang_solidity_v2_common::versions::LanguageVersion::newest_selectable_evm_target(self) -> slang_solidity_v2_common::evm_targets::EvmTarget
 impl core::clone::Clone for slang_solidity_v2_common::versions::LanguageVersion
 pub fn slang_solidity_v2_common::versions::LanguageVersion::clone(&self) -> slang_solidity_v2_common::versions::LanguageVersion
 impl core::cmp::Eq for slang_solidity_v2_common::versions::LanguageVersion

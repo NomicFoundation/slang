@@ -1185,6 +1185,7 @@ language_v2_macros::compile!(Language(
                                 ),
                                 Keyword(
                                     name = TransientKeyword,
+                                    // __TRANSIENT_KEYWORD_VERSION__
                                     enabled = From("0.8.27"),
                                     reserved = Never,
                                     scanner = Atom("transient")
@@ -2176,6 +2177,7 @@ SpecialStateVariableAttribute: StateVariableAttribute = {
                                         EnumVariant(reference = ImmutableKeyword),
                                         EnumVariant(
                                             reference = TransientKeyword,
+                                            // __TRANSIENT_KEYWORD_VERSION__
                                             enabled = From("0.8.27")
                                         )
                                     ]
@@ -4995,11 +4997,13 @@ IdentifierPathTailElement: (Period, IdentifierPathElement) = {
                         BuiltInDefinition(
                             name = YulTload,
                             enabled = From("0.8.24"),
+                            // __TRANSIENT_STORAGE_EVM_TARGET__
                             evm_enabled = From(Cancun)
                         ),
                         BuiltInDefinition(
                             name = YulTstore,
                             enabled = From("0.8.24"),
+                            // __TRANSIENT_STORAGE_EVM_TARGET__
                             evm_enabled = From(Cancun)
                         ),
                         BuiltInDefinition(name = YulXor)

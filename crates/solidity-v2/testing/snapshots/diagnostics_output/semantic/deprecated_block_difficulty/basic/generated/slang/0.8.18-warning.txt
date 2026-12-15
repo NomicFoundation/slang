@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/deprecated-block-difficulty] Warning: Since the merge 'block.difficulty' is replaced by 'block.prevrandao' and returns a random number based on the beacon chain.
+    ╭─[input.sol:11:22]
+    │
+ 11 │         return block.difficulty;
+    │                      ─────┬────  
+    │                           ╰────── Warning occurred here.
+────╯

@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/block-prevrandao-not-supported] Warning: 'block.prevrandao' is not available before the Paris hard fork and reads the difficulty instead.
+    ╭─[input.sol:10:22]
+    │
+ 10 │         return block.prevrandao;
+    │                      ─────┬────  
+    │                           ╰────── Warning occurred here.
+────╯

@@ -1,0 +1,13 @@
+{
+  "override_language_versions": {
+    "specifier": {
+      "type": "From",
+      "from": "0.8.18"
+    },
+    "reason": "Below 0.8.18 the default target is already pre-Paris, covered by the basic case, and London is not selectable before 0.8.7."
+  },
+  "override_evm_target": {
+    "value": "London",
+    "reason": "London is the newest pre-Paris target, so the warning must stay silent at every cell."
+  }
+}

@@ -109,6 +109,7 @@ impl SemanticContext {
             files,
             &mut binder,
             language_version,
+            evm_target,
             &mut types,
             &file_node_mapper,
             diagnostics,

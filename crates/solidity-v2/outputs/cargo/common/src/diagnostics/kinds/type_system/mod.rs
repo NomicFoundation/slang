@@ -41,6 +41,8 @@ mod storage_layout_base_past_end;
 mod string_index_access;
 mod struct_with_mapping_constructed;
 mod too_few_arguments;
+mod transient_reference_type;
+mod transient_storage_unsupported_target;
 mod type_too_large_for_storage;
 mod unknown_named_argument;
 mod write_to_calldata;
@@ -93,6 +95,8 @@ pub use storage_layout_base_past_end::StorageLayoutBasePastEnd;
 pub use string_index_access::StringIndexAccess;
 pub use struct_with_mapping_constructed::StructWithMappingConstructed;
 pub use too_few_arguments::TooFewArguments;
+pub use transient_reference_type::TransientReferenceType;
+pub use transient_storage_unsupported_target::TransientStorageUnsupportedTarget;
 pub use type_too_large_for_storage::TypeTooLargeForStorage;
 pub use unknown_named_argument::UnknownNamedArgument;
 pub use write_to_calldata::{CalldataWriteKind, WriteToCalldata};
@@ -175,6 +179,12 @@ define_diagnostic_kind! {
         /// A call passes fewer arguments than the leading parameters of a
         /// callee that takes any number of arguments after them.
         TooFewArguments(TooFewArguments),
+        /// A transient state variable has a reference type, rejected at
+        /// every language version.
+        TransientReferenceType(TransientReferenceType),
+        /// A transient state variable on an EVM target older than Cancun,
+        /// which has no transient storage opcodes.
+        TransientStorageUnsupportedTarget(TransientStorageUnsupportedTarget),
         /// An argument of a call does not implicitly convert to the type of its
         /// parameter.
         InvalidArgumentType(InvalidArgumentType),

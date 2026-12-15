@@ -1,0 +1,43 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 5
+
+[type-system/transient-reference-type] Error: The transient data location only supports value types.
+    ╭─[input.sol:12:5]
+    │
+ 12 │     string transient s;
+    │     ─────────┬─────────  
+    │              ╰─────────── Error occurred here.
+────╯
+
+[type-system/transient-reference-type] Error: The transient data location only supports value types.
+    ╭─[input.sol:13:5]
+    │
+ 13 │     bytes transient b;
+    │     ─────────┬────────  
+    │              ╰────────── Error occurred here.
+────╯
+
+[type-system/transient-reference-type] Error: The transient data location only supports value types.
+    ╭─[input.sol:14:5]
+    │
+ 14 │     mapping(uint256 => uint256) transient m;
+    │     ────────────────────┬───────────────────  
+    │                         ╰───────────────────── Error occurred here.
+────╯
+
+[type-system/transient-reference-type] Error: The transient data location only supports value types.
+    ╭─[input.sol:15:5]
+    │
+ 15 │     S transient st;
+    │     ───────┬───────  
+    │            ╰───────── Error occurred here.
+────╯
+
+[type-system/transient-reference-type] Error: The transient data location only supports value types.
+    ╭─[input.sol:16:5]
+    │
+ 16 │     uint256[3] transient f;
+    │     ───────────┬───────────  
+    │                ╰───────────── Error occurred here.
+────╯

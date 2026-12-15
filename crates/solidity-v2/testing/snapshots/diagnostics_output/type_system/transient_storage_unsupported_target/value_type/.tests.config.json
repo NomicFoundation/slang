@@ -1,0 +1,23 @@
+{
+  "override_language_versions": {
+    "specifier": {
+      "type": "From",
+      "from": "0.8.27"
+    },
+    "reason": "The `transient` location parses from 0.8.27, and the overridden Shanghai target is not selectable before 0.8.20, so older versions cannot run this matrix."
+  },
+  "override_evm_target": {
+    "value": "Shanghai",
+    "reason": "Every version from 0.8.27 accepts Shanghai, and it is the newest target without transient storage, so the error fires at every cell."
+  },
+  "expected_solc_divergence": [
+    {
+      "specifier": {
+        "type": "Range",
+        "from": "0.8.27",
+        "till": "0.8.28"
+      },
+      "reason": "solc 0.8.27 accepts the declaration during analysis and rejects it only in code generation, on every target. solc 0.8.28 moved the target check into analysis as `DeclarationError 7985`. Slang rejects the declaration in analysis from 0.8.27 on, which is stricter than solc 0.8.27 on purpose."
+    }
+  ]
+}

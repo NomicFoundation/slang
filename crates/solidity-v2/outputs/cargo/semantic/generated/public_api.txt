@@ -624,6 +624,7 @@ pub fn slang_solidity_v2_semantic::types::Type::data_location(&self) -> core::op
 pub fn slang_solidity_v2_semantic::types::Type::is_contract_or_interface(&self) -> bool
 pub fn slang_solidity_v2_semantic::types::Type::is_inherited_location(&self) -> bool
 pub fn slang_solidity_v2_semantic::types::Type::is_literal_number(&self) -> bool
+pub fn slang_solidity_v2_semantic::types::Type::is_reference_type(&self) -> bool
 pub fn slang_solidity_v2_semantic::types::Type::number_value(&self) -> core::option::Option<slang_solidity_v2_semantic::types::Number>
 impl slang_solidity_v2_semantic::types::Type
 pub fn slang_solidity_v2_semantic::types::Type::from_bytes_keyword(&str, core::option::Option<slang_solidity_v2_semantic::types::DataLocation>) -> core::option::Option<Self>

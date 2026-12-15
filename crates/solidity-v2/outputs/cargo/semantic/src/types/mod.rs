@@ -432,6 +432,12 @@ impl ImplicitlyConvertible<DataLocation> for DataLocation {
 }
 
 impl Type {
+    /// Whether the type is a reference type: one that lives in a data
+    /// location rather than directly in a word.
+    pub fn is_reference_type(&self) -> bool {
+        self.data_location().is_some()
+    }
+
     pub fn data_location(&self) -> Option<DataLocation> {
         match self {
             Self::Array(ArrayType { location, .. })

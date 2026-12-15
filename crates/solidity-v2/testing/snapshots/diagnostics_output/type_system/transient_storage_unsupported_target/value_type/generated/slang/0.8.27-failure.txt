@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[type-system/transient-storage-unsupported-target] Error: Transient storage is not supported by EVM targets older than Cancun.
+   ╭─[input.sol:8:5]
+   │
+ 8 │     uint256 transient value;
+   │     ────────────┬───────────  
+   │                 ╰───────────── Error occurred here.
+───╯
