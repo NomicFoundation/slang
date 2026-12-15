@@ -844,6 +844,14 @@ mod resolution {
         }
 
         #[test]
+        fn member_of_this_in_free_function() -> Result<()> {
+            run(
+                "resolution/identifier_not_found",
+                "member_of_this_in_free_function",
+            )
+        }
+
+        #[test]
         fn private_inherited_function() -> Result<()> {
             run(
                 "resolution/identifier_not_found",
@@ -2324,6 +2332,14 @@ mod resolution {
         }
 
         #[test]
+        fn attached_function_via_contract_name() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "attached_function_via_contract_name",
+            )
+        }
+
+        #[test]
         fn attached_memory_array_to_storage_parameter() -> Result<()> {
             run(
                 "resolution/member_not_found",
@@ -2413,6 +2429,14 @@ mod resolution {
         }
 
         #[test]
+        fn external_function_via_this_in_library() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "external_function_via_this_in_library",
+            )
+        }
+
+        #[test]
         fn inherited_function_via_contract_name() -> Result<()> {
             run(
                 "resolution/member_not_found",
@@ -2425,6 +2449,14 @@ mod resolution {
             run(
                 "resolution/member_not_found",
                 "inherited_function_via_interface_name",
+            )
+        }
+
+        #[test]
+        fn inherited_internal_function_via_this() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "inherited_internal_function_via_this",
             )
         }
 
@@ -2623,10 +2655,26 @@ mod resolution {
         }
 
         #[test]
+        fn private_function_via_this_in_library() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "private_function_via_this_in_library",
+            )
+        }
+
+        #[test]
         fn private_state_variable_via_base_contract_name() -> Result<()> {
             run(
                 "resolution/member_not_found",
                 "private_state_variable_via_base_contract_name",
+            )
+        }
+
+        #[test]
+        fn public_function_via_this_in_library() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "public_function_via_this_in_library",
             )
         }
 
