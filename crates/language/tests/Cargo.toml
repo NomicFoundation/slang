@@ -9,7 +9,6 @@ publish = false
 infra_utils = { workspace = true }
 language_definition = { workspace = true }
 language_macros = { workspace = true }
-rayon = { workspace = true }
 semver = { workspace = true }
 trybuild = { workspace = true }
 
