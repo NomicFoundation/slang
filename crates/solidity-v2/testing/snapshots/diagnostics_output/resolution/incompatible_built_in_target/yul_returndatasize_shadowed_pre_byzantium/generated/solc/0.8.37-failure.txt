@@ -1,0 +1,13 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[Warning <no-code>] Warning: Support for EVM versions older than london is deprecated and will be removed in the future.
+
+[TypeError 4778] Error: The "returndatasize" instruction is only available for Byzantium-compatible VMs (you are currently compiling for "__CURRENT_SOLC_EVM_VERSION__").
+    ╭─[input.sol:12:13]
+    │
+ 12 │             returndatasize()
+    │             ───────┬──────  
+    │                    ╰──────── Error occurred here.
+────╯

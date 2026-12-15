@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[Warning 8261] Warning: Variable is shadowed in inline assembly by an instruction of the same name
+   ╭─[input.sol:6:9]
+   │
+ 6 │         uint returndatasize;
+   │         ─────────┬─────────  
+   │                  ╰─────────── Warning occurred here.
+───╯
+
+[TypeError 4778] Error: The "returndatasize" instruction is only available for Byzantium-compatible VMs (you are currently compiling for "__CURRENT_SOLC_EVM_VERSION__").
+    ╭─[input.sol:12:13]
+    │
+ 12 │             returndatasize()
+    │             ───────┬──────  
+    │                    ╰──────── Error occurred here.
+────╯
