@@ -8,6 +8,13 @@ Diagnostics:
     │                         ─────┬─────  
     │                              ╰─────── Error occurred here.
 ────╯
+[semantic/difficulty-deprecated-by-prevrandao] Warning: Since the Paris hard fork `block.difficulty` is replaced by `block.prevrandao` and returns a random number based on the beacon chain.
+    ╭─[input.sol:14:25]
+    │
+ 14 │         uint v5 = block.difficulty;
+    │                         ─────┬────  
+    │                              ╰────── Warning occurred here.
+────╯
 
 ------------------------------------------------------------------------
 

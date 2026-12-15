@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[type-system/transient-reference-type] Error: The transient data location only supports value types.
+   ╭─[input.sol:7:5]
+   │
+ 7 │     uint256[] transient ts;
+   │     ───────────┬───────────  
+   │                ╰───────────── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was introduced in version '0.8.27'.
+   ╭─[input.sol:7:15]
+   │
+ 7 │     uint256[] transient ts;
+   │               ────┬────  
+   │                   ╰────── Error occurred here.
+───╯

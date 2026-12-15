@@ -13,7 +13,7 @@ pub fn parse_evm_target_name(name: &str) -> Option<EvmTarget> {
 
 #[cfg(test)]
 mod tests {
-    use infra_utils::solc::default_evm_version;
+    use infra_utils::solc::{default_evm_version, newest_selectable_evm_version};
     use slang_solidity_v2_common::versions::LanguageVersion;
 
     use super::*;
@@ -37,6 +37,17 @@ mod tests {
             assert_eq!(
                 Some(version.default_evm_target()),
                 parse_evm_target_name(default_evm_version(&version.into())),
+                "{version}"
+            );
+        }
+    }
+
+    #[test]
+    fn newest_selectable_evm_targets_match_solc() {
+        for &version in LanguageVersion::ALL {
+            assert_eq!(
+                Some(version.newest_selectable_evm_target()),
+                parse_evm_target_name(newest_selectable_evm_version(&version.into())),
                 "{version}"
             );
         }

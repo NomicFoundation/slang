@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/deprecated-selfdestruct] Warning: `selfdestruct` is deprecated. Since the Cancun hard fork the opcode only transfers the contract's Ether and no longer deletes its code and data, unless executed in the transaction that created the contract (EIP-6780).
+   ╭─[input.sol:9:9]
+   │
+ 9 │         selfdestruct(beneficiary);
+   │         ──────┬─────  
+   │               ╰─────── Warning occurred here.
+───╯

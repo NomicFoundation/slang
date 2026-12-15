@@ -50,3 +50,27 @@ pub fn default_evm_version(version: &Version) -> &'static str {
         ),
     }
 }
+
+/// Returns the newest `evmVersion` that `solc` accepts via `--evm-version`
+/// (or the `evmVersion` setting) for the given Solidity compiler version.
+/// The oldest accepted version never changes (`homestead` at every release),
+/// so this single bound describes the whole accepted range. Experimental
+/// targets count: `solc` accepts them like any released one.
+///
+/// Note: it uses the same 'camelCase' casing as 'solc' JSON API.
+pub fn newest_selectable_evm_version(version: &Version) -> &'static str {
+    match (version.major, version.minor, version.patch) {
+        (0, 8, 0..=6) => "berlin",
+        (0, 8, 7..=17) => "london",
+        (0, 8, 18..=19) => "paris",
+        (0, 8, 20..=23) => "shanghai",
+        (0, 8, 24..=26) => "cancun",
+        (0, 8, 27..=28) => "prague",
+        (0, 8, 29..=35) => "osaka",
+        (0, 8, 36..=39) => "amsterdam",
+
+        _ => panic!(
+            "Unrecognized solc version '{version}'. Please add it to `newest_selectable_evm_version()`."
+        ),
+    }
+}

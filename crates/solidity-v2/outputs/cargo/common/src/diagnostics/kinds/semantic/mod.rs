@@ -5,6 +5,8 @@ mod cyclic_constant_definition;
 mod cyclic_constant_dependency;
 mod cyclic_dependency_validator_exhausted;
 mod cyclic_inheritance;
+mod deprecated_selfdestruct;
+mod difficulty_deprecated_by_prevrandao;
 mod linearisation_impossible;
 mod missing_override_specifier;
 mod overridable_kind;
@@ -16,6 +18,7 @@ mod override_return_types_differ;
 mod override_visibility_differs;
 mod overriding_non_virtual_member;
 mod overriding_public_state_variable;
+mod prevrandao_not_supported;
 mod public_state_variable_overrides_non_external;
 mod recursive_struct;
 mod recursive_struct_validator_exhausted;
@@ -46,6 +49,8 @@ pub use cyclic_constant_definition::CyclicConstantDefinition;
 pub use cyclic_constant_dependency::CyclicConstantDependency;
 pub use cyclic_dependency_validator_exhausted::CyclicDependencyValidatorExhausted;
 pub use cyclic_inheritance::CyclicInheritance;
+pub use deprecated_selfdestruct::DeprecatedSelfdestruct;
+pub use difficulty_deprecated_by_prevrandao::DifficultyDeprecatedByPrevrandao;
 pub use linearisation_impossible::LinearisationImpossible;
 pub use missing_override_specifier::MissingOverrideSpecifier;
 pub use overridable_kind::OverridableKind;
@@ -57,6 +62,7 @@ pub use override_return_types_differ::OverrideReturnTypesDiffer;
 pub use override_visibility_differs::OverrideVisibilityDiffers;
 pub use overriding_non_virtual_member::OverridingNonVirtualMember;
 pub use overriding_public_state_variable::OverridingPublicStateVariable;
+pub use prevrandao_not_supported::PrevrandaoNotSupported;
 pub use public_state_variable_overrides_non_external::PublicStateVariableOverridesNonExternal;
 pub use recursive_struct::RecursiveStruct;
 pub use recursive_struct_validator_exhausted::RecursiveStructValidatorExhausted;
@@ -108,6 +114,15 @@ define_diagnostic_kind! {
         CyclicDependencyValidatorExhausted(CyclicDependencyValidatorExhausted),
         /// A contract's or interface's inheritance hierarchy contains a cycle.
         CyclicInheritance(CyclicInheritance),
+        /// A reference to the deprecated `selfdestruct` built-in (solc's
+        /// warning 5159, emitted from 0.8.18).
+        DeprecatedSelfdestruct(DeprecatedSelfdestruct),
+        /// `block.difficulty` on a Paris or newer EVM target, where the
+        /// opcode returns the beacon-chain randomness (solc's warning 8417).
+        DifficultyDeprecatedByPrevrandao(DifficultyDeprecatedByPrevrandao),
+        /// `block.prevrandao` on an EVM target older than Paris, where the
+        /// opcode still returns the difficulty (solc's warning 9432).
+        PrevrandaoNotSupported(PrevrandaoNotSupported),
         /// The inheritance hierarchy cannot be linearised into a consistent
         /// method resolution order.
         LinearisationImpossible(LinearisationImpossible),

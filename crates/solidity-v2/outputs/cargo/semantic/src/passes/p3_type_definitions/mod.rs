@@ -1,6 +1,8 @@
 use slang_solidity_v2_common::collections::Set;
 use slang_solidity_v2_common::diagnostics::DiagnosticCollection;
-use slang_solidity_v2_common::diagnostics::kinds::type_system::TypeTooLargeForStorage;
+use slang_solidity_v2_common::diagnostics::kinds::type_system::{
+    TransientReferenceType, TypeTooLargeForStorage,
+};
 use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_common::versions::LanguageVersion;
 use slang_solidity_v2_ir::ir;
@@ -167,6 +169,24 @@ impl<'a> Pass<'a> {
                 let Some(type_id) = self.binder.node_typing(node_id).as_type_id() else {
                     continue;
                 };
+
+                if matches!(
+                    state_var_definition.attributes.mutability,
+                    ir::StateVariableMutability::Transient
+                ) && matches!(
+                    self.types.get_type_by_id(type_id),
+                    Type::Array(_)
+                        | Type::ArraySlice(_)
+                        | Type::FixedSizeArray(_)
+                        | Type::Bytes(_)
+                        | Type::String(_)
+                        | Type::Mapping(_)
+                        | Type::Struct(_)
+                ) {
+                    // Transient storage holds single words: solc rejects a
+                    // reference type here at every language version.
+                    self.push_diagnostic(state_var_definition, TransientReferenceType);
+                }
 
                 if matches!(
                     state_var_definition.attributes.mutability,

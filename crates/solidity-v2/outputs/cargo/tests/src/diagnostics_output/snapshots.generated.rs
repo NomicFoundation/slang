@@ -4024,6 +4024,15 @@ mod semantic {
         }
     }
 
+    mod deprecated_selfdestruct {
+        use super::*;
+
+        #[test]
+        fn basic() -> Result<()> {
+            run("semantic/deprecated_selfdestruct", "basic")
+        }
+    }
+
     mod linearisation_impossible {
         use super::*;
 
@@ -9020,6 +9029,15 @@ mod type_system {
         #[test]
         fn abi_encode_with_signature() -> Result<()> {
             run("type_system/too_few_arguments", "abi_encode_with_signature")
+        }
+    }
+
+    mod transient_reference_type {
+        use super::*;
+
+        #[test]
+        fn storage_array() -> Result<()> {
+            run("type_system/transient_reference_type", "storage_array")
         }
     }
 

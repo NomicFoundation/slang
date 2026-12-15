@@ -1,5 +1,16 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
+Diagnostics:
+[semantic/deprecated-selfdestruct] Warning: `selfdestruct` is deprecated. Since the __CURRENT_SLANG_EVM_TARGET__ hard fork the opcode only transfers the contract's Ether and no longer deletes its code and data, unless executed in the transaction that created the contract (EIP-6780).
+    ╭─[input.sol:31:9]
+    │
+ 31 │         selfdestruct(payable(address(0x0)));
+    │         ──────┬─────  
+    │               ╰─────── Warning occurred here.
+────╯
+
+------------------------------------------------------------------------
+
 Definitions (25):
 - Def: #1 ["BuiltInsTest" @ input.sol:3:10] (contract)
 - Def: #2 ["testRequire" @ input.sol:4:14] (function, type: function () returns ())
