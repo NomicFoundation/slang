@@ -2381,6 +2381,14 @@ mod resolution {
         }
 
         #[test]
+        fn external_function_via_this_in_library() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "external_function_via_this_in_library",
+            )
+        }
+
+        #[test]
         fn inherited_function_via_contract_name() -> Result<()> {
             run(
                 "resolution/member_not_found",
@@ -2596,6 +2604,14 @@ mod resolution {
         #[test]
         fn private_function_via_this() -> Result<()> {
             run("resolution/member_not_found", "private_function_via_this")
+        }
+
+        #[test]
+        fn private_function_via_this_in_library() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "private_function_via_this_in_library",
+            )
         }
 
         #[test]
