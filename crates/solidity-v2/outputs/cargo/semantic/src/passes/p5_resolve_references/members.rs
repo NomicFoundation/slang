@@ -23,6 +23,7 @@ use crate::types::{
 /// | `BuiltIn`       | none                 |                            | no       | yes      | by selector |
 /// | `Super`         | the contract's bases | implemented functions      | no       | no       | as declared |
 /// | `ContractValue` | the linearisation    | externally visible members | yes      | no       | by selector |
+/// | `LibraryThis`   | the library          | none                       | no       | no       | by selector |
 /// | `ContractName`  | the contract itself  | non-private, fewer foreign | no       | no       | by selector |
 /// | `LibraryName`   | the library          | non-private                | no       | no       | by selector |
 /// | `Namespace`     | the enum or file     | all                        | no       | no       | by selector |
@@ -48,8 +49,7 @@ use crate::types::{
 #[derive(Clone, Copy)]
 pub(super) enum MemberContext {
     /// The operand has no members to look up. Either it did not resolve, or it
-    /// is a `new` expression, which has no members from 0.8.0, or it is `this`
-    /// in a library, which reaches none of the library's members.
+    /// is a `new` expression, which has no members from 0.8.0.
     None,
     /// The operand is a built-in, like `abi` or `msg`, and the access names one
     /// of its built-in members.
@@ -63,6 +63,11 @@ pub(super) enum MemberContext {
     /// the contract: functions as external, and state variables as their
     /// getters.
     ContractValue { type_id: TypeId, is_this: bool },
+    /// The operand is `this` in a library. The access names none of the
+    /// library's members, not even a public function, and no function attached
+    /// to the library's type. The library is searched all the same, so that a
+    /// rejected reference still names its member for tooling.
+    LibraryThis { type_id: TypeId },
     /// The operand is the name of a contract or interface, used as a value.
     /// The access names a member that the contract declares itself. When the
     /// contract is outside the hierarchy of the code naming it, `is_foreign`
@@ -101,6 +106,7 @@ impl MemberContext {
             | Self::LibraryName { type_id, .. }
             | Self::Namespace { type_id, .. }
             | Self::TypeName { type_id }
+            | Self::LibraryThis { type_id }
             | Self::Value { type_id } => Some(type_id),
             Self::None | Self::BuiltIn(_) | Self::Super { .. } => None,
         }
@@ -125,7 +131,7 @@ impl Pass<'_> {
                     type_id: *type_id,
                     is_this: true,
                 },
-                _ => MemberContext::None,
+                _ => MemberContext::LibraryThis { type_id: *type_id },
             },
             Typing::Resolved(type_id) => match self.types.get_type_by_id(*type_id) {
                 Type::Contract(_) | Type::Interface(_) => MemberContext::ContractValue {
@@ -213,6 +219,7 @@ impl Pass<'_> {
             // it is written in; which function runs depends on the contract
             // being compiled, see `SemanticContext::resolve_super`.
             MemberContext::Super { .. }
+            | MemberContext::LibraryThis { .. }
             | MemberContext::ContractName { .. }
             | MemberContext::LibraryName { .. } => {
                 Resolution::from(self.find_contract_members(context, symbol, true))
@@ -291,7 +298,8 @@ impl Pass<'_> {
                     .expect("a contract has a scope");
                 Some((scope_id, ContractsToSearch::After(contract_id)))
             }
-            MemberContext::ContractValue { is_this: true, .. } => {
+            MemberContext::ContractValue { is_this: true, .. }
+            | MemberContext::LibraryThis { .. } => {
                 let scope_id = self
                     .current_contract_scope_id()
                     .expect("`this` is typed only inside a contract");
@@ -335,6 +343,7 @@ impl Pass<'_> {
         match context {
             // `this` and a contract value reach what is externally visible.
             MemberContext::ContractValue { .. } => definition.is_externally_visible(),
+            MemberContext::LibraryThis { .. } => false,
             // `super` reaches the implemented functions of the bases, and
             // nothing else: not unimplemented functions, state variables,
             // constants, or type definitions.

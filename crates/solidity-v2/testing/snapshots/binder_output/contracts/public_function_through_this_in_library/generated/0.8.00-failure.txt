@@ -1,0 +1,46 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics:
+[resolution/member-not-found] Error: Member 'g' not found or not visible after argument-dependent lookup.
+    ╭─[input.sol:10:14]
+    │
+ 10 │         this.g;
+    │              ┬  
+    │              ╰── Error occurred here.
+────╯
+
+------------------------------------------------------------------------
+
+Definitions (3):
+- Def: #1 ["L" @ input.sol:6:9] (library)
+- Def: #2 ["g" @ input.sol:7:14] (function, type: function () returns ())
+- Def: #3 ["f" @ input.sol:9:14] (function, type: function () returns ())
+
+------------------------------------------------------------------------
+
+References (1):
+- Ref: ["g" @ input.sol:10:14] -> #2 (rejected)
+
+------------------------------------------------------------------------
+
+Unbound identifiers (0):
+
+------------------------------------------------------------------------
+
+Bindings: 
+    ╭─[input.sol:1:1]
+    │
+  6 │ library L {
+    │         ┬  
+    │         ╰── name: 1
+  7 │     function g() public pure {}
+    │              ┬  
+    │              ╰── name: 2
+    │ 
+  9 │     function f() public view {
+    │              ┬  
+    │              ╰── name: 3
+ 10 │         this.g;
+    │              ┬  
+    │              ╰── ref: 2 (rejected)
+────╯

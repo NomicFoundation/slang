@@ -458,6 +458,11 @@ mod contracts {
     }
 
     #[test]
+    fn public_function_through_this_in_library() -> Result<()> {
+        run("contracts", "public_function_through_this_in_library")
+    }
+
+    #[test]
     fn public_getter_and_inherited_function() -> Result<()> {
         run("contracts", "public_getter_and_inherited_function")
     }
