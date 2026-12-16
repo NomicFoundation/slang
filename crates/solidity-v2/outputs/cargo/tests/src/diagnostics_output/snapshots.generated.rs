@@ -8637,10 +8637,58 @@ mod type_system {
         }
 
         #[test]
+        fn inline_array_delete() -> Result<()> {
+            run(
+                "type_system/expression_not_an_lvalue",
+                "inline_array_delete",
+            )
+        }
+
+        #[test]
         fn inline_array_increment() -> Result<()> {
             run(
                 "type_system/expression_not_an_lvalue",
                 "inline_array_increment",
+            )
+        }
+
+        #[test]
+        fn inline_array_item_without_value() -> Result<()> {
+            run(
+                "type_system/expression_not_an_lvalue",
+                "inline_array_item_without_value",
+            )
+        }
+
+        #[test]
+        fn inline_array_items_without_common_type() -> Result<()> {
+            run(
+                "type_system/expression_not_an_lvalue",
+                "inline_array_items_without_common_type",
+            )
+        }
+
+        #[test]
+        fn inline_array_nested() -> Result<()> {
+            run(
+                "type_system/expression_not_an_lvalue",
+                "inline_array_nested",
+            )
+        }
+
+        #[test]
+        fn inline_array_tuple_component() -> Result<()> {
+            run(
+                "type_system/expression_not_an_lvalue",
+                "inline_array_tuple_component",
+            )
+        }
+
+        #[test]
+        fn inline_array_tuple_item() -> Result<()> {
+            run(
+                "type_system/expression_not_an_lvalue",
+                "inline_array_tuple_item",
             )
         }
 

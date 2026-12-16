@@ -193,17 +193,28 @@ impl Pass<'_> {
         }
     }
 
-    /// Records the tuples written through when `node` is written to, before
-    /// they are visited. A tuple is written component-wise, so this descends
-    /// through its components the way [`Self::check_lvalues_under`] does.
-    pub(super) fn mark_written_tuples(&mut self, node: &ir::Expression) {
-        if let ir::Expression::TupleExpression(tuple) = node {
-            self.written_tuples.insert(tuple.id());
-            for item in tuple.items.iter() {
-                if let Some(expression) = &item.expression {
-                    self.mark_written_tuples(expression);
+    /// Records the tuples and array literals written to when `node` is written
+    /// to, before they are visited. A tuple is written component-wise, so this
+    /// descends through its components the way [`Self::check_lvalues_under`]
+    /// does. The items of an array literal are written to with it, so this
+    /// descends through them too.
+    pub(super) fn mark_written(&mut self, node: &ir::Expression) {
+        match node {
+            ir::Expression::TupleExpression(tuple) => {
+                self.written.insert(tuple.id());
+                for item in tuple.items.iter() {
+                    if let Some(expression) = &item.expression {
+                        self.mark_written(expression);
+                    }
                 }
             }
+            ir::Expression::ArrayExpression(array) => {
+                self.written.insert(array.id());
+                for item in array.items.iter() {
+                    self.mark_written(item);
+                }
+            }
+            _ => {}
         }
     }
 
@@ -244,6 +255,11 @@ impl Pass<'_> {
                     self.check_lvalues_under(expression);
                 }
             }
+            return;
+        }
+        // An array literal is not a location, whatever its items are.
+        if let ir::Expression::ArrayExpression(_) = node {
+            self.report_expression_not_an_lvalue(node);
             return;
         }
         // Only an expression that typed as a value is judged: one that did not
