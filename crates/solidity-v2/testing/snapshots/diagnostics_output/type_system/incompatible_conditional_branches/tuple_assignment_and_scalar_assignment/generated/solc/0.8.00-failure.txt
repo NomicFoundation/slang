@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 1080] Error: True expression's type tuple() does not match false expression's type uint256.
+    ╭─[input.sol:11:9]
+    │
+ 11 │         cond ? (a, b) = f2() : b = 1;
+    │         ──────────────┬─────────────  
+    │                       ╰─────────────── Error occurred here.
+────╯
