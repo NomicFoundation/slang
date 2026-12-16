@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 1545] Error: Type struct C.S storage pointer is only valid in storage.
+    ╭─[input.sol:14:9]
+    │
+ 14 │         [s];
+    │         ─┬─  
+    │          ╰─── Error occurred here.
+────╯

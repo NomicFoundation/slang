@@ -11,12 +11,15 @@
 //!   `p5_resolve_references`).
 //! - [`node_extensions`]: small helpers over IR nodes (eg. computing a node's
 //!   source location).
+//! - [`typing`]: properties of types (used by `p5_resolve_references` and the
+//!   built-ins).
 
 pub(crate) mod conflicts;
 pub(crate) mod constant_evaluator;
 mod node_extensions;
 mod resolution;
 mod scope_stack;
+mod typing;
 
 pub(crate) use node_extensions::node_location;
 pub(crate) use resolution::{
@@ -25,3 +28,4 @@ pub(crate) use resolution::{
     namespace_member_not_found, resolve_identifier_path,
 };
 pub(crate) use scope_stack::ScopeStack;
+pub(crate) use typing::contains_mapping;

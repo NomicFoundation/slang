@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[type-system/array-literal-type-not-nameable] Error: The items of this array literal have no type that can be named.
+   ╭─[input.sol:8:9]
+   │
+ 8 │         [(1, 2)];
+   │         ────┬───  
+   │             ╰───── Error occurred here.
+───╯

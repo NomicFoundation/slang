@@ -5,6 +5,9 @@
 use num_bigint::{BigInt, BigUint};
 use num_rational::BigRational;
 use ruint::aliases::U256;
+use slang_solidity_v2_common::diagnostics::kinds::type_system::{
+    ArrayLiteralHoldsMapping, IncompatibleArrayLiteralItems,
+};
 
 use super::{Analyse, Analysis, expression, expression_statement_types};
 use crate::types::{
@@ -309,8 +312,10 @@ fn test_array_literal_relocates_reference_elements_to_memory() {
 #[test]
 fn test_array_literal_unresolved_when_elements_incompatible() {
     // uint8 (1) and int8 (-1) cannot be unified (same bit width, opposite sign).
-    let (type_, _) = expression("[1, -1]").into_type();
-    assert_eq!(type_, None);
+    assert_eq!(
+        expression("[1, -1]").into_type_and_diagnostic(),
+        (None, Some(IncompatibleArrayLiteralItems.into()))
+    );
 }
 
 #[test]
@@ -382,8 +387,10 @@ fn test_array_literal_unifies_byte_array_and_literal_zero() {
 fn test_array_literal_does_not_unify_when_literal_is_first_and_byte_array_follows() {
     // The first element of the array is used to find the common type
     // Matches solc behaviour
-    let (type_, _) = expression("[0, bytes32(0)]").into_type();
-    assert_eq!(type_, None);
+    assert_eq!(
+        expression("[0, bytes32(0)]").into_type_and_diagnostic(),
+        (None, Some(IncompatibleArrayLiteralItems.into()))
+    );
 }
 
 #[test]
@@ -478,16 +485,20 @@ fn test_conditional_expression_with_function_call_tuple() {
 
 #[test]
 fn test_array_literal_rejects_mapping_element() {
-    let (type_, _) = expression("[m1, m2]")
-        .with_members("mapping(uint => uint) m1; mapping(uint => uint) m2;")
-        .into_type();
-    assert_eq!(type_, None);
+    assert_eq!(
+        expression("[m1, m2]")
+            .with_members("mapping(uint => uint) m1; mapping(uint => uint) m2;")
+            .into_type_and_diagnostic(),
+        (None, Some(ArrayLiteralHoldsMapping.into()))
+    );
 }
 
 #[test]
 fn test_array_literal_does_not_unify_byte_array_and_non_zero_literal() {
-    let (type_, _) = expression("[bytes32(0), 1]").into_type();
-    assert_eq!(type_, None);
+    assert_eq!(
+        expression("[bytes32(0), 1]").into_type_and_diagnostic(),
+        (None, Some(IncompatibleArrayLiteralItems.into()))
+    );
 }
 
 #[test]

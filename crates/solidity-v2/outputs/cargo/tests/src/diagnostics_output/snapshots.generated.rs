@@ -7194,6 +7194,64 @@ mod type_system {
         }
     }
 
+    mod array_literal_holds_mapping {
+        use super::*;
+
+        #[test]
+        fn array_of_mappings() -> Result<()> {
+            run(
+                "type_system/array_literal_holds_mapping",
+                "array_of_mappings",
+            )
+        }
+
+        #[test]
+        fn mapping() -> Result<()> {
+            run("type_system/array_literal_holds_mapping", "mapping")
+        }
+
+        #[test]
+        fn struct_with_mapping() -> Result<()> {
+            run(
+                "type_system/array_literal_holds_mapping",
+                "struct_with_mapping",
+            )
+        }
+
+        #[test]
+        fn struct_without_mapping() -> Result<()> {
+            run(
+                "type_system/array_literal_holds_mapping",
+                "struct_without_mapping",
+            )
+        }
+    }
+
+    mod array_literal_type_not_nameable {
+        use super::*;
+
+        #[test]
+        fn internal_function() -> Result<()> {
+            run(
+                "type_system/array_literal_type_not_nameable",
+                "internal_function",
+            )
+        }
+
+        #[test]
+        fn library_function() -> Result<()> {
+            run(
+                "type_system/array_literal_type_not_nameable",
+                "library_function",
+            )
+        }
+
+        #[test]
+        fn tuple_item() -> Result<()> {
+            run("type_system/array_literal_type_not_nameable", "tuple_item")
+        }
+    }
+
     mod call_options_already_set {
         use super::*;
 
@@ -7390,6 +7448,125 @@ mod type_system {
                 "type_system/cannot_call_via_contract_type_name",
                 "overloaded_public_selected",
             )
+        }
+    }
+
+    mod component_without_value {
+        use super::*;
+
+        #[test]
+        fn array_literal_built_in() -> Result<()> {
+            run(
+                "type_system/component_without_value",
+                "array_literal_built_in",
+            )
+        }
+
+        #[test]
+        fn array_literal_destructuring_assignment() -> Result<()> {
+            run(
+                "type_system/component_without_value",
+                "array_literal_destructuring_assignment",
+            )
+        }
+
+        #[test]
+        fn array_literal_empty_tuple() -> Result<()> {
+            run(
+                "type_system/component_without_value",
+                "array_literal_empty_tuple",
+            )
+        }
+
+        #[test]
+        fn array_literal_error() -> Result<()> {
+            run("type_system/component_without_value", "array_literal_error")
+        }
+
+        #[test]
+        fn array_literal_event() -> Result<()> {
+            run("type_system/component_without_value", "array_literal_event")
+        }
+
+        #[test]
+        fn array_literal_first_item() -> Result<()> {
+            run(
+                "type_system/component_without_value",
+                "array_literal_first_item",
+            )
+        }
+
+        #[test]
+        fn array_literal_item_with_value() -> Result<()> {
+            run(
+                "type_system/component_without_value",
+                "array_literal_item_with_value",
+            )
+        }
+
+        #[test]
+        fn array_literal_later_item() -> Result<()> {
+            run(
+                "type_system/component_without_value",
+                "array_literal_later_item",
+            )
+        }
+
+        #[test]
+        fn single_assignment_with_value() -> Result<()> {
+            run(
+                "type_system/component_without_value",
+                "single_assignment_with_value",
+            )
+        }
+
+        #[test]
+        fn tuple_assignment_target() -> Result<()> {
+            run(
+                "type_system/component_without_value",
+                "tuple_assignment_target",
+            )
+        }
+
+        #[test]
+        fn tuple_components() -> Result<()> {
+            run("type_system/component_without_value", "tuple_components")
+        }
+
+        #[test]
+        fn tuple_components_with_values() -> Result<()> {
+            run(
+                "type_system/component_without_value",
+                "tuple_components_with_values",
+            )
+        }
+
+        #[test]
+        fn tuple_destructuring_assignment() -> Result<()> {
+            run(
+                "type_system/component_without_value",
+                "tuple_destructuring_assignment",
+            )
+        }
+
+        #[test]
+        fn tuple_error() -> Result<()> {
+            run("type_system/component_without_value", "tuple_error")
+        }
+
+        #[test]
+        fn tuple_event() -> Result<()> {
+            run("type_system/component_without_value", "tuple_event")
+        }
+
+        #[test]
+        fn tuple_nested() -> Result<()> {
+            run("type_system/component_without_value", "tuple_nested")
+        }
+
+        #[test]
+        fn tuple_parenthesized() -> Result<()> {
+            run("type_system/component_without_value", "tuple_parenthesized")
         }
     }
 
@@ -8573,6 +8750,50 @@ mod type_system {
         }
     }
 
+    mod incompatible_array_literal_items {
+        use super::*;
+
+        #[test]
+        fn bool_and_number() -> Result<()> {
+            run(
+                "type_system/incompatible_array_literal_items",
+                "bool_and_number",
+            )
+        }
+
+        #[test]
+        fn integer_signs() -> Result<()> {
+            run(
+                "type_system/incompatible_array_literal_items",
+                "integer_signs",
+            )
+        }
+
+        #[test]
+        fn item_already_reported() -> Result<()> {
+            run(
+                "type_system/incompatible_array_literal_items",
+                "item_already_reported",
+            )
+        }
+
+        #[test]
+        fn lifted_item_type() -> Result<()> {
+            run(
+                "type_system/incompatible_array_literal_items",
+                "lifted_item_type",
+            )
+        }
+
+        #[test]
+        fn mismatch_before_failing_item() -> Result<()> {
+            run(
+                "type_system/incompatible_array_literal_items",
+                "mismatch_before_failing_item",
+            )
+        }
+    }
+
     mod incompatible_conditional_branches {
         use super::*;
 
@@ -9399,6 +9620,42 @@ mod type_system {
         #[test]
         fn conditional_branch() -> Result<()> {
             run("type_system/literal_too_large", "conditional_branch")
+        }
+
+        #[test]
+        fn tuple_assignment_target() -> Result<()> {
+            run("type_system/literal_too_large", "tuple_assignment_target")
+        }
+
+        #[test]
+        fn tuple_component_above_max() -> Result<()> {
+            run("type_system/literal_too_large", "tuple_component_above_max")
+        }
+
+        #[test]
+        fn tuple_component_below_min() -> Result<()> {
+            run("type_system/literal_too_large", "tuple_component_below_min")
+        }
+
+        #[test]
+        fn tuple_component_bounds() -> Result<()> {
+            run("type_system/literal_too_large", "tuple_component_bounds")
+        }
+
+        #[test]
+        fn tuple_component_fraction_above_max() -> Result<()> {
+            run(
+                "type_system/literal_too_large",
+                "tuple_component_fraction_above_max",
+            )
+        }
+
+        #[test]
+        fn tuple_component_fraction_below_min() -> Result<()> {
+            run(
+                "type_system/literal_too_large",
+                "tuple_component_fraction_below_min",
+            )
         }
 
         #[test]

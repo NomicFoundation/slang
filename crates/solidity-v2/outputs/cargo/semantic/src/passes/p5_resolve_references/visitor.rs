@@ -8,8 +8,9 @@ use slang_solidity_v2_common::diagnostics::kinds::structure::{
     DuplicateNamedArgument, ReturnValueInModifier,
 };
 use slang_solidity_v2_common::diagnostics::kinds::type_system::{
-    CallOptionsAlreadySet, CallOptionsNotAllowed, CompoundAssignmentToTuple, EmptyArrayLiteral,
-    ModifierOutsideFunctionHeader, NumberLiteralBeyondPrecision, WrongReturnValueCount,
+    CallOptionsAlreadySet, CallOptionsNotAllowed, ComponentKind, ComponentWithoutValue,
+    CompoundAssignmentToTuple, EmptyArrayLiteral, LiteralTooLarge, ModifierOutsideFunctionHeader,
+    NumberLiteralBeyondPrecision, WrongReturnValueCount,
 };
 use slang_solidity_v2_ir::ir;
 use slang_solidity_v2_ir::ir::NodeIdentity;
@@ -291,6 +292,11 @@ impl Visitor for Pass<'_> {
         self.binder.set_node_type(node_id, Some(type_id));
     }
 
+    fn enter_assignment_expression(&mut self, node: &ir::AssignmentExpression) -> bool {
+        self.mark_written_tuples(&node.left_operand);
+        true
+    }
+
     fn leave_assignment_expression(&mut self, node: &ir::AssignmentExpression) {
         let target_type_id = self.check_type_of_assignment_target(&node.left_operand);
         self.check_lvalues_under(&node.left_operand);
@@ -432,6 +438,11 @@ impl Visitor for Pass<'_> {
         self.binder.set_node_type(node.id(), type_id);
     }
 
+    fn enter_postfix_expression(&mut self, node: &ir::PostfixExpression) -> bool {
+        self.mark_written_tuples(&node.operand);
+        true
+    }
+
     fn leave_postfix_expression(&mut self, node: &ir::PostfixExpression) {
         // `++` and `--` write back to their operand, which therefore has to be
         // a location.
@@ -441,16 +452,18 @@ impl Visitor for Pass<'_> {
         self.binder.set_node_type(node.id(), type_id);
     }
 
+    fn enter_prefix_expression(&mut self, node: &ir::PrefixExpression) -> bool {
+        if writes_to_operand(&node.operator) {
+            self.mark_written_tuples(&node.operand);
+        }
+        true
+    }
+
     fn leave_prefix_expression(&mut self, node: &ir::PrefixExpression) {
         let operand = self.check_type_of_value_expression(&node.operand);
         // `delete`, `++` and `--` write to their operand, which therefore has
         // to be a location; the other prefix operators only read it.
-        if matches!(
-            node.operator,
-            ir::PrefixExpressionOperator::DeleteKeyword(_)
-                | ir::PrefixExpressionOperator::PlusPlus(_)
-                | ir::PrefixExpressionOperator::MinusMinus(_)
-        ) {
+        if writes_to_operand(&node.operator) {
             self.check_lvalues_under(&node.operand);
         }
         let type_id = self.type_of_prefix_expression(node, operand);
@@ -461,17 +474,34 @@ impl Visitor for Pass<'_> {
     }
 
     fn leave_tuple_expression(&mut self, node: &ir::TupleExpression) {
-        // TODO(validation) SDR[1362]: check that no component has the empty
-        // tuple type, as `(f())` does when `f` returns nothing
+        // The components of a tuple that is written to, by an assignment,
+        // `delete`, `++` or `--`, are only checked for whether they can be
+        // written to.
+        let is_written = self.written_tuples.remove(&node.id());
         let typing = if node.items.len() == 1 {
             // Parentheses are transparent: the typing passes through untouched,
             // except for overload sets which are not allowed, so `(super).f()`
             // and `(abi).encode()` resolve as the unwrapped form does. Whether
             // a value is required is for the enclosing context to decide, and
             // it sees this same typing.
-            match &node.items.first().unwrap().expression {
-                Some(expression) => self.check_typing_of_expression(expression).clone(),
-                None => unreachable!("the parser never produces a single omitted component"),
+            let Some(expression) = &node.items.first().unwrap().expression else {
+                unreachable!("the parser never produces a single omitted component");
+            };
+            let typing = self.check_typing_of_expression(expression).clone();
+            // A parenthesized component still has to have a value.
+            if !is_written
+                && let Some(type_id) = typing.as_type_id()
+                && !self.has_value(type_id)
+            {
+                self.push_diagnostic(
+                    expression,
+                    ComponentWithoutValue {
+                        kind: ComponentKind::TupleComponent,
+                    },
+                );
+                Typing::Unresolved
+            } else {
+                typing
             }
         } else {
             let mut types = Vec::with_capacity(node.items.len());
@@ -484,7 +514,23 @@ impl Visitor for Pass<'_> {
                 match &item.expression {
                     Some(expression) => {
                         match self.check_type_of_value_or_type_name_expression(expression) {
-                            Some(type_id) => types.push(type_id),
+                            Some(type_id) => {
+                                if !is_written {
+                                    if !self.has_value(type_id) {
+                                        self.push_diagnostic(
+                                            expression,
+                                            ComponentWithoutValue {
+                                                kind: ComponentKind::TupleComponent,
+                                            },
+                                        );
+                                        all_typed = false;
+                                    } else if self.is_literal_too_large(type_id) {
+                                        self.push_diagnostic(expression, LiteralTooLarge);
+                                        all_typed = false;
+                                    }
+                                }
+                                types.push(type_id);
+                            }
                             None => all_typed = false,
                         }
                     }
@@ -492,8 +538,9 @@ impl Visitor for Pass<'_> {
                     None => types.push(self.types.void()),
                 }
             }
-            // A component that has no type is already reported, so the tuple
-            // is left unresolved rather than judged again where it is used.
+            // A component that has no type, or one that cannot be a component,
+            // is already reported, so the tuple is left unresolved rather than
+            // judged again where it is used.
             if all_typed {
                 let type_id = self.types.register_type(Type::Tuple(TupleType { types }));
                 Typing::Resolved(type_id)
@@ -552,17 +599,13 @@ impl Visitor for Pass<'_> {
     }
 
     fn leave_array_expression(&mut self, node: &ir::ArrayExpression) {
-        let typing = if node.items.is_empty() {
+        let type_id = if node.items.is_empty() {
             self.push_diagnostic(node, EmptyArrayLiteral);
-            Typing::Unresolved
-        } else if let Some(type_id) = self.type_of_array_expression(node) {
-            Typing::Resolved(type_id)
+            None
         } else {
-            // TODO(validation) SDR[48]: all expressions in the array should have a type
-            // and fit in the type dictated by the first element
-            Typing::Unresolved
+            self.type_of_array_expression(node)
         };
-        self.binder.set_node_typing(node.id(), typing);
+        self.binder.set_node_type(node.id(), type_id);
     }
 
     fn leave_function_call_expression(&mut self, node: &ir::FunctionCallExpression) {
@@ -906,6 +949,17 @@ impl Visitor for Pass<'_> {
         }
         true
     }
+}
+
+/// Whether a prefix `operator` writes to its operand, as `delete`, `++` and
+/// `--` do.
+fn writes_to_operand(operator: &ir::PrefixExpressionOperator) -> bool {
+    matches!(
+        operator,
+        ir::PrefixExpressionOperator::DeleteKeyword(_)
+            | ir::PrefixExpressionOperator::PlusPlus(_)
+            | ir::PrefixExpressionOperator::MinusMinus(_)
+    )
 }
 
 /// Whether `node` is a call options expression, seen through parentheses.

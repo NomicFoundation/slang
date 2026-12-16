@@ -1,0 +1,6 @@
+{
+  "override_language_versions": {
+    "specifier": { "type": "Range", "from": "0.8.4", "till": "0.8.26" },
+    "reason": "Custom errors were introduced in '0.8.4'. From '0.8.26' an error instance has a type of its own, which is a value."
+  }
+}

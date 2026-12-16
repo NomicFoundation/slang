@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 1545] Error: Type mapping(uint256 => uint256)[2] storage pointer is only valid in storage.
+    ╭─[input.sol:10:9]
+    │
+ 10 │         [m];
+    │         ─┬─  
+    │          ╰─── Error occurred here.
+────╯

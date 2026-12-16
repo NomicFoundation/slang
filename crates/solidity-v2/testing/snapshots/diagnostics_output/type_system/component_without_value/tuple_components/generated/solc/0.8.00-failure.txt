@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[TypeError 6473] Error: Tuple component cannot be empty.
+    ╭─[input.sol:10:10]
+    │
+ 10 │         (g(), 1);
+    │          ─┬─  
+    │           ╰─── Error occurred here.
+────╯
+
+[TypeError 6473] Error: Tuple component cannot be empty.
+    ╭─[input.sol:11:13]
+    │
+ 11 │         (1, ());
+    │             ─┬  
+    │              ╰── Error occurred here.
+────╯
+
+[TypeError 6473] Error: Tuple component cannot be empty.
+    ╭─[input.sol:14:13]
+    │
+ 14 │         (x, delete x);
+    │             ────┬───  
+    │                 ╰───── Error occurred here.
+────╯
