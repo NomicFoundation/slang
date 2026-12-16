@@ -293,7 +293,7 @@ impl Visitor for Pass<'_> {
     }
 
     fn enter_assignment_expression(&mut self, node: &ir::AssignmentExpression) -> bool {
-        self.mark_written_tuples(&node.left_operand);
+        self.mark_written(&node.left_operand);
         true
     }
 
@@ -439,7 +439,7 @@ impl Visitor for Pass<'_> {
     }
 
     fn enter_postfix_expression(&mut self, node: &ir::PostfixExpression) -> bool {
-        self.mark_written_tuples(&node.operand);
+        self.mark_written(&node.operand);
         true
     }
 
@@ -454,7 +454,7 @@ impl Visitor for Pass<'_> {
 
     fn enter_prefix_expression(&mut self, node: &ir::PrefixExpression) -> bool {
         if writes_to_operand(&node.operator) {
-            self.mark_written_tuples(&node.operand);
+            self.mark_written(&node.operand);
         }
         true
     }
@@ -477,7 +477,7 @@ impl Visitor for Pass<'_> {
         // The components of a tuple that is written to, by an assignment,
         // `delete`, `++` or `--`, are only checked for whether they can be
         // written to.
-        let is_written = self.written_tuples.remove(&node.id());
+        let is_written = self.written.remove(&node.id());
         let typing = if node.items.len() == 1 {
             // Parentheses are transparent: the typing passes through untouched,
             // except for overload sets which are not allowed, so `(super).f()`
@@ -599,7 +599,11 @@ impl Visitor for Pass<'_> {
     }
 
     fn leave_array_expression(&mut self, node: &ir::ArrayExpression) {
-        let type_id = if node.items.is_empty() {
+        // An array literal that is written to is reported where it is written,
+        // and its items are not checked.
+        let type_id = if self.written.remove(&node.id()) {
+            None
+        } else if node.items.is_empty() {
             self.push_diagnostic(node, EmptyArrayLiteral);
             None
         } else {
