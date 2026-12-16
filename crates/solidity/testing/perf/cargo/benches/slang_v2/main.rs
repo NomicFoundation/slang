@@ -17,6 +17,7 @@ use tests::slang_v2::ir_builder::setup as ir_builder_setup;
 use tests::slang_v2::navigation::setup as navigation_setup;
 use tests::slang_v2::parser::setup as parser_setup;
 use tests::slang_v2::semantic::setup as semantic_setup;
+use tests::slang_v2::user_workflow::setup as user_workflow_setup;
 
 mod __dependencies_used_in_lib__ {
     use anyhow as _;
@@ -185,10 +186,21 @@ bench_projects! {
     }
 }
 
+bench_projects! {
+    #[library_benchmark(setup = user_workflow_setup)]
+    fn user_workflow(
+        input: tests::slang_v2::user_workflow::Input,
+    ) -> tests::slang_v2::user_workflow::Output {
+        black_box(tests::slang_v2::user_workflow::run(
+            black_box(input),
+        ))
+    }
+}
+
 library_benchmark_group!(
     name = pipeline;
     // __SLANG_V2_INFRA_BENCHMARKS_LIST__ (keep in sync)
-    benchmarks = parser, ir_builder, semantic, compute_abi, compute_storage_layout, ast_visitor, ast_analysis, infer_language_versions, contract_queries, navigation,
+    benchmarks = parser, ir_builder, semantic, compute_abi, compute_storage_layout, ast_visitor, ast_analysis, infer_language_versions, contract_queries, navigation, user_workflow,
 );
 
 main!(

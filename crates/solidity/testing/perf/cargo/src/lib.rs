@@ -39,6 +39,16 @@ mod unit_tests {
     const DEFINITION_REFERENCES_COUNT: usize = 1357;
     // Sum, over every file, of the files it depends on (including itself).
     const FILE_DEPENDENCY_COUNT: usize = 102;
+    // Sum, over every source, of the language versions supported by Slang that its pragmas admit.
+    const SUPPORTED_VERSIONS_COUNT: usize = 940;
+    // Number of diagnostics produced by compiling the project.
+    const DIAGNOSTIC_COUNT: usize = 0;
+    // Sum of the lengths of the messages of those diagnostics.
+    const DIAGNOSTIC_MESSAGE_BYTES: usize = 0;
+    // Sum of the lengths of the JSON of every ABI.
+    const ABI_JSON_BYTES: usize = 105_302;
+    // Sum of the lengths of the JSON of every storage and transient storage layout.
+    const STORAGE_LAYOUT_JSON_BYTES: usize = 108;
 
     mod slang {
         macro_rules! define_payload_test {
@@ -164,6 +174,63 @@ mod unit_tests {
         );
         define_payload_test_and_assert_count_eq!(
             navigation,
+            count_file_dependencies,
+            super::FILE_DEPENDENCY_COUNT
+        );
+
+        define_payload_test_and_assert_count_eq!(
+            user_workflow,
+            count_supported_versions,
+            super::SUPPORTED_VERSIONS_COUNT
+        );
+        define_payload_test_and_assert_count_eq!(
+            user_workflow,
+            count_diagnostics,
+            super::DIAGNOSTIC_COUNT
+        );
+        define_payload_test_and_assert_count_eq!(
+            user_workflow,
+            count_diagnostic_message_bytes,
+            super::DIAGNOSTIC_MESSAGE_BYTES
+        );
+        define_payload_test_and_assert_count_eq!(user_workflow, count_abis, super::CONTRACT_COUNT);
+        define_payload_test_and_assert_count_eq!(
+            user_workflow,
+            count_abi_json_bytes,
+            super::ABI_JSON_BYTES
+        );
+        define_payload_test_and_assert_count_eq!(
+            user_workflow,
+            count_storage_layouts,
+            super::STORAGE_LAYOUT_COUNT
+        );
+        define_payload_test_and_assert_count_eq!(
+            user_workflow,
+            count_storage_layout_json_bytes,
+            super::STORAGE_LAYOUT_JSON_BYTES
+        );
+        define_payload_test_and_assert_count_eq!(
+            user_workflow,
+            count_resolved_references,
+            super::RESOLVED_REFERENCES_COUNT
+        );
+        define_payload_test_and_assert_count_eq!(
+            user_workflow,
+            count_typed_expressions,
+            super::TYPED_EXPRESSIONS_COUNT
+        );
+        define_payload_test_and_assert_count_eq!(
+            user_workflow,
+            count_contract_queries,
+            super::CONTRACT_QUERY_COUNT
+        );
+        define_payload_test_and_assert_count_eq!(
+            user_workflow,
+            count_references,
+            super::DEFINITION_REFERENCES_COUNT
+        );
+        define_payload_test_and_assert_count_eq!(
+            user_workflow,
             count_file_dependencies,
             super::FILE_DEPENDENCY_COUNT
         );

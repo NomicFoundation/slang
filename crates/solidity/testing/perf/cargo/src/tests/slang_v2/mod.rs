@@ -11,3 +11,4 @@ pub mod ir_builder;
 pub mod navigation;
 pub mod parser;
 pub mod semantic;
+pub mod user_workflow;
