@@ -10,9 +10,8 @@ use smallvec::{SmallVec, smallvec};
 
 use super::{BuiltInsResolver, InternalBuiltIn};
 use crate::binder::Definition;
-use crate::types::{
-    ArrayType, DataLocation, FixedSizeArrayType, StructType, Type, TypeId, UserDefinedValueType,
-};
+use crate::passes::common::contains_mapping;
+use crate::types::{DataLocation, Type, TypeId, UserDefinedValueType};
 
 /// How the arguments of a call to a built-in match its overloads.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -113,7 +112,7 @@ impl BuiltInsResolver<'_> {
                 [] => true,
                 // TODO(validation) SDR[1615]: an element that holds a mapping
                 // cannot be pushed as a value. The argument is not checked.
-                [_] if self.contains_mapping(*element_type) => true,
+                [_] if contains_mapping(self.binder, self.types, *element_type) => true,
                 // TODO(validation) SDR[1686,1750,1751]: copying an array into
                 // storage converts its elements (eg. a `uint8[2]` into a
                 // `uint16[2]`) and accepts a shorter fixed-size or any dynamic
@@ -158,23 +157,6 @@ impl BuiltInsResolver<'_> {
     fn is_error_since_custom_require(&self, type_id: TypeId) -> bool {
         self.types.language_version() >= LanguageVersion::V0_8_26
             && matches!(self.types.get_type_by_id(type_id), Type::Error(_))
-    }
-
-    /// Whether a value of `type_id` holds a mapping, which only lives in
-    /// storage.
-    fn contains_mapping(&self, type_id: TypeId) -> bool {
-        match self.types.get_type_by_id(type_id) {
-            Type::Mapping(_) => true,
-            Type::Struct(StructType { definition_id, .. }) => matches!(
-                self.binder.find_definition_by_id(*definition_id),
-                Some(Definition::Struct(definition)) if definition.contains_mapping
-            ),
-            Type::Array(ArrayType { element_type, .. })
-            | Type::FixedSizeArray(FixedSizeArrayType { element_type, .. }) => {
-                self.contains_mapping(*element_type)
-            }
-            _ => false,
-        }
     }
 
     /// Whether `type_id` is a dynamic or a fixed-size array.

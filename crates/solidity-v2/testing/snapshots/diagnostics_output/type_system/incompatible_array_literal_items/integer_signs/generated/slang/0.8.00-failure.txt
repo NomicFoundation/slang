@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[type-system/incompatible-array-literal-items] Error: The items of this array literal have no common type.
+   ╭─[input.sol:9:9]
+   │
+ 9 │         [uint8(1), int8(1)];
+   │         ─────────┬─────────  
+   │                  ╰─────────── Error occurred here.
+───╯

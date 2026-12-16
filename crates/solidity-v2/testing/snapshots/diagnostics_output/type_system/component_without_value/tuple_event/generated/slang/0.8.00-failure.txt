@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[type-system/component-without-value] Error: This tuple component has no value.
+    ╭─[input.sol:10:10]
+    │
+ 10 │         (Ev(1), 1);
+    │          ──┬──  
+    │            ╰──── Error occurred here.
+────╯
+
+[type-system/component-without-value] Error: This tuple component has no value.
+    ╭─[input.sol:11:10]
+    │
+ 11 │         (Ev(1));
+    │          ──┬──  
+    │            ╰──── Error occurred here.
+────╯

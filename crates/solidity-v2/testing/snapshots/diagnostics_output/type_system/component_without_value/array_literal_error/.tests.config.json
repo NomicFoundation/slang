@@ -1,0 +1,12 @@
+{
+  "override_language_versions": {
+    "specifier": { "type": "From", "from": "0.8.4" },
+    "reason": "Custom errors were introduced in '0.8.4'."
+  },
+  "expected_solc_divergence": [
+    {
+      "specifier": { "type": "From", "from": "0.8.26" },
+      "reason": "From '0.8.26' an error instance has a value, and solc rejects it here because it has no mobile type. Slang does not check that yet."
+    }
+  ]
+}

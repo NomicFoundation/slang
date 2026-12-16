@@ -3,9 +3,12 @@ mod array_length_negative;
 mod array_length_not_constant;
 mod array_length_too_large;
 mod array_length_zero;
+mod array_literal_holds_mapping;
+mod array_literal_type_not_nameable;
 mod call_options_already_set;
 mod call_options_not_allowed;
 mod cannot_call_via_contract_type_name;
+mod component_without_value;
 mod compound_assignment_to_tuple;
 mod constant_arithmetic_error;
 mod contract_too_large_for_storage;
@@ -20,6 +23,7 @@ mod expression_not_sliceable;
 mod fallback_function_mutability;
 mod fallback_function_signature;
 mod getter_without_return_values;
+mod incompatible_array_literal_items;
 mod incompatible_conditional_branches;
 mod incompatible_constant_operator;
 mod invalid_argument_type;
@@ -58,9 +62,12 @@ pub use array_length_negative::ArrayLengthNegative;
 pub use array_length_not_constant::ArrayLengthNotConstant;
 pub use array_length_too_large::ArrayLengthTooLarge;
 pub use array_length_zero::ArrayLengthZero;
+pub use array_literal_holds_mapping::ArrayLiteralHoldsMapping;
+pub use array_literal_type_not_nameable::ArrayLiteralTypeNotNameable;
 pub use call_options_already_set::CallOptionsAlreadySet;
 pub use call_options_not_allowed::CallOptionsNotAllowed;
 pub use cannot_call_via_contract_type_name::CannotCallViaContractTypeName;
+pub use component_without_value::{ComponentKind, ComponentWithoutValue};
 pub use compound_assignment_to_tuple::CompoundAssignmentToTuple;
 pub use constant_arithmetic_error::ConstantArithmeticError;
 pub use contract_too_large_for_storage::ContractTooLargeForStorage;
@@ -75,6 +82,7 @@ pub use expression_not_sliceable::ExpressionNotSliceable;
 pub use fallback_function_mutability::FallbackFunctionMutability;
 pub use fallback_function_signature::FallbackFunctionSignature;
 pub use getter_without_return_values::GetterWithoutReturnValues;
+pub use incompatible_array_literal_items::IncompatibleArrayLiteralItems;
 pub use incompatible_conditional_branches::IncompatibleConditionalBranches;
 pub use incompatible_constant_operator::IncompatibleConstantOperator;
 pub use invalid_argument_type::InvalidArgumentType;
@@ -231,6 +239,15 @@ define_diagnostic_kind! {
         IncompatibleConditionalBranches(IncompatibleConditionalBranches),
         /// An array literal has no elements to deduce its type from.
         EmptyArrayLiteral(EmptyArrayLiteral),
+        /// An item of an array literal or a component of a tuple has no value.
+        /// Its `kind` says which.
+        ComponentWithoutValue(ComponentWithoutValue),
+        /// The items of an array literal have no common type.
+        IncompatibleArrayLiteralItems(IncompatibleArrayLiteralItems),
+        /// The common type of the items of an array literal cannot be named.
+        ArrayLiteralTypeNotNameable(ArrayLiteralTypeNotNameable),
+        /// The items of an array literal hold a mapping.
+        ArrayLiteralHoldsMapping(ArrayLiteralHoldsMapping),
         /// An index access on a value omits the index.
         MissingIndex(MissingIndex),
         /// A `string` (or a slice of one) is indexed.

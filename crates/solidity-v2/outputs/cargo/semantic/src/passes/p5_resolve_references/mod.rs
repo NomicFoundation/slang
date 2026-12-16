@@ -1,3 +1,4 @@
+use slang_solidity_v2_common::collections::Set;
 use slang_solidity_v2_common::diagnostics::DiagnosticCollection;
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::nodes::NodeId;
@@ -37,6 +38,10 @@ pub fn run(
 
 struct Pass<'a> {
     scope_stack: ScopeStack,
+    /// The tuples written through by an assignment, `delete`, `++` or `--`,
+    /// recorded before they are visited, as their components are locations
+    /// rather than values.
+    written_tuples: Set<NodeId>,
     binder: &'a mut Binder,
     types: &'a mut TypeRegistry,
     file_node_mapper: &'a FileNodeMapper,
@@ -53,6 +58,7 @@ impl<'a> Pass<'a> {
     ) {
         let mut pass = Self {
             scope_stack: ScopeStack::default(),
+            written_tuples: Set::default(),
             binder,
             types,
             file_node_mapper,
@@ -60,6 +66,7 @@ impl<'a> Pass<'a> {
         };
         ir::visitor::accept_source_unit(file.ir_root(), &mut pass);
         assert!(pass.scope_stack.is_empty());
+        assert!(pass.written_tuples.is_empty());
     }
 
     fn built_ins_resolver(&mut self) -> BuiltInsResolver<'_> {

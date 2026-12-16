@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[type-system/component-without-value] Error: This array literal item has no value.
+    ╭─[input.sol:10:13]
+    │
+ 10 │         [1, g()];
+    │             ─┬─  
+    │              ╰─── Error occurred here.
+────╯
