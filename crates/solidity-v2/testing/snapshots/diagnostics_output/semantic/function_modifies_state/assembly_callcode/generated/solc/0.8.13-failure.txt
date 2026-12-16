@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             pop(callcode(0, 0, 0, 0, 0, 0, 0))
+   │                 ──────────────┬──────────────  
+   │                               ╰──────────────── Error occurred here.
+───╯

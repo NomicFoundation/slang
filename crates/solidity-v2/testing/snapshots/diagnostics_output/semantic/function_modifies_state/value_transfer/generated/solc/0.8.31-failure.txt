@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[Warning 9207] Warning: 'transfer' is deprecated and scheduled for removal. Use 'call{value: <amount>}("")' instead.
+   ╭─[input.sol:7:9]
+   │
+ 7 │         a.transfer(1);
+   │         ─────┬────  
+   │              ╰────── Warning occurred here.
+───╯
+
+[Warning 9207] Warning: 'send' is deprecated and scheduled for removal. Use 'call{value: <amount>}("")' instead.
+    ╭─[input.sol:11:16]
+    │
+ 11 │         return a.send(1);
+    │                ───┬──  
+    │                   ╰──── Warning occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+   ╭─[input.sol:7:9]
+   │
+ 7 │         a.transfer(1);
+   │         ──────┬──────  
+   │               ╰──────── Error occurred here.
+───╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:11:16]
+    │
+ 11 │         return a.send(1);
+    │                ────┬────  
+    │                    ╰────── Error occurred here.
+────╯

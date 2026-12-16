@@ -1,0 +1,51 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 6
+
+[DeclarationError 4619] Error: Function not found.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             pop(blobbasefee())
+   │                 ─────┬─────  
+   │                      ╰─────── Error occurred here.
+───╯
+
+[TypeError 3950] Error: Expected expression to evaluate to one value, but got 0 values instead.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             pop(blobbasefee())
+   │                 ──────┬──────  
+   │                       ╰──────── Error occurred here.
+───╯
+
+[DeclarationError 4619] Error: Function not found.
+   ╭─[input.sol:9:17]
+   │
+ 9 │             pop(blobhash(0))
+   │                 ────┬───  
+   │                     ╰───── Error occurred here.
+───╯
+
+[TypeError 3950] Error: Expected expression to evaluate to one value, but got 0 values instead.
+   ╭─[input.sol:9:17]
+   │
+ 9 │             pop(blobhash(0))
+   │                 ─────┬─────  
+   │                      ╰─────── Error occurred here.
+───╯
+
+[DeclarationError 4619] Error: Function not found.
+    ╭─[input.sol:10:17]
+    │
+ 10 │             pop(tload(0))
+    │                 ──┬──  
+    │                   ╰──── Error occurred here.
+────╯
+
+[TypeError 3950] Error: Expected expression to evaluate to one value, but got 0 values instead.
+    ╭─[input.sol:10:17]
+    │
+ 10 │             pop(tload(0))
+    │                 ────┬───  
+    │                     ╰───── Error occurred here.
+────╯

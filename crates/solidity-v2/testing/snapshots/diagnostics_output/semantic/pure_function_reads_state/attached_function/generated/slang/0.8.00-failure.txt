@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:21:9]
+    │
+ 21 │         s.ofStruct();
+    │         ─────┬────  
+    │              ╰────── Error occurred here.
+────╯

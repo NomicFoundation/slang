@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             pop(staticcall(0, 0, 0, 0, 0, 0))
+   │                 ──────────────┬─────────────  
+   │                               ╰─────────────── Error occurred here.
+───╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+   ╭─[input.sol:9:17]
+   │
+ 9 │             pop(extcodehash(0))
+   │                 ───────┬──────  
+   │                        ╰──────── Error occurred here.
+───╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:10:17]
+    │
+ 10 │             pop(chainid())
+    │                 ────┬────  
+    │                     ╰────── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:11:17]
+    │
+ 11 │             pop(selfbalance())
+    │                 ──────┬──────  
+    │                       ╰──────── Error occurred here.
+────╯

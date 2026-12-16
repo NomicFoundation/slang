@@ -1,0 +1,43 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 5
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:11:16]
+    │
+ 11 │         return s.member;
+    │                ────┬───  
+    │                    ╰───── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:15:16]
+    │
+ 15 │         return items[0];
+    │                ────┬───  
+    │                    ╰───── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:19:16]
+    │
+ 19 │         return map[0];
+    │                ───┬──  
+    │                   ╰──── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:23:16]
+    │
+ 23 │         return items.length;
+    │                ──────┬─────  
+    │                      ╰─────── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:27:16]
+    │
+ 27 │         return data.length;
+    │                ─────┬─────  
+    │                     ╰─────── Error occurred here.
+────╯

@@ -4532,6 +4532,98 @@ mod semantic {
         }
     }
 
+    mod function_modifies_state {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/function_modifies_state", "accepted")
+        }
+
+        #[test]
+        fn assembly() -> Result<()> {
+            run("semantic/function_modifies_state", "assembly")
+        }
+
+        #[test]
+        fn assembly_callcode() -> Result<()> {
+            run("semantic/function_modifies_state", "assembly_callcode")
+        }
+
+        #[test]
+        fn assembly_create2() -> Result<()> {
+            run("semantic/function_modifies_state", "assembly_create2")
+        }
+
+        #[test]
+        fn assembly_selfdestruct() -> Result<()> {
+            run("semantic/function_modifies_state", "assembly_selfdestruct")
+        }
+
+        #[test]
+        fn assembly_tstore() -> Result<()> {
+            run("semantic/function_modifies_state", "assembly_tstore")
+        }
+
+        #[test]
+        fn call() -> Result<()> {
+            run("semantic/function_modifies_state", "call")
+        }
+
+        #[test]
+        fn emit() -> Result<()> {
+            run("semantic/function_modifies_state", "emit")
+        }
+
+        #[test]
+        fn modifier_also_reads_msg_value() -> Result<()> {
+            run(
+                "semantic/function_modifies_state",
+                "modifier_also_reads_msg_value",
+            )
+        }
+
+        #[test]
+        fn modifier_invocation() -> Result<()> {
+            run("semantic/function_modifies_state", "modifier_invocation")
+        }
+
+        #[test]
+        fn overridden_modifier() -> Result<()> {
+            run("semantic/function_modifies_state", "overridden_modifier")
+        }
+
+        #[test]
+        fn pure_function() -> Result<()> {
+            run("semantic/function_modifies_state", "pure_function")
+        }
+
+        #[test]
+        fn selfdestruct() -> Result<()> {
+            run("semantic/function_modifies_state", "selfdestruct")
+        }
+
+        #[test]
+        fn state_variable() -> Result<()> {
+            run("semantic/function_modifies_state", "state_variable")
+        }
+
+        #[test]
+        fn storage_reference() -> Result<()> {
+            run("semantic/function_modifies_state", "storage_reference")
+        }
+
+        #[test]
+        fn transient_variable() -> Result<()> {
+            run("semantic/function_modifies_state", "transient_variable")
+        }
+
+        #[test]
+        fn value_transfer() -> Result<()> {
+            run("semantic/function_modifies_state", "value_transfer")
+        }
+    }
+
     mod linearisation_impossible {
         use super::*;
 
@@ -4602,6 +4694,54 @@ mod semantic {
                 "semantic/missing_override_specifier",
                 "public_state_variable_over_internal_function",
             )
+        }
+    }
+
+    mod msg_data_in_receive_function {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/msg_data_in_receive_function", "accepted")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/msg_data_in_receive_function", "rejected")
+        }
+    }
+
+    mod msg_value_in_modifier_of_non_payable_function {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run(
+                "semantic/msg_value_in_modifier_of_non_payable_function",
+                "accepted",
+            )
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run(
+                "semantic/msg_value_in_modifier_of_non_payable_function",
+                "rejected",
+            )
+        }
+    }
+
+    mod msg_value_in_non_payable_function {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/msg_value_in_non_payable_function", "accepted")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/msg_value_in_non_payable_function", "rejected")
         }
     }
 
@@ -4838,6 +4978,148 @@ mod semantic {
                 "semantic/public_state_variable_overrides_non_external",
                 "public_function",
             )
+        }
+    }
+
+    mod pure_function_reads_state {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/pure_function_reads_state", "accepted")
+        }
+
+        #[test]
+        fn assembly() -> Result<()> {
+            run("semantic/pure_function_reads_state", "assembly")
+        }
+
+        #[test]
+        fn assembly_basefee() -> Result<()> {
+            run("semantic/pure_function_reads_state", "assembly_basefee")
+        }
+
+        #[test]
+        fn assembly_byzantium() -> Result<()> {
+            run("semantic/pure_function_reads_state", "assembly_byzantium")
+        }
+
+        #[test]
+        fn assembly_cancun() -> Result<()> {
+            run("semantic/pure_function_reads_state", "assembly_cancun")
+        }
+
+        #[test]
+        fn assembly_difficulty() -> Result<()> {
+            run("semantic/pure_function_reads_state", "assembly_difficulty")
+        }
+
+        #[test]
+        fn assembly_prevrandao() -> Result<()> {
+            run("semantic/pure_function_reads_state", "assembly_prevrandao")
+        }
+
+        #[test]
+        fn assembly_slotnum() -> Result<()> {
+            run("semantic/pure_function_reads_state", "assembly_slotnum")
+        }
+
+        #[test]
+        fn attached_function() -> Result<()> {
+            run("semantic/pure_function_reads_state", "attached_function")
+        }
+
+        #[test]
+        fn blobhash() -> Result<()> {
+            run("semantic/pure_function_reads_state", "blobhash")
+        }
+
+        #[test]
+        fn block_basefee() -> Result<()> {
+            run("semantic/pure_function_reads_state", "block_basefee")
+        }
+
+        #[test]
+        fn block_blobbasefee() -> Result<()> {
+            run("semantic/pure_function_reads_state", "block_blobbasefee")
+        }
+
+        #[test]
+        fn block_chainid() -> Result<()> {
+            run("semantic/pure_function_reads_state", "block_chainid")
+        }
+
+        #[test]
+        fn block_difficulty() -> Result<()> {
+            run("semantic/pure_function_reads_state", "block_difficulty")
+        }
+
+        #[test]
+        fn block_prevrandao() -> Result<()> {
+            run("semantic/pure_function_reads_state", "block_prevrandao")
+        }
+
+        #[test]
+        fn block_slotnum() -> Result<()> {
+            run("semantic/pure_function_reads_state", "block_slotnum")
+        }
+
+        #[test]
+        fn codehash() -> Result<()> {
+            run("semantic/pure_function_reads_state", "codehash")
+        }
+
+        #[test]
+        fn environment() -> Result<()> {
+            run("semantic/pure_function_reads_state", "environment")
+        }
+
+        #[test]
+        fn free_function() -> Result<()> {
+            run("semantic/pure_function_reads_state", "free_function")
+        }
+
+        #[test]
+        fn immutable_variable() -> Result<()> {
+            run("semantic/pure_function_reads_state", "immutable_variable")
+        }
+
+        #[test]
+        fn modifier_invocation() -> Result<()> {
+            run("semantic/pure_function_reads_state", "modifier_invocation")
+        }
+
+        #[test]
+        fn msg_value() -> Result<()> {
+            run("semantic/pure_function_reads_state", "msg_value")
+        }
+
+        #[test]
+        fn qualified_immutable_variable() -> Result<()> {
+            run(
+                "semantic/pure_function_reads_state",
+                "qualified_immutable_variable",
+            )
+        }
+
+        #[test]
+        fn selector() -> Result<()> {
+            run("semantic/pure_function_reads_state", "selector")
+        }
+
+        #[test]
+        fn state_variable() -> Result<()> {
+            run("semantic/pure_function_reads_state", "state_variable")
+        }
+
+        #[test]
+        fn storage_reference() -> Result<()> {
+            run("semantic/pure_function_reads_state", "storage_reference")
+        }
+
+        #[test]
+        fn view_call() -> Result<()> {
+            run("semantic/pure_function_reads_state", "view_call")
         }
     }
 

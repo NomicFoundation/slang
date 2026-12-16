@@ -1,0 +1,21 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[Warning 8429] Warning: Virtual modifiers are deprecated and scheduled for removal.
+    ╭─[input.sol:9:5]
+    │
+  9 │ ╭─▶     modifier m() virtual {
+    ┆ ┆   
+ 12 │ ├─▶     }
+    │ │           
+    │ ╰─────────── Warning occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:14:35]
+    │
+ 14 │     function ofBase() public view m {}
+    │                                   ┬  
+    │                                   ╰── Error occurred here.
+────╯

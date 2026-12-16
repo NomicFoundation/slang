@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[TypeError 2527] Error: Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+    ╭─[input.sol:11:16]
+    │
+ 11 │         return stored.selector;
+    │                ───┬──  
+    │                   ╰──── Error occurred here.
+────╯
+
+[TypeError 2527] Error: Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+    ╭─[input.sol:15:16]
+    │
+ 15 │         return this.f.address;
+    │                ──┬─  
+    │                  ╰─── Error occurred here.
+────╯
+
+[TypeError 2527] Error: Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+    ╭─[input.sol:19:17]
+    │
+ 19 │         return (this).f.selector;
+    │                 ──┬─  
+    │                   ╰─── Error occurred here.
+────╯

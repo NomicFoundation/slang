@@ -286,6 +286,7 @@ pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulTload
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulTstore
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulXor
 impl slang_solidity_v2_semantic::built_ins::InternalBuiltIn
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::mutability(&self) -> slang_solidity_v2_semantic::types::FunctionTypeMutability
 pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::to_public(&self) -> slang_solidity_v2_common::built_ins::built_in::BuiltIn
 impl core::clone::Clone for slang_solidity_v2_semantic::built_ins::InternalBuiltIn
 pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::clone(&self) -> slang_solidity_v2_semantic::built_ins::InternalBuiltIn
@@ -542,8 +543,12 @@ pub slang_solidity_v2_semantic::types::FunctionTypeMutability::View
 impl core::clone::Clone for slang_solidity_v2_semantic::types::FunctionTypeMutability
 pub fn slang_solidity_v2_semantic::types::FunctionTypeMutability::clone(&self) -> slang_solidity_v2_semantic::types::FunctionTypeMutability
 impl core::cmp::Eq for slang_solidity_v2_semantic::types::FunctionTypeMutability
+impl core::cmp::Ord for slang_solidity_v2_semantic::types::FunctionTypeMutability
+pub fn slang_solidity_v2_semantic::types::FunctionTypeMutability::cmp(&self, &slang_solidity_v2_semantic::types::FunctionTypeMutability) -> core::cmp::Ordering
 impl core::cmp::PartialEq for slang_solidity_v2_semantic::types::FunctionTypeMutability
 pub fn slang_solidity_v2_semantic::types::FunctionTypeMutability::eq(&self, &slang_solidity_v2_semantic::types::FunctionTypeMutability) -> bool
+impl core::cmp::PartialOrd for slang_solidity_v2_semantic::types::FunctionTypeMutability
+pub fn slang_solidity_v2_semantic::types::FunctionTypeMutability::partial_cmp(&self, &slang_solidity_v2_semantic::types::FunctionTypeMutability) -> core::option::Option<core::cmp::Ordering>
 impl core::convert::From<&slang_solidity_v2_ir::ir::nodes::FunctionMutability> for slang_solidity_v2_semantic::types::FunctionTypeMutability
 pub fn slang_solidity_v2_semantic::types::FunctionTypeMutability::from(&slang_solidity_v2_ir::ir::nodes::FunctionMutability) -> Self
 impl core::fmt::Debug for slang_solidity_v2_semantic::types::FunctionTypeMutability

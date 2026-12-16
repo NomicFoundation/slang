@@ -48,7 +48,7 @@ Bindings:
  10 │ library Utils {
     │         ──┬──  
     │           ╰──── name: 4
- 11 │     function post(bytes32 x) public returns (bytes32) {
+ 11 │     function post(bytes32 x) public pure returns (bytes32) {
     │              ──┬─         ┬  
     │                ╰───────────── name: 5
     │                           │  

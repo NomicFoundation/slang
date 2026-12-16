@@ -4762,21 +4762,22 @@ IdentifierPathTailElement: (Period, IdentifierPathElement) = {
                         BuiltInDefinition(name = Assert),
                         BuiltInDefinition(
                             name = Blobhash,
+                            mutability = View,
                             enabled = From("0.8.24"),
                             evm_enabled = From(Cancun)
                         ),
                         BuiltInDefinition(name = Block),
-                        BuiltInDefinition(name = Blockhash),
+                        BuiltInDefinition(name = Blockhash, mutability = View),
                         BuiltInDefinition(name = Ecrecover),
                         BuiltInDefinition(name = Erc7201, enabled = From("0.8.35")),
-                        BuiltInDefinition(name = Gasleft),
+                        BuiltInDefinition(name = Gasleft, mutability = View),
                         BuiltInDefinition(name = Keccak256),
                         BuiltInDefinition(name = Msg),
                         BuiltInDefinition(name = Mulmod),
                         BuiltInDefinition(name = Require),
                         BuiltInDefinition(name = Revert),
                         BuiltInDefinition(name = Ripemd160),
-                        BuiltInDefinition(name = Selfdestruct),
+                        BuiltInDefinition(name = Selfdestruct, mutability = NonPayable),
                         BuiltInDefinition(name = Sha256),
                         BuiltInDefinition(name = Tx)
                     ]
@@ -4797,56 +4798,79 @@ IdentifierPathTailElement: (Period, IdentifierPathElement) = {
                     definitions = [
                         BuiltInDefinition(
                             name = BlockBasefee,
+                            mutability = View,
                             enabled = From("0.8.7"),
                             evm_enabled = From(London)
                         ),
                         BuiltInDefinition(
                             name = BlockBlobbasefee,
+                            mutability = View,
                             enabled = From("0.8.24"),
                             evm_enabled = From(Cancun)
                         ),
-                        BuiltInDefinition(name = BlockChainid, evm_enabled = From(Istanbul)),
-                        BuiltInDefinition(name = BlockCoinbase),
-                        BuiltInDefinition(name = BlockDifficulty),
-                        BuiltInDefinition(name = BlockGaslimit),
-                        BuiltInDefinition(name = BlockNumber),
-                        BuiltInDefinition(name = BlockPrevrandao, enabled = From("0.8.18")),
+                        BuiltInDefinition(
+                            name = BlockChainid,
+                            mutability = View,
+                            evm_enabled = From(Istanbul)
+                        ),
+                        BuiltInDefinition(name = BlockCoinbase, mutability = View),
+                        BuiltInDefinition(name = BlockDifficulty, mutability = View),
+                        BuiltInDefinition(name = BlockGaslimit, mutability = View),
+                        BuiltInDefinition(name = BlockNumber, mutability = View),
+                        BuiltInDefinition(
+                            name = BlockPrevrandao,
+                            mutability = View,
+                            enabled = From("0.8.18")
+                        ),
                         BuiltInDefinition(
                             name = BlockSlotnum,
+                            mutability = View,
                             enabled = From("0.8.37"),
                             evm_enabled = From(Amsterdam)
                         ),
-                        BuiltInDefinition(name = BlockTimestamp)
+                        BuiltInDefinition(name = BlockTimestamp, mutability = View)
                     ]
                 ),
                 BuiltInScope(
                     name = Msg,
                     definitions = [
                         BuiltInDefinition(name = MsgData),
-                        BuiltInDefinition(name = MsgSender),
+                        BuiltInDefinition(name = MsgSender, mutability = View),
                         BuiltInDefinition(name = MsgSig),
-                        BuiltInDefinition(name = MsgValue)
+                        BuiltInDefinition(name = MsgValue, mutability = Payable)
                     ]
                 ),
                 BuiltInScope(
                     name = Tx,
                     definitions = [
-                        BuiltInDefinition(name = TxGasPrice),
-                        BuiltInDefinition(name = TxOrigin)
+                        BuiltInDefinition(name = TxGasPrice, mutability = View),
+                        BuiltInDefinition(name = TxOrigin, mutability = View)
                     ]
                 ),
                 BuiltInScope(
                     name = Address,
                     definitions = [
                         BuiltInDefinition(name = Address),
-                        BuiltInDefinition(name = AddressBalance),
-                        BuiltInDefinition(name = AddressCall),
-                        BuiltInDefinition(name = AddressCode),
-                        BuiltInDefinition(name = AddressCodehash, evm_enabled = From(Constantinople)),
-                        BuiltInDefinition(name = AddressDelegatecall, evm_enabled = From(Homestead)),
-                        BuiltInDefinition(name = AddressSend),
-                        BuiltInDefinition(name = AddressStaticcall, evm_enabled = From(Byzantium)),
-                        BuiltInDefinition(name = AddressTransfer)
+                        BuiltInDefinition(name = AddressBalance, mutability = View),
+                        BuiltInDefinition(name = AddressCall, mutability = NonPayable),
+                        BuiltInDefinition(name = AddressCode, mutability = View),
+                        BuiltInDefinition(
+                            name = AddressCodehash,
+                            mutability = View,
+                            evm_enabled = From(Constantinople)
+                        ),
+                        BuiltInDefinition(
+                            name = AddressDelegatecall,
+                            mutability = NonPayable,
+                            evm_enabled = From(Homestead)
+                        ),
+                        BuiltInDefinition(name = AddressSend, mutability = NonPayable),
+                        BuiltInDefinition(
+                            name = AddressStaticcall,
+                            mutability = View,
+                            evm_enabled = From(Byzantium)
+                        ),
+                        BuiltInDefinition(name = AddressTransfer, mutability = NonPayable)
                     ]
                 ),
                 BuiltInScope(
@@ -4874,8 +4898,12 @@ IdentifierPathTailElement: (Period, IdentifierPathElement) = {
                 BuiltInScope(
                     name = Contextual,
                     definitions = [
-                        BuiltInDefinition(name = ArrayPop),
-                        BuiltInDefinition(name = ArrayPush, internal_parameter = Code(TypeId)),
+                        BuiltInDefinition(name = ArrayPop, mutability = NonPayable),
+                        BuiltInDefinition(
+                            name = ArrayPush,
+                            mutability = NonPayable,
+                            internal_parameter = Code(TypeId)
+                        ),
                         BuiltInDefinition(name = BytesConcat),
                         BuiltInDefinition(name = CallOptionGas),
                         BuiltInDefinition(name = CallOptionSalt),
@@ -4910,34 +4938,42 @@ IdentifierPathTailElement: (Period, IdentifierPathElement) = {
                     definitions = [
                         BuiltInDefinition(name = YulAdd),
                         BuiltInDefinition(name = YulAddmod),
-                        BuiltInDefinition(name = YulAddress),
+                        BuiltInDefinition(name = YulAddress, mutability = View),
                         BuiltInDefinition(name = YulAnd),
-                        BuiltInDefinition(name = YulBalance),
+                        BuiltInDefinition(name = YulBalance, mutability = View),
                         BuiltInDefinition(
                             name = YulBasefee,
+                            mutability = View,
                             enabled = From("0.8.7"),
                             evm_enabled = From(London)
                         ),
                         BuiltInDefinition(
                             name = YulBlobbasefee,
+                            mutability = View,
                             enabled = From("0.8.24"),
                             evm_enabled = From(Cancun)
                         ),
                         BuiltInDefinition(
                             name = YulBlobhash,
+                            mutability = View,
                             enabled = From("0.8.24"),
                             evm_enabled = From(Cancun)
                         ),
-                        BuiltInDefinition(name = YulBlockhash),
+                        BuiltInDefinition(name = YulBlockhash, mutability = View),
                         BuiltInDefinition(name = YulByte),
-                        BuiltInDefinition(name = YulCall),
-                        BuiltInDefinition(name = YulCallcode),
+                        BuiltInDefinition(name = YulCall, mutability = NonPayable),
+                        BuiltInDefinition(name = YulCallcode, mutability = NonPayable),
                         BuiltInDefinition(name = YulCalldatacopy),
                         BuiltInDefinition(name = YulCalldataload),
                         BuiltInDefinition(name = YulCalldatasize),
-                        BuiltInDefinition(name = YulCaller),
-                        BuiltInDefinition(name = YulCallvalue),
-                        BuiltInDefinition(name = YulChainid, evm_enabled = From(Istanbul)),
+                        BuiltInDefinition(name = YulCaller, mutability = View),
+                        // Unlike `msg.value`, it needs no `payable` function.
+                        BuiltInDefinition(name = YulCallvalue, mutability = View),
+                        BuiltInDefinition(
+                            name = YulChainid,
+                            mutability = View,
+                            evm_enabled = From(Istanbul)
+                        ),
                         BuiltInDefinition(
                             name = YulClz,
                             enabled = From("0.8.31"),
@@ -4945,25 +4981,41 @@ IdentifierPathTailElement: (Period, IdentifierPathElement) = {
                         ),
                         BuiltInDefinition(name = YulCodecopy),
                         BuiltInDefinition(name = YulCodesize),
-                        BuiltInDefinition(name = YulCoinbase),
-                        BuiltInDefinition(name = YulCreate),
-                        BuiltInDefinition(name = YulCreate2, evm_enabled = From(Constantinople)),
-                        BuiltInDefinition(name = YulDelegatecall),
-                        BuiltInDefinition(name = YulDifficulty, evm_enabled = Till(Paris)),
+                        BuiltInDefinition(name = YulCoinbase, mutability = View),
+                        BuiltInDefinition(name = YulCreate, mutability = NonPayable),
+                        BuiltInDefinition(
+                            name = YulCreate2,
+                            mutability = NonPayable,
+                            evm_enabled = From(Constantinople)
+                        ),
+                        BuiltInDefinition(name = YulDelegatecall, mutability = NonPayable),
+                        BuiltInDefinition(
+                            name = YulDifficulty,
+                            mutability = View,
+                            evm_enabled = Till(Paris)
+                        ),
                         BuiltInDefinition(name = YulDiv),
                         BuiltInDefinition(name = YulEq),
                         BuiltInDefinition(name = YulExp),
-                        BuiltInDefinition(name = YulExtcodecopy),
-                        BuiltInDefinition(name = YulExtcodehash, evm_enabled = From(Constantinople)),
-                        BuiltInDefinition(name = YulExtcodesize),
-                        BuiltInDefinition(name = YulGas),
-                        BuiltInDefinition(name = YulGaslimit),
-                        BuiltInDefinition(name = YulGasprice),
+                        BuiltInDefinition(name = YulExtcodecopy, mutability = View),
+                        BuiltInDefinition(
+                            name = YulExtcodehash,
+                            mutability = View,
+                            evm_enabled = From(Constantinople)
+                        ),
+                        BuiltInDefinition(name = YulExtcodesize, mutability = View),
+                        BuiltInDefinition(name = YulGas, mutability = View),
+                        BuiltInDefinition(name = YulGaslimit, mutability = View),
+                        BuiltInDefinition(name = YulGasprice, mutability = View),
                         BuiltInDefinition(name = YulGt),
                         BuiltInDefinition(name = YulInvalid),
                         BuiltInDefinition(name = YulIszero),
                         BuiltInDefinition(name = YulKeccak256),
-                        BuiltInDefinition(name = YulLog, internal_parameter = Code(u8)),
+                        BuiltInDefinition(
+                            name = YulLog,
+                            mutability = NonPayable,
+                            internal_parameter = Code(u8)
+                        ),
                         BuiltInDefinition(name = YulLt),
                         BuiltInDefinition(
                             name = YulMcopy,
@@ -4978,12 +5030,13 @@ IdentifierPathTailElement: (Period, IdentifierPathElement) = {
                         BuiltInDefinition(name = YulMul),
                         BuiltInDefinition(name = YulMulmod),
                         BuiltInDefinition(name = YulNot),
-                        BuiltInDefinition(name = YulNumber),
+                        BuiltInDefinition(name = YulNumber, mutability = View),
                         BuiltInDefinition(name = YulOr),
-                        BuiltInDefinition(name = YulOrigin),
+                        BuiltInDefinition(name = YulOrigin, mutability = View),
                         BuiltInDefinition(name = YulPop),
                         BuiltInDefinition(
                             name = YulPrevrandao,
+                            mutability = View,
                             enabled = From("0.8.18"),
                             evm_enabled = From(Paris)
                         ),
@@ -4993,32 +5046,43 @@ IdentifierPathTailElement: (Period, IdentifierPathElement) = {
                         BuiltInDefinition(name = YulRevert),
                         BuiltInDefinition(name = YulSar, evm_enabled = From(Constantinople)),
                         BuiltInDefinition(name = YulSdiv),
-                        BuiltInDefinition(name = YulSelfbalance, evm_enabled = From(Istanbul)),
-                        BuiltInDefinition(name = YulSelfdestruct),
+                        BuiltInDefinition(
+                            name = YulSelfbalance,
+                            mutability = View,
+                            evm_enabled = From(Istanbul)
+                        ),
+                        BuiltInDefinition(name = YulSelfdestruct, mutability = NonPayable),
                         BuiltInDefinition(name = YulSgt),
                         BuiltInDefinition(name = YulShl, evm_enabled = From(Constantinople)),
                         BuiltInDefinition(name = YulShr, evm_enabled = From(Constantinople)),
                         BuiltInDefinition(name = YulSignextend),
-                        BuiltInDefinition(name = YulSload),
+                        BuiltInDefinition(name = YulSload, mutability = View),
                         BuiltInDefinition(name = YulSlt),
                         BuiltInDefinition(
                             name = YulSlotnum,
+                            mutability = View,
                             enabled = From("0.8.37"),
                             evm_enabled = From(Amsterdam)
                         ),
                         BuiltInDefinition(name = YulSmod),
-                        BuiltInDefinition(name = YulSstore),
-                        BuiltInDefinition(name = YulStaticcall, evm_enabled = From(Byzantium)),
+                        BuiltInDefinition(name = YulSstore, mutability = NonPayable),
+                        BuiltInDefinition(
+                            name = YulStaticcall,
+                            mutability = View,
+                            evm_enabled = From(Byzantium)
+                        ),
                         BuiltInDefinition(name = YulStop),
                         BuiltInDefinition(name = YulSub),
-                        BuiltInDefinition(name = YulTimestamp),
+                        BuiltInDefinition(name = YulTimestamp, mutability = View),
                         BuiltInDefinition(
                             name = YulTload,
+                            mutability = View,
                             enabled = From("0.8.24"),
                             evm_enabled = From(Cancun)
                         ),
                         BuiltInDefinition(
                             name = YulTstore,
+                            mutability = NonPayable,
                             enabled = From("0.8.24"),
                             evm_enabled = From(Cancun)
                         ),

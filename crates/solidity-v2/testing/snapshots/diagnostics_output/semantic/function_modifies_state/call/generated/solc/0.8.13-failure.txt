@@ -1,0 +1,91 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 11
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:17:9]
+    │
+ 17 │         writer();
+    │         ────┬───  
+    │             ╰───── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:21:9]
+    │
+ 21 │         this.writer();
+    │         ──────┬──────  
+    │               ╰──────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:25:9]
+    │
+ 25 │         payer();
+    │         ───┬───  
+    │            ╰───── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:29:9]
+    │
+ 29 │         this.payer{value: 1}();
+    │         ───────────┬──────────  
+    │                    ╰──────────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:33:9]
+    │
+ 33 │         f();
+    │         ─┬─  
+    │          ╰─── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:37:9]
+    │
+ 37 │         new D();
+    │         ───┬───  
+    │            ╰───── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:41:9]
+    │
+ 41 │         new D{salt: 0}();
+    │         ────────┬───────  
+    │                 ╰───────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:45:23]
+    │
+ 45 │         (success, ) = a.call("");
+    │                       ─────┬────  
+    │                            ╰────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:49:23]
+    │
+ 49 │         (success, ) = a.call{value: 1}("");
+    │                       ──────────┬─────────  
+    │                                 ╰─────────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:53:23]
+    │
+ 53 │         (success, ) = a.delegatecall("");
+    │                       ─────────┬────────  
+    │                                ╰────────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:57:13]
+    │
+ 57 │         try this.writer() {} catch {}
+    │             ──────┬──────  
+    │                   ╰──────── Error occurred here.
+────╯

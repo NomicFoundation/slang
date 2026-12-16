@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             pop(blobbasefee())
+   │                 ──────┬──────  
+   │                       ╰──────── Error occurred here.
+───╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+   ╭─[input.sol:9:17]
+   │
+ 9 │             pop(blobhash(0))
+   │                 ─────┬─────  
+   │                      ╰─────── Error occurred here.
+───╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:10:17]
+    │
+ 10 │             pop(tload(0))
+    │                 ────┬───  
+    │                     ╰───── Error occurred here.
+────╯

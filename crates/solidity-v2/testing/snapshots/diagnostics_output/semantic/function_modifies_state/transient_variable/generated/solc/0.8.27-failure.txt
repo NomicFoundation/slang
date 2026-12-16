@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:10:9]
+    │
+ 10 │         x = 1;
+    │         ┬  
+    │         ╰── Error occurred here.
+────╯
+
+[TypeError 2527] Error: Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+    ╭─[input.sol:14:16]
+    │
+ 14 │         return x;
+    │                ┬  
+    │                ╰── Error occurred here.
+────╯

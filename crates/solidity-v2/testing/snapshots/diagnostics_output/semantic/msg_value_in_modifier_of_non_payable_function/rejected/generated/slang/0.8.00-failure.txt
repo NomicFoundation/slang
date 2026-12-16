@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[semantic/msg-value-in-modifier-of-non-payable-function] Error: A public function or constructor must be 'payable' to invoke a modifier that reads 'msg.value'.
+    ╭─[input.sol:12:19]
+    │
+ 12 │     constructor() paid {}
+    │                   ──┬─  
+    │                     ╰─── Error occurred here.
+────╯
+
+[semantic/msg-value-in-modifier-of-non-payable-function] Error: A public function or constructor must be 'payable' to invoke a modifier that reads 'msg.value'.
+    ╭─[input.sol:14:34]
+    │
+ 14 │     function nonPayable() public paid {}
+    │                                  ──┬─  
+    │                                    ╰─── Error occurred here.
+────╯
+
+[semantic/msg-value-in-modifier-of-non-payable-function] Error: A public function or constructor must be 'payable' to invoke a modifier that reads 'msg.value'.
+    ╭─[input.sol:16:36]
+    │
+ 16 │     function view_() external view paid {}
+    │                                    ──┬─  
+    │                                      ╰─── Error occurred here.
+────╯

@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+   ╭─[input.sol:7:16]
+   │
+ 7 │         return msg.value;
+   │                ────┬────  
+   │                    ╰────── Error occurred here.
+───╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:11:16]
+    │
+ 11 │         return msg.value;
+    │                ────┬────  
+    │                    ╰────── Error occurred here.
+────╯

@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[semantic/msg-value-in-non-payable-function] Error: A public function or constructor must be 'payable' to read 'msg.value'.
+    ╭─[input.sol:10:13]
+    │
+ 10 │         x = msg.value;
+    │             ────┬────  
+    │                 ╰────── Error occurred here.
+────╯
+
+[semantic/msg-value-in-non-payable-function] Error: A public function or constructor must be 'payable' to read 'msg.value'.
+    ╭─[input.sol:14:13]
+    │
+ 14 │         x = msg.value;
+    │             ────┬────  
+    │                 ╰────── Error occurred here.
+────╯
+
+[semantic/msg-value-in-non-payable-function] Error: A public function or constructor must be 'payable' to read 'msg.value'.
+    ╭─[input.sol:18:13]
+    │
+ 18 │         x = msg.value;
+    │             ────┬────  
+    │                 ╰────── Error occurred here.
+────╯
+
+[semantic/msg-value-in-non-payable-function] Error: A public function or constructor must be 'payable' to read 'msg.value'.
+    ╭─[input.sol:22:16]
+    │
+ 22 │         return msg.value;
+    │                ────┬────  
+    │                    ╰────── Error occurred here.
+────╯

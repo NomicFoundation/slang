@@ -1,0 +1,51 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 6
+
+[resolution/incompatible-built-in-target] Error: This built-in was introduced in EVM target 'Cancun'.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             pop(blobbasefee())
+   │                 ─────┬─────  
+   │                      ╰─────── Error occurred here.
+───╯
+
+[resolution/incompatible-built-in-version] Error: This built-in was introduced in version '0.8.24'.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             pop(blobbasefee())
+   │                 ─────┬─────  
+   │                      ╰─────── Error occurred here.
+───╯
+
+[resolution/incompatible-built-in-target] Error: This built-in was introduced in EVM target 'Cancun'.
+   ╭─[input.sol:9:17]
+   │
+ 9 │             pop(blobhash(0))
+   │                 ────┬───  
+   │                     ╰───── Error occurred here.
+───╯
+
+[resolution/incompatible-built-in-version] Error: This built-in was introduced in version '0.8.24'.
+   ╭─[input.sol:9:17]
+   │
+ 9 │             pop(blobhash(0))
+   │                 ────┬───  
+   │                     ╰───── Error occurred here.
+───╯
+
+[resolution/incompatible-built-in-target] Error: This built-in was introduced in EVM target 'Cancun'.
+    ╭─[input.sol:10:17]
+    │
+ 10 │             pop(tload(0))
+    │                 ──┬──  
+    │                   ╰──── Error occurred here.
+────╯
+
+[resolution/incompatible-built-in-version] Error: This built-in was introduced in version '0.8.24'.
+    ╭─[input.sol:10:17]
+    │
+ 10 │             pop(tload(0))
+    │                 ──┬──  
+    │                   ╰──── Error occurred here.
+────╯

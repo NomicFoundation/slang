@@ -177,7 +177,7 @@ Bindings:
     │                             │      
     │                             ╰────── built-in
     │ 
- 21 │     function testMsg() public {
+ 21 │     function testMsg() public payable {
     │              ───┬───  
     │                 ╰───── name: 15
  22 │         bytes v1 = msg.data;

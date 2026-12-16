@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+   ╭─[input.sol:7:16]
+   │
+ 7 │         return block.slotnum;
+   │                ──────┬──────  
+   │                      ╰──────── Error occurred here.
+───╯

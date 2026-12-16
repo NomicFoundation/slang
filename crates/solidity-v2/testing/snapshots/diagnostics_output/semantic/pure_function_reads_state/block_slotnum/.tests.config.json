@@ -1,0 +1,10 @@
+{
+  "override_language_versions": {
+    "specifier": { "type": "From", "from": "0.8.37" },
+    "reason": "Earlier versions of solc do not know the Amsterdam EVM target."
+  },
+  "override_evm_target": {
+    "value": "Amsterdam",
+    "reason": "`block.slotnum` needs Amsterdam, which is not the default target."
+  }
+}

@@ -1,0 +1,67 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 8
+
+[semantic/function-modifies-state] Error: A 'view' function cannot modify the state.
+    ╭─[input.sol:14:9]
+    │
+ 14 │         x = 1;
+    │         ┬  
+    │         ╰── Error occurred here.
+────╯
+
+[semantic/function-modifies-state] Error: A 'view' function cannot modify the state.
+    ╭─[input.sol:18:9]
+    │
+ 18 │         Base.inherited = 1;
+    │         ───────┬──────  
+    │                ╰──────── Error occurred here.
+────╯
+
+[semantic/function-modifies-state] Error: A 'view' function cannot modify the state.
+    ╭─[input.sol:22:9]
+    │
+ 22 │         x += 1;
+    │         ┬  
+    │         ╰── Error occurred here.
+────╯
+
+[semantic/function-modifies-state] Error: A 'view' function cannot modify the state.
+    ╭─[input.sol:26:9]
+    │
+ 26 │         x++;
+    │         ┬  
+    │         ╰── Error occurred here.
+────╯
+
+[semantic/function-modifies-state] Error: A 'view' function cannot modify the state.
+    ╭─[input.sol:27:11]
+    │
+ 27 │         --x;
+    │           ┬  
+    │           ╰── Error occurred here.
+────╯
+
+[semantic/function-modifies-state] Error: A 'view' function cannot modify the state.
+    ╭─[input.sol:31:16]
+    │
+ 31 │         delete x;
+    │                ┬  
+    │                ╰── Error occurred here.
+────╯
+
+[semantic/function-modifies-state] Error: A 'view' function cannot modify the state.
+    ╭─[input.sol:35:10]
+    │
+ 35 │         (x, z, (y)) = (1, 2, 3);
+    │          ┬  
+    │          ╰── Error occurred here.
+────╯
+
+[semantic/function-modifies-state] Error: A 'view' function cannot modify the state.
+    ╭─[input.sol:35:17]
+    │
+ 35 │         (x, z, (y)) = (1, 2, 3);
+    │                 ┬  
+    │                 ╰── Error occurred here.
+────╯
