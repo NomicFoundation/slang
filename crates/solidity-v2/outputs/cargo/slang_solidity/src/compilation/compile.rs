@@ -6,6 +6,7 @@ use slang_solidity_v2_common::diagnostics::kinds::compilation::{
     DuplicatedFileId, MissingImportedFile,
 };
 use slang_solidity_v2_common::diagnostics::{DiagnosticCollection, DiagnosticSeverity};
+use slang_solidity_v2_common::evm_targets::EvmTarget;
 use slang_solidity_v2_common::files::FileId;
 use slang_solidity_v2_common::versions::LanguageVersion;
 use slang_solidity_v2_ir::ir::{self, BuildOutput};
@@ -55,26 +56,84 @@ impl CompilationUnit {
             language_version,
             evm_target,
             sources,
-            mut resolver,
+            resolver,
         } = config;
 
-        let mut diagnostics = DiagnosticCollection::default();
-
-        let sources = collect_sources(sources.into_iter(), &mut diagnostics);
-
-        let ir_files = parse_and_build_ir_files(sources, language_version);
-        let (files, node_kinds) = merge_ir_files(&mut resolver, ir_files, &mut diagnostics);
-
-        let semantic = SemanticContext::build_from(
-            language_version,
-            evm_target,
-            &files,
-            Some(&node_kinds),
-            &mut diagnostics,
-        );
-
-        CompilationUnit::from_parts(language_version, evm_target, files, semantic, diagnostics)
+        analyze(lower(language_version, sources), evm_target, resolver)
     }
+}
+
+/// The output of [`lower`]: every source file parsed and lowered to the IR,
+/// with its imports not resolved yet. [`analyze`] takes it from there.
+pub struct LoweredSources {
+    language_version: LanguageVersion,
+    files: Vec<IrFile>,
+    diagnostics: DiagnosticCollection,
+}
+
+#[cfg(feature = "__private_testing_utils")]
+impl LoweredSources {
+    /// Returns the severity of the most severe diagnostic collected so far, of
+    /// the whole compilation or of any file, or `None` if there are none.
+    pub fn highest_severity(&self) -> Option<DiagnosticSeverity> {
+        self.files
+            .iter()
+            .map(|ir_file| &ir_file.diagnostics)
+            .chain([&self.diagnostics])
+            .filter_map(DiagnosticCollection::highest_severity)
+            .min()
+    }
+
+    /// Returns the IR of every source file, in no particular order.
+    pub fn ir_roots(&self) -> impl Iterator<Item = &ir::SourceUnit> {
+        self.files.iter().map(|ir_file| ir_file.file.ir_root())
+    }
+}
+
+/// The first phase of [`CompilationUnit::create`]: collects the sources, then
+/// parses each one and lowers it to the IR, in parallel over [`rayon`]'s
+/// ambient thread pool.
+pub fn lower<'s>(
+    language_version: LanguageVersion,
+    sources: impl IntoIterator<Item = (FileId, &'s str)>,
+) -> LoweredSources {
+    let mut diagnostics = DiagnosticCollection::default();
+
+    let sources = collect_sources(sources.into_iter(), &mut diagnostics);
+    let files = parse_and_build_ir_files(sources, language_version);
+
+    LoweredSources {
+        language_version,
+        files,
+        diagnostics,
+    }
+}
+
+/// The second phase of [`CompilationUnit::create`]: resolves the imports of
+/// the output of [`lower`], and runs the semantic analysis over it, on the
+/// calling thread.
+pub fn analyze<R: ImportResolver>(
+    lowered: LoweredSources,
+    evm_target: EvmTarget,
+    mut resolver: R,
+) -> CompilationUnit {
+    let LoweredSources {
+        language_version,
+        files: ir_files,
+        mut diagnostics,
+    } = lowered;
+
+    let (files, node_kinds) = merge_ir_files(&mut resolver, ir_files, &mut diagnostics);
+
+    let semantic = SemanticContext::build_from(
+        language_version,
+        evm_target,
+        &files,
+        Some(&node_kinds),
+        &mut diagnostics,
+    );
+
+    CompilationUnit::from_parts(language_version, evm_target, files, semantic, diagnostics)
 }
 
 /// Collects the given sources by file ID, keeping the last contents given for

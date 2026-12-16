@@ -10,8 +10,7 @@ The cargo crate contains four benchmark entry points (plus a shared library), ea
 
 - [`benches/comparison`](./cargo/benches/comparison/main.rs): Runs the parsing process in different libraries for a number of [projects], and track the number of cycles/instructions and memory consumption with callgrind.
 - [`benches/slang`](./cargo/benches/slang/main.rs): Runs different processes, like parsing, binding, cursor, etc. for just a couple of [projects]. It also uses callgrind.
-- [`benches/slang_v2`](./cargo/benches/slang_v2/main.rs): Runs different processes, like parsing, ir_builder, semantic, etc. for just a couple of [projects]. It also uses callgrind.
-  Next to these per-stage benchmarks, `user_workflow` runs a whole user session through the public API in a single measured process (see below).
+- [`benches/slang_v2`](./cargo/benches/slang_v2/main.rs): Runs everything a user of the public API pays for, split in [three phases](#the-slang_v2-phases) (`lowering`, `semantic`, and `queries`), for just a couple of [projects]. It also uses callgrind.
 - [`benches/slang_v2_wall_clock`](./cargo/benches/slang_v2_wall_clock/main.rs): Measures the v2 pipeline in [wall-clock time](#wall-clock-benchmarks) instead, using `divan`. This is the suite that can see parallelism.
 - [`src/lib.rs`](./cargo/src/lib.rs): This library contains the code that is tested in the benches, and it adds smoke tests to ensure that the libraries being tested (including Slang) are working as expected.
 
@@ -29,28 +28,37 @@ Each cargo benchmark identifier has the shape:
 `{file}::{group}::{function} <project>:(<arguments>)`
 
 - `{file}` is the bench binary: `slang`, `slang_v2`, or `comparison`.
-- `{group}` is one of `cst` or `bindings` for `slang`; `pipeline` for `slang_v2`; or `parsers` for `comparison`.
-- `{function}` is the pipeline stage (`parser`, `cursor`, `query`, `bindings_build`, …) for `slang` / `slang_v2`, or the parser implementation (`slang`, `slang_v2`, `solar`, `tree_sitter`) for `comparison`.
+- `{group}` is one of `cst` or `bindings` for `slang`; `phases` for `slang_v2`; or `parsers` for `comparison`.
+- `{function}` is the pipeline stage (`parser`, `cursor`, `query`, `bindings_build`, …) for `slang`, the phase (`lowering`, `semantic`, `queries`) for `slang_v2`, or the parser implementation (`slang`, `slang_v2`, `solar`, `tree_sitter`) for `comparison`.
 - `<project>` is one of the entries in [`projects.json`](./projects.json), attached as a `#[bench::<project>("<project>")]` attribute on the function. Functions only list the projects they actually support; in `comparison`, that's how per-parser exclusions (e.g., tree-sitter cannot parse `uniswap`) are expressed.
 
-For example, the name of the Slang V2, IR builder benchmark over the `merkle_proof` project would be `slang_v2::pipeline::ir_builder merkle_proof:(ir_builder_setup("merkle_proof"))`. The Slang V1 binder-resolve benchmark for the same project would be `slang::bindings::resolve merkle_proof:(...)`.
+For example, the name of the Slang V2 lowering benchmark over the `merkle_proof` project would be `slang_v2::phases::lowering merkle_proof:(lowering_setup("merkle_proof"))`. The Slang V1 binder-resolve benchmark for the same project would be `slang::bindings::resolve merkle_proof:(...)`.
 
 **Note:** Since `bencher` uses the text output of `gungraun`, names are truncated (as shown above).
 
-### The `user_workflow` benchmark
+### The `slang_v2` phases
 
-The per-stage `slang_v2` benchmarks each build the stages before them in their `setup`, outside the measurement. That isolates
-each stage, but also makes it sensitive to whatever state those earlier stages leave behind (like the allocator's free lists, see
-[State of the system before the benchmark](#state-of-the-system-before-the-benchmark)), so a change in one stage can move the
-numbers of the next ones.
+The [`slang_v2`](./cargo/benches/slang_v2/main.rs) suite measures everything a user of the public API pays for, split in three
+phases by how they run:
 
-[`user_workflow`](./cargo/src/tests/slang_v2/user_workflow.rs) instead measures everything a user of the public API pays for, in
-a single process: inferring the language version, building the `CompilationUnit`, reading its diagnostics, exporting ABIs and
-storage layouts, walking and querying the AST, navigating definitions and references, and finally dropping the unit. Keep in mind:
+- `lowering`: inferring the language versions of the sources, then parsing every source and lowering it to the IR. This is the part of
+  `CompilationUnit::create()` that runs in parallel, one task per file.
+- `semantic`: resolving the imports, and running the semantic analysis. This is the rest of `CompilationUnit::create()`, which runs
+  serially.
+- `queries`: everything a tool built on top of Slang asks of the `CompilationUnit` afterwards: reading its diagnostics, exporting
+  ABIs and storage layouts as JSON, walking and querying the AST, navigating definitions and references, and
+  finally dropping the unit.
 
-- Most of its cost is building the `CompilationUnit` (parsing, IR building, and semantic analysis), so a regression in one of the
-  cheaper queries has to be large to move it noticeably. The per-stage benchmarks are still recorded for that level of detail.
-- Since the unit is dropped inside the measurement, DHAT's `At t-end` metrics should always be `0`. Anything else is a leak (or a
+Every phase builds the ones before it in its `setup`, outside the measurement. Together, the phases still measure all a user pays
+for: `semantic` consumes the output of `lowering`, and `queries` drops the unit `semantic` builds. Only dropping the inferred language
+versions is left out. Keep in mind:
+
+- Each benchmark runs on a `rayon` pool of a single thread, which runs its work on the calling thread: under Valgrind, any other
+  thread makes the measurements depend on scheduling. `lowering` still pays the overhead of scheduling its files through `rayon`.
+- Each phase is sensitive to whatever state the earlier phases leave behind in its `setup` (like the allocator's free lists, see
+  [State of the system before the benchmark](#state-of-the-system-before-the-benchmark)), so a change in one phase can move the
+  numbers of the next ones. Moving work from one phase to another also shows up as one going up and the other going down.
+- Since the unit is dropped inside `queries`, DHAT's `At t-end` metrics should always be `0` there. Anything else is a leak (or a
   lazily initialized static). Allocations whose call stack is deeper than DHAT's `--num-callers` (`500`, its maximum) are not
   attributed to the benchmark at all, though, and a few of the deepest expression-building stacks (in `cooldogs`) already are.
 
@@ -73,10 +81,11 @@ However, they don't work well when analyzing the full picture of a compilation u
 
 The [`slang_v2_wall_clock`](./cargo/benches/slang_v2_wall_clock/main.rs) suite covers that gap. It
 uses [`divan`](https://github.com/nvzqz/divan) to measure elapsed time while building a whole
-`CompilationUnit` (parsing, IR building, and semantic analysis behind the public API), each of those
-stages on its own, and walking the AST of a unit that is already built. Alongside each timing it
-reports throughput (MB/s and files/s), so results stay comparable across [projects] of different
-sizes.
+`CompilationUnit` (parsing, IR building, and semantic analysis behind the public API), each of the
+[phases](#the-slang_v2-phases) of the `slang_v2` suite on its own, and walking the AST of a unit that
+is already built. Unlike in the `slang_v2` suite, they run on `rayon`'s global pool, so `lowering` shows
+the per-file parallelism users get. Alongside each timing it reports throughput (MB/s and files/s),
+so results stay comparable across [projects] of different sizes.
 
 The suite also has a `thread_scaling` group, which runs one project on `rayon` pools of 1, 2, 4, 8,
 and 16 threads. The `1` row is the single-thread baseline the others should be read against, so this is
@@ -183,7 +192,7 @@ The stack trace is not gathered by DHAT directly, but by `valgrind` itself, and 
 #### Reads of external memory
 
 Because DHAT tracks memory accesses by the point of allocation, and `gungraun` filters out allocations using these tags, if a bit of memory
-is allocated within the `setup` stage (e.g. the `CST` when benchmarking `ir_builder`), we don't track reads/writes to that memory within the
+is allocated within the `setup` stage (e.g. the IR when benchmarking `semantic`), we don't track reads/writes to that memory within the
 benchmark.
 
 #### External reads of memory
