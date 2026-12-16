@@ -11,8 +11,10 @@ use tests::slang_v2::ast_analysis::setup as ast_analysis_setup;
 use tests::slang_v2::ast_visitor::setup as ast_visitor_setup;
 use tests::slang_v2::compute_abi::setup as compute_abi_setup;
 use tests::slang_v2::compute_storage_layout::setup as compute_storage_layout_setup;
+use tests::slang_v2::contract_queries::setup as contract_queries_setup;
 use tests::slang_v2::infer_language_versions::setup as infer_language_versions_setup;
 use tests::slang_v2::ir_builder::setup as ir_builder_setup;
+use tests::slang_v2::navigation::setup as navigation_setup;
 use tests::slang_v2::parser::setup as parser_setup;
 use tests::slang_v2::semantic::setup as semantic_setup;
 
@@ -161,10 +163,32 @@ bench_projects! {
     }
 }
 
+bench_projects! {
+    #[library_benchmark(setup = contract_queries_setup)]
+    fn contract_queries(
+        input: tests::slang_v2::contract_queries::Input,
+    ) -> tests::slang_v2::contract_queries::Output {
+        black_box(tests::slang_v2::contract_queries::run(
+            black_box(input),
+        ))
+    }
+}
+
+bench_projects! {
+    #[library_benchmark(setup = navigation_setup)]
+    fn navigation(
+        input: tests::slang_v2::navigation::Input,
+    ) -> tests::slang_v2::navigation::Output {
+        black_box(tests::slang_v2::navigation::run(
+            black_box(input),
+        ))
+    }
+}
+
 library_benchmark_group!(
     name = pipeline;
     // __SLANG_V2_INFRA_BENCHMARKS_LIST__ (keep in sync)
-    benchmarks = parser, ir_builder, semantic, compute_abi, compute_storage_layout, ast_visitor, ast_analysis, infer_language_versions,
+    benchmarks = parser, ir_builder, semantic, compute_abi, compute_storage_layout, ast_visitor, ast_analysis, infer_language_versions, contract_queries, navigation,
 );
 
 main!(

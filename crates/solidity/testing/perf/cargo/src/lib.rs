@@ -30,6 +30,15 @@ mod unit_tests {
     const TYPED_EXPRESSIONS_COUNT: usize = 1911;
     // Number of source files in the project.
     const SOURCE_COUNT: usize = 25;
+    // Sum, over every contract (not interfaces or libraries), of: its linearised bases, its
+    // linearised functions that `resolve_virtual` resolves, its linearised state variables that have
+    // a getter, its used errors and events, its creation and deployed bytecode dependencies, and 1 if
+    // it is payable.
+    const CONTRACT_QUERY_COUNT: usize = 33;
+    // Sum of the references found from every definition in the project.
+    const DEFINITION_REFERENCES_COUNT: usize = 1357;
+    // Sum, over every file, of the files it depends on (including itself).
+    const FILE_DEPENDENCY_COUNT: usize = 102;
 
     mod slang {
         macro_rules! define_payload_test {
@@ -140,6 +149,23 @@ mod unit_tests {
             full_compilation,
             count_resolved_references,
             super::RESOLVED_REFERENCES_COUNT
+        );
+
+        define_payload_test_and_assert_count_eq!(
+            contract_queries,
+            count_answers,
+            super::CONTRACT_QUERY_COUNT
+        );
+
+        define_payload_test_and_assert_count_eq!(
+            navigation,
+            count_references,
+            super::DEFINITION_REFERENCES_COUNT
+        );
+        define_payload_test_and_assert_count_eq!(
+            navigation,
+            count_file_dependencies,
+            super::FILE_DEPENDENCY_COUNT
         );
     }
 
