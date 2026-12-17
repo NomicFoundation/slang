@@ -41,20 +41,24 @@ For example, the name of the Slang V2 lowering benchmark over the `merkle_proof`
 The [`slang_v2`](./cargo/benches/slang_v2/main.rs) suite measures everything a user of the public API pays for, split in three
 phases by how they run:
 
-- `lowering`: inferring the language versions of the sources, then parsing every source and lowering it to the IR. This is the part of
-  `CompilationUnit::create()` that runs in parallel, one task per file.
+- `lowering`: parsing every source and lowering it to the IR. This is exactly the part of `CompilationUnit::create()` that runs in
+  parallel, one task per file.
 - `semantic`: resolving the imports, and running the semantic analysis. This is the rest of `CompilationUnit::create()`, which runs
-  serially.
-- `queries`: everything a tool built on top of Slang asks of the `CompilationUnit` afterwards: reading its diagnostics, exporting
-  ABIs and storage layouts as JSON, walking and querying the AST, navigating definitions and references, and
-  finally dropping the unit.
+  serially. Imports are resolved through the benchmark's own `ImportResolver`, an in-memory lookup that stands in for the one a
+  user passes to `create()`, so its cost is measured too.
+- `queries`: everything a tool built on top of Slang does around the `CompilationUnit`: inferring the language versions of the
+  sources (to pick the one to build the unit with), then reading the unit's diagnostics, exporting ABIs and storage layouts as
+  JSON, walking and querying the AST, navigating definitions and references, and finally dropping the unit.
 
 Every phase builds the ones before it in its `setup`, outside the measurement. Together, the phases still measure all a user pays
-for: `semantic` consumes the output of `lowering`, and `queries` drops the unit `semantic` builds. Only dropping the inferred language
-versions is left out. Keep in mind:
+for: `semantic` consumes the output of `lowering`, and `queries` drops the unit `semantic` builds. Keep in mind:
 
-- Each benchmark runs on a `rayon` pool of a single thread, which runs its work on the calling thread: under Valgrind, any other
-  thread makes the measurements depend on scheduling. `lowering` still pays the overhead of scheduling its files through `rayon`.
+- Each benchmark's `setup` makes the calling thread the only worker of `rayon`'s global pool (`build_global`), so the benchmark runs
+  on that one thread: under Valgrind, any other thread makes the measurements depend on scheduling. `lowering` still pays the
+  overhead of scheduling its files through `rayon`.
+- `queries` is one number on purpose, to keep the number of series small: a regression in one cheap query can hide under the
+  others. To attribute one, read the per-function inclusive costs in the Callgrind output (or flame graph) of the `queries`
+  benchmark; the [wall-clock suite](#wall-clock-benchmarks) also times the two AST walks on their own.
 - Each phase is sensitive to whatever state the earlier phases leave behind in its `setup` (like the allocator's free lists, see
   [State of the system before the benchmark](#state-of-the-system-before-the-benchmark)), so a change in one phase can move the
   numbers of the next ones. Moving work from one phase to another also shows up as one going up and the other going down.
