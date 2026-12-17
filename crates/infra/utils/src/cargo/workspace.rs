@@ -1,7 +1,6 @@
 use std::path::{Path, PathBuf};
 
-use anyhow::{Context, Result, bail};
-use regex::Regex;
+use anyhow::{Result, bail};
 use semver::Version;
 
 use crate::cargo::manifest::{Dependency, WorkspaceManifest};
@@ -74,41 +73,6 @@ impl CargoWorkspace {
 
     pub fn local_version() -> Result<Version> {
         Ok(WorkspaceManifest::load()?.version().to_owned())
-    }
-
-    pub fn published_version(crate_name: impl AsRef<str>) -> Result<Version> {
-        let crate_name = crate_name.as_ref();
-
-        // Expected Output from 'cargo search crate_name':
-        //
-        // crate_name = "1.2.3" # description
-        //
-        // Extract and parse the version (middle part).
-
-        let output = Command::new("cargo")
-            .args(["search", crate_name])
-            .evaluate()?;
-
-        let (_full, [version]) = Regex::new(&format!(r#"^{crate_name} = "(\d+\.\d+\.\d+)" *#"#))?
-            .captures(&output)
-            .with_context(|| format!("Failed to extract version:\n{output}"))?
-            .extract();
-
-        Version::parse(version).with_context(|| format!("Failed to parse version: '{version}'"))
-    }
-
-    pub fn update_version(new_version: &Version) -> Result<()> {
-        CargoWorkspace::install_binary("cargo-edit")?;
-
-        // This will update the '[workspace.package.version]' field of the root 'Cargo.toml' file.
-        // And also the '[version]' field of all internal crates in its '[workspace.dependencies]' table.
-        Command::new("cargo")
-            .arg("set-version")
-            .flag("--workspace")
-            .arg(new_version.to_string())
-            .run();
-
-        Ok(())
     }
 }
 

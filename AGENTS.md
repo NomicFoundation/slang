@@ -75,11 +75,11 @@ Available binaries in `./bin/`: `cargo`, `node`, `npm`, `npx`, `pnpm`, `gh`, `py
 
 ## Task Runner
 
-Setup, checking, testing, and linting are orchestrated by [Task](https://taskfile.dev), a task runner installed through Hermit like any other tool, so `task` is available on the `$PATH` of an activated environment (or as `$REPO_ROOT/bin/task`). Start with `task --list` to see what is available.
+Setup, checking, testing, linting, and publishing are orchestrated by [Task](https://taskfile.dev), a task runner installed through Hermit like any other tool, so `task` is available on the `$PATH` of an activated environment (or as `$REPO_ROOT/bin/task`). Start with `task --list` to see what is available.
 
 ### Infra CLI
 
-The `infra_cli` crate covers publishing and benchmarks. You can access its commands (from the hermit environment) by just running the `infra` script, which just refers to `$REPO_ROOT/scripts/bin/infra`. Start with `infra --help` to see what is available.
+The `infra_cli` crate covers benchmarks. You can access its commands (from the hermit environment) by just running the `infra` script, which just refers to `$REPO_ROOT/scripts/bin/infra`. Start with `infra --help` to see what is available.
 
 Note: Repository is actively migrating from `infra` to `task`. `infra_cli` will be deleted afterwards.
 

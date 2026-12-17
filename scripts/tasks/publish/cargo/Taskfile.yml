@@ -1,0 +1,66 @@
+version: "3"
+
+tasks:
+  "default":
+    desc: "Publish the user-facing V1 crates to <https://crates.io>. Requires 'DRY_RUN=true' to only package and verify them, or 'DRY_RUN=false' to publish them."
+    vars:
+      LOCAL_VERSION:
+        sh: "scripts/tasks/_utils/workspace-version.sh"
+
+      # Sorted by dependency order (from dependencies to dependents), as each crate
+      # has to be on crates.io before the crates that depend on it are published.
+      # __USER_FACING_V1_CRATES__ (keep in sync)
+      CRATES: >-
+        metaslang_cst
+        metaslang_graph_builder
+        metaslang_stack_graphs
+        metaslang_bindings
+        slang_solidity
+        slang_solidity_cli
+    requires:
+      vars:
+        - name: "DRY_RUN"
+          enum:
+            - "true"
+            - "false"
+    cmds:
+      - |
+        changed_crates=()
+
+        for crate in {{.CRATES}}; do
+          # 'cargo search' prints the exact match first, as: crate_name = "1.2.3"    # description
+          published_version="$(cargo search "${crate}" --limit 1 | sed -n "s/^${crate} = \"\([^\"]*\)\".*$/\1/p")"
+
+          if [[ "${published_version}" == "{{.LOCAL_VERSION}}" ]]; then
+            echo "Skipping crate '${crate}', since version '{{.LOCAL_VERSION}}' is already published."
+          else
+            echo "Crate '${crate}' will be published: local version '{{.LOCAL_VERSION}}', published version '${published_version:-<none>}'."
+            changed_crates+=("${crate}")
+          fi
+        done
+
+        if [[ ${#changed_crates[@]} -eq 0 ]]; then
+          echo "No crates to publish."
+          exit 0
+        fi
+
+        if [[ "{{.DRY_RUN}}" == "true" ]]; then
+          # Per-crate dry-runs against crates.io fail because the bumped versions
+          # of internal deps aren't on crates.io yet. Batch them into one invocation
+          # so cargo resolves internal path-deps locally.
+          package_args=()
+          for crate in "${changed_crates[@]}"; do
+            package_args+=("--package" "${crate}")
+          done
+
+          cargo publish --locked --all-features --dry-run "${package_args[@]}"
+        else
+          # 'cargo publish' always packages the '.crate' (the upload artifact); '--no-verify'
+          # skips only the post-package verify-*compile*, so no workspace 'build.rs' or
+          # proc-macros run alongside the OIDC crates.io token. cargo's own code (dep
+          # resolution, packaging) still runs. The verify-build isn't lost: the 'review'
+          # job already ran it, tokenless, via 'DRY_RUN=true' on the same commit.
+          for crate in "${changed_crates[@]}"; do
+            cargo publish --locked --no-verify --all-features --package "${crate}"
+          done
+        fi
