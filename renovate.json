@@ -149,8 +149,8 @@
       "groupName": "node"
     },
     {
-      "description": "pnpm: group the npm-side pins (packageManager + engines.pnpm) with the Hermit pnpm pin so both move in one PR whenever the Hermit index can keep up. Often it can't — hermit-packages trails npm by several minors (Aug 2026: npm pins on 11.21.0, newest Hermit package 11.13.1, pinned 11.7.0), so most PRs bump the npm pins alone and the Hermit pin lags. Unlike the node case below, that lag is harmless: pnpm's managePackageManagerVersions default makes the Hermit binary self-install the exact packageManager version, so engine-strict checks the npm pin and never the Hermit one. The Hermit pin is only the bootstrap floor. Must come after per-manager grouping rules so this groupName takes precedence.",
-      "matchManagers": ["hermit", "npm"],
+      "description": "pnpm: keep the Hermit pin and the package.json pins (packageManager + engines.pnpm) on the same version. All three read their versions from the Hermit index (the package.json pins through the customManagers entry below), so every bump moves them together, in one PR. When they differ, the Hermit binary downloads the packageManager version from npm on its first run, outside the Hermit install. Must come after per-manager grouping rules so this groupName takes precedence.",
+      "matchManagers": ["hermit", "custom.regex"],
       "matchPackageNames": ["pnpm"],
       "groupName": "pnpm"
     },
@@ -163,6 +163,12 @@
       "description": "node: engines.node is a major-range guard; the exact runtime version is owned by Hermit. Don't let the npm manager bump engines.node, since its datasource (nodejs.org) leads the Hermit package index — an npm-only bump breaks engine-strict because Hermit can't install the new version yet. Node minor/patch flows through Hermit only; majors are bumped manually (see @types/node rule).",
       "matchManagers": ["npm"],
       "matchPackageNames": ["node"],
+      "enabled": false
+    },
+    {
+      "description": "pnpm: packageManager and engines.pnpm are tracked against the Hermit index by the customManagers entry below. Disable the npm manager's own updates for them: its datasource (npm) leads the Hermit index, so it would move them ahead of the Hermit pin.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["pnpm"],
       "enabled": false
     },
     {
@@ -186,6 +192,18 @@
     }
   ],
   "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track pnpm's packageManager and engines.pnpm pins in package.json against the Hermit index instead of npm, so they only move to versions the Hermit pin can move to as well (see the pnpm packageRules).",
+      "managerFilePatterns": ["/^package\\.json$/"],
+      "matchStrings": [
+        "\"packageManager\":\\s*\"pnpm@(?<currentValue>[^\"+]+)\"",
+        "\"engines\":\\s*\\{[^}]*\"pnpm\":\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "pnpm",
+      "datasourceTemplate": "hermit",
+      "versioningTemplate": "semver"
+    },
     {
       "customType": "regex",
       "description": "Track bencher_cli by release tag, not default-branch HEAD. Regex pairs with the two marker lines in Cargo.toml — if you reformat those, update this pattern too.",
