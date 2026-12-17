@@ -29,7 +29,7 @@ tasks:
     cmds:
       # Resolve the Hermit-managed 'bencher' that a full run uses, so that a broken pin fails here rather than
       # on 'main', and its package is downloaded into the dependencies cache:
-      - cmd: "bencher --version"
+      - cmd: '"{{.ROOT_DIR}}/bin/bencher" --version'
         if: '{{eq .MODE "smoke"}}'
 
       - cmd: "cargo build --package {{.NPM_PERF_PACKAGE}}"

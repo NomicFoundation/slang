@@ -67,5 +67,5 @@ for ((i = 0; i < total; i++)); do
     ' "${backup_path}"
   )
 
-  ${DRY_RUN:+echo} bencher plot create "${plot_args[@]}" "${project}"
+  ${DRY_RUN:+echo} "${REPO_ROOT:?}/bin/bencher" plot create "${plot_args[@]}" "${project}"
 done

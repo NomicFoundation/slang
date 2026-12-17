@@ -27,7 +27,7 @@ backup_path=${2:-"bencher-plots-${project}-$(date +%Y%m%d-%H%M%S).json"}
 all_plots="[]"
 page=1
 while :; do
-  page_data=$(bencher plot list --per-page 255 --page "${page}" "${project}")
+  page_data=$("${REPO_ROOT:?}/bin/bencher" plot list --per-page 255 --page "${page}" "${project}")
   count=$(echo "${page_data}" | jq 'length')
   all_plots=$(jq -s 'add' <(echo "${all_plots}") <(echo "${page_data}"))
   if [[ "${count}" -lt 255 ]]; then
@@ -50,5 +50,5 @@ fi
 # shellcheck disable=SC2312
 echo "${all_plots}" | jq -r '.[].uuid' | while read -r uuid; do
   # shellcheck disable=SC2250
-  ${DRY_RUN:+echo} bencher plot delete "${project}" "${uuid}"
+  ${DRY_RUN:+echo} "${REPO_ROOT:?}/bin/bencher" plot delete "${project}" "${uuid}"
 done

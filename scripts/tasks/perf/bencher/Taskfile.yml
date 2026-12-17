@@ -50,7 +50,7 @@ tasks:
       - sh: '[[ -n "${BENCHER_API_KEY:-}" ]]'
         msg: "BENCHER_API_KEY is not set. Set it to the project's Bencher API key: https://bencher.dev/console/projects/{{.PROJECT}}/keys"
     cmds:
-      - "bencher {{.ACTION}} --project {{shellQuote .PROJECT}} --branch {{shellQuote .BRANCH}}"
+      - '"{{.ROOT_DIR}}/bin/bencher" {{.ACTION}} --project {{shellQuote .PROJECT}} --branch {{shellQuote .BRANCH}}'
 
   "run":
     desc: "Run the benchmark 'COMMAND' through 'bencher', reporting its results to 'PROJECT' as 'MODE' requires."
@@ -80,7 +80,7 @@ tasks:
       # requires every one of them to use the same options, so the max sample size is always passed, falling
       # back to '_' (ignored) where 'THRESHOLD_MAX_SAMPLE_SIZE' is not set.
       - >-
-        bencher run
+        "{{.ROOT_DIR}}/bin/bencher" run
         --project {{shellQuote .PROJECT}}
         --adapter {{shellQuote .ADAPTER}}
         --testbed {{if env `CI`}}ci{{else}}dev{{end}}
