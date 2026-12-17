@@ -11,9 +11,9 @@ Diagnostics: 2
 ───╯
 
 [semantic/missing-override-specifier] Error: Overriding function is missing 'override' specifier.
-    ╭─[input.sol:19:5]
+    ╭─[input.sol:20:5]
     │
- 19 │     function foo() public view {}
+ 20 │     function foo() public view {}
     │     ─────────────┬─────────────  
     │                  ╰─────────────── Error occurred here.
 ────╯

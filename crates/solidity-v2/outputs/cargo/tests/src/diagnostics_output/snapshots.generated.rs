@@ -4550,6 +4550,14 @@ mod semantic {
         use super::*;
 
         #[test]
+        fn contract_base_listed_second() -> Result<()> {
+            run(
+                "semantic/missing_override_specifier",
+                "contract_base_listed_second",
+            )
+        }
+
+        #[test]
         fn fallback_and_receive() -> Result<()> {
             run(
                 "semantic/missing_override_specifier",
@@ -4710,6 +4718,14 @@ mod semantic {
         }
 
         #[test]
+        fn public_base_listed_second() -> Result<()> {
+            run(
+                "semantic/override_visibility_differs",
+                "public_base_listed_second",
+            )
+        }
+
+        #[test]
         fn public_to_external() -> Result<()> {
             run("semantic/override_visibility_differs", "public_to_external")
         }
@@ -4733,6 +4749,22 @@ mod semantic {
             run(
                 "semantic/overriding_non_virtual_member",
                 "modifier_without_specifiers",
+            )
+        }
+
+        #[test]
+        fn non_virtual_base_listed_first() -> Result<()> {
+            run(
+                "semantic/overriding_non_virtual_member",
+                "non_virtual_base_listed_first",
+            )
+        }
+
+        #[test]
+        fn non_virtual_base_listed_second() -> Result<()> {
+            run(
+                "semantic/overriding_non_virtual_member",
+                "non_virtual_base_listed_second",
             )
         }
 
