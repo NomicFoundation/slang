@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 2826] Error: Invalid literal value.
+   ╭─[input.sol:6:22]
+   │
+ 6 │ contract C layout at 1e5000 {}
+   │                      ───┬──  
+   │                         ╰──── Error occurred here.
+───╯

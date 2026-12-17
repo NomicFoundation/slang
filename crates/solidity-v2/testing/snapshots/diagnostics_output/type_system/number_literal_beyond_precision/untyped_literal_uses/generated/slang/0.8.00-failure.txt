@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[type-system/number-literal-beyond-precision] Error: Number literal exceeds the 4096-bit precision of a rational constant.
+    ╭─[input.sol:16:17]
+    │
+ 16 │     uint256 x = 1e1234;
+    │                 ───┬──  
+    │                    ╰──── Error occurred here.
+────╯
+
+[type-system/number-literal-beyond-precision] Error: Number literal exceeds the 4096-bit precision of a rational constant.
+    ╭─[input.sol:17:9]
+    │
+ 17 │     x = 1e1234 + 1;
+    │         ───┬──  
+    │            ╰──── Error occurred here.
+────╯
+
+[type-system/number-literal-beyond-precision] Error: Number literal exceeds the 4096-bit precision of a rational constant.
+    ╭─[input.sol:18:10]
+    │
+ 18 │     take(1e1234);
+    │          ───┬──  
+    │             ╰──── Error occurred here.
+────╯
+
+[type-system/number-literal-beyond-precision] Error: Number literal exceeds the 4096-bit precision of a rational constant.
+    ╭─[input.sol:19:12]
+    │
+ 19 │     return 1e1234;
+    │            ───┬──  
+    │               ╰──── Error occurred here.
+────╯
