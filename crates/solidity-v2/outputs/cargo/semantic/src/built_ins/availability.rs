@@ -26,7 +26,7 @@ pub(crate) fn is_built_in_available(
 /// language version and EVM target.
 ///
 /// That's every available built-in, plus the deprecated ones (e.g. `now`).
-pub(crate) fn is_built_in_name_reserved(
+pub(crate) fn is_built_in_shadowable(
     built_in: InternalBuiltIn,
     language_version: LanguageVersion,
     evm_target: EvmTarget,

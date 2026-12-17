@@ -30,7 +30,7 @@ use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_common::versions::LanguageVersion;
 
 use crate::binder::{Binder, Definition, Resolution, Scope, ScopeId};
-use crate::built_ins::{BuiltInsResolver, is_built_in_available, is_built_in_name_reserved};
+use crate::built_ins::{BuiltInsResolver, is_built_in_available, is_built_in_shadowable};
 use crate::passes::common::conflicts::conflicting_definition;
 
 /// Why a Yul declaration is not allowed, used to pick the diagnostic to report.
@@ -68,7 +68,7 @@ pub(super) fn find_conflicting_yul_definition(
     // Cancun) is not a built-in here — matching solc, which only rejects the name
     // once the built-in exists.
     //
-    // TODO(validation) SDR[1180, 859]: solc also reserves names where the built-in
+    // TODO(validation) SDR[1179, 1180]: solc also reserves names where the built-in
     // isn't available yet. Those names are currently accepted; they need a separate
     // reserved-identifier check.
     if let Some(built_in) = BuiltInsResolver::lookup_yul_global(symbol)
@@ -217,10 +217,8 @@ fn find_shadowed_solidity_declaration(
         // is an illegal shadow.
         // For built-ins, it is an illegal shadow if it is available in the current version,
         // or was available in an earlier version (e.g. `let now := 1`).
-        // 0.8.35).
-        let shadows_built_in = BuiltInsResolver::lookup_global(symbol).is_some_and(|built_in| {
-            is_built_in_name_reserved(built_in, language_version, evm_target)
-        });
+        let shadows_built_in = BuiltInsResolver::lookup_global(symbol)
+            .is_some_and(|built_in| is_built_in_shadowable(built_in, language_version, evm_target));
         let shadows_external = matches!(
             resolution,
             Resolution::Definition(_) | Resolution::Ambiguous(_)
