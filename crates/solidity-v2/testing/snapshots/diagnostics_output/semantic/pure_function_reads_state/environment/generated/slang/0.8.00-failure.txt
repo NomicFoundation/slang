@@ -1,0 +1,99 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 12
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+   ╭─[input.sol:7:17]
+   │
+ 7 │         return (block.coinbase, block.gaslimit, block.number, block.timestamp);
+   │                 ───────┬──────  
+   │                        ╰──────── Error occurred here.
+───╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+   ╭─[input.sol:7:33]
+   │
+ 7 │         return (block.coinbase, block.gaslimit, block.number, block.timestamp);
+   │                                 ───────┬──────  
+   │                                        ╰──────── Error occurred here.
+───╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+   ╭─[input.sol:7:49]
+   │
+ 7 │         return (block.coinbase, block.gaslimit, block.number, block.timestamp);
+   │                                                 ──────┬─────  
+   │                                                       ╰─────── Error occurred here.
+───╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+   ╭─[input.sol:7:63]
+   │
+ 7 │         return (block.coinbase, block.gaslimit, block.number, block.timestamp);
+   │                                                               ───────┬───────  
+   │                                                                      ╰───────── Error occurred here.
+───╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:11:16]
+    │
+ 11 │         return blockhash(0);
+    │                ──────┬─────  
+    │                      ╰─────── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:15:16]
+    │
+ 15 │         return msg.sender;
+    │                ─────┬────  
+    │                     ╰────── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:19:17]
+    │
+ 19 │         return (tx.gasprice, tx.origin);
+    │                 ─────┬─────  
+    │                      ╰─────── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:19:30]
+    │
+ 19 │         return (tx.gasprice, tx.origin);
+    │                              ────┬────  
+    │                                  ╰────── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:23:16]
+    │
+ 23 │         return gasleft();
+    │                ────┬────  
+    │                    ╰────── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:27:17]
+    │
+ 27 │         return (a.balance, a.code.length);
+    │                 ────┬────  
+    │                     ╰────── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:27:28]
+    │
+ 27 │         return (a.balance, a.code.length);
+    │                            ───┬──  
+    │                               ╰──── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:31:24]
+    │
+ 31 │         return address(this);
+    │                        ──┬─  
+    │                          ╰─── Error occurred here.
+────╯

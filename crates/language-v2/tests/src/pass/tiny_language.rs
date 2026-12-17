@@ -146,6 +146,7 @@ fn definition() {
                     name: "Global".into(),
                     definitions: vec![BuiltInDefinition {
                         name: "MyBuiltIn".into(),
+                        mutability: None,
                         enabled: None,
                         evm_enabled: None,
                         internal_parameter: None,

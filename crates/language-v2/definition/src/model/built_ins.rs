@@ -22,6 +22,11 @@ pub struct BuiltInScope {
 pub struct BuiltInDefinition {
     pub name: Identifier,
 
+    /// The state mutability of this built-in, as the contract ABI defines it.
+    /// Defaults to `pure`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mutability: Option<BuiltInMutability>,
+
     /// The version range this built-in is available.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub enabled: Option<VersionSpecifier>,
@@ -34,4 +39,15 @@ pub struct BuiltInDefinition {
     /// internal enum if required for correct resolution or typing.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub internal_parameter: Option<Code>,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[derive_spanned_type(Clone, Debug, ParseInputTokens, WriteOutputTokens)]
+pub enum BuiltInMutability {
+    /// The built-in reads the state or the environment.
+    View,
+    /// The built-in modifies the state.
+    NonPayable,
+    /// The built-in reads the value sent with the call.
+    Payable,
 }

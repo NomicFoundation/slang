@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[semantic/function-modifies-state] Error: A 'pure' function cannot modify the state.
+    ╭─[input.sol:12:9]
+    │
+ 12 │         x = 1;
+    │         ┬  
+    │         ╰── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:17:9]
+    │
+ 17 │         items[0] = 1;
+    │         ──┬──  
+    │           ╰──── Error occurred here.
+────╯
+
+[semantic/function-modifies-state] Error: A 'pure' function cannot modify the state.
+    ╭─[input.sol:17:9]
+    │
+ 17 │         items[0] = 1;
+    │         ────┬───  
+    │             ╰───── Error occurred here.
+────╯
+
+[semantic/function-modifies-state] Error: A 'pure' function cannot modify the state.
+    ╭─[input.sol:21:9]
+    │
+ 21 │         emit E();
+    │         ────┬────  
+    │             ╰────── Error occurred here.
+────╯

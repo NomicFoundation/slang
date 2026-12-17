@@ -3,7 +3,7 @@
 use slang_solidity_v2_common::built_ins::BuiltIn;
 use slang_solidity_v2_common::nodes::NodeId;
 
-use crate::types::TypeId;
+use crate::types::{FunctionTypeMutability, TypeId};
 
 /// This is the internal representation of a built-in resolution and typing.
 /// It's richer than the public enum defined in the `common` crate because it
@@ -354,6 +354,84 @@ impl InternalBuiltIn {
             Self::YulOffset => BuiltIn::YulOffset,
             Self::YulSelector => BuiltIn::YulSelector,
             Self::YulSlot => BuiltIn::YulSlot,
+        }
+    }
+
+    /// The state mutability of calling this built-in function, or of reading
+    /// this built-in value.
+    pub fn mutability(&self) -> FunctionTypeMutability {
+        match self {
+            Self::Blobhash => FunctionTypeMutability::View,
+            Self::Blockhash => FunctionTypeMutability::View,
+            Self::Gasleft => FunctionTypeMutability::View,
+            Self::Selfdestruct => FunctionTypeMutability::NonPayable,
+
+            Self::BlockBasefee => FunctionTypeMutability::View,
+            Self::BlockBlobbasefee => FunctionTypeMutability::View,
+            Self::BlockChainid => FunctionTypeMutability::View,
+            Self::BlockCoinbase => FunctionTypeMutability::View,
+            Self::BlockDifficulty => FunctionTypeMutability::View,
+            Self::BlockGaslimit => FunctionTypeMutability::View,
+            Self::BlockNumber => FunctionTypeMutability::View,
+            Self::BlockPrevrandao => FunctionTypeMutability::View,
+            Self::BlockSlotnum => FunctionTypeMutability::View,
+            Self::BlockTimestamp => FunctionTypeMutability::View,
+
+            Self::MsgSender => FunctionTypeMutability::View,
+            Self::MsgValue => FunctionTypeMutability::Payable,
+
+            Self::TxGasPrice => FunctionTypeMutability::View,
+            Self::TxOrigin => FunctionTypeMutability::View,
+
+            Self::AddressBalance => FunctionTypeMutability::View,
+            Self::AddressCall => FunctionTypeMutability::NonPayable,
+            Self::AddressCode => FunctionTypeMutability::View,
+            Self::AddressCodehash => FunctionTypeMutability::View,
+            Self::AddressDelegatecall => FunctionTypeMutability::NonPayable,
+            Self::AddressSend => FunctionTypeMutability::NonPayable,
+            Self::AddressStaticcall => FunctionTypeMutability::View,
+            Self::AddressTransfer => FunctionTypeMutability::NonPayable,
+
+            Self::ArrayPop => FunctionTypeMutability::NonPayable,
+            Self::ArrayPush(_) => FunctionTypeMutability::NonPayable,
+
+            Self::YulAddress => FunctionTypeMutability::View,
+            Self::YulBalance => FunctionTypeMutability::View,
+            Self::YulBasefee => FunctionTypeMutability::View,
+            Self::YulBlobbasefee => FunctionTypeMutability::View,
+            Self::YulBlobhash => FunctionTypeMutability::View,
+            Self::YulBlockhash => FunctionTypeMutability::View,
+            Self::YulCall => FunctionTypeMutability::NonPayable,
+            Self::YulCallcode => FunctionTypeMutability::NonPayable,
+            Self::YulCaller => FunctionTypeMutability::View,
+            Self::YulCallvalue => FunctionTypeMutability::View,
+            Self::YulChainid => FunctionTypeMutability::View,
+            Self::YulCoinbase => FunctionTypeMutability::View,
+            Self::YulCreate => FunctionTypeMutability::NonPayable,
+            Self::YulCreate2 => FunctionTypeMutability::NonPayable,
+            Self::YulDelegatecall => FunctionTypeMutability::NonPayable,
+            Self::YulDifficulty => FunctionTypeMutability::View,
+            Self::YulExtcodecopy => FunctionTypeMutability::View,
+            Self::YulExtcodehash => FunctionTypeMutability::View,
+            Self::YulExtcodesize => FunctionTypeMutability::View,
+            Self::YulGas => FunctionTypeMutability::View,
+            Self::YulGaslimit => FunctionTypeMutability::View,
+            Self::YulGasprice => FunctionTypeMutability::View,
+            Self::YulLog(_) => FunctionTypeMutability::NonPayable,
+            Self::YulNumber => FunctionTypeMutability::View,
+            Self::YulOrigin => FunctionTypeMutability::View,
+            Self::YulPrevrandao => FunctionTypeMutability::View,
+            Self::YulSelfbalance => FunctionTypeMutability::View,
+            Self::YulSelfdestruct => FunctionTypeMutability::NonPayable,
+            Self::YulSload => FunctionTypeMutability::View,
+            Self::YulSlotnum => FunctionTypeMutability::View,
+            Self::YulSstore => FunctionTypeMutability::NonPayable,
+            Self::YulStaticcall => FunctionTypeMutability::View,
+            Self::YulTimestamp => FunctionTypeMutability::View,
+            Self::YulTload => FunctionTypeMutability::View,
+            Self::YulTstore => FunctionTypeMutability::NonPayable,
+
+            _ => FunctionTypeMutability::Pure,
         }
     }
 }

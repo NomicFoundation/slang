@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[TypeError 2527] Error: Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+    ╭─[input.sol:22:34]
+    │
+ 22 │     function state() public pure readsState {}
+    │                                  ─────┬────  
+    │                                       ╰────── Error occurred here.
+────╯
+
+[TypeError 2527] Error: Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+    ╭─[input.sol:24:36]
+    │
+ 24 │     function value() internal pure readsValue {}
+    │                                    ─────┬────  
+    │                                         ╰────── Error occurred here.
+────╯
+
+[TypeError 2527] Error: Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+    ╭─[input.sol:26:43]
+    │
+ 26 │     function argument() public pure takes(x) {}
+    │                                           ┬  
+    │                                           ╰── Error occurred here.
+────╯

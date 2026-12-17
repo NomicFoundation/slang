@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/msg-data-in-receive-function] Error: A 'receive' function cannot read 'msg.data'.
+    ╭─[input.sol:10:38]
+    │
+ 10 │     receive() external payable takes(msg.data.length) {
+    │                                      ────┬───  
+    │                                          ╰───── Error occurred here.
+────╯
+
+[semantic/msg-data-in-receive-function] Error: A 'receive' function cannot read 'msg.data'.
+    ╭─[input.sol:11:17]
+    │
+ 11 │         require(msg.data.length == 0);
+    │                 ────┬───  
+    │                     ╰───── Error occurred here.
+────╯

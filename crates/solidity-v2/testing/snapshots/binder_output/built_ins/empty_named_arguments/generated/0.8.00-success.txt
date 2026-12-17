@@ -25,7 +25,7 @@ Bindings:
   3 │ library Lib {
     │         ─┬─  
     │          ╰─── name: 1
-  4 │     function nop(uint256) internal {}
+  4 │     function nop(uint256) internal pure {}
     │              ─┬─  
     │               ╰─── name: 2
     │ 

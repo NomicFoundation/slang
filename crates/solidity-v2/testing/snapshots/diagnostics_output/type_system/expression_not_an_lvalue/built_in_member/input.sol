@@ -4,7 +4,7 @@ pragma solidity *;
 // Reported: a built-in member of a type is not a location of its own.
 
 contract Test {
-  function f() internal pure {
+  function f() internal view {
     address(0).balance = 7;
   }
 }

@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[Warning 5159] Warning: "selfdestruct" has been deprecated. Note that, starting from the Cancun hard fork, the underlying opcode no longer deletes the code and data associated with an account and only transfers its Ether to the beneficiary, unless executed in the same transaction in which the contract was created (see EIP-6780). Any use in newly deployed contracts is strongly discouraged even if the new behavior is taken into account. Future changes to the EVM might further reduce the functionality of the opcode.
+   ╭─[input.sol:7:9]
+   │
+ 7 │         selfdestruct(a);
+   │         ──────┬─────  
+   │               ╰─────── Warning occurred here.
+───╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+   ╭─[input.sol:7:9]
+   │
+ 7 │         selfdestruct(a);
+   │         ───────┬───────  
+   │                ╰───────── Error occurred here.
+───╯

@@ -239,6 +239,7 @@ fn check_built_in_scope(analysis: &mut Analysis, scope: &SpannedBuiltInScope) {
 fn check_built_in_definition(analysis: &mut Analysis, definition: &SpannedBuiltInDefinition) {
     let SpannedBuiltInDefinition {
         name: _,
+        mutability: _,
         enabled,
         evm_enabled,
         internal_parameter: _,

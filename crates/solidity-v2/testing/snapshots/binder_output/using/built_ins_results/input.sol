@@ -8,7 +8,7 @@ contract Test {
 }
 
 library Utils {
-    function post(bytes32 x) public returns (bytes32) {
+    function post(bytes32 x) public pure returns (bytes32) {
         return x;
     }
 }

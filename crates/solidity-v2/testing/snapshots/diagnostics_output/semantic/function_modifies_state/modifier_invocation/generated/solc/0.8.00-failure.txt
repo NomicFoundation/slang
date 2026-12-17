@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 8961] Error: Function declared as view, but this expression (potentially) modifies the state and thus requires non-payable (the default) or payable.
+    ╭─[input.sol:15:30]
+    │
+ 15 │     function f() public view writes {}
+    │                              ───┬──  
+    │                                 ╰──── Error occurred here.
+────╯

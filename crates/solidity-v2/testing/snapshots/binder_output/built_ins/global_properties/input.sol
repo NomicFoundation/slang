@@ -18,7 +18,7 @@ contract Test {
         uint v9 = block.timestamp;
     }
 
-    function testMsg() public {
+    function testMsg() public payable {
         bytes v1 = msg.data;
         address v2 = msg.sender;
         bytes4 v3 = msg.sig;

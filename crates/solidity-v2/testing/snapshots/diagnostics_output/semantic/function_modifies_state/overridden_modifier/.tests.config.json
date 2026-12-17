@@ -1,0 +1,6 @@
+{
+  "override_language_versions": {
+    "specifier": { "type": "Till", "till": "0.9.0" },
+    "reason": "Modifiers cannot be virtual from 0.9.0."
+  }
+}

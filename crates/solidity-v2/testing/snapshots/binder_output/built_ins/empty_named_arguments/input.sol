@@ -1,7 +1,7 @@
 pragma solidity *;
 
 library Lib {
-    function nop(uint256) internal {}
+    function nop(uint256) internal pure {}
 }
 
 contract Test {

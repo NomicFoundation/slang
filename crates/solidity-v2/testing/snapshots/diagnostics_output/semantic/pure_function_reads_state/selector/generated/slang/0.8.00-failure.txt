@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:11:16]
+    │
+ 11 │         return stored.selector;
+    │                ───┬──  
+    │                   ╰──── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:15:16]
+    │
+ 15 │         return this.f.address;
+    │                ──┬─  
+    │                  ╰─── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:19:17]
+    │
+ 19 │         return (this).f.selector;
+    │                 ──┬─  
+    │                   ╰─── Error occurred here.
+────╯

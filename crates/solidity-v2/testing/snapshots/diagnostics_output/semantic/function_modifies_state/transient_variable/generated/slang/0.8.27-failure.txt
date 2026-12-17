@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/function-modifies-state] Error: A 'view' function cannot modify the state.
+    ╭─[input.sol:10:9]
+    │
+ 10 │         x = 1;
+    │         ┬  
+    │         ╰── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:14:16]
+    │
+ 14 │         return x;
+    │                ┬  
+    │                ╰── Error occurred here.
+────╯

@@ -5,8 +5,12 @@ mod cyclic_constant_definition;
 mod cyclic_constant_dependency;
 mod cyclic_dependency_validator_exhausted;
 mod cyclic_inheritance;
+mod function_modifies_state;
 mod linearisation_impossible;
 mod missing_override_specifier;
+mod msg_data_in_receive_function;
+mod msg_value_in_modifier_of_non_payable_function;
+mod msg_value_in_non_payable_function;
 mod overridable_kind;
 mod override_changes_modifier_signature;
 mod override_changes_state_mutability;
@@ -17,6 +21,7 @@ mod override_visibility_differs;
 mod overriding_non_virtual_member;
 mod overriding_public_state_variable;
 mod public_state_variable_overrides_non_external;
+mod pure_function_reads_state;
 mod recursive_struct;
 mod recursive_struct_validator_exhausted;
 mod unimplemented_override_of_implemented;
@@ -46,8 +51,12 @@ pub use cyclic_constant_definition::CyclicConstantDefinition;
 pub use cyclic_constant_dependency::CyclicConstantDependency;
 pub use cyclic_dependency_validator_exhausted::CyclicDependencyValidatorExhausted;
 pub use cyclic_inheritance::CyclicInheritance;
+pub use function_modifies_state::FunctionModifiesState;
 pub use linearisation_impossible::LinearisationImpossible;
 pub use missing_override_specifier::MissingOverrideSpecifier;
+pub use msg_data_in_receive_function::MsgDataInReceiveFunction;
+pub use msg_value_in_modifier_of_non_payable_function::MsgValueInModifierOfNonPayableFunction;
+pub use msg_value_in_non_payable_function::MsgValueInNonPayableFunction;
 pub use overridable_kind::OverridableKind;
 pub use override_changes_modifier_signature::OverrideChangesModifierSignature;
 pub use override_changes_state_mutability::{OverrideChangesStateMutability, StateMutability};
@@ -58,6 +67,7 @@ pub use override_visibility_differs::OverrideVisibilityDiffers;
 pub use overriding_non_virtual_member::OverridingNonVirtualMember;
 pub use overriding_public_state_variable::OverridingPublicStateVariable;
 pub use public_state_variable_overrides_non_external::PublicStateVariableOverridesNonExternal;
+pub use pure_function_reads_state::PureFunctionReadsState;
 pub use recursive_struct::RecursiveStruct;
 pub use recursive_struct_validator_exhausted::RecursiveStructValidatorExhausted;
 use serde::Serialize;
@@ -195,5 +205,18 @@ define_diagnostic_kind! {
         /// An overriding function or public state variable loosens the state
         /// mutability of the function it overrides.
         OverrideChangesStateMutability(OverrideChangesStateMutability),
+
+        /// A `pure` function reads the state or the environment.
+        PureFunctionReadsState(PureFunctionReadsState),
+        /// A `pure` or `view` function modifies the state.
+        FunctionModifiesState(FunctionModifiesState),
+        /// A public function or constructor that is not `payable` reads
+        /// `msg.value`.
+        MsgValueInNonPayableFunction(MsgValueInNonPayableFunction),
+        /// A public function or constructor that is not `payable` invokes a
+        /// modifier that reads `msg.value`.
+        MsgValueInModifierOfNonPayableFunction(MsgValueInModifierOfNonPayableFunction),
+        /// A `receive` function reads `msg.data`.
+        MsgDataInReceiveFunction(MsgDataInReceiveFunction),
     }
 }

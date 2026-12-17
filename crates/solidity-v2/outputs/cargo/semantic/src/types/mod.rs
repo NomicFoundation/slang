@@ -327,8 +327,9 @@ impl From<&ir::FunctionVisibility> for CallMode {
     }
 }
 
-// Mirrors `ir::FunctionMutability`
-#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
+// Mirrors `ir::FunctionMutability`, ordered from the strictest: a function may
+// do all that a stricter one may.
+#[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub enum FunctionTypeMutability {
     Pure,
     View,

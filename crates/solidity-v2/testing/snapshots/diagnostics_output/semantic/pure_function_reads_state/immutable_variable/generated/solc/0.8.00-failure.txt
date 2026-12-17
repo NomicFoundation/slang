@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[TypeError 2527] Error: Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+    ╭─[input.sol:16:17]
+    │
+ 16 │         return (assignedInConstructor, fromEnvironment, booleanLiteral, converted);
+    │                 ──────────┬──────────  
+    │                           ╰──────────── Error occurred here.
+────╯
+
+[TypeError 2527] Error: Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+    ╭─[input.sol:16:40]
+    │
+ 16 │         return (assignedInConstructor, fromEnvironment, booleanLiteral, converted);
+    │                                        ───────┬───────  
+    │                                               ╰───────── Error occurred here.
+────╯
+
+[TypeError 2527] Error: Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+    ╭─[input.sol:16:57]
+    │
+ 16 │         return (assignedInConstructor, fromEnvironment, booleanLiteral, converted);
+    │                                                         ───────┬──────  
+    │                                                                ╰──────── Error occurred here.
+────╯
+
+[TypeError 2527] Error: Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+    ╭─[input.sol:16:73]
+    │
+ 16 │         return (assignedInConstructor, fromEnvironment, booleanLiteral, converted);
+    │                                                                         ────┬────  
+    │                                                                             ╰────── Error occurred here.
+────╯

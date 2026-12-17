@@ -1,0 +1,51 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 6
+
+[TypeError 8961] Error: Function declared as view, but this expression (potentially) modifies the state and thus requires non-payable (the default) or payable.
+    ╭─[input.sol:12:9]
+    │
+ 12 │         s.member = 1;
+    │         ────┬───  
+    │             ╰───── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function declared as view, but this expression (potentially) modifies the state and thus requires non-payable (the default) or payable.
+    ╭─[input.sol:16:9]
+    │
+ 16 │         s.items[0] = 1;
+    │         ─────┬────  
+    │              ╰────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function declared as view, but this expression (potentially) modifies the state and thus requires non-payable (the default) or payable.
+    ╭─[input.sol:20:9]
+    │
+ 20 │         map[0] = 1;
+    │         ───┬──  
+    │            ╰──── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function declared as view, but this expression (potentially) modifies the state and thus requires non-payable (the default) or payable.
+    ╭─[input.sol:24:9]
+    │
+ 24 │         items.push(1);
+    │         ──────┬──────  
+    │               ╰──────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function declared as view, but this expression (potentially) modifies the state and thus requires non-payable (the default) or payable.
+    ╭─[input.sol:28:9]
+    │
+ 28 │         items.pop();
+    │         ─────┬─────  
+    │              ╰─────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function declared as view, but this expression (potentially) modifies the state and thus requires non-payable (the default) or payable.
+    ╭─[input.sol:32:9]
+    │
+ 32 │         items.push() = 1;
+    │         ──────┬─────  
+    │               ╰─────── Error occurred here.
+────╯

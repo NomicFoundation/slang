@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[TypeError 5887] Error: "msg.value" and "callvalue()" can only be used in payable constructors. Make the constructor "payable" to avoid this error.
+    ╭─[input.sol:10:13]
+    │
+ 10 │         x = msg.value;
+    │             ────┬────  
+    │                 ╰────── Error occurred here.
+────╯
+
+[TypeError 5887] Error: "msg.value" and "callvalue()" can only be used in payable public functions. Make the function "payable" or use an internal function to avoid this error.
+    ╭─[input.sol:14:13]
+    │
+ 14 │         x = msg.value;
+    │             ────┬────  
+    │                 ╰────── Error occurred here.
+────╯
+
+[TypeError 5887] Error: "msg.value" and "callvalue()" can only be used in payable public functions. Make the function "payable" or use an internal function to avoid this error.
+    ╭─[input.sol:18:13]
+    │
+ 18 │         x = msg.value;
+    │             ────┬────  
+    │                 ╰────── Error occurred here.
+────╯
+
+[TypeError 5887] Error: "msg.value" and "callvalue()" can only be used in payable public functions. Make the function "payable" or use an internal function to avoid this error.
+    ╭─[input.sol:22:16]
+    │
+ 22 │         return msg.value;
+    │                ────┬────  
+    │                    ╰────── Error occurred here.
+────╯

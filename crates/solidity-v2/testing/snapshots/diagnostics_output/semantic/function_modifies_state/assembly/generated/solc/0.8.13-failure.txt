@@ -1,0 +1,91 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 11
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             pop(call(0, 0, 0, 0, 0, 0, 0))
+   │                 ────────────┬────────────  
+   │                             ╰────────────── Error occurred here.
+───╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+   ╭─[input.sol:9:17]
+   │
+ 9 │             pop(create(0, 0, 0))
+   │                 ───────┬───────  
+   │                        ╰───────── Error occurred here.
+───╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:10:17]
+    │
+ 10 │             pop(delegatecall(0, 0, 0, 0, 0, 0))
+    │                 ───────────────┬──────────────  
+    │                                ╰──────────────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:11:13]
+    │
+ 11 │             log0(0, 0)
+    │             ─────┬────  
+    │                  ╰────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:12:13]
+    │
+ 12 │             log1(0, 0, 0)
+    │             ──────┬──────  
+    │                   ╰──────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:13:13]
+    │
+ 13 │             log2(0, 0, 0, 0)
+    │             ────────┬───────  
+    │                     ╰───────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:14:13]
+    │
+ 14 │             log3(0, 0, 0, 0, 0)
+    │             ─────────┬─────────  
+    │                      ╰─────────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:15:13]
+    │
+ 15 │             log4(0, 0, 0, 0, 0, 0)
+    │             ───────────┬──────────  
+    │                        ╰──────────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as view because this expression (potentially) modifies the state.
+    ╭─[input.sol:16:13]
+    │
+ 16 │             sstore(0, 0)
+    │             ──────┬─────  
+    │                   ╰─────── Error occurred here.
+────╯
+
+[TypeError 8961] Error: Function cannot be declared as pure because this expression (potentially) modifies the state.
+    ╭─[input.sol:22:13]
+    │
+ 22 │             sstore(0, sload(0))
+    │             ─────────┬─────────  
+    │                      ╰─────────── Error occurred here.
+────╯
+
+[TypeError 2527] Error: Function declared as pure, but this expression (potentially) reads from the environment or state and thus requires "view".
+    ╭─[input.sol:22:23]
+    │
+ 22 │             sstore(0, sload(0))
+    │                       ────┬───  
+    │                           ╰───── Error occurred here.
+────╯

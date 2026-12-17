@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/function-modifies-state] Error: A 'view' function cannot modify the state.
+   ╭─[input.sol:8:13]
+   │
+ 8 │             selfdestruct(0)
+   │             ───────┬───────  
+   │                    ╰───────── Error occurred here.
+───╯

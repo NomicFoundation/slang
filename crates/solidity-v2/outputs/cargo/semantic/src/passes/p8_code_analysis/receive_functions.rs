@@ -1,6 +1,6 @@
-//! Shape checks for the special `receive` function.
+//! Checks for the special `receive` function.
 //!
-//! A `receive` function may not declare parameters,
+//! A `receive` function may not declare parameters or read `msg.data`,
 //! and a library may not declare one.
 //!
 //! Note that the v2 grammar already rejects most malformed special functions
@@ -9,17 +9,21 @@
 //! parse cleanly need a semantic check here.
 
 use slang_solidity_v2_common::diagnostics::DiagnosticCollection;
+use slang_solidity_v2_common::diagnostics::kinds::semantic::MsgDataInReceiveFunction;
 use slang_solidity_v2_common::diagnostics::kinds::structure::{
     LibraryReceiveFunction, MultipleReceiveFunctions,
 };
 use slang_solidity_v2_common::diagnostics::kinds::type_system::ReceiveFunctionParameters;
+use slang_solidity_v2_ir::ir::visitor::Visitor;
 use slang_solidity_v2_ir::ir::{self, TextRange};
 
-use crate::binder::{Binder, Definition, Typing};
+use crate::binder::{Binder, Definition, Resolution, Typing};
+use crate::built_ins::InternalBuiltIn;
 use crate::context::FileNodeMapper;
+use crate::passes::common::node_location;
 use crate::types::{Type, TypeRegistry};
 
-/// Validates the shape of every `receive` function in the program.
+/// Validates every `receive` function in the program.
 pub(crate) fn check_receive_functions(
     binder: &Binder,
     types: &TypeRegistry,
@@ -69,10 +73,11 @@ pub(crate) fn check_receive_functions(
     }
 }
 
-/// Emits the shape diagnostics for a single `receive` function:
+/// Emits the diagnostics for a single `receive` function:
 ///
-/// * libraries cannot declare a receive function; and
-/// * a receive function cannot take parameters.
+/// * libraries cannot declare a receive function;
+/// * a receive function cannot take parameters; and
+/// * a receive function cannot read `msg.data`.
 ///
 /// The checks are independent, mirroring solc, so a single receive can emit
 /// more than one of them.
@@ -112,5 +117,40 @@ fn check_receive_function(
             .calculate_text_range()
             .expect("Parameters are not empty");
         diagnostics.push(file_id, parameters_range, ReceiveFunctionParameters);
+    }
+
+    ir::visitor::accept_function_definition(
+        node,
+        &mut MsgDataReporter {
+            binder,
+            file_node_mapper,
+            diagnostics,
+        },
+    );
+}
+
+/// Reports each read of `msg.data`, which is always empty in a receive
+/// function.
+struct MsgDataReporter<'a> {
+    binder: &'a Binder,
+    file_node_mapper: &'a FileNodeMapper,
+    diagnostics: &'a mut DiagnosticCollection,
+}
+
+impl Visitor for MsgDataReporter<'_> {
+    fn enter_member_access_expression(&mut self, node: &ir::MemberAccessExpression) -> bool {
+        if let Some(reference) = self
+            .binder
+            .find_reference_by_identifier_node_id(node.member.id())
+            && matches!(
+                reference.resolution,
+                Resolution::BuiltIn(InternalBuiltIn::MsgData)
+            )
+        {
+            let (file_id, range) = node_location(node, self.file_node_mapper);
+            self.diagnostics
+                .push(file_id, range, MsgDataInReceiveFunction);
+        }
+        true
     }
 }

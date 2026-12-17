@@ -1,0 +1,6 @@
+{
+  "override_evm_target": {
+    "value": "Berlin",
+    "reason": "`difficulty` is only a built-in before Paris, and every version of solc knows Berlin."
+  }
+}

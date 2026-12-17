@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:22:34]
+    │
+ 22 │     function state() public pure readsState {}
+    │                                  ─────┬────  
+    │                                       ╰────── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:24:36]
+    │
+ 24 │     function value() internal pure readsValue {}
+    │                                    ─────┬────  
+    │                                         ╰────── Error occurred here.
+────╯
+
+[semantic/pure-function-reads-state] Error: A 'pure' function cannot read the state or the environment.
+    ╭─[input.sol:26:43]
+    │
+ 26 │     function argument() public pure takes(x) {}
+    │                                           ┬  
+    │                                           ╰── Error occurred here.
+────╯
