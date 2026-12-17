@@ -63,6 +63,10 @@ impl CompilationUnit {
     }
 }
 
+// `LoweredSources`, `lower`, and `analyze` are `pub` only so that the `compilation::phases`
+// module, gated behind `__private_testing_utils`, can re-export them: `compile` itself is
+// private.
+
 /// The output of [`lower`]: every source file parsed and lowered to the IR,
 /// with its imports not resolved yet. [`analyze`] takes it from there.
 pub struct LoweredSources {

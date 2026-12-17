@@ -113,11 +113,6 @@ mod unit_tests {
         // __SLANG_V2_INFRA_BENCHMARKS_LIST__ (keep in sync)
         define_payload_test_and_assert_count_eq!(
             phases::lowering,
-            count_supported_versions,
-            super::SUPPORTED_VERSIONS_COUNT
-        );
-        define_payload_test_and_assert_count_eq!(
-            phases::lowering,
             count_contracts,
             super::CONTRACT_COUNT
         );
@@ -138,6 +133,11 @@ mod unit_tests {
             super::RESOLVED_REFERENCES_COUNT
         );
 
+        define_payload_test_and_assert_count_eq!(
+            phases::queries,
+            count_supported_versions,
+            super::SUPPORTED_VERSIONS_COUNT
+        );
         define_payload_test_and_assert_count_eq!(
             phases::queries,
             count_diagnostics,
@@ -198,18 +198,6 @@ mod unit_tests {
             count_file_dependencies,
             super::FILE_DEPENDENCY_COUNT
         );
-
-        // The phases the way the `gungraun` suite runs them, on a single-threaded pool.
-        #[test]
-        fn semantic_on_pool() {
-            use crate::tests::slang_v2::phases::{OnCurrentThread, semantic};
-
-            let output = OnCurrentThread::new()
-                .map(|()| semantic::setup(super::PROJECT_TO_TEST))
-                .map(semantic::test)
-                .into_value();
-            assert_eq!(semantic::count_abis(&output), super::CONTRACT_COUNT);
-        }
     }
 
     mod solar {

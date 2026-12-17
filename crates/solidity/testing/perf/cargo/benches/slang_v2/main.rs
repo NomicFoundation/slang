@@ -5,7 +5,7 @@ use std::hint::black_box;
 use gungraun::{library_benchmark, library_benchmark_group, main};
 use solidity_testing_perf_cargo::config::benchmark_config_with_num_callers;
 use solidity_testing_perf_cargo::tests;
-use tests::slang_v2::phases::OnCurrentThread;
+use tests::slang_v2::phases::use_current_thread_as_global_pool;
 
 mod __dependencies_used_in_lib__ {
     use anyhow as _;
@@ -66,27 +66,31 @@ macro_rules! bench_projects {
 }
 
 // The setup functions are named after their phase, so the generated benchmark ID reads
-// `lowering_setup("uniswap")`. Each one runs on a single-threaded pool: see `OnCurrentThread`.
+// `lowering_setup("uniswap")`. Each one first makes the benchmark's thread the only one of
+// rayon's global pool: see `use_current_thread_as_global_pool`.
 
-fn lowering_setup(project: &str) -> OnCurrentThread<tests::slang_v2::phases::lowering::Input> {
-    OnCurrentThread::new().map(|()| tests::slang_v2::phases::lowering::setup(project))
+fn lowering_setup(project: &str) -> tests::slang_v2::phases::lowering::Input {
+    use_current_thread_as_global_pool();
+    tests::slang_v2::phases::lowering::setup(project)
 }
 
-fn semantic_setup(project: &str) -> OnCurrentThread<tests::slang_v2::phases::semantic::Input> {
-    OnCurrentThread::new().map(|()| tests::slang_v2::phases::semantic::setup(project))
+fn semantic_setup(project: &str) -> tests::slang_v2::phases::semantic::Input {
+    use_current_thread_as_global_pool();
+    tests::slang_v2::phases::semantic::setup(project)
 }
 
-fn queries_setup(project: &str) -> OnCurrentThread<tests::slang_v2::phases::queries::Input> {
-    OnCurrentThread::new().map(|()| tests::slang_v2::phases::queries::setup(project))
+fn queries_setup(project: &str) -> tests::slang_v2::phases::queries::Input {
+    use_current_thread_as_global_pool();
+    tests::slang_v2::phases::queries::setup(project)
 }
 
-// Infers the language versions, then parses every source and lowers it to the IR.
+// Parses every source and lowers it to the IR.
 bench_projects! {
     #[library_benchmark(setup = lowering_setup)]
     fn lowering(
-        input: OnCurrentThread<tests::slang_v2::phases::lowering::Input>,
-    ) -> OnCurrentThread<tests::slang_v2::phases::lowering::Output> {
-        black_box(black_box(input).map(tests::slang_v2::phases::lowering::run))
+        input: tests::slang_v2::phases::lowering::Input,
+    ) -> tests::slang_v2::phases::lowering::Output {
+        black_box(tests::slang_v2::phases::lowering::run(black_box(input)))
     }
 }
 
@@ -94,9 +98,9 @@ bench_projects! {
 bench_projects! {
     #[library_benchmark(setup = semantic_setup)]
     fn semantic(
-        input: OnCurrentThread<tests::slang_v2::phases::semantic::Input>,
-    ) -> OnCurrentThread<tests::slang_v2::phases::semantic::Output> {
-        black_box(black_box(input).map(tests::slang_v2::phases::semantic::run))
+        input: tests::slang_v2::phases::semantic::Input,
+    ) -> tests::slang_v2::phases::semantic::Output {
+        black_box(tests::slang_v2::phases::semantic::run(black_box(input)))
     }
 }
 
@@ -104,9 +108,9 @@ bench_projects! {
 bench_projects! {
     #[library_benchmark(setup = queries_setup)]
     fn queries(
-        input: OnCurrentThread<tests::slang_v2::phases::queries::Input>,
-    ) -> OnCurrentThread<tests::slang_v2::phases::queries::Output> {
-        black_box(black_box(input).map(tests::slang_v2::phases::queries::run))
+        input: tests::slang_v2::phases::queries::Input,
+    ) -> tests::slang_v2::phases::queries::Output {
+        black_box(tests::slang_v2::phases::queries::run(black_box(input)))
     }
 }
 

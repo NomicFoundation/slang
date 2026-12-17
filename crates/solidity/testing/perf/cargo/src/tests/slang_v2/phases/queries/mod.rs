@@ -1,6 +1,7 @@
-//! The queries phase: everything a tool built on top of Slang asks of a
-//! [`CompilationUnit`] once it is built, through the public v2 API. It ends by
-//! dropping the unit, with everything it holds.
+//! The queries phase: everything a tool built on top of Slang does around a
+//! [`CompilationUnit`], through the public v2 API: inferring the language
+//! versions of its sources before building it, then querying the unit once it
+//! is built. It ends by dropping the unit, with everything it holds.
 
 pub mod ast_analysis;
 pub mod ast_visitor;
@@ -13,13 +14,20 @@ use std::hint::black_box;
 
 use slang_solidity_v2::compilation::CompilationUnit;
 use slang_solidity_v2::diagnostics::DiagnosticExtensions;
+use slang_solidity_v2::utils::{VersionConstraint, infer_language_versions};
 
-pub type Input = CompilationUnit;
+use crate::dataset::SolidityProject;
+
+pub struct Input {
+    pub project: &'static SolidityProject,
+    pub unit: CompilationUnit,
+}
 
 /// What the queries computed: every value is derived from the results of the API calls, so that
 /// none of them can be optimized away, and the unit tests check them.
 #[derive(Default)]
 pub struct Output {
+    pub(crate) supported_versions: usize,
     pub(crate) diagnostics: usize,
     pub(crate) diagnostic_message_bytes: usize,
     pub(crate) abis: usize,
@@ -35,14 +43,25 @@ pub struct Output {
 }
 
 pub fn setup(project: &str) -> Input {
-    super::semantic::test(super::semantic::setup(project))
+    Input {
+        project: crate::tests::setup::setup(project),
+        unit: super::semantic::test(super::semantic::setup(project)),
+    }
 }
 
 // Kept out of line: if inlined into the gungraun wrapper, Callgrind mistakes returns into
 // the wrapper for fresh entries, and toggles collection off mid-run.
 #[inline(never)]
-pub fn run(unit: Input) -> Output {
+pub fn run(input: Input) -> Output {
     let mut summary = Output::default();
+    let Input { project, unit } = input;
+
+    // Find out which language versions the sources admit, to pick the one to build
+    // the unit with.
+    summary.supported_versions = infer_versions(project)
+        .iter()
+        .map(|constraint| constraint.supported_versions().count())
+        .sum();
 
     // Read the diagnostics.
     for diagnostic in unit.diagnostics().iter() {
@@ -102,8 +121,21 @@ pub fn run(unit: Input) -> Output {
     summary
 }
 
-pub fn test(unit: Input) -> Output {
-    run(unit)
+fn infer_versions(project: &SolidityProject) -> Vec<VersionConstraint> {
+    project
+        .sources
+        .values()
+        .map(String::as_str)
+        .map(infer_language_versions)
+        .collect()
+}
+
+pub fn test(input: Input) -> Output {
+    run(input)
+}
+
+pub fn count_supported_versions(output: &Output) -> usize {
+    output.supported_versions
 }
 
 pub fn count_diagnostics(output: &Output) -> usize {

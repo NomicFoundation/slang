@@ -23,7 +23,7 @@ pub fn setup(project: &str) -> Input {
     Input {
         project: lowering_input.project,
         evm_target: parse_evm_target(lowering_input.project),
-        lowered: super::lowering::test(lowering_input).lowered,
+        lowered: super::lowering::test(lowering_input),
     }
 }
 
@@ -48,6 +48,7 @@ pub fn test(input: Input) -> Output {
         "compilation produced errors: {:#?}",
         unit.diagnostics()
     );
+
     unit
 }
 
