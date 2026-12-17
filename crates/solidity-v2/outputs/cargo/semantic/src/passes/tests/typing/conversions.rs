@@ -245,6 +245,8 @@ fn test_array_literal_relocates_reference_elements_to_memory() {
         pragma solidity *;
         contract Test {
             string s;
+            uint256[] t;
+            string[] u;
             function f(
                 string calldata a,
                 uint256[] calldata xs,
@@ -255,6 +257,8 @@ fn test_array_literal_relocates_reference_elements_to_memory() {
                 [ys, ys];
                 [xs[1:], xs[2:]];
                 [s, s];
+                [t, t];
+                [u, u];
             }
         }
         "#,
@@ -299,9 +303,46 @@ fn test_array_literal_relocates_reference_elements_to_memory() {
         vec![
             memory_string.clone(),
             memory_uint256_array.clone(),
-            memory_string_array,
-            memory_uint256_array,
+            memory_string_array.clone(),
+            memory_uint256_array.clone(),
             memory_string,
+            memory_uint256_array,
+            memory_string_array,
+        ]
+    );
+}
+
+#[test]
+fn test_array_literal_index_access_yields_memory_element() {
+    let analysis = Analysis::of_source(
+        r#"
+        pragma solidity *;
+        contract Test {
+            uint256[] t;
+            function f(uint256[] calldata xs) external view {
+                [xs][0];
+                [t][0];
+            }
+        }
+        "#,
+    )
+    .run(Analyse::References)
+    .expect_no_diagnostics();
+    let typings = expression_statement_types(
+        analysis.function_body("Test", "f"),
+        analysis.binder(),
+        analysis.types(),
+    );
+
+    let memory_uint256_array = Type::Array(ArrayType {
+        element_type: analysis.types().uint256(),
+        location: DataLocation::Memory,
+    });
+    assert_eq!(
+        typings,
+        vec![
+            Some(memory_uint256_array.clone()),
+            Some(memory_uint256_array),
         ]
     );
 }
