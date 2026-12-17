@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MIT
 pragma solidity *;
 
-// Solidity globals are not looked up from inline assembly, so a suffix on one
-// is not reported yet.
+// The Solidity globals are not variables, so they take no suffix.
 contract C {
     function f() public pure {
         assembly {
             let a := msg.slot
             let b := block.offset
             let c := tx.length
+            let d := abi.slot
         }
     }
 }

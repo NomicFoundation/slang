@@ -15,6 +15,7 @@ pub enum LanguageVersionSpecifier {
         from: LanguageVersion,
         till: LanguageVersion,
     },
+    Never,
 }
 
 impl LanguageVersionSpecifier {
@@ -40,34 +41,40 @@ impl LanguageVersionSpecifier {
             Self::From { from } => *from <= other,
             Self::Till { till } => other < *till,
             Self::Range { from, till } => *from <= other && other < *till,
+            Self::Never => false,
         }
     }
 
-    pub fn intersect(&self, other: &Self) -> Option<Self> {
-        let (self_from, self_till) = self.bounds();
-        let (other_from, other_till) = other.bounds();
+    #[must_use]
+    pub fn intersect(&self, other: &Self) -> Self {
+        let (Some((self_from, self_till)), Some((other_from, other_till))) =
+            (self.bounds(), other.bounds())
+        else {
+            return Self::Never;
+        };
 
         let from = self_from.max(other_from);
         let till = match (self_till, other_till) {
             (Some(self_till), Some(other_till)) => self_till.min(other_till),
             (Some(till), None) | (None, Some(till)) => till,
             (None, None) => {
-                return Some(Self::From { from });
+                return Self::From { from };
             }
         };
 
         if from < till {
-            Some(Self::Range { from, till })
+            Self::Range { from, till }
         } else {
-            None
+            Self::Never
         }
     }
 
-    fn bounds(&self) -> (LanguageVersion, Option<LanguageVersion>) {
+    fn bounds(&self) -> Option<(LanguageVersion, Option<LanguageVersion>)> {
         match self {
-            Self::From { from } => (*from, None),
-            Self::Till { till } => (LanguageVersion::EARLIEST, Some(*till)),
-            Self::Range { from, till } => (*from, Some(*till)),
+            Self::From { from } => Some((*from, None)),
+            Self::Till { till } => Some((LanguageVersion::EARLIEST, Some(*till))),
+            Self::Range { from, till } => Some((*from, Some(*till))),
+            Self::Never => None,
         }
     }
 }

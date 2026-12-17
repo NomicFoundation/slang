@@ -52,10 +52,7 @@ fn test_intersection_of_intersecting_specifiers() {
 
     assert_eq!(
         from.intersect(&till),
-        Some(LanguageVersionSpecifier::range(
-            LanguageVersion::V0_8_10,
-            LanguageVersion::V0_8_20
-        ))
+        LanguageVersionSpecifier::range(LanguageVersion::V0_8_10, LanguageVersion::V0_8_20)
     );
     // The intersection doesn't depend on the order of the operands.
     assert_eq!(from.intersect(&till), till.intersect(&from));
@@ -67,14 +64,14 @@ fn test_intersection_of_disjoint_specifiers() {
     let from = LanguageVersionSpecifier::from(LanguageVersion::V0_8_10);
 
     // 'Till' excludes its own bound, so these two share no version.
-    assert_eq!(till.intersect(&from), None);
+    assert_eq!(till.intersect(&from), LanguageVersionSpecifier::Never);
     assert_eq!(
         LanguageVersionSpecifier::range(LanguageVersion::V0_8_1, LanguageVersion::V0_8_4)
             .intersect(&LanguageVersionSpecifier::range(
                 LanguageVersion::V0_8_4,
                 LanguageVersion::V0_8_8
             )),
-        None
+        LanguageVersionSpecifier::Never
     );
 }
 
@@ -87,13 +84,23 @@ fn test_intersection_is_canonical() {
         LanguageVersionSpecifier::range(LanguageVersion::EARLIEST, LanguageVersion::V0_8_20);
 
     assert_eq!(till.intersect(&till), range.intersect(&range));
-    assert_eq!(till.intersect(&till), Some(range));
+    assert_eq!(till.intersect(&till), range);
 
     let unbounded = LanguageVersionSpecifier::from(LanguageVersion::V0_8_5);
-    assert_eq!(unbounded.intersect(&unbounded), Some(unbounded.clone()));
+    assert_eq!(unbounded.intersect(&unbounded), unbounded.clone());
 
     // A subset intersects with itself; a wider specifier doesn't.
     let inner = LanguageVersionSpecifier::range(LanguageVersion::V0_8_6, LanguageVersion::V0_8_9);
     assert_eq!(inner.intersect(&unbounded), inner.intersect(&inner));
     assert_ne!(unbounded.intersect(&inner), unbounded.intersect(&unbounded));
+}
+
+#[test]
+fn test_never_specifier() {
+    let never = LanguageVersionSpecifier::Never;
+    let from = LanguageVersionSpecifier::from(LanguageVersion::EARLIEST);
+
+    assert!(!never.contains(LanguageVersion::EARLIEST));
+    assert_eq!(never.intersect(&from), LanguageVersionSpecifier::Never);
+    assert_eq!(from.intersect(&never), LanguageVersionSpecifier::Never);
 }

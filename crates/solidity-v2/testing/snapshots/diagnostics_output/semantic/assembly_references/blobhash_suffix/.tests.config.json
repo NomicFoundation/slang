@@ -1,0 +1,13 @@
+{
+  "override_language_versions": {
+    "specifier": {
+      "type": "From",
+      "from": "0.8.24"
+    },
+    "reason": "`blobhash` is introduced in '0.8.24', which is also the first version solc accepts the Cancun target in."
+  },
+  "override_evm_target": {
+    "value": "Cancun",
+    "reason": "`blobhash` needs a Cancun target, so it is only a global there."
+  }
+}
