@@ -1,0 +1,59 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 7
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:5:18]
+   │
+ 5 │     modifier m() virtual;
+   │                  ───┬───  
+   │                     ╰───── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:5:25]
+   │
+ 5 │     modifier m() virtual;
+   │                         ┬  
+   │                         ╰── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:9:18]
+   │
+ 9 │     modifier m() virtual override {
+   │                  ───┬───  
+   │                     ╰───── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:9:26]
+   │
+ 9 │     modifier m() virtual override {
+   │                          ────┬───  
+   │                              ╰───── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:20:18]
+    │
+ 20 │     modifier m() virtual override;
+    │                  ───┬───  
+    │                     ╰───── Error occurred here.
+────╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:20:26]
+    │
+ 20 │     modifier m() virtual override;
+    │                          ────┬───  
+    │                              ╰───── Error occurred here.
+────╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:20:34]
+    │
+ 20 │     modifier m() virtual override;
+    │                                  ┬  
+    │                                  ╰── Error occurred here.
+────╯

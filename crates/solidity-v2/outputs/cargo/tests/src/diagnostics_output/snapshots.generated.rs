@@ -4745,6 +4745,22 @@ mod semantic {
         }
 
         #[test]
+        fn modifier_base_listed_first() -> Result<()> {
+            run(
+                "semantic/overriding_non_virtual_member",
+                "modifier_base_listed_first",
+            )
+        }
+
+        #[test]
+        fn modifier_base_listed_second() -> Result<()> {
+            run(
+                "semantic/overriding_non_virtual_member",
+                "modifier_base_listed_second",
+            )
+        }
+
+        #[test]
         fn modifier_without_specifiers() -> Result<()> {
             run(
                 "semantic/overriding_non_virtual_member",
@@ -4945,6 +4961,22 @@ mod semantic {
         #[test]
         fn modifier() -> Result<()> {
             run("semantic/unimplemented_override_of_implemented", "modifier")
+        }
+
+        #[test]
+        fn modifier_base_listed_first() -> Result<()> {
+            run(
+                "semantic/unimplemented_override_of_implemented",
+                "modifier_base_listed_first",
+            )
+        }
+
+        #[test]
+        fn modifier_base_listed_second() -> Result<()> {
+            run(
+                "semantic/unimplemented_override_of_implemented",
+                "modifier_base_listed_second",
+            )
         }
     }
 }
