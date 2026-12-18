@@ -1,0 +1,5 @@
+error: Expected field: 'arity'.
+  --> src/fail/p0_parsing/missing_builtin_arity/test.rs:22:82
+   |
+22 |             definitions = [BuiltInFunction(name = MyBuiltIn, symbol = "myBuiltIn")]
+   |                                                                                  ^

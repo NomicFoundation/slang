@@ -8,12 +8,12 @@ use semver::Version;
 use crate::compiler::analysis::Analysis;
 use crate::internals::Spanned;
 use crate::model::{
-    Identifier, SpannedBuiltInContext, SpannedBuiltInDefinition, SpannedBuiltInScope,
-    SpannedEnumItem, SpannedEnumVariant, SpannedEvmTargetSpecifier, SpannedField,
-    SpannedFragmentItem, SpannedItem, SpannedKeywordItem, SpannedPrecedenceExpression,
-    SpannedPrecedenceItem, SpannedPrecedenceOperator, SpannedPrimaryExpression,
-    SpannedRepeatedItem, SpannedSeparatedItem, SpannedStructItem, SpannedTokenItem,
-    SpannedVersionSpecifier,
+    Identifier, SpannedBuiltInContext, SpannedBuiltInDefinition, SpannedBuiltInFunction,
+    SpannedBuiltInScope, SpannedBuiltInSymbol, SpannedEnumItem, SpannedEnumVariant,
+    SpannedEvmTargetSpecifier, SpannedField, SpannedFragmentItem, SpannedItem, SpannedKeywordItem,
+    SpannedPrecedenceExpression, SpannedPrecedenceItem, SpannedPrecedenceOperator,
+    SpannedPrimaryExpression, SpannedRepeatedItem, SpannedSeparatedItem, SpannedStructItem,
+    SpannedTokenItem, SpannedVersionSpecifier,
 };
 
 pub(crate) fn run(analysis: &mut Analysis) {
@@ -237,12 +237,38 @@ fn check_built_in_scope(analysis: &mut Analysis, scope: &SpannedBuiltInScope) {
 }
 
 fn check_built_in_definition(analysis: &mut Analysis, definition: &SpannedBuiltInDefinition) {
-    let SpannedBuiltInDefinition {
+    match definition {
+        SpannedBuiltInDefinition::BuiltInFunction { item } => {
+            check_built_in_function(analysis, item);
+        }
+        SpannedBuiltInDefinition::BuiltInSymbol { item } => {
+            check_built_in_symbol(analysis, item);
+        }
+    }
+}
+
+fn check_built_in_function(analysis: &mut Analysis, item: &SpannedBuiltInFunction) {
+    let SpannedBuiltInFunction {
         name: _,
+        symbol: _,
         enabled,
         evm_enabled,
         internal_parameter: _,
-    } = definition;
+        arity: _,
+    } = item;
+
+    check_version_specifier(analysis, enabled.as_ref());
+    check_evm_target_specifier(analysis, evm_enabled.as_ref());
+}
+
+fn check_built_in_symbol(analysis: &mut Analysis, item: &SpannedBuiltInSymbol) {
+    let SpannedBuiltInSymbol {
+        name: _,
+        symbol: _,
+        enabled,
+        evm_enabled,
+        internal_parameter: _,
+    } = item;
 
     check_version_specifier(analysis, enabled.as_ref());
     check_evm_target_specifier(analysis, evm_enabled.as_ref());

@@ -571,7 +571,7 @@ impl Visitor for Pass<'_> {
         for option in node.options.iter() {
             let identifier = &option.name;
             let resolution =
-                crate::built_ins::BuiltInsResolver::lookup_call_option(identifier.unparse()).into();
+                InternalBuiltIn::lookup_in_solidity_call_option_scope(identifier.unparse()).into();
             let reference = Reference::new(Arc::clone(identifier), resolution);
             self.binder.insert_reference(reference);
         }

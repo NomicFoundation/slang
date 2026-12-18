@@ -2334,6 +2334,14 @@ mod resolution {
         }
 
         #[test]
+        fn address_on_function_of_unrelated_contract() -> Result<()> {
+            run(
+                "resolution/member_not_found",
+                "address_on_function_of_unrelated_contract",
+            )
+        }
+
+        #[test]
         fn address_on_internal_function() -> Result<()> {
             run(
                 "resolution/member_not_found",

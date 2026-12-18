@@ -58,14 +58,6 @@ pub(crate) fn built_in_specifiers(
         InternalBuiltIn::AddressStaticcall => {
             (None, Some(EvmTargetSpecifier::from(EvmTarget::Byzantium)))
         }
-        InternalBuiltIn::TypeEnumMin(_) => (
-            Some(LanguageVersionSpecifier::from(LanguageVersion::V0_8_8)),
-            None,
-        ),
-        InternalBuiltIn::TypeEnumMax(_) => (
-            Some(LanguageVersionSpecifier::from(LanguageVersion::V0_8_8)),
-            None,
-        ),
         InternalBuiltIn::ErrorSelector => (
             Some(LanguageVersionSpecifier::from(LanguageVersion::V0_8_4)),
             None,
@@ -79,6 +71,14 @@ pub(crate) fn built_in_specifiers(
             None,
         ),
         InternalBuiltIn::Wrap(_) => (
+            Some(LanguageVersionSpecifier::from(LanguageVersion::V0_8_8)),
+            None,
+        ),
+        InternalBuiltIn::TypeEnumMin(_) => (
+            Some(LanguageVersionSpecifier::from(LanguageVersion::V0_8_8)),
+            None,
+        ),
+        InternalBuiltIn::TypeEnumMax(_) => (
             Some(LanguageVersionSpecifier::from(LanguageVersion::V0_8_8)),
             None,
         ),

@@ -1,6 +1,7 @@
 mod abi_type_names;
 mod alias_following;
 mod binder;
+mod built_in_arities;
 mod constant_evaluation;
 mod contract_dependencies;
 mod getter_overrides;

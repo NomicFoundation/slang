@@ -126,6 +126,21 @@ pub slang_solidity_v2_semantic::binder::StateVariableGetter::type_id: slang_soli
 impl core::fmt::Debug for slang_solidity_v2_semantic::binder::StateVariableGetter
 pub fn slang_solidity_v2_semantic::binder::StateVariableGetter::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
 pub mod slang_solidity_v2_semantic::built_ins
+pub enum slang_solidity_v2_semantic::built_ins::BuiltInArity
+pub slang_solidity_v2_semantic::built_ins::BuiltInArity::Fixed
+pub slang_solidity_v2_semantic::built_ins::BuiltInArity::Fixed::parameters: usize
+pub slang_solidity_v2_semantic::built_ins::BuiltInArity::Fixed::returns: usize
+pub slang_solidity_v2_semantic::built_ins::BuiltInArity::Overloaded
+pub slang_solidity_v2_semantic::built_ins::BuiltInArity::Variadic
+impl core::clone::Clone for slang_solidity_v2_semantic::built_ins::BuiltInArity
+pub fn slang_solidity_v2_semantic::built_ins::BuiltInArity::clone(&self) -> slang_solidity_v2_semantic::built_ins::BuiltInArity
+impl core::cmp::Eq for slang_solidity_v2_semantic::built_ins::BuiltInArity
+impl core::cmp::PartialEq for slang_solidity_v2_semantic::built_ins::BuiltInArity
+pub fn slang_solidity_v2_semantic::built_ins::BuiltInArity::eq(&self, &slang_solidity_v2_semantic::built_ins::BuiltInArity) -> bool
+impl core::fmt::Debug for slang_solidity_v2_semantic::built_ins::BuiltInArity
+pub fn slang_solidity_v2_semantic::built_ins::BuiltInArity::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::Copy for slang_solidity_v2_semantic::built_ins::BuiltInArity
+impl core::marker::StructuralPartialEq for slang_solidity_v2_semantic::built_ins::BuiltInArity
 pub enum slang_solidity_v2_semantic::built_ins::InternalBuiltIn
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Abi
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::AbiDecode
@@ -135,7 +150,6 @@ pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::AbiEncodePacked
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::AbiEncodeWithSelector
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::AbiEncodeWithSignature
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Addmod
-pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::Address
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::AddressBalance
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::AddressCall
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::AddressCode
@@ -246,7 +260,11 @@ pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulInvalid
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulIszero
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulKeccak256
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLengthField
-pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLog(u8)
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLog0
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLog1
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLog2
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLog3
+pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLog4
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulLt
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulMcopy
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulMload
@@ -290,6 +308,28 @@ pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulTload
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulTstore
 pub slang_solidity_v2_semantic::built_ins::InternalBuiltIn::YulXor
 impl slang_solidity_v2_semantic::built_ins::InternalBuiltIn
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::arity(&self) -> core::option::Option<slang_solidity_v2_semantic::built_ins::BuiltInArity>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_abi_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_address_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_array_scope(&str, slang_solidity_v2_semantic::types::TypeId) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_block_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_byte_array_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_bytes_type_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_call_option_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_contextual_scope(&str, slang_solidity_v2_semantic::types::TypeId) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_error_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_event_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_function_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_global_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_msg_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_string_type_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_tx_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_type_contract_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_type_enum_scope(&str, slang_solidity_v2_semantic::types::TypeId) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_type_integer_scope(&str, slang_solidity_v2_semantic::types::TypeId) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_solidity_user_defined_value_type_scope(&str, slang_solidity_v2_common::nodes::NodeId) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_yul_global_scope(&str) -> core::option::Option<Self>
+pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::lookup_in_yul_suffix_scope(&str) -> core::option::Option<Self>
 pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::to_public(&self) -> slang_solidity_v2_common::built_ins::built_in::BuiltIn
 impl core::clone::Clone for slang_solidity_v2_semantic::built_ins::InternalBuiltIn
 pub fn slang_solidity_v2_semantic::built_ins::InternalBuiltIn::clone(&self) -> slang_solidity_v2_semantic::built_ins::InternalBuiltIn

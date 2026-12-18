@@ -52,7 +52,6 @@ pub enum BuiltIn {
     TxGasPrice,
     TxOrigin,
 
-    Address,
     AddressBalance,
     AddressCall,
     AddressCode,
@@ -62,32 +61,43 @@ pub enum BuiltIn {
     AddressStaticcall,
     AddressTransfer,
 
-    Type,
+    ArrayPop,
+    ArrayPush,
+    Length,
+
+    ByteArrayLength,
+
+    BytesConcat,
+
+    StringConcat,
+
+    FunctionAddress,
+    FunctionSelector,
+
+    ErrorSelector,
+
+    EventSelector,
+
+    Unwrap,
+    Wrap,
+
     TypeName,
     TypeCreationCode,
     TypeRuntimeCode,
     TypeInterfaceId,
+
     TypeEnumMin,
     TypeEnumMax,
+
     TypeMin,
     TypeMax,
 
-    ArrayPop,
-    ArrayPush,
-    BytesConcat,
     CallOptionGas,
     CallOptionSalt,
     CallOptionValue,
-    Length,
-    ByteArrayLength,
+
     ModifierUnderscore,
-    ErrorSelector,
-    EventSelector,
-    FunctionAddress,
-    FunctionSelector,
-    StringConcat,
-    Unwrap,
-    Wrap,
+    Type,
 
     YulAdd,
     YulAddmod,
@@ -128,7 +138,11 @@ pub enum BuiltIn {
     YulInvalid,
     YulIszero,
     YulKeccak256,
-    YulLog,
+    YulLog0,
+    YulLog1,
+    YulLog2,
+    YulLog3,
+    YulLog4,
     YulLt,
     YulMcopy,
     YulMload,

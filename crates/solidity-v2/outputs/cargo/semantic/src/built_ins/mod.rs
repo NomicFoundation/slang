@@ -4,8 +4,9 @@ use slang_solidity_v2_common::nodes::NodeId;
 
 use super::binder::{Binder, Definition, Typing};
 use super::types::{
-    AddressType, ArrayType, BytesType, CallMode, ContractType, DataLocation, FunctionType,
-    MetaType, TupleType, Type, TypeId, TypeRegistry, UserDefinedValueType, UserMetaType,
+    AddressType, ArrayType, BytesType, CallMode, ContractType, DataLocation, FixedSizeArrayType,
+    FunctionType, MetaType, TupleType, Type, TypeId, TypeRegistry, UserDefinedValueType,
+    UserMetaType,
 };
 
 mod arguments;
@@ -19,6 +20,20 @@ pub(crate) use arguments::BuiltInOverloadMatch;
 pub(crate) use availability::{is_built_in_available, is_built_in_shadowable};
 pub(crate) use availability_specifiers::built_in_specifiers;
 pub use internal::InternalBuiltIn;
+
+/// How many arguments a built-in function takes, and how many values it
+/// returns.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum BuiltInArity {
+    /// The same numbers in every call.
+    Fixed { parameters: usize, returns: usize },
+    /// A number of arguments, eg. in `abi.encode`, or of returned values, eg.
+    /// in `abi.decode`, that each call chooses.
+    Variadic,
+    /// One of several signatures, which the arguments of each call select, eg.
+    /// in `require`.
+    Overloaded,
+}
 
 /// Reason why a call to a built-in has no result type.
 #[derive(Debug)]
@@ -43,125 +58,6 @@ impl<'a> BuiltInsResolver<'a> {
         Self { binder, types }
     }
 
-    pub(crate) fn lookup_global(symbol: &str) -> Option<InternalBuiltIn> {
-        match symbol {
-            "abi" => Some(InternalBuiltIn::Abi),
-            "addmod" => Some(InternalBuiltIn::Addmod),
-            "assert" => Some(InternalBuiltIn::Assert),
-            "blobhash" => Some(InternalBuiltIn::Blobhash),
-            "block" => Some(InternalBuiltIn::Block),
-            "blockhash" => Some(InternalBuiltIn::Blockhash),
-            "ecrecover" => Some(InternalBuiltIn::Ecrecover),
-            "erc7201" => Some(InternalBuiltIn::Erc7201),
-            "gasleft" => Some(InternalBuiltIn::Gasleft),
-            "keccak256" => Some(InternalBuiltIn::Keccak256),
-            "msg" => Some(InternalBuiltIn::Msg),
-            "mulmod" => Some(InternalBuiltIn::Mulmod),
-            "now" => Some(InternalBuiltIn::Now),
-            "require" => Some(InternalBuiltIn::Require),
-            "revert" => Some(InternalBuiltIn::Revert),
-            "ripemd160" => Some(InternalBuiltIn::Ripemd160),
-            "selfdestruct" => Some(InternalBuiltIn::Selfdestruct),
-            "sha256" => Some(InternalBuiltIn::Sha256),
-            "sha3" => Some(InternalBuiltIn::Sha3),
-            "suicide" => Some(InternalBuiltIn::Suicide),
-            "tx" => Some(InternalBuiltIn::Tx),
-            "type" => Some(InternalBuiltIn::TypeGlobal),
-            _ => None,
-        }
-    }
-
-    pub(crate) fn lookup_yul_global(symbol: &str) -> Option<InternalBuiltIn> {
-        // TODO(validation) SDR[18]: Yul built-in function names should be considered reserved words.
-        // They're currently parsed as Identifiers to facilitate their manipulation.
-        match symbol {
-            "add" => Some(InternalBuiltIn::YulAdd),
-            "addmod" => Some(InternalBuiltIn::YulAddmod),
-            "address" => Some(InternalBuiltIn::YulAddress),
-            "and" => Some(InternalBuiltIn::YulAnd),
-            "balance" => Some(InternalBuiltIn::YulBalance),
-            "basefee" => Some(InternalBuiltIn::YulBasefee),
-            "blobbasefee" => Some(InternalBuiltIn::YulBlobbasefee),
-            "blobhash" => Some(InternalBuiltIn::YulBlobhash),
-            "blockhash" => Some(InternalBuiltIn::YulBlockhash),
-            "byte" => Some(InternalBuiltIn::YulByte),
-            "callcode" => Some(InternalBuiltIn::YulCallcode),
-            "calldatacopy" => Some(InternalBuiltIn::YulCalldatacopy),
-            "calldataload" => Some(InternalBuiltIn::YulCalldataload),
-            "calldatasize" => Some(InternalBuiltIn::YulCalldatasize),
-            "caller" => Some(InternalBuiltIn::YulCaller),
-            "call" => Some(InternalBuiltIn::YulCall),
-            "callvalue" => Some(InternalBuiltIn::YulCallvalue),
-            "chainid" => Some(InternalBuiltIn::YulChainid),
-            "clz" => Some(InternalBuiltIn::YulClz),
-            "codecopy" => Some(InternalBuiltIn::YulCodecopy),
-            "codesize" => Some(InternalBuiltIn::YulCodesize),
-            "coinbase" => Some(InternalBuiltIn::YulCoinbase),
-            "create" => Some(InternalBuiltIn::YulCreate),
-            "create2" => Some(InternalBuiltIn::YulCreate2),
-            "delegatecall" => Some(InternalBuiltIn::YulDelegatecall),
-            "difficulty" => Some(InternalBuiltIn::YulDifficulty),
-            "div" => Some(InternalBuiltIn::YulDiv),
-            "eq" => Some(InternalBuiltIn::YulEq),
-            "exp" => Some(InternalBuiltIn::YulExp),
-            "extcodecopy" => Some(InternalBuiltIn::YulExtcodecopy),
-            "extcodehash" => Some(InternalBuiltIn::YulExtcodehash),
-            "extcodesize" => Some(InternalBuiltIn::YulExtcodesize),
-            "gas" => Some(InternalBuiltIn::YulGas),
-            "gaslimit" => Some(InternalBuiltIn::YulGaslimit),
-            "gasprice" => Some(InternalBuiltIn::YulGasprice),
-            "gt" => Some(InternalBuiltIn::YulGt),
-            "invalid" => Some(InternalBuiltIn::YulInvalid),
-            "iszero" => Some(InternalBuiltIn::YulIszero),
-            "keccak256" => Some(InternalBuiltIn::YulKeccak256),
-            "log0" | "log1" | "log2" | "log3" | "log4" => {
-                let arity = symbol.as_bytes()[3] - b'0';
-                Some(InternalBuiltIn::YulLog(arity))
-            }
-            "lt" => Some(InternalBuiltIn::YulLt),
-            "mcopy" => Some(InternalBuiltIn::YulMcopy),
-            "mload" => Some(InternalBuiltIn::YulMload),
-            "mod" => Some(InternalBuiltIn::YulMod),
-            "msize" => Some(InternalBuiltIn::YulMsize),
-            "mstore8" => Some(InternalBuiltIn::YulMstore8),
-            "mstore" => Some(InternalBuiltIn::YulMstore),
-            "mul" => Some(InternalBuiltIn::YulMul),
-            "mulmod" => Some(InternalBuiltIn::YulMulmod),
-            "not" => Some(InternalBuiltIn::YulNot),
-            "number" => Some(InternalBuiltIn::YulNumber),
-            "or" => Some(InternalBuiltIn::YulOr),
-            "origin" => Some(InternalBuiltIn::YulOrigin),
-            "pop" => Some(InternalBuiltIn::YulPop),
-            "prevrandao" => Some(InternalBuiltIn::YulPrevrandao),
-            "return" => Some(InternalBuiltIn::YulReturn),
-            "returndatacopy" => Some(InternalBuiltIn::YulReturndatacopy),
-            "returndatasize" => Some(InternalBuiltIn::YulReturndatasize),
-            "revert" => Some(InternalBuiltIn::YulRevert),
-            "sar" => Some(InternalBuiltIn::YulSar),
-            "sdiv" => Some(InternalBuiltIn::YulSdiv),
-            "selfbalance" => Some(InternalBuiltIn::YulSelfbalance),
-            "selfdestruct" => Some(InternalBuiltIn::YulSelfdestruct),
-            "sgt" => Some(InternalBuiltIn::YulSgt),
-            "shl" => Some(InternalBuiltIn::YulShl),
-            "shr" => Some(InternalBuiltIn::YulShr),
-            "signextend" => Some(InternalBuiltIn::YulSignextend),
-            "sload" => Some(InternalBuiltIn::YulSload),
-            "slt" => Some(InternalBuiltIn::YulSlt),
-            "slotnum" => Some(InternalBuiltIn::YulSlotnum),
-            "smod" => Some(InternalBuiltIn::YulSmod),
-            "sstore" => Some(InternalBuiltIn::YulSstore),
-            "staticcall" => Some(InternalBuiltIn::YulStaticcall),
-            "stop" => Some(InternalBuiltIn::YulStop),
-            "sub" => Some(InternalBuiltIn::YulSub),
-            "timestamp" => Some(InternalBuiltIn::YulTimestamp),
-            "tload" => Some(InternalBuiltIn::YulTload),
-            "tstore" => Some(InternalBuiltIn::YulTstore),
-            "xor" => Some(InternalBuiltIn::YulXor),
-
-            _ => None,
-        }
-    }
-
     fn is_abstract_contract(&self, definition_id: NodeId) -> bool {
         matches!(
             self.binder.find_definition_by_id(definition_id),
@@ -175,77 +71,49 @@ impl<'a> BuiltInsResolver<'a> {
         symbol: &str,
     ) -> Option<InternalBuiltIn> {
         match built_in {
-            InternalBuiltIn::Abi => match symbol {
-                "decode" => Some(InternalBuiltIn::AbiDecode),
-                "encode" => Some(InternalBuiltIn::AbiEncode),
-                "encodeCall" => Some(InternalBuiltIn::AbiEncodeCall),
-                "encodePacked" => Some(InternalBuiltIn::AbiEncodePacked),
-                "encodeWithSelector" => Some(InternalBuiltIn::AbiEncodeWithSelector),
-                "encodeWithSignature" => Some(InternalBuiltIn::AbiEncodeWithSignature),
-                _ => None,
-            },
-            InternalBuiltIn::Block => match symbol {
-                "basefee" => Some(InternalBuiltIn::BlockBasefee),
-                "blobbasefee" => Some(InternalBuiltIn::BlockBlobbasefee),
-                "chainid" => Some(InternalBuiltIn::BlockChainid),
-                "coinbase" => Some(InternalBuiltIn::BlockCoinbase),
-                "difficulty" => Some(InternalBuiltIn::BlockDifficulty),
-                "gaslimit" => Some(InternalBuiltIn::BlockGaslimit),
-                "number" => Some(InternalBuiltIn::BlockNumber),
-                "prevrandao" => Some(InternalBuiltIn::BlockPrevrandao),
-                "slotnum" => Some(InternalBuiltIn::BlockSlotnum),
-                "timestamp" => Some(InternalBuiltIn::BlockTimestamp),
-                _ => None,
-            },
-            InternalBuiltIn::Tx => match symbol {
-                "gasprice" => Some(InternalBuiltIn::TxGasPrice),
-                "origin" => Some(InternalBuiltIn::TxOrigin),
-                _ => None,
-            },
-            InternalBuiltIn::Type(type_id) => match self.types.get_type_by_id(*type_id) {
-                Type::Contract(ContractType { definition_id }) => {
-                    let is_abstract = self.is_abstract_contract(*definition_id);
-                    match symbol {
-                        "name" => Some(InternalBuiltIn::TypeName),
-                        // An abstract contract has no bytecode of its own.
-                        "creationCode" if !is_abstract => Some(InternalBuiltIn::TypeCreationCode),
-                        "runtimeCode" if !is_abstract => Some(InternalBuiltIn::TypeRuntimeCode),
-                        "interfaceId" if is_abstract => Some(InternalBuiltIn::TypeInterfaceId),
-                        _ => None,
-                    }
-                }
-                Type::Library(_) => match symbol {
-                    "name" => Some(InternalBuiltIn::TypeName),
-                    "creationCode" => Some(InternalBuiltIn::TypeCreationCode),
-                    "runtimeCode" => Some(InternalBuiltIn::TypeRuntimeCode),
-                    _ => None,
-                },
-                Type::Interface(_) => match symbol {
-                    "name" => Some(InternalBuiltIn::TypeName),
-                    "interfaceId" => Some(InternalBuiltIn::TypeInterfaceId),
-                    _ => None,
-                },
-                Type::Enum(_) => match symbol {
-                    "min" => Some(InternalBuiltIn::TypeEnumMin(*type_id)),
-                    "max" => Some(InternalBuiltIn::TypeEnumMax(*type_id)),
-                    _ => None,
-                },
-                Type::Integer(_) => match symbol {
-                    "min" => Some(InternalBuiltIn::TypeMin(*type_id)),
-                    "max" => Some(InternalBuiltIn::TypeMax(*type_id)),
-                    _ => None,
-                },
-                _ => None,
-            },
-            InternalBuiltIn::Msg => match symbol {
-                "data" => Some(InternalBuiltIn::MsgData),
-                "sender" => Some(InternalBuiltIn::MsgSender),
-                "sig" => Some(InternalBuiltIn::MsgSig),
-                "value" => Some(InternalBuiltIn::MsgValue),
-                _ => None,
-            },
+            InternalBuiltIn::Abi => InternalBuiltIn::lookup_in_solidity_abi_scope(symbol),
+            InternalBuiltIn::Block => InternalBuiltIn::lookup_in_solidity_block_scope(symbol),
+            InternalBuiltIn::Msg => InternalBuiltIn::lookup_in_solidity_msg_scope(symbol),
+            InternalBuiltIn::Tx => InternalBuiltIn::lookup_in_solidity_tx_scope(symbol),
+            InternalBuiltIn::Type(type_id) => {
+                self.lookup_member_of_type_expression(*type_id, symbol)
+            }
             _ => None,
         }
+    }
+
+    /// Looks up the member `symbol` of `type(T)`, where `type_id` is `T`.
+    fn lookup_member_of_type_expression(
+        &self,
+        type_id: TypeId,
+        symbol: &str,
+    ) -> Option<InternalBuiltIn> {
+        let (has_bytecode, has_interface_id) = match self.types.get_type_by_id(type_id) {
+            Type::Enum(_) => {
+                return InternalBuiltIn::lookup_in_solidity_type_enum_scope(symbol, type_id);
+            }
+            Type::Integer(_) => {
+                return InternalBuiltIn::lookup_in_solidity_type_integer_scope(symbol, type_id);
+            }
+            Type::Contract(ContractType { definition_id }) => {
+                // An abstract contract has no bytecode of its own.
+                let is_abstract = self.is_abstract_contract(*definition_id);
+                (!is_abstract, is_abstract)
+            }
+            Type::Library(_) => (true, false),
+            Type::Interface(_) => (false, true),
+            _ => return None,
+        };
+
+        InternalBuiltIn::lookup_in_solidity_type_contract_scope(symbol).filter(|built_in| {
+            match built_in {
+                InternalBuiltIn::TypeCreationCode | InternalBuiltIn::TypeRuntimeCode => {
+                    has_bytecode
+                }
+                InternalBuiltIn::TypeInterfaceId => has_interface_id,
+                _ => true,
+            }
+        })
     }
 
     fn lookup_member_of_user_definition(
@@ -253,39 +121,48 @@ impl<'a> BuiltInsResolver<'a> {
         symbol: &str,
     ) -> Option<InternalBuiltIn> {
         match definition {
-            Definition::Error(_) => match symbol {
-                "selector" => Some(InternalBuiltIn::ErrorSelector),
-                _ => None,
-            },
-            Definition::Event(event) => match symbol {
-                "selector" if !event.ir_node.is_anonymous => Some(InternalBuiltIn::EventSelector),
-                _ => None,
-            },
-            Definition::UserDefinedValueType(_) => match symbol {
-                "wrap" => Some(InternalBuiltIn::Wrap(definition.node_id())),
-                "unwrap" => Some(InternalBuiltIn::Unwrap(definition.node_id())),
-                _ => None,
-            },
-            Definition::Function(_) => match symbol {
-                "selector" => Some(InternalBuiltIn::FunctionSelector),
-                _ => None,
-            },
+            Definition::Error(_) => InternalBuiltIn::lookup_in_solidity_error_scope(symbol),
+            // An anonymous event has no selector.
+            Definition::Event(event) if event.ir_node.is_anonymous => None,
+            Definition::Event(_) => InternalBuiltIn::lookup_in_solidity_event_scope(symbol),
+            Definition::UserDefinedValueType(_) => {
+                InternalBuiltIn::lookup_in_solidity_user_defined_value_type_scope(
+                    symbol,
+                    definition.node_id(),
+                )
+            }
+            // A function named through its contract's type, eg. `C.f`, is bound
+            // to no instance, so it has no address.
+            Definition::Function(_) => InternalBuiltIn::lookup_in_solidity_function_scope(symbol)
+                .filter(|built_in| matches!(built_in, InternalBuiltIn::FunctionSelector)),
             _ => None,
         }
     }
 
     fn lookup_member_of_address(symbol: &str, payable: bool) -> Option<InternalBuiltIn> {
-        match symbol {
-            "balance" => Some(InternalBuiltIn::AddressBalance),
-            "code" => Some(InternalBuiltIn::AddressCode),
-            "codehash" => Some(InternalBuiltIn::AddressCodehash),
-            "call" => Some(InternalBuiltIn::AddressCall),
-            "delegatecall" => Some(InternalBuiltIn::AddressDelegatecall),
-            "send" if payable => Some(InternalBuiltIn::AddressSend),
-            "staticcall" => Some(InternalBuiltIn::AddressStaticcall),
-            "transfer" if payable => Some(InternalBuiltIn::AddressTransfer),
-            _ => None,
-        }
+        InternalBuiltIn::lookup_in_solidity_address_scope(symbol).filter(|built_in| {
+            payable
+                || !matches!(
+                    built_in,
+                    InternalBuiltIn::AddressSend | InternalBuiltIn::AddressTransfer
+                )
+        })
+    }
+
+    /// Looks up the member `symbol` of an array or `bytes` value. Only one that
+    /// `is_resizable` (dynamically sized and in storage) has `push` and `pop`.
+    fn lookup_member_of_array(
+        symbol: &str,
+        element_type: TypeId,
+        is_resizable: bool,
+    ) -> Option<InternalBuiltIn> {
+        InternalBuiltIn::lookup_in_solidity_array_scope(symbol, element_type).filter(|built_in| {
+            is_resizable
+                || !matches!(
+                    built_in,
+                    InternalBuiltIn::ArrayPop | InternalBuiltIn::ArrayPush(_)
+                )
+        })
     }
 
     /// The members of a function value depend on how it is called:
@@ -304,17 +181,16 @@ impl<'a> BuiltInsResolver<'a> {
         symbol: &str,
         current_contract_id: Option<NodeId>,
     ) -> Option<InternalBuiltIn> {
-        match symbol {
-            "address" => function_type
-                .call_mode
-                .is_external()
-                .then_some(InternalBuiltIn::FunctionAddress),
-            "selector" => {
-                match function_type.call_mode {
-                    CallMode::External | CallMode::ExternalWithCallOptions => true,
-                    CallMode::Delegate { .. } => function_type.definition_id.is_some(),
-                    CallMode::Internal { .. } => {
-                        function_type.definition_id.is_some_and(|definition_id| {
+        InternalBuiltIn::lookup_in_solidity_function_scope(symbol).filter(|built_in| {
+            match function_type.call_mode {
+                CallMode::External | CallMode::ExternalWithCallOptions => true,
+                CallMode::Delegate { .. } => {
+                    matches!(built_in, InternalBuiltIn::FunctionSelector)
+                        && function_type.definition_id.is_some()
+                }
+                CallMode::Internal { .. } => {
+                    matches!(built_in, InternalBuiltIn::FunctionSelector)
+                        && function_type.definition_id.is_some_and(|definition_id| {
                             // `public` functions are typed with an internal call
                             // mode by default, but they expose a selector if
                             // queried outside the contract/library they are defined
@@ -324,12 +200,9 @@ impl<'a> BuiltInsResolver<'a> {
                                 current_contract_id,
                             )
                         })
-                    }
                 }
-                .then_some(InternalBuiltIn::FunctionSelector)
             }
-            _ => None,
-        }
+        })
     }
 
     /// Whether `definition_id` is a `public` or `external` function declared
@@ -368,36 +241,26 @@ impl<'a> BuiltInsResolver<'a> {
             Type::Array(ArrayType {
                 element_type,
                 location,
-            }) => match symbol {
-                "length" => Some(InternalBuiltIn::Length),
-                "pop" if *location == DataLocation::Storage => Some(InternalBuiltIn::ArrayPop),
-                "push" if *location == DataLocation::Storage => {
-                    Some(InternalBuiltIn::ArrayPush(*element_type))
-                }
-                _ => None,
-            },
+            }) => Self::lookup_member_of_array(
+                symbol,
+                *element_type,
+                *location == DataLocation::Storage,
+            ),
             Type::ArraySlice(_) => None,
             Type::Boolean => None,
-            Type::ByteArray(_) => match symbol {
-                "length" => Some(InternalBuiltIn::ByteArrayLength),
-                _ => None,
-            },
-            Type::Bytes(BytesType { location }) => match symbol {
-                "length" => Some(InternalBuiltIn::Length),
-                "pop" if *location == DataLocation::Storage => Some(InternalBuiltIn::ArrayPop),
-                "push" if *location == DataLocation::Storage => {
-                    Some(InternalBuiltIn::ArrayPush(self.types.bytes1()))
-                }
-                _ => None,
-            },
+            Type::ByteArray(_) => InternalBuiltIn::lookup_in_solidity_byte_array_scope(symbol),
+            Type::Bytes(BytesType { location }) => Self::lookup_member_of_array(
+                symbol,
+                self.types.bytes1(),
+                *location == DataLocation::Storage,
+            ),
             Type::Contract(_) | Type::Interface(_) | Type::Library(_) => None,
             Type::Enum(_) => None,
             Type::Error(_) | Type::Event(_) => None,
             Type::FixedPointNumber(_) => None,
-            Type::FixedSizeArray(_) => match symbol {
-                "length" => Some(InternalBuiltIn::Length),
-                _ => None,
-            },
+            Type::FixedSizeArray(FixedSizeArrayType { element_type, .. }) => {
+                Self::lookup_member_of_array(symbol, *element_type, false)
+            }
             Type::Function(function_type) => {
                 self.lookup_member_of_function_type(function_type, symbol, current_contract_id)
             }
@@ -406,14 +269,8 @@ impl<'a> BuiltInsResolver<'a> {
             Type::Mapping(_) => None,
             // The meta-type of `bytes`/`string` exposes the `concat` built-in.
             Type::MetaType(MetaType { type_id }) => match self.types.get_type_by_id(*type_id) {
-                Type::Bytes(_) => match symbol {
-                    "concat" => Some(InternalBuiltIn::BytesConcat),
-                    _ => None,
-                },
-                Type::String(_) => match symbol {
-                    "concat" => Some(InternalBuiltIn::StringConcat),
-                    _ => None,
-                },
+                Type::Bytes(_) => InternalBuiltIn::lookup_in_solidity_bytes_type_scope(symbol),
+                Type::String(_) => InternalBuiltIn::lookup_in_solidity_string_type_scope(symbol),
                 _ => None,
             },
             // The meta-type of a named user definition exposes the built-in
@@ -438,29 +295,15 @@ impl<'a> BuiltInsResolver<'a> {
         definition: &Definition,
         symbol: &str,
     ) -> Option<InternalBuiltIn> {
+        let built_in = InternalBuiltIn::lookup_in_yul_suffix_scope(symbol)?;
         match definition {
-            Definition::StateVariable(_) => match symbol {
-                "offset" => Some(InternalBuiltIn::YulOffset),
-                "slot" => Some(InternalBuiltIn::YulSlot),
-                _ => None,
-            },
-            Definition::Parameter(_) | Definition::Variable(_) => match symbol {
-                "address" => Some(InternalBuiltIn::YulAddressField),
-                "length" => Some(InternalBuiltIn::YulLengthField),
-                "offset" => Some(InternalBuiltIn::YulOffset),
-                "selector" => Some(InternalBuiltIn::YulSelector),
-                "slot" => Some(InternalBuiltIn::YulSlot),
-                _ => None,
-            },
-            _ => None,
-        }
-    }
-
-    pub(crate) fn lookup_call_option(symbol: &str) -> Option<InternalBuiltIn> {
-        match symbol {
-            "gas" => Some(InternalBuiltIn::CallOptionGas),
-            "salt" => Some(InternalBuiltIn::CallOptionSalt),
-            "value" => Some(InternalBuiltIn::CallOptionValue),
+            // A state variable only has a storage location.
+            Definition::StateVariable(_) => matches!(
+                built_in,
+                InternalBuiltIn::YulOffset | InternalBuiltIn::YulSlot
+            )
+            .then_some(built_in),
+            Definition::Parameter(_) | Definition::Variable(_) => Some(built_in),
             _ => None,
         }
     }
@@ -468,9 +311,7 @@ impl<'a> BuiltInsResolver<'a> {
     pub(crate) fn typing_of(&self, built_in: &InternalBuiltIn) -> Typing {
         match built_in {
             // variables and members
-            InternalBuiltIn::Address | InternalBuiltIn::FunctionAddress => {
-                Typing::Resolved(self.types.address())
-            }
+            InternalBuiltIn::FunctionAddress => Typing::Resolved(self.types.address()),
             InternalBuiltIn::AddressBalance => Typing::Resolved(self.types.uint256()),
             InternalBuiltIn::AddressCode => Typing::Resolved(self.types.bytes_memory()),
             InternalBuiltIn::AddressCodehash => Typing::Resolved(self.types.bytes32()),
