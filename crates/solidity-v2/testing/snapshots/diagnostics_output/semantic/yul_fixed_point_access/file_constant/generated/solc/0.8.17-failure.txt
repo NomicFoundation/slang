@@ -1,0 +1,5 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[InternalCompilerError <no-code>] Error: Internal compiler error (/solidity/libsolidity/analysis/TypeChecker.cpp:916):FixedPointType not implemented.

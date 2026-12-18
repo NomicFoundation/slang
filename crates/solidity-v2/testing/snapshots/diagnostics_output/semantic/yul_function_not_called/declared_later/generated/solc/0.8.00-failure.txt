@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 6041] Error: Function g used without being called.
+   ╭─[input.sol:8:22]
+   │
+ 8 │             let x := g
+   │                      ┬  
+   │                      ╰── Error occurred here.
+───╯

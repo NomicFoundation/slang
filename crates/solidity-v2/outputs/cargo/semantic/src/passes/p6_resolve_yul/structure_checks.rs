@@ -1,6 +1,7 @@
 use ruint::aliases::U256;
 use slang_solidity_v2_common::collections::Set;
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
+use slang_solidity_v2_common::diagnostics::kinds::semantic::YulDuplicateAssignmentTarget;
 use slang_solidity_v2_common::diagnostics::kinds::structure::{
     DuplicateYulSwitchCase, YulBreakContinueOutsideForLoop, YulFunctionInForLoopInit,
     YulLeaveOutsideFunction,
@@ -51,6 +52,31 @@ impl Pass<'_> {
         }
     }
 
+    /// Reports every variable that an assignment names more than once on its
+    /// left-hand side.
+    pub(super) fn check_duplicate_assignment_targets(
+        &mut self,
+        node: &ir::YulVariableAssignmentStatement,
+    ) {
+        // Assignments name few variables, so comparing each with the ones
+        // before it costs less than collecting the names.
+        let variables = &node.variables;
+        for (index, path) in variables.iter().enumerate().skip(1) {
+            if !variables[..index]
+                .iter()
+                .any(|earlier| is_same_yul_path(earlier, path))
+            {
+                continue;
+            }
+            let name = path
+                .iter()
+                .map(|identifier| identifier.unparse())
+                .collect::<Vec<_>>()
+                .join(".");
+            self.push_diagnostic(node, YulDuplicateAssignmentTarget { name });
+        }
+    }
+
     /// Reports a `break`/`continue` keyword that is not directly inside a
     /// for-loop body, according to the current [`YulForLoopClause`].
     pub(super) fn check_break_continue_position(
@@ -87,6 +113,15 @@ impl Pass<'_> {
             self.push_diagnostic(node, YulLeaveOutsideFunction);
         }
     }
+}
+
+/// Whether two Yul paths spell the same name.
+fn is_same_yul_path(left: &ir::YulPath, right: &ir::YulPath) -> bool {
+    left.len() == right.len()
+        && left
+            .iter()
+            .zip(right.iter())
+            .all(|(left, right)| left.unparse() == right.unparse())
 }
 
 /// Formats a Yul literal for the duplicate-case message: the original source

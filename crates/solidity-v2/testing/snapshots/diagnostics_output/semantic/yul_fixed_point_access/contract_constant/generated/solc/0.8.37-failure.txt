@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[UnimplementedFeatureError 5016] Error: Fixed point types are not implemented.
+    ╭─[input.sol:10:18]
+    │
+ 10 │             r := X
+    │                  ┬  
+    │                  ╰── Error occurred here.
+────╯

@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-fixed-point-access] Error: A fixed-point variable cannot be accessed from inline assembly.
+   ╭─[input.sol:8:18]
+   │
+ 8 │             r := x
+   │                  ┬  
+   │                  ╰── Error occurred here.
+───╯

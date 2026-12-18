@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-assignment-to-constant] Error: Constant variables cannot be assigned to.
+    ╭─[input.sol:11:13]
+    │
+ 11 │             X := 2
+    │             ┬  
+    │             ╰── Error occurred here.
+────╯

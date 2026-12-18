@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[DeclarationError 9005] Error: Variable p.slot occurs multiple times on the left-hand side of the assignment.
+    ╭─[input.sol:12:13]
+    │
+ 12 │             p.slot, p.slot := pair()
+    │             ────────────┬───────────  
+    │                         ╰───────────── Error occurred here.
+────╯
