@@ -5934,6 +5934,53 @@ mod semantic {
         }
     }
 
+    mod yul_string_literal_too_long {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "accepted")
+        }
+
+        #[test]
+        fn call_with_wrong_argument_count() -> Result<()> {
+            run(
+                "semantic/yul_string_literal_too_long",
+                "call_with_wrong_argument_count",
+            )
+        }
+
+        #[test]
+        fn escaped_at_limit() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "escaped_at_limit")
+        }
+
+        #[test]
+        fn escaped_over_limit() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "escaped_over_limit")
+        }
+
+        #[test]
+        fn hex_at_limit() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "hex_at_limit")
+        }
+
+        #[test]
+        fn hex_over_limit() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "hex_over_limit")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "rejected")
+        }
+
+        #[test]
+        fn switch_case() -> Result<()> {
+            run("semantic/yul_string_literal_too_long", "switch_case")
+        }
+    }
+
     mod yul_unused_values {
         use super::*;
 
