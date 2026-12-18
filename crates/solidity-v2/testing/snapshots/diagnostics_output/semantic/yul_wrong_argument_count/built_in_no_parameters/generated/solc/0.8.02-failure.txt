@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 7000] Error: Function "gas" expects 0 arguments but got 1.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             pop(gas(1))
+   │                 ─┬─  
+   │                  ╰─── Error occurred here.
+───╯

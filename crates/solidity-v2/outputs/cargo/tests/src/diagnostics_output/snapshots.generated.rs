@@ -5254,6 +5254,46 @@ mod semantic {
         }
     }
 
+    mod yul_assignment_count_mismatch {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_assignment_count_mismatch", "accepted")
+        }
+
+        #[test]
+        fn built_in_without_values() -> Result<()> {
+            run(
+                "semantic/yul_assignment_count_mismatch",
+                "built_in_without_values",
+            )
+        }
+
+        #[test]
+        fn call_with_wrong_argument_count() -> Result<()> {
+            run(
+                "semantic/yul_assignment_count_mismatch",
+                "call_with_wrong_argument_count",
+            )
+        }
+
+        #[test]
+        fn fewer_variables() -> Result<()> {
+            run("semantic/yul_assignment_count_mismatch", "fewer_variables")
+        }
+
+        #[test]
+        fn no_values() -> Result<()> {
+            run("semantic/yul_assignment_count_mismatch", "no_values")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_assignment_count_mismatch", "rejected")
+        }
+    }
+
     mod yul_assignment_requires_variable {
         use super::*;
 
@@ -5423,6 +5463,51 @@ mod semantic {
         }
     }
 
+    mod yul_declaration_count_mismatch {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_declaration_count_mismatch", "accepted")
+        }
+
+        #[test]
+        fn built_in_without_values() -> Result<()> {
+            run(
+                "semantic/yul_declaration_count_mismatch",
+                "built_in_without_values",
+            )
+        }
+
+        #[test]
+        fn call_with_wrong_argument_count() -> Result<()> {
+            run(
+                "semantic/yul_declaration_count_mismatch",
+                "call_with_wrong_argument_count",
+            )
+        }
+
+        #[test]
+        fn fewer_values() -> Result<()> {
+            run("semantic/yul_declaration_count_mismatch", "fewer_values")
+        }
+
+        #[test]
+        fn literal_value() -> Result<()> {
+            run("semantic/yul_declaration_count_mismatch", "literal_value")
+        }
+
+        #[test]
+        fn no_values() -> Result<()> {
+            run("semantic/yul_declaration_count_mismatch", "no_values")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_declaration_count_mismatch", "rejected")
+        }
+    }
+
     mod yul_duplicate_assignment_target {
         use super::*;
 
@@ -5452,6 +5537,64 @@ mod semantic {
         #[test]
         fn three_times() -> Result<()> {
             run("semantic/yul_duplicate_assignment_target", "three_times")
+        }
+
+        #[test]
+        fn with_count_mismatch() -> Result<()> {
+            run(
+                "semantic/yul_duplicate_assignment_target",
+                "with_count_mismatch",
+            )
+        }
+    }
+
+    mod yul_expected_single_value {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_expected_single_value", "accepted")
+        }
+
+        #[test]
+        fn for_condition() -> Result<()> {
+            run("semantic/yul_expected_single_value", "for_condition")
+        }
+
+        #[test]
+        fn if_condition() -> Result<()> {
+            run("semantic/yul_expected_single_value", "if_condition")
+        }
+
+        #[test]
+        fn multi_value_argument() -> Result<()> {
+            run("semantic/yul_expected_single_value", "multi_value_argument")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_expected_single_value", "rejected")
+        }
+
+        #[test]
+        fn statement_conditions_one_value() -> Result<()> {
+            run(
+                "semantic/yul_expected_single_value",
+                "statement_conditions_one_value",
+            )
+        }
+
+        #[test]
+        fn switch_expression() -> Result<()> {
+            run("semantic/yul_expected_single_value", "switch_expression")
+        }
+
+        #[test]
+        fn with_wrong_argument_count() -> Result<()> {
+            run(
+                "semantic/yul_expected_single_value",
+                "with_wrong_argument_count",
+            )
         }
     }
 
@@ -5791,6 +5934,40 @@ mod semantic {
         }
     }
 
+    mod yul_unused_values {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_unused_values", "accepted")
+        }
+
+        #[test]
+        fn built_in_without_values() -> Result<()> {
+            run("semantic/yul_unused_values", "built_in_without_values")
+        }
+
+        #[test]
+        fn no_values() -> Result<()> {
+            run("semantic/yul_unused_values", "no_values")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_unused_values", "rejected")
+        }
+
+        #[test]
+        fn two_values() -> Result<()> {
+            run("semantic/yul_unused_values", "two_values")
+        }
+
+        #[test]
+        fn yul_function() -> Result<()> {
+            run("semantic/yul_unused_values", "yul_function")
+        }
+    }
+
     mod yul_used_before_declared {
         use super::*;
 
@@ -5818,6 +5995,71 @@ mod semantic {
         #[test]
         fn rejected() -> Result<()> {
             run("semantic/yul_used_before_declared", "rejected")
+        }
+    }
+
+    mod yul_wrong_argument_count {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_wrong_argument_count", "accepted")
+        }
+
+        #[test]
+        fn argument_is_uncalled_function() -> Result<()> {
+            run(
+                "semantic/yul_wrong_argument_count",
+                "argument_is_uncalled_function",
+            )
+        }
+
+        #[test]
+        fn built_in_at() -> Result<()> {
+            run("semantic/yul_wrong_argument_count", "built_in_at")
+        }
+
+        #[test]
+        fn built_in_no_parameters() -> Result<()> {
+            run(
+                "semantic/yul_wrong_argument_count",
+                "built_in_no_parameters",
+            )
+        }
+
+        #[test]
+        fn built_in_one_above() -> Result<()> {
+            run("semantic/yul_wrong_argument_count", "built_in_one_above")
+        }
+
+        #[test]
+        fn built_in_one_below() -> Result<()> {
+            run("semantic/yul_wrong_argument_count", "built_in_one_below")
+        }
+
+        #[test]
+        fn log4_at() -> Result<()> {
+            run("semantic/yul_wrong_argument_count", "log4_at")
+        }
+
+        #[test]
+        fn log4_one_below() -> Result<()> {
+            run("semantic/yul_wrong_argument_count", "log4_one_below")
+        }
+
+        #[test]
+        fn no_parameters() -> Result<()> {
+            run("semantic/yul_wrong_argument_count", "no_parameters")
+        }
+
+        #[test]
+        fn one_above() -> Result<()> {
+            run("semantic/yul_wrong_argument_count", "one_above")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_wrong_argument_count", "rejected")
         }
     }
 }

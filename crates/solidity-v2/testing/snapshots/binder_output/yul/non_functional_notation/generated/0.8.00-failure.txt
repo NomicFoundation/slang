@@ -1,6 +1,13 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
 Diagnostics:
+[semantic/yul-unused-values] Error: An expression statement must yield no value, but this one yields 1.
+   ╭─[input.sol:7:13]
+   │
+ 7 │             0x10 dup1 swap2
+   │             ──┬─  
+   │               ╰─── Error occurred here.
+───╯
 [resolution/identifier-not-found] Error: Identifier not found.
    ╭─[input.sol:7:18]
    │

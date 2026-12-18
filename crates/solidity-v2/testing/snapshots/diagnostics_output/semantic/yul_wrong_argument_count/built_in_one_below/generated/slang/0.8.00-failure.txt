@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-wrong-argument-count] Error: Function 'mstore' takes 2 arguments but is given 1.
+   ╭─[input.sol:8:13]
+   │
+ 8 │             mstore(0)
+   │             ───┬──  
+   │                ╰──── Error occurred here.
+───╯

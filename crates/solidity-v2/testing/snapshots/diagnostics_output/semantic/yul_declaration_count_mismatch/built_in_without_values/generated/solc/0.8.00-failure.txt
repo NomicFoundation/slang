@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[DeclarationError 3812] Error: Variable count mismatch: 1 variables and 0 values.
+   ╭─[input.sol:8:13]
+   │
+ 8 │             let a := mstore(0, 0)
+   │             ──────────┬──────────  
+   │                       ╰──────────── Error occurred here.
+───╯

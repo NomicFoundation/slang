@@ -8,6 +8,7 @@ use slang_solidity_v2_ir::ir::visitor::Visitor;
 use super::Pass;
 use super::reference_checks::AccessKind;
 use super::structure_checks::YulForLoopClause;
+use super::values::YulNameValues;
 use crate::binder::{Definition, Reference, Resolution, Scope};
 
 impl Visitor for Pass<'_> {
@@ -175,18 +176,33 @@ impl Visitor for Pass<'_> {
     }
 
     fn enter_yul_function_call_expression(&mut self, node: &ir::YulFunctionCallExpression) -> bool {
-        match &node.operand {
+        let callee = match &node.operand {
             ir::YulExpression::YulPath(path) => self.resolve_yul_path(path, AccessKind::Call),
-            operand => ir::visitor::accept_yul_expression(operand, self),
-        }
+            operand => {
+                ir::visitor::accept_yul_expression(operand, self);
+                // Only a name gives a function to check the call against.
+                self.expression_values.pop();
+                YulNameValues::Unresolved
+            }
+        };
         ir::visitor::accept_yul_arguments(&node.arguments, self);
+        self.check_call_values(node, callee);
 
         // We already visited our children
         false
     }
 
+    fn leave_yul_expression(&mut self, node: &ir::YulExpression) {
+        self.record_literal_values(node);
+    }
+
+    fn leave_yul_statement(&mut self, node: &ir::YulStatement) {
+        self.check_statement_values(node);
+    }
+
     fn enter_yul_path(&mut self, items: &ir::YulPath) -> bool {
-        self.resolve_yul_path(items, AccessKind::Read);
+        let name = self.resolve_yul_path(items, AccessKind::Read);
+        self.record_path_values(items, name);
 
         // We already visited our children
         false
@@ -195,10 +211,10 @@ impl Visitor for Pass<'_> {
 
 impl Pass<'_> {
     // Resolves the identifiers of a Yul path and records a reference for each
-    // one.
-    fn resolve_yul_path(&mut self, items: &ir::YulPath, access: AccessKind) {
+    // one. Returns what its name gives when read or called.
+    fn resolve_yul_path(&mut self, items: &ir::YulPath, access: AccessKind) -> YulNameValues {
         if items.is_empty() {
-            return;
+            return YulNameValues::Unresolved;
         }
 
         let mut item_iter = items.iter().peekable();
@@ -251,9 +267,12 @@ impl Pass<'_> {
         // A name with a suffix resolves in the Solidity scope, so a built-in
         // found there is a Solidity global: the suffix is what is wrong with it.
         let is_solidity_global = suffix.is_some() && matches!(resolution, Resolution::BuiltIn(_));
-        if !is_solidity_global {
-            self.check_yul_identifier_access(identifier, &resolution, access);
-        }
+        let values = if is_solidity_global {
+            YulNameValues::Unresolved
+        } else {
+            self.name_values(&resolution, access)
+        };
+        self.check_yul_identifier_access(identifier, &resolution, values, access);
 
         self.record_solidity_reference(&resolution);
         let reference = Reference::new(Arc::clone(identifier), resolution.clone());
@@ -283,5 +302,7 @@ impl Pass<'_> {
                 Resolution::Unresolved,
             ));
         }
+
+        values
     }
 }
