@@ -1,9 +1,9 @@
 use anyhow::Result;
-use clap::Parser;
+use clap::{Parser, ValueEnum};
 use infra_utils::commands::Command;
 
 use crate::commands::perf::binaries;
-use crate::toolchains::bencher::{BencherProject, BencherThreshold, run_bench};
+use crate::toolchains::bencher::{BencherProject, BencherThreshold, PrUpload, run_bench};
 use crate::utils::DryRun;
 
 #[derive(Clone, Debug, Parser)]
@@ -14,9 +14,10 @@ pub struct NpmController {
 
     #[command(flatten)]
     dry_run: DryRun,
-    /// Run as a PR benchmark with regression detection via bencher start points.
-    #[arg(long)]
-    pr_benchmark: bool,
+    /// Run as a PR benchmark, on request: the only mode is "extras", which uploads next to `main`'s
+    /// results and never alerts.
+    #[arg(long, value_name = "MODE", require_equals = true)]
+    pr_benchmark: Option<PrBenchmarkMode>,
 
     #[arg(long, default_value_t = 2)]
     /// The number of cold runs
@@ -31,6 +32,12 @@ pub struct NpmController {
     smoke: bool,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
+enum PrBenchmarkMode {
+    /// Measure the PR's commit, compared against `main` (best effort), without ever alerting.
+    Extras,
+}
+
 impl NpmController {
     fn execute_npm_benchmarks(&self) {
         let test_runner = format!(
@@ -41,14 +48,15 @@ impl NpmController {
             hot = self.hot,
         );
 
-        // 15% threshold: npm benchmarks use wall-clock duration which has natural variance,
-        // so a tighter threshold would produce noisy alerts.
         run_bench(
             self.dry_run.get(),
-            self.pr_benchmark,
+            self.pr_benchmark
+                .map(|PrBenchmarkMode::Extras| PrUpload::Extras),
             BencherProject::Npm,
             "json",
-            &[BencherThreshold::new("duration", "0.15")],
+            // Bencher only shows a measure's difference when it has a threshold. Extras show the
+            // difference against `main`, but never alert: a 100,000% boundary.
+            &[BencherThreshold::new("duration", "1000")],
             &[],
             &test_runner,
         );

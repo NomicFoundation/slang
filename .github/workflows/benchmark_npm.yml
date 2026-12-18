@@ -16,7 +16,7 @@ on:
     branches:
       - "main"
 
-  # Run on pull requests (smoke test always, full benchmark with 'ci:perf' label):
+  # Run a smoke test on pull requests, or the whole suite with the 'ci:perf:npm' or 'ci:perf' label (next to main's results, never alerting):
   pull_request:
     types:
       - "opened"
@@ -42,8 +42,8 @@ jobs:
     with:
       infra-command: "npm"
       setup-args: "setup:cargo setup:npm"
+      extras: "${{ contains(github.event.pull_request.labels.*.name, 'ci:perf:npm') || contains(github.event.pull_request.labels.*.name, 'ci:perf') }}"
       check-npm: true
-      pr-benchmark: "${{ contains(github.event.pull_request.labels.*.name, 'ci:perf') }}"
       upload-gungraun-data: false
       dry-run: "${{ inputs.dryRun == true }}"
     secrets:

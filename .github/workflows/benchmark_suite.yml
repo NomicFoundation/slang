@@ -23,16 +23,11 @@ on:
         type: "boolean"
         required: false
         default: false
-      pr-benchmark:
-        description: "Whether this PR runs the full benchmark (uploaded and compared on bencher), instead of a smoke test."
+      extras:
+        description: "On PRs, run the whole suite ('--pr-benchmark=extras': next to main's results, never alerting), instead of a smoke test."
         type: "boolean"
         required: false
         default: false
-      pr-benchmark-flag:
-        description: "The '--pr-benchmark' flag to pass to 'infra perf', with its mode if any."
-        type: "string"
-        required: false
-        default: "--pr-benchmark"
       upload-gungraun-data:
         description: "Upload the 'target/gungraun' reports as a workflow artifact."
         type: "boolean"
@@ -88,20 +83,19 @@ jobs:
         run: "${SFW_PREFIX:-} ./bin/task check:npm"
 
       - name: "Smoke Test > infra perf ${{ inputs.infra-command }} --smoke ${{ inputs.infra-suite }}"
-        if: "${{ github.event_name == 'pull_request' && !inputs.pr-benchmark }}"
+        if: "${{ github.event_name == 'pull_request' && !inputs.extras }}"
         run: './scripts/bin/infra perf "${INFRA_COMMAND}" --smoke ${INFRA_SUITE:+"${INFRA_SUITE}"}'
 
       - name: "Benchmark > infra perf ${{ inputs.infra-command }} ${{ inputs.infra-suite }}"
-        if: "${{ github.event_name != 'pull_request' || inputs.pr-benchmark }}"
+        if: "${{ github.event_name != 'pull_request' || inputs.extras }}"
         run: './scripts/bin/infra perf "${INFRA_COMMAND}" ${MODE_FLAG:+"${MODE_FLAG}"} ${INFRA_SUITE:+"${INFRA_SUITE}"}'
         env:
-          MODE_FLAG: "${{ github.event_name == 'pull_request' && inputs.pr-benchmark-flag || (inputs.dry-run && '--dry-run' || '') }}"
+          MODE_FLAG: "${{ github.event_name == 'pull_request' && '--pr-benchmark=extras' || (inputs.dry-run && '--dry-run' || '') }}"
           BENCHER_API_KEY: "${{ secrets.bencher-api-key }}"
-          BENCHER_PR_HEAD_HASH: "${{ github.event.pull_request.head.sha }}"
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
 
       - name: "Benchmark > Upload Benchmarking Data"
-        if: "${{ inputs.upload-gungraun-data && (github.event_name != 'pull_request' || inputs.pr-benchmark) }}"
+        if: "${{ inputs.upload-gungraun-data && (github.event_name != 'pull_request' || inputs.extras) }}"
         uses: "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" # v7.0.2
         with:
           name: "benchmarking-data"
