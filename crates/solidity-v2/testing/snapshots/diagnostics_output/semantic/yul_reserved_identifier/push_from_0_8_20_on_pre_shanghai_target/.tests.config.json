@@ -1,0 +1,6 @@
+{
+  "override_evm_target": {
+    "value": "Petersburg",
+    "reason": "Petersburg precedes Shanghai and is accepted by every supported solc, so the reservation is seen to follow the language version alone."
+  }
+}
