@@ -23,7 +23,6 @@ mod __dependencies_used_in_lib__ {
     use slang_solidity_v2_cst as _;
     use slang_solidity_v2_ir as _;
     use slang_solidity_v2_parser as _;
-    use slang_solidity_v2_semantic as _;
     use solar_parse as _;
     use solidity_testing_utils as _;
     use streaming_iterator as _;
@@ -56,7 +55,7 @@ const MAX_TIME_SECS: u64 = 10;
 
 /// Builds a whole [`slang_solidity_v2::compilation::CompilationUnit`]: parsing,
 /// IR building, and semantic analysis.
-#[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
+#[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
 fn full_compilation(bencher: Bencher<'_, '_>, project_name: &str) {
     let project = tests::slang_v2::full_compilation::setup(project_name);
 
@@ -64,74 +63,79 @@ fn full_compilation(bencher: Bencher<'_, '_>, project_name: &str) {
         .bench(|| black_box(tests::slang_v2::full_compilation::run(black_box(project))));
 }
 
-/// Infers the language versions of every source of the project from its
-/// `pragma solidity` directives, without parsing the rest of it.
-#[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
-fn infer_language_versions(bencher: Bencher<'_, '_>, project_name: &str) {
-    let project = tests::slang_v2::infer_language_versions::setup(project_name);
+/// The three phases of the gungraun `slang_v2` suite, timed. Unlike there, they
+/// run on the global pool, so [`lowering`](phases::lowering) shows the per-file
+/// parallelism users get.
+mod phases {
+    use divan::{Bencher, black_box};
 
-    with_throughput_counters(bencher, project).bench(|| {
-        black_box(tests::slang_v2::infer_language_versions::run(black_box(
-            project,
-        )))
-    });
-}
+    use super::{MAX_TIME_SECS, PROJECTS, with_throughput_counters};
+    use crate::tests;
+    use crate::tests::slang_v2::phases::{
+        lowering as lowering_phase, queries as queries_phase, semantic as semantic_phase,
+    };
 
-/// Parses every source of the project into a CST, without any of the later
-/// stages.
-#[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
-fn parser(bencher: Bencher<'_, '_>, project_name: &str) {
-    let project = tests::slang_v2::parser::setup(project_name);
+    /// Parses every source and lowers it to the IR, in parallel over the files.
+    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
+    fn lowering(bencher: Bencher<'_, '_>, project_name: &str) {
+        let input = lowering_phase::setup(project_name);
 
-    with_throughput_counters(bencher, project)
-        .bench(|| black_box(tests::slang_v2::parser::run(black_box(project))));
-}
+        with_throughput_counters(bencher, input.project)
+            .bench(|| black_box(lowering_phase::run(black_box(input))));
+    }
 
-/// Lowers every already-parsed CST into the IR, without parsing or any of the
-/// later stages.
-///
-/// Parsing happens in the (untimed) input setup, so what this measures is the
-/// lowering alone.
-#[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
-fn ir_builder(bencher: Bencher<'_, '_>, project_name: &str) {
-    let project = tests::slang_v2::parser::setup(project_name);
+    /// Resolves the imports of the lowered sources, and runs the semantic
+    /// analysis over them.
+    ///
+    /// Each sample builds its own input, which is too large to keep many of.
+    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
+    fn semantic(bencher: Bencher<'_, '_>, project_name: &str) {
+        let project = tests::setup::setup(project_name);
 
-    with_throughput_counters(bencher, project)
-        .with_inputs(|| tests::slang_v2::ir_builder::setup(project_name))
-        .bench_values(|input| black_box(tests::slang_v2::ir_builder::run(black_box(input))));
-}
+        with_throughput_counters(bencher, project)
+            .with_inputs(|| semantic_phase::setup(project_name))
+            .bench_values(|input| black_box(semantic_phase::run(black_box(input))));
+    }
 
-/// Builds the semantic context over an already-lowered IR, without parsing, IR
-/// building, or ABI computation.
-#[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
-fn semantic(bencher: Bencher<'_, '_>, project_name: &str) {
-    let project = tests::slang_v2::parser::setup(project_name);
+    /// Everything a tool asks of the compilation unit, then dropping it.
+    ///
+    /// Each sample builds its own input, which is too large to keep many of.
+    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
+    fn queries(bencher: Bencher<'_, '_>, project_name: &str) {
+        let project = tests::setup::setup(project_name);
 
-    with_throughput_counters(bencher, project)
-        .with_inputs(|| tests::slang_v2::semantic::setup(project_name))
-        .bench_values(|input| black_box(tests::slang_v2::semantic::run(black_box(input))));
+        with_throughput_counters(bencher, project)
+            .with_inputs(|| queries_phase::setup(project_name))
+            .bench_values(|input| black_box(queries_phase::run(black_box(input))));
+    }
 }
 
 /// Visits every AST node of an already-built unit, without querying any of
 /// them.
 #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
 fn ast_visitor(bencher: Bencher<'_, '_>, project_name: &str) {
-    let project = tests::slang_v2::full_compilation::setup(project_name);
-    let unit = tests::slang_v2::ast_visitor::setup(project_name);
+    let tests::slang_v2::phases::queries::Input { project, unit } =
+        tests::slang_v2::phases::queries::setup(project_name);
 
-    with_throughput_counters(bencher, project)
-        .bench(|| black_box(tests::slang_v2::ast_visitor::walk(black_box(&unit))));
+    with_throughput_counters(bencher, project).bench(|| {
+        black_box(tests::slang_v2::phases::queries::ast_visitor::walk(
+            black_box(&unit),
+        ))
+    });
 }
 
 /// Visits every AST node of an already-built unit, resolving each identifier
 /// and typing each expression on the way.
 #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
 fn ast_analysis(bencher: Bencher<'_, '_>, project_name: &str) {
-    let project = tests::slang_v2::full_compilation::setup(project_name);
-    let unit = tests::slang_v2::ast_analysis::setup(project_name);
+    let tests::slang_v2::phases::queries::Input { project, unit } =
+        tests::slang_v2::phases::queries::setup(project_name);
 
-    with_throughput_counters(bencher, project)
-        .bench(|| black_box(tests::slang_v2::ast_analysis::walk(black_box(&unit))));
+    with_throughput_counters(bencher, project).bench(|| {
+        black_box(tests::slang_v2::phases::queries::ast_analysis::walk(
+            black_box(&unit),
+        ))
+    });
 }
 
 /// How the pipeline scales with the size of the thread pool it is given.
@@ -156,7 +160,7 @@ mod thread_scaling {
     /// Deliberately the same public entry point as the benchmark above, not a
     /// stand-in: one that re-implements the pipeline can drift from it silently,
     /// and then reports a speedup nobody gets.
-    #[divan::bench(args = THREAD_COUNTS, max_time = MAX_TIME_SECS)]
+    #[divan::bench(args = THREAD_COUNTS, max_time = MAX_TIME_SECS, sample_size = 1)]
     fn full_compilation(bencher: Bencher<'_, '_>, threads: usize) {
         let project = tests::slang_v2::full_compilation::setup(PROJECT);
         let pool = build_pool(threads);
@@ -170,12 +174,16 @@ mod thread_scaling {
     /// the way a consumer that lowers each contract on its own thread reads it.
     #[divan::bench(args = THREAD_COUNTS, max_time = MAX_TIME_SECS)]
     fn ast_visitor(bencher: Bencher<'_, '_>, threads: usize) {
-        let project = tests::slang_v2::full_compilation::setup(PROJECT);
-        let unit = tests::slang_v2::ast_visitor::setup(PROJECT);
+        let tests::slang_v2::phases::queries::Input { project, unit } =
+            tests::slang_v2::phases::queries::setup(PROJECT);
         let pool = build_pool(threads);
 
         with_repeated_throughput_counters(bencher, project, threads).bench(|| {
-            pool.broadcast(|_| black_box(tests::slang_v2::ast_visitor::walk(black_box(&unit))))
+            pool.broadcast(|_| {
+                black_box(tests::slang_v2::phases::queries::ast_visitor::walk(
+                    black_box(&unit),
+                ))
+            })
         });
     }
 
@@ -183,12 +191,16 @@ mod thread_scaling {
     /// identifier and types each expression it walks over.
     #[divan::bench(args = THREAD_COUNTS, max_time = MAX_TIME_SECS)]
     fn ast_analysis(bencher: Bencher<'_, '_>, threads: usize) {
-        let project = tests::slang_v2::full_compilation::setup(PROJECT);
-        let unit = tests::slang_v2::ast_analysis::setup(PROJECT);
+        let tests::slang_v2::phases::queries::Input { project, unit } =
+            tests::slang_v2::phases::queries::setup(PROJECT);
         let pool = build_pool(threads);
 
         with_repeated_throughput_counters(bencher, project, threads).bench(|| {
-            pool.broadcast(|_| black_box(tests::slang_v2::ast_analysis::walk(black_box(&unit))))
+            pool.broadcast(|_| {
+                black_box(tests::slang_v2::phases::queries::ast_analysis::walk(
+                    black_box(&unit),
+                ))
+            })
         });
     }
 

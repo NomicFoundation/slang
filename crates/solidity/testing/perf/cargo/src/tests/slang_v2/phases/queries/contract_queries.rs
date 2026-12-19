@@ -2,31 +2,19 @@ use std::hint::black_box;
 
 use slang_solidity_v2::compilation::CompilationUnit;
 
-pub type Input = CompilationUnit;
-
-#[allow(unused)]
 pub struct Output {
     pub(crate) unit: CompilationUnit,
 
     pub(crate) answers_count: usize,
 }
 
-pub fn setup(project: &str) -> Input {
-    super::full_compilation::test(super::full_compilation::setup(project))
-}
-
-// Kept out of line: if inlined into the gungraun wrapper, Callgrind mistakes returns into
-// the wrapper for fresh entries, and toggles collection off mid-run.
-#[inline(never)]
-pub fn run(unit: Input) -> Output {
-    test(unit)
-}
-
 /// Queries the model of every contract, the way a compiler frontend or an auditing tool would, and
 /// counts the answers: its linearised bases, its linearised functions that `resolve_virtual`
 /// resolves, its linearised state variables that have a getter, its used errors and events, its
 /// creation and deployed bytecode dependencies, and 1 if it is payable.
-pub fn test(unit: Input) -> Output {
+// Kept out of line, so that Callgrind profiles of `queries` show it as an entry of its own.
+#[inline(never)]
+pub fn run(unit: CompilationUnit) -> Output {
     let mut answers_count = 0;
 
     for contract in unit.all_contracts() {
@@ -52,8 +40,4 @@ pub fn test(unit: Input) -> Output {
         unit,
         answers_count,
     }
-}
-
-pub fn count_answers(output: &Output) -> usize {
-    output.answers_count
 }

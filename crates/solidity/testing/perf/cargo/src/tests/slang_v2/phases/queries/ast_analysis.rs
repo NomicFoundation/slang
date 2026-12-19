@@ -4,9 +4,6 @@ use slang_solidity_v2::ast::visitor::{Visitor, accept_source_unit};
 use slang_solidity_v2::ast::{Expression, Identifier};
 use slang_solidity_v2::compilation::CompilationUnit;
 
-pub type Input = CompilationUnit;
-
-#[allow(unused)]
 pub struct Output {
     pub(crate) unit: CompilationUnit,
 
@@ -14,18 +11,9 @@ pub struct Output {
     pub(crate) typed_expressions_count: usize,
 }
 
-pub fn setup(project: &str) -> Input {
-    super::full_compilation::test(super::full_compilation::setup(project))
-}
-
-// Kept out of line: if inlined into the gungraun wrapper, Callgrind mistakes returns into
-// the wrapper for fresh entries, and toggles collection off mid-run.
+// Kept out of line, so that Callgrind profiles of `queries` show it as an entry of its own.
 #[inline(never)]
-pub fn run(unit: Input) -> Output {
-    test(unit)
-}
-
-pub fn test(unit: Input) -> Output {
+pub fn run(unit: CompilationUnit) -> Output {
     let AnalysisWalk {
         resolved_references_count,
         typed_expressions_count,
@@ -70,12 +58,4 @@ impl Visitor<'_> for AnalysisWalk {
         }
         true
     }
-}
-
-pub fn count_resolved_references(output: &Output) -> usize {
-    output.resolved_references_count
-}
-
-pub fn count_typed_expressions(output: &Output) -> usize {
-    output.typed_expressions_count
 }
