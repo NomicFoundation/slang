@@ -18,5 +18,5 @@ mkdocs-pymdownx-material-extras = "==2.8"
 # Used by 'task lint:yamllint':
 yamllint = "==1.38.0"
 
-# Used by 'infra perf cargo':
+# Used by 'task perf:cargo':
 gprof2dot = "==2025.4.14"

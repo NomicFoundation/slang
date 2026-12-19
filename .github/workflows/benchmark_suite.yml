@@ -1,19 +1,14 @@
 name: "benchmark_suite"
 
-# The job shared by the 'benchmark_*' workflows: each one runs a single 'infra perf' suite with it, and keeps
+# The job shared by the 'benchmark_*' workflows: each one runs a single 'task perf' suite with it, and keeps
 # its own triggers and concurrency.
 on:
   workflow_call:
     inputs:
-      infra-command:
-        description: "The 'infra perf' command to run: 'cargo' or 'npm'."
+      perf-task:
+        description: "The 'task perf' task to run (e.g. 'perf:cargo:slang-v2')."
         type: "string"
         required: true
-      infra-suite:
-        description: "The suite argument of that command (e.g. 'slang-v2'), if it takes one."
-        type: "string"
-        required: false
-        default: ""
       setup-args:
         description: "Arguments to 'task setup'."
         type: "string"
@@ -28,11 +23,11 @@ on:
         type: "boolean"
         required: false
         default: false
-      pr-benchmark-flag:
-        description: "The '--pr-benchmark' flag to pass to 'infra perf', with its mode if any."
+      pr-mode:
+        description: "The 'MODE' that a PR benchmark runs with: 'pr', or 'pr-full' (which also runs DHAT)."
         type: "string"
         required: false
-        default: "--pr-benchmark"
+        default: "pr"
       upload-gungraun-data:
         description: "Upload the 'target/gungraun' reports as a workflow artifact."
         type: "boolean"
@@ -67,8 +62,7 @@ jobs:
       }}
 
     env:
-      INFRA_COMMAND: "${{ inputs.infra-command }}"
-      INFRA_SUITE: "${{ inputs.infra-suite }}"
+      PERF_TASK: "${{ inputs.perf-task }}"
 
     steps:
       - name: "Checkout Repository"
@@ -87,15 +81,15 @@ jobs:
         if: "${{ inputs.check-npm }}"
         run: "${SFW_PREFIX:-} ./bin/task check:npm"
 
-      - name: "Smoke Test > infra perf ${{ inputs.infra-command }} --smoke ${{ inputs.infra-suite }}"
+      - name: "Smoke Test > task ${{ inputs.perf-task }} MODE=smoke"
         if: "${{ github.event_name == 'pull_request' && !inputs.pr-benchmark }}"
-        run: './scripts/bin/infra perf "${INFRA_COMMAND}" --smoke ${INFRA_SUITE:+"${INFRA_SUITE}"}'
+        run: './bin/task "${PERF_TASK}" MODE=smoke'
 
-      - name: "Benchmark > infra perf ${{ inputs.infra-command }} ${{ inputs.infra-suite }}"
+      - name: "Benchmark > task ${{ inputs.perf-task }}"
         if: "${{ github.event_name != 'pull_request' || inputs.pr-benchmark }}"
-        run: './scripts/bin/infra perf "${INFRA_COMMAND}" ${MODE_FLAG:+"${MODE_FLAG}"} ${INFRA_SUITE:+"${INFRA_SUITE}"}'
+        run: './bin/task "${PERF_TASK}" MODE="${MODE}"'
         env:
-          MODE_FLAG: "${{ github.event_name == 'pull_request' && inputs.pr-benchmark-flag || (inputs.dry-run && '--dry-run' || '') }}"
+          MODE: "${{ github.event_name == 'pull_request' && inputs.pr-mode || (inputs.dry-run && 'dry-run' || 'main') }}"
           BENCHER_API_KEY: "${{ secrets.bencher-api-key }}"
           BENCHER_PR_HEAD_HASH: "${{ github.event.pull_request.head.sha }}"
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"

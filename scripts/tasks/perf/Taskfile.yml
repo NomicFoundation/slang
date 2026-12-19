@@ -1,0 +1,6 @@
+version: "3"
+
+includes:
+  bencher: "./bencher/Taskfile.yml"
+  cargo: "./cargo/Taskfile.yml"
+  npm: "./npm/Taskfile.yml"

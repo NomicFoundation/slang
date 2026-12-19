@@ -1,0 +1,103 @@
+version: "3"
+
+vars:
+  # How 'run' reports the benchmark results. One of:
+  # - dry-run: runs the benchmarks locally, without authenticating or uploading anything to Bencher (the default).
+  # - pr/pr-full: uploads to a temporary PR branch in Bencher, compares it against the base branch with
+  #   the inline (percentage) thresholds, and posts the results as a PR comment.
+  # - main: uploads the results to the main branch of the Bencher dashboard.
+  MODE: '{{.MODE | default "dry-run"}}'
+
+  # The Bencher projects that the benchmarks report to:
+  # https://bencher.dev/console/projects/<project>/
+  BENCHER_PROJECTS:
+    - "slang-dashboard-cargo-cmp"
+    - "slang-dashboard-cargo-slang"
+    - "slang-dashboard-cargo-slang-v2"
+    - "slang-dashboard-npm"
+
+tasks:
+  "archive":
+    desc: "Archive the Bencher branch of a closed PR, with 'PROJECT=<project>', and 'BRANCH=<branch>' (defaults to the current one)."
+    cmds:
+      - task: "archive-command"
+        vars:
+          ACTION: "archive"
+
+  "unarchive":
+    desc: "Restore an archived Bencher branch, with 'PROJECT=<project>', and 'BRANCH=<branch>' (defaults to the current one)."
+    cmds:
+      - task: "archive-command"
+        vars:
+          ACTION: "unarchive"
+
+  "archive-command":
+    desc: "Run 'bencher archive/unarchive' against the requested branch."
+    internal: true
+    requires:
+      vars:
+        - "ACTION"
+        - name: "PROJECT"
+          enum:
+            ref: ".BENCHER_PROJECTS"
+    vars:
+      CURRENT_BRANCH:
+        sh: "git branch --show-current"
+      BRANCH: "{{.BRANCH | default .CURRENT_BRANCH}}"
+    preconditions:
+      - sh: '[[ -n {{shellQuote .BRANCH}} && {{shellQuote .BRANCH}} != "main" && {{shellQuote .BRANCH}} != "master" ]]'
+        msg: "Cannot {{.ACTION}} the main branch. Switch to a feature branch, or pass 'BRANCH=<name>'."
+      - sh: '[[ -n "${BENCHER_API_KEY:-}" ]]'
+        msg: "BENCHER_API_KEY is not set. Set it to the project's Bencher API key: https://bencher.dev/console/projects/{{.PROJECT}}/keys"
+    cmds:
+      - '"{{.ROOT_DIR}}/bin/bencher" {{.ACTION}} --project {{shellQuote .PROJECT}} --branch {{shellQuote .BRANCH}}'
+
+  "run":
+    desc: "Run the benchmark 'COMMAND' through 'bencher', reporting its results to 'PROJECT' as 'MODE' requires."
+    internal: true
+    requires:
+      vars:
+        - "ADAPTER"
+        - "COMMAND"
+        - "THRESHOLDS"
+        - name: "PROJECT"
+          enum:
+            ref: ".BENCHER_PROJECTS"
+        - name: "MODE"
+          enum:
+            - "dry-run"
+            - "pr"
+            - "pr-full"
+            - "main"
+    preconditions:
+      - sh: '[[ {{shellQuote .MODE}} == "dry-run" || -n "${BENCHER_API_KEY:-}" ]]'
+        msg: "BENCHER_API_KEY is not set. Either perform a dry run with 'MODE=dry-run', or set it to the project's Bencher API key: https://bencher.dev/console/projects/{{.PROJECT}}/keys"
+    cmds:
+      # 'bencher' reads 'BENCHER_API_KEY' from the environment, and the PR variables below are expanded
+      # by the shell rather than the template, so that none of their values are printed.
+      #
+      # 'THRESHOLDS' maps each measure to its upper boundary. When specifying multiple thresholds, 'bencher'
+      # requires every one of them to use the same options, so the max sample size is always passed, falling
+      # back to '_' (ignored) where 'THRESHOLD_MAX_SAMPLE_SIZE' is not set.
+      - >-
+        "{{.ROOT_DIR}}/bin/bencher" run
+        --project {{shellQuote .PROJECT}}
+        --adapter {{shellQuote .ADAPTER}}
+        --testbed {{if env `CI`}}ci{{else}}dev{{end}}
+        {{if eq .MODE "dry-run"}}--dry-run{{end}}
+        {{if hasPrefix "pr" .MODE}}
+        --branch "${GITHUB_HEAD_REF:?is only set in a PR workflow}"
+        --start-point "${GITHUB_BASE_REF:?is only set in a PR workflow}"
+        --start-point-reset
+        --hash "${BENCHER_PR_HEAD_HASH:?}"
+        --github-actions "${GITHUB_TOKEN:?}"
+        {{range $measure, $upper_boundary := .THRESHOLDS}}
+        --threshold-measure {{shellQuote $measure}}
+        --threshold-test "percentage"
+        --threshold-upper-boundary {{shellQuote $upper_boundary}}
+        --threshold-max-sample-size {{shellQuote ($.THRESHOLD_MAX_SAMPLE_SIZE | default "_")}}
+        {{end}}
+        {{end}}
+        {{shellQuote .COMMAND}}
+
+      - "echo 'Test Results: https://bencher.dev/console/projects/{{.PROJECT}}/reports'"

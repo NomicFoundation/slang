@@ -8,7 +8,7 @@ function get_uuid() {
   local kind=$1
   local name=$2
   # shellcheck disable=SC2154
-  details=$(bencher "${kind}" list "${project}" --name "${name}")
+  details=$("${REPO_ROOT:?}/bin/bencher" "${kind}" list "${project}" --name "${name}")
   echo "${details}" | jq -r ".[].uuid"
 }
 

@@ -25,7 +25,7 @@ source "$(dirname "$0")/_common.sh"
 
 function get_benchmarks() {
   local search=$1
-  details=$(bencher benchmark list --search "${search}" --per-page 255 "${project}")
+  details=$("${REPO_ROOT:?}/bin/bencher" benchmark list --search "${search}" --per-page 255 "${project}")
   # filter to let only the relevant benchmarks, leaving slang's parse_all_files and total
   echo "${details}" | jq -r '. - map(select(.name | contains("resolve_all_bindings"))) - map(select(.name | contains("init_bindings"))) | map("--benchmarks " + .uuid) | join(" ")'
 }
@@ -50,6 +50,6 @@ for name in "${names[@]}"; do
   # shellcheck disable=SC2086,SC2250
   (
     set -x
-    bencher plot create --branches "${branch_uuid}" --measures "${measure_uuid}" --testbeds "${testbed_uuid}" --x-axis date_time --window 2419200 $benchmarks_uuid --title "${name}" "${project}"
+    "${REPO_ROOT:?}/bin/bencher" plot create --branches "${branch_uuid}" --measures "${measure_uuid}" --testbeds "${testbed_uuid}" --x-axis date_time --window 2419200 $benchmarks_uuid --title "${name}" "${project}"
   )
 done

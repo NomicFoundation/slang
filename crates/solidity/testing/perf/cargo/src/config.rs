@@ -40,7 +40,7 @@ pub fn benchmark_config_with_num_callers(num_callers: usize) -> LibraryBenchmark
         // Ge:                      Global bus events: atomic instructions executed (`--collect-bus=yes`).
         //
         // We also enable flame graphs into Cargo's 'target' directory.
-        // They will be listed by 'infra perf' at the end of the run:
+        // They will be listed by 'task perf' at the end of the run:
         .tool(
             Callgrind::with_args(["--collect-bus=yes"])
                 .flamegraph(FlamegraphConfig::default().direction(Direction::BottomToTop)),

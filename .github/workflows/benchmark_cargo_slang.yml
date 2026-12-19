@@ -40,11 +40,10 @@ jobs:
 
     uses: "./.github/workflows/benchmark_suite.yml"
     with:
-      infra-command: "cargo"
-      infra-suite: "slang"
+      perf-task: "perf:cargo:slang"
       setup-args: "setup:cargo setup:pipenv"
       pr-benchmark: "${{ contains(github.event.pull_request.labels.*.name, 'ci:perf') || contains(github.event.pull_request.labels.*.name, 'ci:perf:full') }}"
-      pr-benchmark-flag: "${{ contains(github.event.pull_request.labels.*.name, 'ci:perf:full') && '--pr-benchmark=full' || '--pr-benchmark' }}"
+      pr-mode: "${{ contains(github.event.pull_request.labels.*.name, 'ci:perf:full') && 'pr-full' || 'pr' }}"
       dry-run: "${{ inputs.dryRun == true }}"
     secrets:
       bencher-api-key: "${{ secrets.BENCHER_API_KEY__CARGO_SLANG }}"

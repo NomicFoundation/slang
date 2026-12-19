@@ -58,13 +58,13 @@ storage layouts, walking and querying the AST, navigating definitions and refere
 
 Every Valgrind-based cargo benchmark (all of them except [`slang_v2_wall_clock`](#wall-clock-benchmarks)) always runs [`callgrind`](https://kcachegrind.github.io/html/Home.html) (instructions, cache hits, estimated cycles). It can additionally run [`DHAT`](https://valgrind.org/docs/manual/dh-manual.html) for heap-allocation metrics, but DHAT is much slower, so we don't always run it:
 
-- On `main` (and plain local / `--dry-run` runs): all three suites run DHAT.
-- On PR benchmarks (`--pr-benchmark`, triggered by the `ci:perf` label): only the `slang_v2` suite runs DHAT (it's fast enough). The slower `slang` (v1) and `comparison` suites run callgrind only.
-- On full PR benchmarks (`--pr-benchmark=full`, triggered by the `ci:perf:full` label): the `slang` and `comparison` suites also run DHAT, matching `main`. (`slang_v2` is fast enough that its workflow always passes `--pr-benchmark=full`, so it runs DHAT on every PR regardless of the `ci:perf:full` label.)
+- On `main` (and local `MODE=dry-run` runs): all three suites run DHAT.
+- On PR benchmarks (`MODE=pr`, triggered by the `ci:perf` label): only the `slang_v2` suite runs DHAT (it's fast enough). The slower `slang` (v1) and `comparison` suites run callgrind only.
+- On full PR benchmarks (`MODE=pr-full`, triggered by the `ci:perf:full` label): the `slang` and `comparison` suites also run DHAT, matching `main`. (`slang_v2` is fast enough that its workflow always passes `MODE=pr-full`, so it runs DHAT on every PR regardless of the `ci:perf:full` label.)
 
 DHAT accuracy depends on its `num-callers` argument (see [`config.rs`](./cargo/src/config.rs)): `comparison` and `slang_v2` use the maximum (`500`) for accurate attribution, while `slang` (v1) is slow enough that it intentionally uses a smaller value (`12`) and accepts less accurate measurements.
 
-Whether DHAT runs on a given PR is therefore a per-suite CI decision: each workflow picks `--pr-benchmark` (fast, Callgrind only) or `--pr-benchmark=full`. `infra perf cargo` just maps the mode to DHAT on/off by setting the `SLANG_PERF_SKIP_DHAT` environment variable on the benchmark process (a CLI flag on the bench binary isn't possible, since `iai-callgrind`'s `main!` owns argument parsing).
+Whether DHAT runs on a given PR is therefore a per-suite CI decision: each workflow picks `MODE=pr` (fast, Callgrind only) or `MODE=pr-full`. The `perf:cargo` tasks just map the mode to DHAT on/off by setting the `SLANG_PERF_SKIP_DHAT` environment variable on the benchmark process (a CLI flag on the bench binary isn't possible, since `iai-callgrind`'s `main!` owns argument parsing).
 
 ### Wall-clock benchmarks
 
@@ -93,14 +93,14 @@ when nothing contends.
 Run them with:
 
 ```console
-./scripts/bin/infra perf cargo slang-v2-wall-clock
+./bin/task perf:cargo:slang-v2-wall-clock
 ```
 
 Arguments after `--` are forwarded to `divan`, which takes a substring filter and flags such as
 `--sample-count` and `--max-time`:
 
 ```console
-./scripts/bin/infra perf cargo slang-v2-wall-clock -- uniswap --sample-count 50
+./bin/task perf:cargo:slang-v2-wall-clock -- uniswap --sample-count 50
 ```
 
 Because wall time on shared CI runners is too noisy to alert on, this suite is not measured on CI yet.
@@ -130,6 +130,10 @@ DHAT is a heap profiler that tracks memory allocations and deallocations, by tag
 
 We run these tools through the [`gungraun`](https://github.com/gungraun/gungraun) crate, which
 is a benchmarking framework for Rust.
+
+Its harness shells out to a `gungraun-runner` binary of the same version. That binary only supports Linux, so it is
+pinned in [a Hermit environment of its own](./cargo/bin/hermit.hcl), which
+[the crate's build script](./cargo/build.rs) points the harness at.
 
 Because of the peculiarities of these tools, we have to take some care on how these benchmarks are run.
 

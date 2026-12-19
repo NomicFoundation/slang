@@ -1,6 +1,6 @@
 name: "benchmark_cargo_slang_v2_wall_clock_smoke"
 
-# The wall-clock benchmarks ('infra perf cargo slang-v2-wall-clock') are meant
+# The wall-clock benchmarks ('task perf:cargo:slang-v2-wall-clock') are meant
 # for local comparisons only: they measure wall time (too noisy on shared
 # runners) and report nothing to the Bencher dashboard, so CI never runs them
 # for real. This workflow only smoke-builds the benchmark binary, to keep it
@@ -41,5 +41,5 @@ jobs:
           task-setup-args: "setup:cargo"
           sfw-optional: "true"
 
-      - name: "Smoke Test > infra perf cargo --smoke slang-v2-wall-clock"
-        run: "./scripts/bin/infra perf cargo --smoke slang-v2-wall-clock"
+      - name: "Smoke Test > task perf:cargo:slang-v2-wall-clock MODE=smoke"
+        run: "./bin/task perf:cargo:slang-v2-wall-clock MODE=smoke"

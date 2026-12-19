@@ -46,7 +46,7 @@ pub enum AppCommand {
     Run(RunController),
     /// Watch for repository file changes, and run the specified workflows as needed.
     Watch(WatchController),
-    /// Executes performance benchmarks, and reports the results.
+    /// Report the 'task' command that runs performance benchmarks instead.
     Perf(PerfController),
     /// Publish different artifacts from this repository.
     Publish(PublishController),
@@ -70,7 +70,7 @@ impl AppCommand {
             AppCommand::Ci(controller) => controller.execute(),
             AppCommand::Run(controller) => controller.execute(),
             AppCommand::Watch(controller) => controller.execute()?,
-            AppCommand::Perf(controller) => controller.execute()?,
+            AppCommand::Perf(_) => PerfController::execute(),
             AppCommand::Publish(controller) => controller.execute()?,
             AppCommand::Completions(controller) => controller.execute(),
         }

@@ -66,17 +66,17 @@ jobs:
           GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
         run: "./bin/task lint"
 
-      # On main pushes, warm the dependency and cargo-target caches with the perf
-      # toolchain (bencher_cli, gungraun-runner, and the bench binaries) so
-      # subsequent PR perf runs don't compile them from scratch. Wrapped: these
-      # cargo-install from crates.io (no bencher upload, so no MITM concern).
-      - name: "infra perf cargo --smoke slang-v2"
+      # On main pushes, warm the dependency and cargo-target caches with the bench
+      # binaries and the Hermit-managed 'bencher' and 'gungraun-runner', so subsequent
+      # PR perf runs don't compile or download them from scratch.
+      # Wrapped: these fetch from GitHub releases (no bencher upload, so no MITM concern).
+      - name: "task perf:cargo:slang-v2 MODE=smoke"
         if: "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref_name == 'main' }}"
-        run: "${SFW_PREFIX:-} ./scripts/bin/infra perf cargo --smoke --no-apt-deps slang-v2"
+        run: "${SFW_PREFIX:-} ./bin/task perf:cargo:slang-v2 MODE=smoke APT_DEPS=false"
 
-      - name: "infra perf npm --smoke"
+      - name: "task perf:npm MODE=smoke"
         if: "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref_name == 'main' }}"
-        run: "${SFW_PREFIX:-} ./scripts/bin/infra perf npm --smoke"
+        run: "${SFW_PREFIX:-} ./bin/task perf:npm MODE=smoke"
 
       - name: "Save Cargo Target Cache"
         if: "${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref_name == 'main' }}"
@@ -134,7 +134,7 @@ jobs:
 
       - name: "Renovate extraction dry-run"
         env:
-          # Without a token, github-tags/github-releases lookups (e.g. bencher_cli) hit the
+          # Without a token, github-tags/github-releases lookups hit the
           # anonymous 60 req/hr rate limit shared across the runner IP.
           GITHUB_COM_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
           LOG_LEVEL: "debug"
