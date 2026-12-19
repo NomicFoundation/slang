@@ -4,14 +4,17 @@ use slang_solidity_v2_common::diagnostics::kinds::resolution::{
     AmbiguousReference, MemberNotFound, NoMatchingCallableDeclaration,
 };
 use slang_solidity_v2_common::diagnostics::kinds::type_system::{
-    CalldataWriteKind, CannotCallViaContractTypeName, ExplicitConversionNotAllowed,
-    ExpressionNotAValue, ExpressionNotAnLValue, ExpressionNotCallable, ExpressionNotIndexable,
-    ExpressionNotSliceable, IncompatibleConditionalBranches, InvalidUtf8StringLiteral,
+    ArrayLiteralHoldsMapping, ArrayLiteralTypeNotNameable, CalldataWriteKind,
+    CannotCallViaContractTypeName, ComponentKind, ComponentWithoutValue,
+    ExplicitConversionNotAllowed, ExpressionNotAValue, ExpressionNotAnLValue,
+    ExpressionNotCallable, ExpressionNotIndexable, ExpressionNotSliceable,
+    IncompatibleArrayLiteralItems, IncompatibleConditionalBranches, InvalidUtf8StringLiteral,
     LiteralTooLarge, MissingIndex, NamedArgumentsInConversion, NotAValueKind,
     PartiallyAppliedFunctionUsedAsValue, StringIndexAccess, WriteToCalldata, WriteToConstant,
     WrongArgumentCountInConversion,
 };
 use slang_solidity_v2_common::nodes::NodeId;
+use slang_solidity_v2_common::versions::LanguageVersion;
 use slang_solidity_v2_ir::ir;
 use slang_solidity_v2_ir::ir::NodeIdentity;
 
@@ -20,11 +23,12 @@ use super::disambiguation::OverloadMatch;
 use crate::binder::{Binder, Definition, Resolution, Typing};
 use crate::built_ins::{BuiltInCallError, InternalBuiltIn};
 use crate::context::FileNodeMapper;
-use crate::passes::common::node_location;
+use crate::passes::common::{contains_mapping, node_location};
 use crate::types::{
-    AddressType, ArraySliceType, ArrayType, BytesType, ContractType, ConversionError, DataLocation,
-    ErrorType, EventType, FixedSizeArrayType, FunctionType, IntegerType, LiteralKind, MappingType,
-    MetaType, NoMobileType, Number, StringType, StructType, Type, TypeId, UserMetaType, literals,
+    AddressType, ArraySliceType, ArrayType, BytesType, CallMode, ContractType, ConversionError,
+    DataLocation, ErrorType, EventType, FixedSizeArrayType, FunctionType, IntegerType, LiteralKind,
+    MappingType, MetaType, NoMobileType, Number, StringType, StructType, Type, TypeId,
+    UserMetaType, literals,
 };
 
 impl Pass<'_> {
@@ -187,6 +191,39 @@ impl Pass<'_> {
                 None
             }
         }
+    }
+
+    /// Records the tuples written through when `node` is written to, before
+    /// they are visited. A tuple is written component-wise, so this descends
+    /// through its components the way [`Self::check_lvalues_under`] does.
+    pub(super) fn mark_written_tuples(&mut self, node: &ir::Expression) {
+        if let ir::Expression::TupleExpression(tuple) = node {
+            self.written_tuples.insert(tuple.id());
+            for item in tuple.items.iter() {
+                if let Some(expression) = &item.expression {
+                    self.mark_written_tuples(expression);
+                }
+            }
+        }
+    }
+
+    /// Whether an expression of type `type_id` has a value. The empty tuple, an
+    /// event invocation and an error instance before 0.8.26 have none.
+    pub(super) fn has_value(&self, type_id: TypeId) -> bool {
+        match self.types.get_type_by_id(type_id) {
+            Type::Event(_) => false,
+            Type::Error(_) => self.types.language_version() >= LanguageVersion::V0_8_26,
+            _ => type_id != self.types.void(),
+        }
+    }
+
+    /// Whether `type_id` is a number literal that doesn't fit into a type, so it
+    /// has no mobile type.
+    pub(super) fn is_literal_too_large(&self, type_id: TypeId) -> bool {
+        matches!(
+            self.types.get_type_by_id(type_id),
+            Type::Literal(literal) if literal.mobile_type().is_none()
+        )
     }
 
     /// Reports every expression written to under `node` that does not denote a
@@ -813,9 +850,11 @@ impl Pass<'_> {
         let mut element_type = self
             .check_array_literal_item(first)
             .map(|(_, mobile_type_id)| mobile_type_id);
+        let mut all_items_typed = element_type.is_some();
 
         for item in rest {
             let item_types = self.check_array_literal_item(item);
+            all_items_typed &= item_types.is_some();
             element_type = match (element_type, item_types) {
                 (Some(element_type), Some((item_type_id, item_mobile_type_id))) => {
                     if self
@@ -833,14 +872,41 @@ impl Pass<'_> {
                     } else {
                         // If neither type can be converted to the other, the array literal is ill-typed, and later
                         // items are not unified.
-                        // TODO(validation) SDR[1741,1353]: types are not compatible
                         None
                     }
                 }
                 _ => None,
             };
         }
-        let element_type = element_type?;
+
+        // An item without a type was already reported.
+        if !all_items_typed {
+            return None;
+        }
+        let Some(element_type) = element_type else {
+            self.push_diagnostic(array, IncompatibleArrayLiteralItems);
+            return None;
+        };
+
+        // The elements of an array cannot be tuples or public and external library
+        // functions.
+        if matches!(
+            self.types.get_type_by_id(element_type),
+            Type::Tuple(_)
+                | Type::Function(FunctionType {
+                    call_mode: CallMode::Delegate { .. },
+                    ..
+                })
+        ) {
+            self.push_diagnostic(array, ArrayLiteralTypeNotNameable);
+            return None;
+        }
+        // A mapping can only live in storage, and an array literal lives in memory.
+        if contains_mapping(self.binder, self.types, element_type) {
+            self.push_diagnostic(array, ArrayLiteralHoldsMapping);
+            return None;
+        }
+
         // The elements of an array literal live in memory too, wherever they came from.
         Some(self.types.register_type_with_data_location(
             Type::FixedSizeArray(FixedSizeArrayType {
@@ -856,11 +922,16 @@ impl Pass<'_> {
     /// why it has none.
     fn check_array_literal_item(&mut self, item: &ir::Expression) -> Option<(TypeId, TypeId)> {
         let type_id = self.check_type_of_value_expression(item)?;
-        let mobile_type_id = self.check_mobile_type(item, type_id)?;
-        if !self.types.get_type_by_id(type_id).can_be_array_element() {
-            // TODO(validation) SDR[750]: Error if the element type can't be an array element
+        if !self.has_value(type_id) {
+            self.push_diagnostic(
+                item,
+                ComponentWithoutValue {
+                    kind: ComponentKind::ArrayLiteralItem,
+                },
+            );
             return None;
         }
+        let mobile_type_id = self.check_mobile_type(item, type_id)?;
         Some((type_id, mobile_type_id))
     }
 
