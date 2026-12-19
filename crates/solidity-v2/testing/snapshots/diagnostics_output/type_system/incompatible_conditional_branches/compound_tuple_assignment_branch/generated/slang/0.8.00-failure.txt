@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[type-system/compound-assignment-to-tuple] Error: Compound assignment is not allowed for tuple types.
+    ╭─[input.sol:12:16]
+    │
+ 12 │         cond ? (a, b) += f2() : (a, b) = f2();
+    │                ───────┬──────  
+    │                       ╰──────── Error occurred here.
+────╯
