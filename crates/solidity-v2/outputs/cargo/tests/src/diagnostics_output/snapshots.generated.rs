@@ -7266,6 +7266,19 @@ mod type_system {
         fn zero() -> Result<()> {
             run("type_system/array_length", "zero")
         }
+
+        #[test]
+        fn zero_one_and_minus_one_to_powers_beyond_32_bits() -> Result<()> {
+            run(
+                "type_system/array_length",
+                "zero_one_and_minus_one_to_powers_beyond_32_bits",
+            )
+        }
+
+        #[test]
+        fn zero_to_a_negative_power() -> Result<()> {
+            run("type_system/array_length", "zero_to_a_negative_power")
+        }
     }
 
     mod call_options_already_set {
