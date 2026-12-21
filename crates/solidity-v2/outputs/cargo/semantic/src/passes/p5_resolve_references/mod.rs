@@ -38,10 +38,11 @@ pub fn run(
 
 struct Pass<'a> {
     scope_stack: ScopeStack,
-    /// The tuples written through by an assignment, `delete`, `++` or `--`,
-    /// recorded before they are visited, as their components are locations
-    /// rather than values.
-    written_tuples: Set<NodeId>,
+    /// The tuples and array literals written to by an assignment, `delete`,
+    /// `++` or `--`, recorded before they are visited. The components of such
+    /// a tuple are locations rather than values, and such an array literal is
+    /// not a location.
+    written: Set<NodeId>,
     binder: &'a mut Binder,
     types: &'a mut TypeRegistry,
     file_node_mapper: &'a FileNodeMapper,
@@ -58,7 +59,7 @@ impl<'a> Pass<'a> {
     ) {
         let mut pass = Self {
             scope_stack: ScopeStack::default(),
-            written_tuples: Set::default(),
+            written: Set::default(),
             binder,
             types,
             file_node_mapper,
@@ -66,7 +67,7 @@ impl<'a> Pass<'a> {
         };
         ir::visitor::accept_source_unit(file.ir_root(), &mut pass);
         assert!(pass.scope_stack.is_empty());
-        assert!(pass.written_tuples.is_empty());
+        assert!(pass.written.is_empty());
     }
 
     fn built_ins_resolver(&mut self) -> BuiltInsResolver<'_> {
