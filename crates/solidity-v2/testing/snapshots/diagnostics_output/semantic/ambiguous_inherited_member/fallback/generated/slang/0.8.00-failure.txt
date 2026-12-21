@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/ambiguous-inherited-member] Error: Derived contract must override function 'fallback', which two or more base classes define with the same name and parameter types.
+    ╭─[input.sol:12:1]
+    │
+ 12 │ contract C is A, B {}
+    │ ──────────┬──────────  
+    │           ╰──────────── Error occurred here.
+────╯

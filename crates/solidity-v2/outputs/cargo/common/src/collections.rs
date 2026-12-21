@@ -81,3 +81,10 @@ impl<T> DefaultWithCapacity for Set<T> {
         Set::with_capacity_and_hasher(capacity, DeterministicState::default())
     }
 }
+
+#[allow(clippy::implicit_hasher)]
+impl<K, V> DefaultWithCapacity for OrderedMap<K, V> {
+    fn default_with_capacity(capacity: usize) -> Self {
+        OrderedMap::with_capacity_and_hasher(capacity, DeterministicState::default())
+    }
+}

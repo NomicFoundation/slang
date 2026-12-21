@@ -1,0 +1,51 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 6
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:6:18]
+   │
+ 6 │     modifier m() virtual;
+   │                  ───┬───  
+   │                     ╰───── Error occurred here.
+───╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:6:25]
+   │
+ 6 │     modifier m() virtual;
+   │                         ┬  
+   │                         ╰── Error occurred here.
+───╯
+
+[semantic/modifier-redefined] Error: Modifier 'm' is already defined in a base contract and cannot be overridden.
+    ╭─[input.sol:10:5]
+    │
+ 10 │     modifier m() virtual override {
+    │     ───────────────┬──────────────  
+    │                    ╰──────────────── Error occurred here.
+────╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:10:18]
+    │
+ 10 │     modifier m() virtual override {
+    │                  ───┬───  
+    │                     ╰───── Error occurred here.
+────╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:10:26]
+    │
+ 10 │     modifier m() virtual override {
+    │                          ────┬───  
+    │                              ╰───── Error occurred here.
+────╯
+
+[semantic/ambiguous-inherited-modifier] Error: Two or more base classes define modifier with the same name: 'm'.
+    ╭─[input.sol:15:1]
+    │
+ 15 │ contract C is A, B {}
+    │ ──────────┬──────────  
+    │           ╰──────────── Error occurred here.
+────╯

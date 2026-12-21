@@ -1,4 +1,5 @@
 mod abstractness;
+mod ambiguous_overrides;
 mod duplicate_declarations;
 mod linearisations;
 mod overrides;
@@ -7,7 +8,7 @@ mod storage_layouts;
 
 use std::sync::Arc;
 
-use slang_solidity_v2_common::collections::{DefaultWithCapacity, Map, Set};
+use slang_solidity_v2_common::collections::{DefaultWithCapacity, Map, OrderedMap, Set};
 use slang_solidity_v2_common::diagnostics::DiagnosticCollection;
 use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_ir::ir;
@@ -21,7 +22,6 @@ use self::redeclarations::MemberKind;
 use self::storage_layouts::compute_storage_layouts;
 use crate::binder::{Binder, Definition};
 use crate::context::{ContractData, FileNodeMapper};
-use crate::passes::common::Overridable;
 use crate::types::TypeRegistry;
 
 /// In this pass we walk every contract's and interface's linearised bases and:
@@ -34,7 +34,9 @@ use crate::types::TypeRegistry;
 ///   for a non-`abstract` contract that leaves a function or modifier
 ///   unimplemented (see [`abstractness`]), and the override diagnostics for a
 ///   member that overrides an inherited one it isn't allowed to, or in a way it
-///   isn't allowed to (see [`overrides`]); and
+///   isn't allowed to (see [`overrides`]), and for a type that inherits two or
+///   more definitions of a member without overriding it (see
+///   [`ambiguous_overrides`]); and
 /// - pre-compute, per contract and interface, the collections of functions,
 ///   state variables, errors and events visible in its hierarchy, stored in a
 ///   `ContractData` (see [`linearisations`]); and
@@ -131,7 +133,8 @@ pub fn run(
 /// checked before the deriving type's own.
 ///
 /// The per-check logic hangs off this type as methods defined in the sibling
-/// submodules ([`redeclarations`], [`abstractness`], [`overrides`]).
+/// submodules ([`redeclarations`], [`abstractness`], [`overrides`],
+/// [`ambiguous_overrides`]).
 struct HierarchyChecker<'a> {
     binder: &'a Binder,
     types: &'a TypeRegistry,
@@ -162,12 +165,9 @@ struct HierarchyChecker<'a> {
     events_by_name: Map<&'a str, Overloads<'a>>,
     /// The overridable members of the proper bases folded so far, for the
     /// override check. Grouped by name, since only same-named members can
-    /// override each other.
-    overridables_by_name: Map<Option<&'a str>, OverridablesWithOwner<'a>>,
-    /// Whether the bases' overridable members are recorded. The override
-    /// check only reads them when the type has bases and declares an
-    /// overridable member.
-    records_overridables: bool,
+    /// override each other. The names stay in the order the bases declare
+    /// them, because ambiguous members are reported in this order.
+    overridables_by_name: OrderedMap<Option<&'a str>, OverridablesWithOwner<'a>>,
 }
 
 impl<'a> HierarchyChecker<'a> {
@@ -195,10 +195,6 @@ impl<'a> HierarchyChecker<'a> {
         // `abstract_slots` only a non-abstract contract's — leaving a library,
         // which is neither, to pay nothing for sizing it can't use.
         let fills_abstract_slots = contract.is_some_and(|contract| !contract.is_abstract);
-        let records_overridables = linearised_bases.len() > 1
-            && Overridable::members_of(binder, definition_id)
-                .next()
-                .is_some();
         let (inherited_members, hierarchy_members) =
             if linearised_bases.len() > 1 || fills_abstract_slots {
                 let mut inherited = 0;
@@ -236,12 +232,7 @@ impl<'a> HierarchyChecker<'a> {
                 Map::default()
             },
             events_by_name: Map::default(),
-            overridables_by_name: if records_overridables {
-                Map::default_with_capacity(inherited_members)
-            } else {
-                Map::default()
-            },
-            records_overridables,
+            overridables_by_name: OrderedMap::default_with_capacity(inherited_members),
         };
 
         for base_id in linearised_bases.iter().rev() {
@@ -253,6 +244,7 @@ impl<'a> HierarchyChecker<'a> {
         // let the checks read it. Reference resolution in a contract scope
         // could read it too.
         checker.check_overrides();
+        checker.check_ambiguous_overrides();
     }
 
     /// Folds one base into the running state: runs the redeclaration check of
@@ -298,9 +290,7 @@ impl<'a> HierarchyChecker<'a> {
         // members: recording them would be dead work.
         if !declared_here {
             self.record_members(&member_definitions);
-            if self.records_overridables {
-                self.record_overridables(base_id);
-            }
+            self.record_overridables(base_id);
         }
     }
 }

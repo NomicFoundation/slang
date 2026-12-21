@@ -52,22 +52,10 @@ impl<'a> HierarchyChecker<'a> {
                     continue;
                 }
             }
-            let mut overridden = OverridablesWithOwner::new();
-            if let Some(candidates) = self.overridables_by_name.get(&overriding.name()) {
-                for base_id in bases {
-                    // A definition reached through two direct bases is checked once.
-                    for (owner, member) in
-                        self.find_overridden_members(&overriding, candidates, *base_id)
-                    {
-                        if !overridden
-                            .iter()
-                            .any(|(_, known)| known.node_id() == member.node_id())
-                        {
-                            overridden.push((owner, member));
-                        }
-                    }
-                }
-            }
+            let overridden = match self.overridables_by_name.get(&overriding.name()) {
+                Some(candidates) => self.find_inherited_definitions(&overriding, candidates, bases),
+                None => OverridablesWithOwner::new(),
+            };
             for (_, member) in &overridden {
                 self.check_override(&overriding, member);
             }
@@ -75,23 +63,60 @@ impl<'a> HierarchyChecker<'a> {
         }
     }
 
-    /// Finds the members `overriding` overrides through the direct base `start_base_id`,
+    /// Finds the definitions of `member` that a type inherits through its
+    /// direct bases `bases`, each with the base declaring it. The type's own
+    /// definition of `member` overrides them.
+    pub(super) fn find_inherited_definitions(
+        &self,
+        member: &Overridable<'a>,
+        candidates: &OverridablesWithOwner<'a>,
+        bases: &[NodeId],
+    ) -> OverridablesWithOwner<'a> {
+        let mut inherited = OverridablesWithOwner::new();
+        for base_id in bases {
+            // Only a candidate declared by the base, or by a type the base
+            // inherits from, can come through it. A base with none is skipped
+            // without a walk. A single direct base has all of them.
+            if bases.len() > 1 {
+                let linearised_bases = self.binder.get_linearised_bases(*base_id);
+                if !candidates
+                    .iter()
+                    .any(|(owner, _)| linearised_bases.contains(owner))
+                {
+                    continue;
+                }
+            }
+            // A definition reached through two direct bases is listed once.
+            for (owner, definition) in
+                self.find_definitions_through_base(member, candidates, *base_id)
+            {
+                if !inherited
+                    .iter()
+                    .any(|(_, known)| known.node_id() == definition.node_id())
+                {
+                    inherited.push((owner, definition));
+                }
+            }
+        }
+        inherited
+    }
+
+    /// Finds the definitions of `member` that come through the direct base `start_base_id`,
     /// each with the base declaring it.
     /// It walks up from `start_base_id` and visits bases in the order they are listed.
-    /// A path stops at the first type that declares such a member, which hides
-    /// the ones further up.
-    fn find_overridden_members(
+    /// A path stops at the first type that declares one, which hides the ones
+    /// further up.
+    fn find_definitions_through_base(
         &self,
-        overriding: &Overridable<'a>,
+        member: &Overridable<'a>,
         candidates: &OverridablesWithOwner<'a>,
         start_base_id: NodeId,
     ) -> OverridablesWithOwner<'a> {
-        // Before 0.8.12 a member only overrides the first nearest definition
-        // in each direct base. Modifiers keep that rule until 0.9.0, where
-        // they can no longer be overridden.
+        // Before 0.8.12 only the first nearest definition comes through each
+        // direct base. For modifiers this is the rule in every version.
         let first_only =
-            overriding.is_modifier() || self.binder.language_version() < LanguageVersion::V0_8_12;
-        let mut overridden = SmallVec::new();
+            member.is_modifier() || self.binder.language_version() < LanguageVersion::V0_8_12;
+        let mut definitions = SmallVec::new();
         // A depth first walk. The next base to visit is the last one in `pending`.
         let mut pending: SmallVec<[NodeId; 8]> = smallvec![start_base_id];
         let mut visited: SmallVec<[NodeId; 8]> = SmallVec::new();
@@ -103,10 +128,10 @@ impl<'a> HierarchyChecker<'a> {
             visited.push(base_id);
             // The inherited definition a base declares that the member overrides.
             let declared = candidates.iter().find(|(owner, candidate)| {
-                *owner == base_id && overriding.overrides(self.binder, self.types, candidate)
+                *owner == base_id && member.overrides(self.binder, self.types, candidate)
             });
             if let Some(declared) = declared {
-                overridden.push(*declared);
+                definitions.push(*declared);
                 if first_only {
                     break;
                 }
@@ -116,7 +141,7 @@ impl<'a> HierarchyChecker<'a> {
                 pending.extend(bases.iter().rev().copied());
             }
         }
-        overridden
+        definitions
     }
 
     /// Checks that `modifier` does not take the name of an inherited member it
@@ -406,7 +431,7 @@ impl<'a> HierarchyChecker<'a> {
 }
 
 /// The name of `member`, or the keyword of a fallback or receive.
-fn member_name<'a>(member: &Overridable<'a>) -> &'a str {
+pub(super) fn member_name<'a>(member: &Overridable<'a>) -> &'a str {
     if let Some(name) = member.name() {
         return name;
     }
@@ -420,7 +445,7 @@ fn member_name<'a>(member: &Overridable<'a>) -> &'a str {
 }
 
 /// The direct bases of a contract or interface, or `None` for any other type.
-fn direct_bases(binder: &Binder, definition_id: NodeId) -> Option<&[NodeId]> {
+pub(super) fn direct_bases(binder: &Binder, definition_id: NodeId) -> Option<&[NodeId]> {
     match binder.find_definition_by_id(definition_id) {
         Some(Definition::Contract(contract)) => contract.bases.as_deref(),
         Some(Definition::Interface(interface)) => interface.bases.as_deref(),

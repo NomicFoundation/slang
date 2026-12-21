@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/missing-override-specifier] Error: Overriding public state variable is missing 'override' specifier.
+    ╭─[input.sol:11:5]
+    │
+ 11 │     uint public f;
+    │     ───────┬──────  
+    │            ╰──────── Error occurred here.
+────╯
+
+[semantic/ambiguous-inherited-member] Error: Derived contract must override function 'f', which two or more base classes define with the same name and parameter types.
+    ╭─[input.sol:16:1]
+    │
+ 16 │ abstract contract C is A, B {}
+    │ ───────────────┬──────────────  
+    │                ╰──────────────── Error occurred here.
+────╯

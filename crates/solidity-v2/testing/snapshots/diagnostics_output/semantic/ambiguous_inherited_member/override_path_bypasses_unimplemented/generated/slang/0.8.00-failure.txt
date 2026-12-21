@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/ambiguous-inherited-member] Error: Derived contract must override function 'f', which two or more base classes define with the same name and parameter types.
+    ╭─[input.sol:17:1]
+    │
+ 17 │ contract C is I, B {}
+    │ ──────────┬──────────  
+    │           ╰──────────── Error occurred here.
+────╯

@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[semantic/overriding-non-virtual-member] Error: Trying to override non-virtual modifier. Did you forget to add 'virtual'?
+   ╭─[input.sol:5:5]
+   │
+ 5 │     modifier m() {
+   │     ──────┬──────  
+   │           ╰──────── Error occurred here.
+───╯
+
+[semantic/missing-override-specifier] Error: Overriding modifier is missing 'override' specifier.
+    ╭─[input.sol:11:5]
+    │
+ 11 │     modifier m() {
+    │     ──────┬──────  
+    │           ╰──────── Error occurred here.
+────╯
+
+[semantic/ambiguous-inherited-member] Error: Derived contract must override modifier 'm', which two or more base classes define with the same name.
+    ╭─[input.sol:16:1]
+    │
+ 16 │ contract C is A, B {}
+    │ ──────────┬──────────  
+    │           ╰──────────── Error occurred here.
+────╯

@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/ambiguous-inherited-modifier] Error: Two or more base classes define modifier with the same name: 'm'.
+    ╭─[input.sol:18:1]
+    │
+ 18 │ contract D is B, C {}
+    │ ──────────┬──────────  
+    │           ╰──────────── Error occurred here.
+────╯

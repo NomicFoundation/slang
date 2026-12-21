@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 3412] Error: Two or more base classes define modifier with the same name: 'm'.
+    ╭─[input.sol:16:1]
+    │
+ 16 │ contract C is A, B {}
+    │ ──────────┬──────────  
+    │           ╰──────────── Error occurred here.
+────╯

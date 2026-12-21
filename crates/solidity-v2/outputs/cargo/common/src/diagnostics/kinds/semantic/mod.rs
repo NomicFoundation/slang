@@ -1,3 +1,5 @@
+mod ambiguous_inherited_member;
+mod ambiguous_inherited_modifier;
 mod base_constructor_call_without_parentheses;
 mod bytecode_dependency_validator_exhausted;
 mod cyclic_bytecode_dependency;
@@ -45,6 +47,8 @@ mod yul_unsupported_constant;
 mod yul_unsupported_reference;
 mod yul_unsupported_suffix;
 
+pub use ambiguous_inherited_member::AmbiguousInheritedMember;
+pub use ambiguous_inherited_modifier::AmbiguousInheritedModifier;
 pub use base_constructor_call_without_parentheses::BaseConstructorCallWithoutParentheses;
 pub use bytecode_dependency_validator_exhausted::BytecodeDependencyValidatorExhausted;
 pub use cyclic_bytecode_dependency::CyclicBytecodeDependency;
@@ -223,5 +227,13 @@ define_diagnostic_kind! {
         /// A modifier has the name of an inherited modifier, in a version where
         /// modifiers cannot be overridden.
         ModifierRedefined(ModifierRedefined),
+        /// A contract or interface inherits two or more definitions of the
+        /// same function or modifier from different bases, and does not
+        /// override it.
+        AmbiguousInheritedMember(AmbiguousInheritedMember),
+        /// A contract or interface inherits two or more modifiers of the same
+        /// name from different bases, in a version where modifiers cannot be
+        /// overridden.
+        AmbiguousInheritedModifier(AmbiguousInheritedModifier),
     }
 }

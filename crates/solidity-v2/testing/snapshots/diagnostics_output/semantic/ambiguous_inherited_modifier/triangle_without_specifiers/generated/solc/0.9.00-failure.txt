@@ -1,0 +1,21 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[TypeError 5827] Error: Modifier 'm' is already defined in a base contract. Modifiers cannot be overridden.
+    ╭─[input.sol:11:5]
+    │
+ 11 │ ╭─▶     modifier m() {
+    ┆ ┆   
+ 13 │ ├─▶     }
+    │ │           
+    │ ╰─────────── Error occurred here.
+────╯
+
+[TypeError 3412] Error: Two or more base classes define modifier with the same name: 'm'.
+    ╭─[input.sol:16:1]
+    │
+ 16 │ contract C is A, B {}
+    │ ──────────┬──────────  
+    │           ╰──────────── Error occurred here.
+────╯
