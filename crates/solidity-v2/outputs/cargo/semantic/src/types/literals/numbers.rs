@@ -477,9 +477,8 @@ pub(crate) fn smallest_integer_type_to_fit(value: &BigInt) -> Option<Type> {
 /// at the largest precision `N` in `[0, 80]` that keeps
 /// `floor(|p| * 10^N / q)` within the chosen 256-bit range (`2^256 - 1`
 /// unsigned, `2^255` signed). `M` is then the smallest multiple of 8 in
-/// `[8, 256]` that holds the scaled value. Returns `None` only when the
-/// integer part alone overflows the range, since for any rational a
-/// low-enough `N` (down to 0) would otherwise let it fit.
+/// `[8, 256]` that holds the scaled value. Returns `None` when the
+/// magnitude is above that range, even by a fraction.
 pub(crate) fn smallest_fixed_point_type_to_fit(value: &BigRational) -> Option<Type> {
     const MAX_DECIMAL_PLACES: u32 = 80;
 
@@ -498,7 +497,9 @@ pub(crate) fn smallest_fixed_point_type_to_fit(value: &BigRational) -> Option<Ty
         (BigInt::from(1u32) << 256) - BigInt::from(1u32)
     };
 
-    if &numerator_magnitude / denominator > max_magnitude {
+    // The range is checked before truncation, so a magnitude above it by a
+    // fraction does not fit.
+    if numerator_magnitude > &max_magnitude * denominator {
         return None;
     }
 
@@ -896,5 +897,43 @@ mod tests {
     #[test]
     fn signed_integer_part_overflows() {
         assert_eq!(fit(-pow2(257), BigInt::from(3u32)), None);
+    }
+
+    // (2^257 - 1)/2 truncates to the in-range `2^256 - 1`, but it is above the
+    // unsigned range, so no type holds it.
+    #[test]
+    fn unsigned_fraction_above_range_overflows() {
+        assert_eq!(
+            fit(pow2(257) - BigInt::from(1u32), BigInt::from(2u32)),
+            None
+        );
+    }
+
+    // (2^257 - 3)/2 is the nearest half inside the unsigned range.
+    #[test]
+    fn unsigned_fraction_at_range_end_truncates() {
+        assert_eq!(
+            fit(pow2(257) - BigInt::from(3u32), BigInt::from(2u32)),
+            Some(unsigned_fixed(256, 0)),
+        );
+    }
+
+    // -(2^256 + 1)/2 truncates to the in-range `-2^255`, but it is below the
+    // signed range, so no type holds it.
+    #[test]
+    fn signed_fraction_below_range_overflows() {
+        assert_eq!(
+            fit(-(pow2(256) + BigInt::from(1u32)), BigInt::from(2u32)),
+            None
+        );
+    }
+
+    // -(2^256 - 1)/2 is the nearest half inside the signed range.
+    #[test]
+    fn signed_fraction_at_range_start_truncates() {
+        assert_eq!(
+            fit(-(pow2(256) - BigInt::from(1u32)), BigInt::from(2u32)),
+            Some(signed_fixed(256, 0)),
+        );
     }
 }

@@ -9442,6 +9442,22 @@ mod type_system {
         }
 
         #[test]
+        fn array_literal_fraction_above_max() -> Result<()> {
+            run(
+                "type_system/literal_too_large",
+                "array_literal_fraction_above_max",
+            )
+        }
+
+        #[test]
+        fn array_literal_fraction_below_min() -> Result<()> {
+            run(
+                "type_system/literal_too_large",
+                "array_literal_fraction_below_min",
+            )
+        }
+
+        #[test]
         fn array_literal_in_tuple_assignment() -> Result<()> {
             run(
                 "type_system/literal_too_large",
