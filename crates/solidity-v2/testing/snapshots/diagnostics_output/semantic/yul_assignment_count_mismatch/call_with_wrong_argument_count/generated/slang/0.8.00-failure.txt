@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/yul-assignment-count-mismatch] Error: The assignment has 2 targets but 1 value.
+    ╭─[input.sol:10:13]
+    │
+ 10 │             a, b := g(1)
+    │             ──────┬─────  
+    │                   ╰─────── Error occurred here.
+────╯
+
+[semantic/yul-wrong-argument-count] Error: Function 'g' takes 0 arguments but is given 1.
+    ╭─[input.sol:10:21]
+    │
+ 10 │             a, b := g(1)
+    │                     ┬  
+    │                     ╰── Error occurred here.
+────╯

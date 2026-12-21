@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 3083] Error: Top-level expressions are not supposed to return values (this expression returns 1 value). Use ``pop()`` or assign them.
+   ╭─[input.sol:8:13]
+   │
+ 8 │             mload(0)
+   │             ────┬───  
+   │                 ╰───── Error occurred here.
+───╯

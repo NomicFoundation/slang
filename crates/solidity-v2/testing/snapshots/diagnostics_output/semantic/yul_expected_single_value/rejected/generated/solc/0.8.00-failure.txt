@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 3950] Error: Expected expression to evaluate to one value, but got 0 values instead.
+   ╭─[input.sol:9:17]
+   │
+ 9 │             pop(g())
+   │                 ─┬─  
+   │                  ╰─── Error occurred here.
+───╯

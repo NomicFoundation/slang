@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-declaration-count-mismatch] Error: The declaration has 1 variable but 2 values.
+   ╭─[input.sol:9:13]
+   │
+ 9 │             let a := pair()
+   │             ───────┬───────  
+   │                    ╰───────── Error occurred here.
+───╯

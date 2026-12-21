@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/yul-wrong-argument-count] Error: Function 'g' takes 1 argument but is given 0.
+   ╭─[input.sol:9:17]
+   │
+ 9 │             pop(g())
+   │                 ┬  
+   │                 ╰── Error occurred here.
+───╯
+
+[semantic/yul-expected-single-value] Error: This expression must yield one value, but yields 0.
+   ╭─[input.sol:9:17]
+   │
+ 9 │             pop(g())
+   │                 ─┬─  
+   │                  ╰─── Error occurred here.
+───╯
