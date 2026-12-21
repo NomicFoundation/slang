@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 7792] Error: Public state variable has override specified but does not override anything.
+   ╭─[input.sol:5:20]
+   │
+ 5 │     uint256 public override f;
+   │                    ────┬───  
+   │                        ╰───── Error occurred here.
+───╯

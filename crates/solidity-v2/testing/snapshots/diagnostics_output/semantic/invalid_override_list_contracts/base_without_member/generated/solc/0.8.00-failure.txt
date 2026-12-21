@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 2353] Error: Invalid contract specified in override list: "B".
+    ╭─[input.sol:12:25]
+    │
+ 12 │     function f() public override(A, B) {}
+    │                         ───────┬──────  
+    │                                ╰──────── Error occurred here.
+────╯

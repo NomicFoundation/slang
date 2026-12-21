@@ -47,8 +47,8 @@ use crate::types::TypeRegistry;
 /// the bases' members into per-name state, driven by a [`HierarchyChecker`],
 /// the per-type analogue of the per-file `Pass` structs the other passes use,
 /// while the collections just filter and gather IR members. Libraries — which
-/// have no bases at all — only take part in the duplicate-declaration checks,
-/// over their own members.
+/// have no bases at all — only take part in the duplicate-declaration checks
+/// and the override list check, over their own members.
 ///
 /// Once every type has been checked, the same duplicate-declaration checks run
 /// over the free functions and events visible at file level.
@@ -79,9 +79,10 @@ pub fn run(
     for (definition_id, definition) in binder.definitions() {
         // A library has no bases, so its "hierarchy" is itself; it's walked
         // here so that its own members take part in the duplicate-declaration
-        // checks (the other checks are no-ops for a single-type hierarchy that
-        // can't be abstract). An interface is checked and linearised like a
-        // contract, but is not listed among the contracts.
+        // checks and the override list check (the other checks are no-ops for
+        // a single-type hierarchy that can't be abstract). An interface is
+        // checked and linearised like a contract, but is not listed among the
+        // contracts.
         let linearise = match definition {
             Definition::Contract(contract) => {
                 contracts.push(Arc::clone(&contract.ir_node));

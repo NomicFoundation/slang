@@ -1,0 +1,21 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[Warning 8429] Warning: Virtual modifiers are deprecated and scheduled for removal.
+   ╭─[input.sol:5:5]
+   │
+ 5 │ ╭─▶     modifier m() virtual {
+   ┆ ┆   
+ 7 │ ├─▶     }
+   │ │           
+   │ ╰─────────── Warning occurred here.
+───╯
+
+[TypeError 2353] Error: Invalid contract specified in override list: "B".
+    ╭─[input.sol:14:18]
+    │
+ 14 │     modifier m() override(A, B) {
+    │                  ───────┬──────  
+    │                         ╰──────── Error occurred here.
+────╯

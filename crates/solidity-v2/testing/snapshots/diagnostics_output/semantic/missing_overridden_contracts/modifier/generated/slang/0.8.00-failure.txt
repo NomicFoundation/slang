@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/missing-overridden-contracts] Error: The modifier needs to specify overridden contracts 'A', 'B'.
+    ╭─[input.sol:18:5]
+    │
+ 18 │     modifier m() override {
+    │     ───────────┬──────────  
+    │                ╰──────────── Error occurred here.
+────╯

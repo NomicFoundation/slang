@@ -3,9 +3,9 @@
 Diagnostics: 1
 
 [syntax/multiple-override-specifiers] Error: Only a single override specifier can be provided.
-   ╭─[input.sol:5:37]
+   ╭─[input.sol:9:37]
    │
- 5 │     function test() public override override {}
+ 9 │     function test() public override override {}
    │                                     ────┬───  
    │                                         ╰───── Error occurred here.
 ───╯

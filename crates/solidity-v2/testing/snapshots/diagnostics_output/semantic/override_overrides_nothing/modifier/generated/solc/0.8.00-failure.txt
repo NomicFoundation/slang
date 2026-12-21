@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 7792] Error: Modifier has override specified but does not override anything.
+   ╭─[input.sol:7:18]
+   │
+ 7 │     modifier m() override {
+   │                  ────┬───  
+   │                      ╰───── Error occurred here.
+───╯

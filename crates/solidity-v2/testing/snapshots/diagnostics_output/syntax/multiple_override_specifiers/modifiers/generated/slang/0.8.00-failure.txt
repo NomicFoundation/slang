@@ -1,6 +1,14 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
-Diagnostics: 1
+Diagnostics: 2
+
+[semantic/override-overrides-nothing] Error: The modifier has 'override' specified but does not override anything.
+   ╭─[input.sol:5:5]
+   │
+ 5 │     modifier f() override override { _; }
+   │     ───────────────┬───────────────  
+   │                    ╰───────────────── Error occurred here.
+───╯
 
 [syntax/multiple-override-specifiers] Error: Only a single override specifier can be provided.
    ╭─[input.sol:5:27]

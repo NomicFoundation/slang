@@ -14,7 +14,7 @@ contract C is A {
 }
 
 contract D is B, C {
-    function foo() public virtual override {
+    function foo() public virtual override(A, B) {
         super.foo();
     }
 }

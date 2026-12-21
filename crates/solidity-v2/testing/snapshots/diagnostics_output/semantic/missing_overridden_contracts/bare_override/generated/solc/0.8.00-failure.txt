@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 4327] Error: Function needs to specify overridden contracts "A" and "B".
+    ╭─[input.sol:14:25]
+    │
+ 14 │     function f() public override {}
+    │                         ────┬───  
+    │                             ╰───── Error occurred here.
+────╯

@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[semantic/missing-overridden-contracts] Error: The function needs to specify overridden contracts 'I', 'J'.
+    ╭─[input.sol:15:5]
+    │
+ 15 │     function f() external {}
+    │     ───────────┬──────────  
+    │                ╰──────────── Error occurred here.
+────╯
+
+[semantic/missing-override-specifier] Error: Overriding function is missing 'override' specifier.
+    ╭─[input.sol:15:5]
+    │
+ 15 │     function f() external {}
+    │     ───────────┬──────────  
+    │                ╰──────────── Error occurred here.
+────╯
+
+[semantic/missing-override-specifier] Error: Overriding function is missing 'override' specifier.
+    ╭─[input.sol:15:5]
+    │
+ 15 │     function f() external {}
+    │     ───────────┬──────────  
+    │                ╰──────────── Error occurred here.
+────╯

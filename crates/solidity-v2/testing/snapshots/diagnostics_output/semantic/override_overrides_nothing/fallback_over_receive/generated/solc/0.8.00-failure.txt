@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 7792] Error: Function has override specified but does not override anything.
+    ╭─[input.sol:10:25]
+    │
+ 10 │     fallback() external override {}
+    │                         ────┬───  
+    │                             ╰───── Error occurred here.
+────╯

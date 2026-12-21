@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/invalid-override-list-contracts] Error: Invalid contract 'A' specified in override list.
+   ╭─[input.sol:8:5]
+   │
+ 8 │     function f() public override(A) {}
+   │     ────────────────┬───────────────  
+   │                     ╰───────────────── Error occurred here.
+───╯
+
+[semantic/override-overrides-nothing] Error: The function has 'override' specified but does not override anything.
+   ╭─[input.sol:8:5]
+   │
+ 8 │     function f() public override(A) {}
+   │     ────────────────┬───────────────  
+   │                     ╰───────────────── Error occurred here.
+───╯

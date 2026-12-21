@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 4520] Error: Duplicate contract "A" found in override list of "".
+    ╭─[input.sol:10:37]
+    │
+ 10 │     fallback() external override(A, A) {}
+    │                                     ┬  
+    │                                     ╰── Error occurred here.
+────╯

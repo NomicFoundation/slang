@@ -3,9 +3,9 @@
 Diagnostics: 1
 
 [ParserError 1827] Error: Override already specified.
-   ╭─[input.sol:5:37]
+   ╭─[input.sol:9:37]
    │
- 5 │     function test() public override override {}
+ 9 │     function test() public override override {}
    │                                     ────┬───  
    │                                         ╰───── Error occurred here.
 ───╯

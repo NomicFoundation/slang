@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/duplicate-override-list-entry] Error: Duplicate contract 'A' found in override list of 'receive'.
+    ╭─[input.sol:10:44]
+    │
+ 10 │     receive() external payable override(A, A) {}
+    │                                            ┬  
+    │                                            ╰── Error occurred here.
+────╯

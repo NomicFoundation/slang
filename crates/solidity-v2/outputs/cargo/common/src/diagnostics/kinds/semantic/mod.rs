@@ -5,11 +5,15 @@ mod cyclic_constant_definition;
 mod cyclic_constant_dependency;
 mod cyclic_dependency_validator_exhausted;
 mod cyclic_inheritance;
+mod duplicate_override_list_entry;
+mod invalid_override_list_contracts;
 mod linearisation_impossible;
+mod missing_overridden_contracts;
 mod missing_override_specifier;
 mod overridable_kind;
 mod override_changes_modifier_signature;
 mod override_changes_state_mutability;
+mod override_overrides_nothing;
 mod override_parameter_location_differs;
 mod override_return_location_differs;
 mod override_return_types_differ;
@@ -46,11 +50,15 @@ pub use cyclic_constant_definition::CyclicConstantDefinition;
 pub use cyclic_constant_dependency::CyclicConstantDependency;
 pub use cyclic_dependency_validator_exhausted::CyclicDependencyValidatorExhausted;
 pub use cyclic_inheritance::CyclicInheritance;
+pub use duplicate_override_list_entry::DuplicateOverrideListEntry;
+pub use invalid_override_list_contracts::InvalidOverrideListContracts;
 pub use linearisation_impossible::LinearisationImpossible;
+pub use missing_overridden_contracts::MissingOverriddenContracts;
 pub use missing_override_specifier::MissingOverrideSpecifier;
 pub use overridable_kind::OverridableKind;
 pub use override_changes_modifier_signature::OverrideChangesModifierSignature;
 pub use override_changes_state_mutability::{OverrideChangesStateMutability, StateMutability};
+pub use override_overrides_nothing::OverrideOverridesNothing;
 pub use override_parameter_location_differs::OverrideParameterLocationDiffers;
 pub use override_return_location_differs::OverrideReturnLocationDiffers;
 pub use override_return_types_differ::OverrideReturnTypesDiffer;
@@ -195,5 +203,15 @@ define_diagnostic_kind! {
         /// An overriding function or public state variable loosens the state
         /// mutability of the function it overrides.
         OverrideChangesStateMutability(OverrideChangesStateMutability),
+        /// An override list names the same contract more than once.
+        DuplicateOverrideListEntry(DuplicateOverrideListEntry),
+        /// A member has an `override` specifier but overrides nothing.
+        OverrideOverridesNothing(OverrideOverridesNothing),
+        /// A member overrides members of two or more contracts, and its
+        /// override list leaves some of them out.
+        MissingOverriddenContracts(MissingOverriddenContracts),
+        /// An override list names contracts whose members the member does not
+        /// override.
+        InvalidOverrideListContracts(InvalidOverrideListContracts),
     }
 }

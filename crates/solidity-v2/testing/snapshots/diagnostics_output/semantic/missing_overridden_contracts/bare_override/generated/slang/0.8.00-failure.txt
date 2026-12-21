@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/missing-overridden-contracts] Error: The function needs to specify overridden contracts 'A', 'B'.
+    ╭─[input.sol:14:5]
+    │
+ 14 │     function f() public override {}
+    │     ──────────────┬──────────────  
+    │                   ╰──────────────── Error occurred here.
+────╯

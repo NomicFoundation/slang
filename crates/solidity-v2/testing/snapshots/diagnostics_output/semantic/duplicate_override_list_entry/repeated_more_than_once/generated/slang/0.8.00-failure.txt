@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[semantic/duplicate-override-list-entry] Error: Duplicate contract 'A' found in override list of 'f'.
+    ╭─[input.sol:14:50]
+    │
+ 14 │     function f() internal virtual override(A, B, A, B, A) returns (uint256);
+    │                                                  ┬  
+    │                                                  ╰── Error occurred here.
+────╯
+
+[semantic/duplicate-override-list-entry] Error: Duplicate contract 'B' found in override list of 'f'.
+    ╭─[input.sol:14:53]
+    │
+ 14 │     function f() internal virtual override(A, B, A, B, A) returns (uint256);
+    │                                                     ┬  
+    │                                                     ╰── Error occurred here.
+────╯
+
+[semantic/duplicate-override-list-entry] Error: Duplicate contract 'A' found in override list of 'f'.
+    ╭─[input.sol:14:56]
+    │
+ 14 │     function f() internal virtual override(A, B, A, B, A) returns (uint256);
+    │                                                        ┬  
+    │                                                        ╰── Error occurred here.
+────╯

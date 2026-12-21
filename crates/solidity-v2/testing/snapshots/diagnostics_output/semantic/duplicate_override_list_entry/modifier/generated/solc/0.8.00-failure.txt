@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 4520] Error: Duplicate contract "B" found in override list of "m".
+    ╭─[input.sol:18:33]
+    │
+ 18 │     modifier m() override(A, B, B) {
+    │                                 ┬  
+    │                                 ╰── Error occurred here.
+────╯
