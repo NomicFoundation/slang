@@ -3,25 +3,25 @@
 Diagnostics: 3
 
 [type-system/incompatible-constant-operator] Error: Operator ** not compatible with types int_const 0 and int_const 4294967296
-   ╭─[input.sol:6:13]
+   ╭─[input.sol:8:13]
    │
- 6 │     uint256[0 ** 4294967296 + 1] a;
+ 8 │     uint256[0 ** 4294967296 + 1] a;
    │             ───────┬───────  
    │                    ╰───────── Error occurred here.
 ───╯
 
 [type-system/incompatible-constant-operator] Error: Operator ** not compatible with types int_const 1 and int_const 4294967296
-   ╭─[input.sol:7:13]
+   ╭─[input.sol:9:13]
    │
- 7 │     uint256[1 ** 4294967296] b;
+ 9 │     uint256[1 ** 4294967296] b;
    │             ───────┬───────  
    │                    ╰───────── Error occurred here.
 ───╯
 
 [type-system/incompatible-constant-operator] Error: Operator ** not compatible with types int_const -1 and int_const 4294967296
-   ╭─[input.sol:8:13]
-   │
- 8 │     uint256[(-1) ** 4294967296] c;
-   │             ─────────┬────────  
-   │                      ╰────────── Error occurred here.
-───╯
+    ╭─[input.sol:10:13]
+    │
+ 10 │     uint256[(-1) ** 4294967296] c;
+    │             ─────────┬────────  
+    │                      ╰────────── Error occurred here.
+────╯

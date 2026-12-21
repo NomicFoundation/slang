@@ -3,9 +3,9 @@
 Diagnostics: 1
 
 [type-system/incompatible-constant-operator] Error: Operator ** not compatible with types int_const 0 and int_const -1
-   ╭─[input.sol:6:13]
+   ╭─[input.sol:8:13]
    │
- 6 │     uint256[0 ** -1 + 1] a;
+ 8 │     uint256[0 ** -1 + 1] a;
    │             ───┬───  
    │                ╰───── Error occurred here.
 ───╯
