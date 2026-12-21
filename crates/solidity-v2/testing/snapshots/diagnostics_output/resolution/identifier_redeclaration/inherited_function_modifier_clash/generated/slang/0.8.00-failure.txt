@@ -1,6 +1,14 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
-Diagnostics: 1
+Diagnostics: 2
+
+[semantic/modifier-overrides-function] Error: Override changes function or public state variable to modifier.
+   ╭─[input.sol:9:5]
+   │
+ 9 │     modifier m(uint a) {
+   │     ─────────┬─────────  
+   │              ╰─────────── Error occurred here.
+───╯
 
 [resolution/identifier-redeclaration] Error: Identifier already declared.
    ╭─[input.sol:9:14]

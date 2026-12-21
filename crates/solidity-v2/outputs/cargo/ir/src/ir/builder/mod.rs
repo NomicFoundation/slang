@@ -12,7 +12,7 @@ use std::sync::Arc;
 use slang_solidity_v2_common::diagnostics::DiagnosticCollection;
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::structure::{
-    StorageLayoutForAbstractContract, UninitializedConstant,
+    OverrideOnNonPublicStateVariable, StorageLayoutForAbstractContract, UninitializedConstant,
 };
 use slang_solidity_v2_common::diagnostics::kinds::syntax::{
     MoreThanOneInheritanceList, MoreThanOneStorageLayout, NamedArgumentsNotAllowed,
@@ -353,6 +353,17 @@ impl<S: Source> CstToIrBuilder<'_, S> {
         ) && value.is_none()
         {
             self.report(source, UninitializedConstant);
+        }
+
+        // Only a `public` state variable can override. This covers non-public
+        // constants too, which are lowered from this same node.
+        if attributes.override_specifier.is_some()
+            && !matches!(
+                attributes.visibility,
+                output::StateVariableVisibility::Public
+            )
+        {
+            self.report(source, OverrideOnNonPublicStateVariable);
         }
 
         Arc::new(output::StateVariableDefinitionStruct {

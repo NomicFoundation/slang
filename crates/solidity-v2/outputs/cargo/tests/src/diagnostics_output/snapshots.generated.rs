@@ -4877,6 +4877,144 @@ mod semantic {
         }
     }
 
+    mod modifier_overrides_function {
+        use super::*;
+
+        #[test]
+        fn different_parameters() -> Result<()> {
+            run(
+                "semantic/modifier_overrides_function",
+                "different_parameters",
+            )
+        }
+
+        #[test]
+        fn external_function() -> Result<()> {
+            run("semantic/modifier_overrides_function", "external_function")
+        }
+
+        #[test]
+        fn external_function_two_levels_up() -> Result<()> {
+            run(
+                "semantic/modifier_overrides_function",
+                "external_function_two_levels_up",
+            )
+        }
+
+        #[test]
+        fn interface_function() -> Result<()> {
+            run("semantic/modifier_overrides_function", "interface_function")
+        }
+
+        #[test]
+        fn interface_function_two_levels_up() -> Result<()> {
+            run(
+                "semantic/modifier_overrides_function",
+                "interface_function_two_levels_up",
+            )
+        }
+
+        #[test]
+        fn internal_function() -> Result<()> {
+            run("semantic/modifier_overrides_function", "internal_function")
+        }
+
+        #[test]
+        fn internal_state_variable() -> Result<()> {
+            run(
+                "semantic/modifier_overrides_function",
+                "internal_state_variable",
+            )
+        }
+
+        #[test]
+        fn modifier_and_function_bases() -> Result<()> {
+            run(
+                "semantic/modifier_overrides_function",
+                "modifier_and_function_bases",
+            )
+        }
+
+        #[test]
+        fn overloaded_functions() -> Result<()> {
+            run(
+                "semantic/modifier_overrides_function",
+                "overloaded_functions",
+            )
+        }
+
+        #[test]
+        fn private_function() -> Result<()> {
+            run("semantic/modifier_overrides_function", "private_function")
+        }
+
+        #[test]
+        fn private_state_variable() -> Result<()> {
+            run(
+                "semantic/modifier_overrides_function",
+                "private_state_variable",
+            )
+        }
+
+        #[test]
+        fn public_constant() -> Result<()> {
+            run("semantic/modifier_overrides_function", "public_constant")
+        }
+
+        #[test]
+        fn public_function() -> Result<()> {
+            run("semantic/modifier_overrides_function", "public_function")
+        }
+
+        #[test]
+        fn public_immutable() -> Result<()> {
+            run("semantic/modifier_overrides_function", "public_immutable")
+        }
+
+        #[test]
+        fn public_state_variable() -> Result<()> {
+            run(
+                "semantic/modifier_overrides_function",
+                "public_state_variable",
+            )
+        }
+
+        #[test]
+        fn unimplemented_external_function() -> Result<()> {
+            run(
+                "semantic/modifier_overrides_function",
+                "unimplemented_external_function",
+            )
+        }
+
+        #[test]
+        fn virtual_modifier_and_function_bases() -> Result<()> {
+            run(
+                "semantic/modifier_overrides_function",
+                "virtual_modifier_and_function_bases",
+            )
+        }
+    }
+
+    mod modifier_redefined {
+        use super::*;
+
+        #[test]
+        fn different_parameters() -> Result<()> {
+            run("semantic/modifier_redefined", "different_parameters")
+        }
+
+        #[test]
+        fn two_bases() -> Result<()> {
+            run("semantic/modifier_redefined", "two_bases")
+        }
+
+        #[test]
+        fn two_levels_up() -> Result<()> {
+            run("semantic/modifier_redefined", "two_levels_up")
+        }
+    }
+
     #[test]
     fn override_changes_modifier_signature() -> Result<()> {
         run("semantic", "override_changes_modifier_signature")
@@ -6002,6 +6140,84 @@ mod structure {
     #[test]
     fn non_abstract_contract_internal_constructor() -> Result<()> {
         run("structure", "non_abstract_contract_internal_constructor")
+    }
+
+    mod override_on_non_public_state_variable {
+        use super::*;
+
+        #[test]
+        fn default_visibility() -> Result<()> {
+            run(
+                "structure/override_on_non_public_state_variable",
+                "default_visibility",
+            )
+        }
+
+        #[test]
+        fn inherited_internal_function() -> Result<()> {
+            run(
+                "structure/override_on_non_public_state_variable",
+                "inherited_internal_function",
+            )
+        }
+
+        #[test]
+        fn internal() -> Result<()> {
+            run(
+                "structure/override_on_non_public_state_variable",
+                "internal",
+            )
+        }
+
+        #[test]
+        fn internal_constant() -> Result<()> {
+            run(
+                "structure/override_on_non_public_state_variable",
+                "internal_constant",
+            )
+        }
+
+        #[test]
+        fn internal_immutable() -> Result<()> {
+            run(
+                "structure/override_on_non_public_state_variable",
+                "internal_immutable",
+            )
+        }
+
+        #[test]
+        fn nothing_overridden() -> Result<()> {
+            run(
+                "structure/override_on_non_public_state_variable",
+                "nothing_overridden",
+            )
+        }
+
+        #[test]
+        fn private() -> Result<()> {
+            run("structure/override_on_non_public_state_variable", "private")
+        }
+
+        #[test]
+        fn public() -> Result<()> {
+            run("structure/override_on_non_public_state_variable", "public")
+        }
+
+        #[test]
+        fn uninitialized_constant() -> Result<()> {
+            run(
+                "structure/override_on_non_public_state_variable",
+                "uninitialized_constant",
+            )
+        }
+
+        #[test]
+        fn with_list() -> Result<()> {
+            run(
+                "structure/override_on_non_public_state_variable",
+                "with_list",
+            )
+        }
     }
 
     mod payable_function_type_must_be_external {

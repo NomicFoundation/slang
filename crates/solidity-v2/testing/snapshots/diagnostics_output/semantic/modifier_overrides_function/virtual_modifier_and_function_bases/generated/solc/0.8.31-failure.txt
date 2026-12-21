@@ -1,0 +1,23 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[Warning 8429] Warning: Virtual modifiers are deprecated and scheduled for removal.
+   ╭─[input.sol:5:5]
+   │
+ 5 │ ╭─▶     modifier m() virtual {
+   ┆ ┆   
+ 7 │ ├─▶     }
+   │ │           
+   │ ╰─────────── Warning occurred here.
+───╯
+
+[TypeError 5631] Error: Override changes function or public state variable to modifier.
+    ╭─[input.sol:16:5]
+    │
+ 16 │ ╭─▶     modifier m() override {
+    ┆ ┆   
+ 18 │ ├─▶     }
+    │ │           
+    │ ╰─────────── Error occurred here.
+────╯

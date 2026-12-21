@@ -1,0 +1,23 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[TypeError 5631] Error: Override changes function or public state variable to modifier.
+    ╭─[input.sol:15:5]
+    │
+ 15 │ ╭─▶     modifier m() {
+    ┆ ┆   
+ 17 │ ├─▶     }
+    │ │           
+    │ ╰─────────── Error occurred here.
+────╯
+
+[TypeError 5827] Error: Modifier 'm' is already defined in a base contract. Modifiers cannot be overridden.
+    ╭─[input.sol:15:5]
+    │
+ 15 │ ╭─▶     modifier m() {
+    ┆ ┆   
+ 17 │ ├─▶     }
+    │ │           
+    │ ╰─────────── Error occurred here.
+────╯

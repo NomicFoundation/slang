@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/modifier-overrides-function] Error: Override changes function or public state variable to modifier.
+    ╭─[input.sol:16:5]
+    │
+ 16 │     modifier m() override {
+    │     ───────────┬──────────  
+    │                ╰──────────── Error occurred here.
+────╯
