@@ -1,6 +1,6 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
-Diagnostics: 1
+Diagnostics: 2
 
 [resolution/built-in-redeclaration] Error: Cannot use the built-in name 'add' as a declaration.
    ╭─[input.sol:7:24]
@@ -8,4 +8,12 @@ Diagnostics: 1
  7 │             function g(add) {
    │                        ─┬─  
    │                         ╰─── Error occurred here.
+───╯
+
+[semantic/yul-built-in-not-called] Error: Built-in function 'add' must be called.
+   ╭─[input.sol:8:21]
+   │
+ 8 │                 pop(add)
+   │                     ─┬─  
+   │                      ╰─── Error occurred here.
 ───╯

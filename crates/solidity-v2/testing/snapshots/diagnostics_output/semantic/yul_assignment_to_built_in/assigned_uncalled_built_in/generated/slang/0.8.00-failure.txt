@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/yul-assignment-to-built-in] Error: Built-in function 'mload' cannot be assigned to.
+   ╭─[input.sol:8:13]
+   │
+ 8 │             mload := mload
+   │             ──┬──  
+   │               ╰──── Error occurred here.
+───╯
+
+[semantic/yul-built-in-not-called] Error: Built-in function 'mload' must be called.
+   ╭─[input.sol:8:22]
+   │
+ 8 │             mload := mload
+   │                      ──┬──  
+   │                        ╰──── Error occurred here.
+───╯

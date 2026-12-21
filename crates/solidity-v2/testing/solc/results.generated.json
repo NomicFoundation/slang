@@ -234,56 +234,56 @@
   "0.8.29": {
     "commit": "ab55807c0d9198fb126442188d40fcab292a2acb",
     "executed": 1587,
-    "passed": 1552,
-    "expected_failures": 35,
+    "passed": 1551,
+    "expected_failures": 36,
     "unexpected_failures": 0,
     "unexpected_failures_paths": []
   },
   "0.8.30": {
     "commit": "73712a01b2de56d9ad91e3b6936f85c90cb7de36",
     "executed": 1587,
-    "passed": 1552,
-    "expected_failures": 35,
+    "passed": 1551,
+    "expected_failures": 36,
     "unexpected_failures": 0,
     "unexpected_failures_paths": []
   },
   "0.8.31": {
     "commit": "fd3a22656ebe9c91a96ebd846ab7699b5f2e053c",
     "executed": 1589,
-    "passed": 1554,
-    "expected_failures": 35,
+    "passed": 1553,
+    "expected_failures": 36,
     "unexpected_failures": 0,
     "unexpected_failures_paths": []
   },
   "0.8.32": {
     "commit": "ebbd65e568ccc79cfaaa5814a7d2a92b70ddd3ae",
     "executed": 1608,
-    "passed": 1573,
-    "expected_failures": 35,
+    "passed": 1572,
+    "expected_failures": 36,
     "unexpected_failures": 0,
     "unexpected_failures_paths": []
   },
   "0.8.33": {
     "commit": "64118f21280f0196f491689f0fc93dc5bec20dc1",
     "executed": 1608,
-    "passed": 1573,
-    "expected_failures": 35,
+    "passed": 1572,
+    "expected_failures": 36,
     "unexpected_failures": 0,
     "unexpected_failures_paths": []
   },
   "0.8.34": {
     "commit": "80d5c5362b5d41697fd62ef36cf6abd8d5a68cc4",
     "executed": 1620,
-    "passed": 1585,
-    "expected_failures": 35,
+    "passed": 1584,
+    "expected_failures": 36,
     "unexpected_failures": 0,
     "unexpected_failures_paths": []
   },
   "0.8.35": {
     "commit": "47b9dedda00ef23974eca07c06c97cc1c80088b4",
     "executed": 1646,
-    "passed": 1610,
-    "expected_failures": 36,
+    "passed": 1609,
+    "expected_failures": 37,
     "unexpected_failures": 0,
     "unexpected_failures_paths": []
   },

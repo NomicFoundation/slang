@@ -81,21 +81,21 @@ impl Visitor for Pass<'_> {
         &mut self,
         node: &ir::YulVariableDeclarationStatement,
     ) -> bool {
-        for variable in node.variables.iter() {
-            let definition = Definition::new_yul_variable(variable);
-            self.insert_definition_in_current_scope(definition);
-        }
-
-        // Descend into the children so references in the initializer value
-        // (`let v := <value>`) get resolved. The declared variable identifiers
-        // themselves are not `YulPath` nodes, so they create no references.
+        // Resolve the initializer value (`let v := <value>`) before declaring
+        // the variables: the value cannot read the variables it declares.
         //
         // Contrary to Solidity variable declarations that need chained scopes
         // to ensure they are only visible after their declaration, we don't
         // need that here because we're collecting definitions and resolving
         // references on the same pass.
-
-        true
+        if let Some(value) = &node.value {
+            ir::visitor::accept_yul_expression(&value.expression, self);
+        }
+        for variable in node.variables.iter() {
+            let definition = Definition::new_yul_variable(variable);
+            self.insert_definition_in_current_scope(definition);
+        }
+        false
     }
 
     fn enter_yul_for_statement(&mut self, node: &ir::YulForStatement) -> bool {
@@ -161,6 +161,8 @@ impl Visitor for Pass<'_> {
         &mut self,
         node: &ir::YulVariableAssignmentStatement,
     ) -> bool {
+        self.check_duplicate_assignment_targets(node);
+
         // Only the paths on the left are assigned to, so visit them and the
         // assigned expression separately.
         for path in node.variables.iter() {
@@ -239,6 +241,19 @@ impl Pass<'_> {
                 },
             );
         }
+        if suffix.is_none() && matches!(resolution, Resolution::Unresolved) {
+            self.unresolved_identifiers.push((
+                Arc::clone(identifier),
+                self.current_scope_id(),
+                access,
+            ));
+        }
+        // A name with a suffix resolves in the Solidity scope, so a built-in
+        // found there is a Solidity global: the suffix is what is wrong with it.
+        let is_solidity_global = suffix.is_some() && matches!(resolution, Resolution::BuiltIn(_));
+        if !is_solidity_global {
+            self.check_yul_identifier_access(identifier, &resolution, access);
+        }
 
         self.record_solidity_reference(&resolution);
         let reference = Reference::new(Arc::clone(identifier), resolution.clone());
@@ -250,7 +265,11 @@ impl Pass<'_> {
             Reference::new(Arc::clone(suffix), suffix_resolution)
         });
 
-        self.check_solidity_reference(identifier, &resolution, suffix.as_ref(), access);
+        // A callee that is not a Yul function is reported by
+        // `check_yul_identifier_access` alone.
+        if access != AccessKind::Call || is_solidity_global {
+            self.check_solidity_reference(identifier, &resolution, suffix.as_ref(), access);
+        }
 
         if let Some(suffix) = suffix {
             self.binder.insert_reference(suffix);
