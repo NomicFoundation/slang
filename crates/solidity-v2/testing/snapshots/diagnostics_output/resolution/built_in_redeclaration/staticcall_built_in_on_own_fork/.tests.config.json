@@ -1,0 +1,6 @@
+{
+  "override_evm_target": {
+    "value": "Byzantium",
+    "reason": "Byzantium introduces `staticcall` and is accepted by every supported solc."
+  }
+}

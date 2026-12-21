@@ -1,0 +1,6 @@
+{
+  "override_evm_target": {
+    "value": "Istanbul",
+    "reason": "Istanbul introduces `chainid` and is accepted by every supported solc."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "override_language_versions": {
+    "specifier": {
+      "type": "From",
+      "from": "0.8.29"
+    },
+    "reason": "Osaka is only a target solc accepts from '0.8.29', so earlier versions would only measure solc declining the target."
+  },
+  "override_evm_target": {
+    "value": "Osaka",
+    "reason": "Osaka introduces `clz`, and solc accepts it two versions before the language version that adds the built-in, so the version gate is seen deciding on its own."
+  }
+}

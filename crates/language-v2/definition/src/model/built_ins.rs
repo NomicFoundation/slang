@@ -10,6 +10,11 @@ use crate::model::{Code, EvmTargetSpecifier, Identifier, VersionSpecifier};
 pub struct BuiltInContext {
     pub name: Identifier,
     pub scopes: Vec<BuiltInScope>,
+
+    /// Names that cannot be declared in this context within their own ranges,
+    /// whether or not a built-in of that name is available there.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reserved_names: Option<Vec<ReservedName>>,
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -88,4 +93,18 @@ pub enum BuiltInArity {
     Variadic,
     /// One of several signatures, which the arguments of each call select.
     Overloaded,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[derive_spanned_type(Clone, Debug, ParseInputTokens, WriteOutputTokens)]
+pub struct ReservedName {
+    pub symbol: String,
+
+    /// The version range the name is reserved in.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<VersionSpecifier>,
+
+    /// The EVM target range the name is reserved in.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub evm_enabled: Option<EvmTargetSpecifier>,
 }

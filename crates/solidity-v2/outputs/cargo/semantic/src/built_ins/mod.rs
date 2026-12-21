@@ -17,7 +17,9 @@ mod availability_specifiers;
 mod internal;
 
 pub(crate) use arguments::BuiltInOverloadMatch;
-pub(crate) use availability::{is_built_in_available, is_built_in_shadowable};
+pub(crate) use availability::{
+    is_built_in_available, is_built_in_shadowable, is_reserved_yul_identifier,
+};
 pub(crate) use availability_specifiers::built_in_specifiers;
 pub use internal::InternalBuiltIn;
 
