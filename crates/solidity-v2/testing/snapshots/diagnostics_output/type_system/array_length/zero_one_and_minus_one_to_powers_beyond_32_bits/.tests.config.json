@@ -1,0 +1,8 @@
+{
+  "expected_solc_divergence": [
+    {
+      "specifier": { "type": "From", "from": "0.8.0" },
+      "reason": "solc doesn't limit the exponent when the base is '0', '1' or '-1', since their powers never grow, and folds these to '0', '1' and '1'. Slang limits every exponent's magnitude to 32 bits, whatever the base."
+    }
+  ]
+}
