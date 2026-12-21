@@ -8667,6 +8667,14 @@ mod type_system {
         }
 
         #[test]
+        fn compound_tuple_assignment_branch() -> Result<()> {
+            run(
+                "type_system/incompatible_conditional_branches",
+                "compound_tuple_assignment_branch",
+            )
+        }
+
+        #[test]
         fn distinct_library_functions() -> Result<()> {
             run(
                 "type_system/incompatible_conditional_branches",
@@ -8727,6 +8735,54 @@ mod type_system {
             run(
                 "type_system/incompatible_conditional_branches",
                 "rational_and_integer_branches",
+            )
+        }
+
+        #[test]
+        fn tuple_assignment_and_empty_call() -> Result<()> {
+            run(
+                "type_system/incompatible_conditional_branches",
+                "tuple_assignment_and_empty_call",
+            )
+        }
+
+        #[test]
+        fn tuple_assignment_and_scalar_assignment() -> Result<()> {
+            run(
+                "type_system/incompatible_conditional_branches",
+                "tuple_assignment_and_scalar_assignment",
+            )
+        }
+
+        #[test]
+        fn tuple_assignment_and_tuple_literal() -> Result<()> {
+            run(
+                "type_system/incompatible_conditional_branches",
+                "tuple_assignment_and_tuple_literal",
+            )
+        }
+
+        #[test]
+        fn tuple_assignments_of_different_arity() -> Result<()> {
+            run(
+                "type_system/incompatible_conditional_branches",
+                "tuple_assignments_of_different_arity",
+            )
+        }
+
+        #[test]
+        fn tuple_assignments_of_different_types() -> Result<()> {
+            run(
+                "type_system/incompatible_conditional_branches",
+                "tuple_assignments_of_different_types",
+            )
+        }
+
+        #[test]
+        fn tuple_assignments_of_same_arity() -> Result<()> {
+            run(
+                "type_system/incompatible_conditional_branches",
+                "tuple_assignments_of_same_arity",
             )
         }
 
