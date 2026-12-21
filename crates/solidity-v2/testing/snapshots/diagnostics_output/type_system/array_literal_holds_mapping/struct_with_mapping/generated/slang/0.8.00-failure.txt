@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[type-system/array-literal-holds-mapping] Error: An array literal cannot hold a mapping.
+    ╭─[input.sol:14:9]
+    │
+ 14 │         [s];
+    │         ─┬─  
+    │          ╰─── Error occurred here.
+────╯

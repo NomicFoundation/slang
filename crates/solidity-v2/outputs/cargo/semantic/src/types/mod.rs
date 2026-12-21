@@ -495,14 +495,4 @@ impl Type {
             _ => None,
         }
     }
-
-    /// Whether this type can appear as the element type of an array literal.
-    ///
-    /// TODO: This probably has a better way to resolve it, looking at the storage location
-    pub(crate) fn can_be_array_element(&self) -> bool {
-        !matches!(
-            self,
-            Type::Mapping(_) | Type::Tuple(_) | Type::MetaType(_) | Type::UserMetaType(_)
-        )
-    }
 }

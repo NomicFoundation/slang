@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 3390] Error: Invalid rational number.
+   ╭─[input.sol:9:20]
+   │
+ 9 │         return (1, -2**255 - 0.5);
+   │                    ──────┬──────  
+   │                          ╰──────── Error occurred here.
+───╯
