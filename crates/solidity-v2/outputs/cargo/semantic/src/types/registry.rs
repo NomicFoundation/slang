@@ -868,10 +868,15 @@ impl TypeRegistry {
                 Err(NoMobileType::PartiallyAppliedFunction)
             }
             // A function value no longer names its declaration once it flows
-            // through an expression, eg. `cond ? f : g`.
-            Type::Function(function_type) if function_type.definition_id.is_some() => {
+            // through an expression, eg. `cond ? f : g`, nor the contract it is
+            // declared in, which is only known through that declaration.
+            Type::Function(function_type)
+                if function_type.definition_id.is_some()
+                    || function_type.implicit_receiver_type.is_some() =>
+            {
                 let function_type = FunctionType {
                     definition_id: None,
+                    implicit_receiver_type: None,
                     ..function_type.clone()
                 };
                 Ok(self.register_type(Type::Function(function_type)))

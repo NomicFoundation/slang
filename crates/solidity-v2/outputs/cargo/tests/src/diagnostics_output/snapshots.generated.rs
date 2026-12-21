@@ -3220,6 +3220,22 @@ mod resolution {
         }
 
         #[test]
+        fn overloaded_external_function_array_literal() -> Result<()> {
+            run(
+                "resolution/no_matching_callable_declaration",
+                "overloaded_external_function_array_literal",
+            )
+        }
+
+        #[test]
+        fn overloaded_internal_function_array_literal() -> Result<()> {
+            run(
+                "resolution/no_matching_callable_declaration",
+                "overloaded_internal_function_array_literal",
+            )
+        }
+
+        #[test]
         fn positional_arguments() -> Result<()> {
             run(
                 "resolution/no_matching_callable_declaration",
@@ -8960,6 +8976,14 @@ mod type_system {
         }
 
         #[test]
+        fn function_array_literals_with_function_variable() -> Result<()> {
+            run(
+                "type_system/incompatible_conditional_branches",
+                "function_array_literals_with_function_variable",
+            )
+        }
+
+        #[test]
         fn function_visibility_and_mutability() -> Result<()> {
             run(
                 "type_system/incompatible_conditional_branches",
@@ -9200,6 +9224,14 @@ mod type_system {
         #[test]
         fn event_without_emit() -> Result<()> {
             run("type_system/invalid_argument_type", "event_without_emit")
+        }
+
+        #[test]
+        fn function_array_literal_argument() -> Result<()> {
+            run(
+                "type_system/invalid_argument_type",
+                "function_array_literal_argument",
+            )
         }
 
         #[test]
