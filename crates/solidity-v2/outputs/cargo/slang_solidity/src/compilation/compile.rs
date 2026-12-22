@@ -62,9 +62,8 @@ impl CompilationUnit {
 
         let sources = collect_sources(sources.into_iter(), &mut diagnostics);
 
-        let lowered_files = parse_and_build_ir(sources, language_version);
-        let (files, node_kinds) =
-            merge_lowered_files(&mut resolver, lowered_files, &mut diagnostics);
+        let ir_files = parse_and_build_ir_files(sources, language_version);
+        let (files, node_kinds) = merge_ir_files(&mut resolver, ir_files, &mut diagnostics);
 
         let semantic = SemanticContext::build_from(
             language_version,
@@ -98,22 +97,22 @@ fn collect_sources<'s>(
     collected
 }
 
-/// One source file, parsed and lowered to the IR.
-struct LoweredFile {
+/// One source file, parsed, and its IR built.
+struct IrFile {
     file: InternalFile,
     imports: Vec<SourceUnitImport>,
     node_kinds: ir::NodeKindHistogram,
     diagnostics: DiagnosticCollection,
 }
 
-/// Parses and build the IR for every source file, one task per file, in parallel over
+/// Parses every source file and builds its IR, one task per file, in parallel over
 /// [`rayon`]'s ambient thread pool.
-fn parse_and_build_ir(
+fn parse_and_build_ir_files(
     sources: SortedMap<FileId, &str>,
     language_version: LanguageVersion,
-) -> Vec<LoweredFile> {
-    let parse_and_lower = |((file_id, contents), id_generator)| {
-        parse_and_lower_file(file_id, contents, id_generator, language_version)
+) -> Vec<IrFile> {
+    let parse_and_build = |((file_id, contents), id_generator)| {
+        parse_and_build_ir(file_id, contents, id_generator, language_version)
     };
 
     let single_file = sources.len() < 2;
@@ -123,7 +122,7 @@ fn parse_and_build_ir(
     // Using rayon's parallel iterator has some costs that are
     // not worth it when a single file is being processed.
     if single_file {
-        return paired.map(parse_and_lower).collect();
+        return paired.map(parse_and_build).collect();
     }
 
     // Longest-processing-time-first: sort the files by size, good scheduling
@@ -141,19 +140,19 @@ fn parse_and_build_ir(
     ordered
         .into_iter()
         .par_bridge()
-        .map(parse_and_lower)
+        .map(parse_and_build)
         .collect()
 }
 
-/// Parses one source file, lowers it into its IR representation.
+/// Parses one source file, and builds its IR.
 /// It returns it together with its diagnostics, its node kinds histogram,
 /// and its unresolved imports.
-fn parse_and_lower_file(
+fn parse_and_build_ir(
     file_id: FileId,
     contents: &str,
     mut id_generator: ir::NodeIdGenerator,
     language_version: LanguageVersion,
-) -> LoweredFile {
+) -> IrFile {
     let ParseOutput {
         source_unit,
         diagnostics: mut file_diagnostics,
@@ -185,7 +184,7 @@ fn parse_and_lower_file(
     let file = InternalFile::new(file_id, ir_root);
     let imports = extract_imports_from_source_unit(file.ir_root());
 
-    LoweredFile {
+    IrFile {
         file,
         imports,
         node_kinds: id_generator.into_histogram(),
@@ -204,28 +203,28 @@ fn parse_and_lower_file(
 /// takes `&mut self`. It is sequential but *not* ordered: files arrive in
 /// whatever order the pool finished them, so a resolver that keeps state must
 /// not read anything into the order it is called in.
-fn merge_lowered_files<R: ImportResolver>(
+fn merge_ir_files<R: ImportResolver>(
     resolver: &mut R,
-    lowered_files: Vec<LoweredFile>,
+    ir_files: Vec<IrFile>,
     diagnostics: &mut DiagnosticCollection,
 ) -> (Vec<InternalFile>, ir::NodeKindHistogram) {
     // Cloning a `FileId` is only a reference-count bump, so collecting them all
     // up front is cheap, and lets every file be resolved against the full set.
-    let known_files: Set<FileId> = lowered_files
+    let known_files: Set<FileId> = ir_files
         .iter()
-        .map(|lowered_file| lowered_file.file.id().clone())
+        .map(|ir_file| ir_file.file.id().clone())
         .collect();
 
     let mut node_kinds = ir::NodeKindHistogram::default();
-    let mut files = Vec::with_capacity(lowered_files.len());
+    let mut files = Vec::with_capacity(ir_files.len());
 
-    for lowered_file in lowered_files {
-        let LoweredFile {
+    for ir_file in ir_files {
+        let IrFile {
             mut file,
             imports,
             node_kinds: file_node_kinds,
             diagnostics: file_diagnostics,
-        } = lowered_file;
+        } = ir_file;
 
         diagnostics.extend(file_diagnostics);
         node_kinds.absorb(&file_node_kinds);

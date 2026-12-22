@@ -47,7 +47,7 @@ Additionally, the repository also contains the crates for the under-development 
         │       ├── common/         Versions, EVM targets, diagnostics (slang_solidity_v2_common)
         │       ├── cst/            CST node types (slang_solidity_v2_cst)
         │       ├── parser/         LALRPOP-generated parser (slang_solidity_v2_parser)
-        │       ├── ir/             CST lowered into the IR analysis runs on (slang_solidity_v2_ir)
+        │       ├── ir/             IR built from the CST, which analysis runs on (slang_solidity_v2_ir)
         │       ├── semantic/       Binder, type system, analysis passes (slang_solidity_v2_semantic)
         │       ├── ast/            Public AST/type/ABI surface (slang_solidity_v2_ast)
         │       ├── slang_solidity/ Public API: `CompilationUnit` (slang_solidity_v2)
