@@ -63,7 +63,7 @@ fn full_compilation(bencher: Bencher<'_, '_>, project_name: &str) {
         .bench(|| black_box(tests::slang_v2::full_compilation::run(black_box(project))));
 }
 
-/// The three phases of the gungraun `slang_v2` suite, timed. Unlike there, they
+/// The five phases of the gungraun `slang_v2` suite, timed. Unlike there, they
 /// run on the global pool, so [`parsing`](phases::parsing) shows the per-file
 /// parallelism users get.
 mod phases {
@@ -73,7 +73,18 @@ mod phases {
     use crate::tests;
     use crate::tests::slang_v2::phases::{
         parsing as parsing_phase, queries as queries_phase, semantic as semantic_phase,
+        teardown as teardown_phase, version_inference as version_inference_phase,
     };
+
+    /// Infers the language versions of every source.
+    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
+    fn version_inference(bencher: Bencher<'_, '_>, project_name: &str) {
+        let project = tests::setup::setup(project_name);
+        let input = version_inference_phase::setup(project_name);
+
+        with_throughput_counters(bencher, project)
+            .bench(|| black_box(version_inference_phase::run(black_box(input))));
+    }
 
     /// Parses every source and builds its IR, in parallel over the files.
     #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
@@ -97,7 +108,8 @@ mod phases {
             .bench_values(|input| black_box(semantic_phase::run(black_box(input))));
     }
 
-    /// Everything a tool asks of the compilation unit, then dropping it.
+    /// Everything a tool asks of the compilation unit. The unit comes back in the
+    /// output, which divan drops outside the timing.
     ///
     /// Each sample builds its own input, which is too large to keep many of.
     #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
@@ -107,6 +119,18 @@ mod phases {
         with_throughput_counters(bencher, project)
             .with_inputs(|| queries_phase::setup(project_name))
             .bench_values(|input| black_box(queries_phase::run(black_box(input))));
+    }
+
+    /// Drops the compilation unit, with everything it holds.
+    ///
+    /// Each sample builds its own input, which is too large to keep many of.
+    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
+    fn teardown(bencher: Bencher<'_, '_>, project_name: &str) {
+        let project = tests::setup::setup(project_name);
+
+        with_throughput_counters(bencher, project)
+            .with_inputs(|| teardown_phase::setup(project_name))
+            .bench_values(|input| teardown_phase::run(black_box(input)));
     }
 }
 

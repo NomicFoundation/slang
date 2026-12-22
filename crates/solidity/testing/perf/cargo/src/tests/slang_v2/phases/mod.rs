@@ -1,21 +1,24 @@
-//! `CompilationUnit::create()` and what a user does around it, split in three
-//! phases by how they run:
+//! `CompilationUnit::create()` and what a user does around it, split in five
+//! phases, in the order a tool runs them:
 //!
+//! - [`version_inference`]: inferring the language versions of the sources, to
+//!   pick the one to build the unit with.
 //! - [`parsing`]: parsing every source and building its IR, in parallel
 //!   over the files.
 //! - [`semantic`]: resolving the imports and running the semantic analysis,
 //!   serially.
-//! - [`queries`]: everything a tool built on top of Slang does around the
-//!   compilation unit: inferring the language versions of its sources, then
-//!   querying the unit once it is built.
+//! - [`queries`]: everything a tool asks of the built compilation unit.
+//! - [`teardown`]: dropping the unit, with everything it holds.
 //!
-//! The first two are the compiler's own phases, called through
+//! `parsing` and `semantic` are the compiler's own phases, called through
 //! `slang_solidity_v2::compilation::phases`, so they measure exactly what
 //! `create()` runs.
 
 pub mod parsing;
 pub mod queries;
 pub mod semantic;
+pub mod teardown;
+pub mod version_inference;
 
 use rayon::ThreadPoolBuilder;
 

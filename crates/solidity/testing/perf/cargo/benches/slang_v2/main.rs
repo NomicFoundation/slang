@@ -69,6 +69,11 @@ macro_rules! bench_projects {
 // `parsing_setup("uniswap")`. Each one first makes the benchmark's thread the only one of
 // rayon's global pool: see `use_current_thread_as_global_pool`.
 
+fn version_inference_setup(project: &str) -> tests::slang_v2::phases::version_inference::Input {
+    use_current_thread_as_global_pool();
+    tests::slang_v2::phases::version_inference::setup(project)
+}
+
 fn parsing_setup(project: &str) -> tests::slang_v2::phases::parsing::Input {
     use_current_thread_as_global_pool();
     tests::slang_v2::phases::parsing::setup(project)
@@ -82,6 +87,21 @@ fn semantic_setup(project: &str) -> tests::slang_v2::phases::semantic::Input {
 fn queries_setup(project: &str) -> tests::slang_v2::phases::queries::Input {
     use_current_thread_as_global_pool();
     tests::slang_v2::phases::queries::setup(project)
+}
+
+fn teardown_setup(project: &str) -> tests::slang_v2::phases::teardown::Input {
+    use_current_thread_as_global_pool();
+    tests::slang_v2::phases::teardown::setup(project)
+}
+
+// Infers the language versions of every source.
+bench_projects! {
+    #[library_benchmark(setup = version_inference_setup)]
+    fn version_inference(
+        input: tests::slang_v2::phases::version_inference::Input,
+    ) -> tests::slang_v2::phases::version_inference::Output {
+        black_box(tests::slang_v2::phases::version_inference::run(black_box(input)))
+    }
 }
 
 // Parses every source and builds its IR.
@@ -104,7 +124,7 @@ bench_projects! {
     }
 }
 
-// Everything a tool asks of the compilation unit, then dropping it.
+// Everything a tool asks of the compilation unit, which it hands back without dropping it.
 bench_projects! {
     #[library_benchmark(setup = queries_setup)]
     fn queries(
@@ -114,10 +134,18 @@ bench_projects! {
     }
 }
 
+// Drops the compilation unit, with everything it holds.
+bench_projects! {
+    #[library_benchmark(setup = teardown_setup)]
+    fn teardown(input: tests::slang_v2::phases::teardown::Input) {
+        tests::slang_v2::phases::teardown::run(black_box(input));
+    }
+}
+
 library_benchmark_group!(
     name = phases;
     // __SLANG_V2_INFRA_BENCHMARKS_LIST__ (keep in sync)
-    benchmarks = parsing, semantic, queries,
+    benchmarks = version_inference, parsing, semantic, queries, teardown,
 );
 
 main!(

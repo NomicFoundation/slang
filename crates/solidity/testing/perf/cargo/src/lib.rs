@@ -95,6 +95,19 @@ mod unit_tests {
             };
         }
 
+        macro_rules! define_payload_test {
+            ($($module:ident)::+) => {
+                paste::paste! {
+                    #[test]
+                    fn [<$($module)_+>]() {
+                        let payload =
+                            crate::tests::slang_v2::$($module)::+::setup(super::PROJECT_TO_TEST);
+                        crate::tests::slang_v2::$($module)::+::test(payload);
+                    }
+                }
+            };
+        }
+
         // The CST-only parse that the `comparison` suite measures.
         define_payload_test_and_assert_count_eq!(parser, count_contracts, super::CONTRACT_COUNT);
 
@@ -111,6 +124,12 @@ mod unit_tests {
         );
 
         // __SLANG_V2_INFRA_BENCHMARKS_LIST__ (keep in sync)
+        define_payload_test_and_assert_count_eq!(
+            phases::version_inference,
+            count_supported_versions,
+            super::SUPPORTED_VERSIONS_COUNT
+        );
+
         define_payload_test_and_assert_count_eq!(
             phases::parsing,
             count_contracts,
@@ -133,11 +152,6 @@ mod unit_tests {
             super::RESOLVED_REFERENCES_COUNT
         );
 
-        define_payload_test_and_assert_count_eq!(
-            phases::queries,
-            count_supported_versions,
-            super::SUPPORTED_VERSIONS_COUNT
-        );
         define_payload_test_and_assert_count_eq!(
             phases::queries,
             count_diagnostics,
@@ -198,6 +212,8 @@ mod unit_tests {
             count_file_dependencies,
             super::FILE_DEPENDENCY_COUNT
         );
+
+        define_payload_test!(phases::teardown);
     }
 
     mod solar {

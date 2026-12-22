@@ -10,7 +10,7 @@ The cargo crate contains four benchmark entry points (plus a shared library), ea
 
 - [`benches/comparison`](./cargo/benches/comparison/main.rs): Runs the parsing process in different libraries for a number of [projects], and track the number of cycles/instructions and memory consumption with callgrind.
 - [`benches/slang`](./cargo/benches/slang/main.rs): Runs different processes, like parsing, binding, cursor, etc. for just a couple of [projects]. It also uses callgrind.
-- [`benches/slang_v2`](./cargo/benches/slang_v2/main.rs): Runs everything a user of the public API pays for, split in [three phases](#the-slang_v2-phases) (`parsing`, `semantic`, and `queries`), for just a couple of [projects]. It also uses callgrind.
+- [`benches/slang_v2`](./cargo/benches/slang_v2/main.rs): Runs everything a user of the public API pays for, split in [five phases](#the-slang_v2-phases) (`version_inference`, `parsing`, `semantic`, `queries`, and `teardown`), for just a couple of [projects]. It also uses callgrind.
 - [`benches/slang_v2_wall_clock`](./cargo/benches/slang_v2_wall_clock/main.rs): Measures the v2 pipeline in [wall-clock time](#wall-clock-benchmarks) instead, using `divan`. This is the suite that can see parallelism.
 - [`src/lib.rs`](./cargo/src/lib.rs): This library contains the code that is tested in the benches, and it adds smoke tests to ensure that the libraries being tested (including Slang) are working as expected.
 
@@ -29,7 +29,7 @@ Each cargo benchmark identifier has the shape:
 
 - `{file}` is the bench binary: `slang`, `slang_v2`, or `comparison`.
 - `{group}` is one of `cst` or `bindings` for `slang`; `phases` for `slang_v2`; or `parsers` for `comparison`.
-- `{function}` is the pipeline stage (`parser`, `cursor`, `query`, `bindings_build`, …) for `slang`, the phase (`parsing`, `semantic`, `queries`) for `slang_v2`, or the parser implementation (`slang`, `slang_v2`, `solar`, `tree_sitter`) for `comparison`.
+- `{function}` is the pipeline stage (`parser`, `cursor`, `query`, `bindings_build`, …) for `slang`, the phase (`version_inference`, `parsing`, `semantic`, `queries`, `teardown`) for `slang_v2`, or the parser implementation (`slang`, `slang_v2`, `solar`, `tree_sitter`) for `comparison`.
 - `<project>` is one of the entries in [`projects.json`](./projects.json), attached as a `#[bench::<project>("<project>")]` attribute on the function. Functions only list the projects they actually support; in `comparison`, that's how per-parser exclusions (e.g., tree-sitter cannot parse `uniswap`) are expressed.
 
 For example, the name of the Slang V2 parsing benchmark over the `merkle_proof` project would be `slang_v2::phases::parsing merkle_proof:(parsing_setup("merkle_proof"))`. The Slang V1 binder-resolve benchmark for the same project would be `slang::bindings::resolve merkle_proof:(...)`.
@@ -38,20 +38,24 @@ For example, the name of the Slang V2 parsing benchmark over the `merkle_proof` 
 
 ### The `slang_v2` phases
 
-The [`slang_v2`](./cargo/benches/slang_v2/main.rs) suite measures everything a user of the public API pays for, split in three
-phases by how they run:
+The [`slang_v2`](./cargo/benches/slang_v2/main.rs) suite measures everything a user of the public API pays for, split in five
+phases, in the order a tool runs them:
 
+- `version_inference`: inferring the language versions that the pragmas of each source admit, to pick the one to build the unit
+  with. This runs before `CompilationUnit::create()`, and includes dropping the inferred constraints.
 - `parsing`: parsing every source and building its IR. This is exactly the part of `CompilationUnit::create()` that runs in
   parallel, one task per file.
 - `semantic`: resolving the imports, and running the semantic analysis. This is the rest of `CompilationUnit::create()`, which runs
   serially. Imports are resolved through the benchmark's own `ImportResolver`, an in-memory lookup that stands in for the one a
   user passes to `create()`, so its cost is measured too.
-- `queries`: everything a tool built on top of Slang does around the `CompilationUnit`: inferring the language versions of the
-  sources (to pick the one to build the unit with), then reading the unit's diagnostics, exporting ABIs and storage layouts as
-  JSON, walking and querying the AST, navigating definitions and references, and finally dropping the unit.
+- `queries`: everything a tool built on top of Slang asks of the `CompilationUnit`: reading its diagnostics, exporting ABIs and
+  storage layouts as JSON, walking and querying the AST, and navigating definitions and references. The unit is handed back
+  without being dropped, so that `teardown` carries that cost on its own.
+- `teardown`: dropping the unit, with everything it holds. Most of it is the allocator freeing memory.
 
 Every phase builds the ones before it in its `setup`, outside the measurement. Together, the phases still measure all a user pays
-for: `semantic` consumes the output of `parsing`, and `queries` drops the unit `semantic` builds. Keep in mind:
+for: `semantic` consumes the output of `parsing`, and `teardown` drops the unit `semantic` builds (`queries` queries a unit of its
+own, since a unit computes nothing lazily that `teardown` would then have to drop). Keep in mind:
 
 - Each benchmark's `setup` makes the calling thread the only worker of `rayon`'s global pool (`build_global`), so the benchmark runs
   on that one thread: under Valgrind, any other thread makes the measurements depend on scheduling. `parsing` still pays the
@@ -62,8 +66,9 @@ for: `semantic` consumes the output of `parsing`, and `queries` drops the unit `
 - Each phase is sensitive to whatever state the earlier phases leave behind in its `setup` (like the allocator's free lists, see
   [State of the system before the benchmark](#state-of-the-system-before-the-benchmark)), so a change in one phase can move the
   numbers of the next ones. Moving work from one phase to another also shows up as one going up and the other going down.
-- Since the unit is dropped inside `queries`, DHAT's `At t-end` metrics should always be `0` there. Anything else is a leak (or a
-  lazily initialized static). Allocations whose call stack is deeper than DHAT's `--num-callers` (`500`, its maximum) are not
+- DHAT's `At t-end` metrics should always be `0`, in every phase: whatever a phase returns is dropped by the harness before then.
+  Anything else is a leak (or a lazily initialized static). `teardown` allocates nothing, so all its DHAT metrics are `0`: its cost
+  only shows in Callgrind. Allocations whose call stack is deeper than DHAT's `--num-callers` (`500`, its maximum) are not
   attributed to the benchmark at all, though, and a few of the deepest expression-building stacks (in `cooldogs`) already are.
 
 ### Callgrind vs DHAT

@@ -1,7 +1,7 @@
-//! The queries phase: everything a tool built on top of Slang does around a
-//! [`CompilationUnit`], through the public v2 API: inferring the language
-//! versions of its sources before building it, then querying the unit once it
-//! is built. It ends by dropping the unit, with everything it holds.
+//! The queries phase: everything a tool built on top of Slang asks of a built
+//! [`CompilationUnit`], through the public v2 API. The unit is handed back in the
+//! output, so that dropping it stays out of the measurement: that is the
+//! [`teardown`](super::teardown) phase.
 
 pub mod ast_analysis;
 pub mod ast_visitor;
@@ -14,7 +14,6 @@ use std::hint::black_box;
 
 use slang_solidity_v2::compilation::CompilationUnit;
 use slang_solidity_v2::diagnostics::DiagnosticExtensions;
-use slang_solidity_v2::utils::{VersionConstraint, infer_language_versions};
 
 use crate::dataset::SolidityProject;
 
@@ -23,11 +22,16 @@ pub struct Input {
     pub unit: CompilationUnit,
 }
 
+pub struct Output {
+    pub summary: Summary,
+    /// Handed back to the harness, which drops it outside the measurement.
+    pub unit: CompilationUnit,
+}
+
 /// What the queries computed: every value is derived from the results of the API calls, so that
 /// none of them can be optimized away, and the unit tests check them.
 #[derive(Default)]
-pub struct Output {
-    pub(crate) supported_versions: usize,
+pub struct Summary {
     pub(crate) diagnostics: usize,
     pub(crate) diagnostic_message_bytes: usize,
     pub(crate) abis: usize,
@@ -53,15 +57,8 @@ pub fn setup(project: &str) -> Input {
 // the wrapper for fresh entries, and toggles collection off mid-run.
 #[inline(never)]
 pub fn run(input: Input) -> Output {
-    let mut summary = Output::default();
-    let Input { project, unit } = input;
-
-    // Find out which language versions the sources admit, to pick the one to build
-    // the unit with.
-    summary.supported_versions = infer_versions(project)
-        .iter()
-        .map(|constraint| constraint.supported_versions().count())
-        .sum();
+    let mut summary = Summary::default();
+    let Input { project: _, unit } = input;
 
     // Read the diagnostics.
     for diagnostic in unit.diagnostics().iter() {
@@ -115,73 +112,57 @@ pub fn run(input: Input) -> Output {
     summary.file_dependencies = navigation.file_dependencies_count;
     let unit = navigation.unit;
 
-    // The user is done with the compilation unit, and everything it holds.
-    drop(unit);
-
-    summary
-}
-
-fn infer_versions(project: &SolidityProject) -> Vec<VersionConstraint> {
-    project
-        .sources
-        .values()
-        .map(String::as_str)
-        .map(infer_language_versions)
-        .collect()
+    Output { summary, unit }
 }
 
 pub fn test(input: Input) -> Output {
     run(input)
 }
 
-pub fn count_supported_versions(output: &Output) -> usize {
-    output.supported_versions
-}
-
 pub fn count_diagnostics(output: &Output) -> usize {
-    output.diagnostics
+    output.summary.diagnostics
 }
 
 pub fn count_diagnostic_message_bytes(output: &Output) -> usize {
-    output.diagnostic_message_bytes
+    output.summary.diagnostic_message_bytes
 }
 
 pub fn count_abis(output: &Output) -> usize {
-    output.abis
+    output.summary.abis
 }
 
 pub fn count_abi_json_bytes(output: &Output) -> usize {
-    output.abi_json_bytes
+    output.summary.abi_json_bytes
 }
 
 pub fn count_storage_layouts(output: &Output) -> usize {
-    output.storage_layouts
+    output.summary.storage_layouts
 }
 
 pub fn count_storage_layout_json_bytes(output: &Output) -> usize {
-    output.storage_layout_json_bytes
+    output.summary.storage_layout_json_bytes
 }
 
 pub fn count_identifiers(output: &Output) -> usize {
-    output.identifiers
+    output.summary.identifiers
 }
 
 pub fn count_resolved_references(output: &Output) -> usize {
-    output.resolved_identifiers
+    output.summary.resolved_identifiers
 }
 
 pub fn count_typed_expressions(output: &Output) -> usize {
-    output.typed_expressions
+    output.summary.typed_expressions
 }
 
 pub fn count_contract_queries(output: &Output) -> usize {
-    output.contract_queries
+    output.summary.contract_queries
 }
 
 pub fn count_references(output: &Output) -> usize {
-    output.references
+    output.summary.references
 }
 
 pub fn count_file_dependencies(output: &Output) -> usize {
-    output.file_dependencies
+    output.summary.file_dependencies
 }
