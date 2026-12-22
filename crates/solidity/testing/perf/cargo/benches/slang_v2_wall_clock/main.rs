@@ -55,7 +55,7 @@ const MAX_TIME_SECS: u64 = 10;
 
 /// Builds a whole [`slang_solidity_v2::compilation::CompilationUnit`]: parsing,
 /// IR building, and semantic analysis.
-#[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
+#[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
 fn full_compilation(bencher: Bencher<'_, '_>, project_name: &str) {
     let project = tests::slang_v2::full_compilation::setup(project_name);
 
@@ -87,7 +87,7 @@ mod phases {
     }
 
     /// Parses every source and builds its IR, in parallel over the files.
-    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
+    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
     fn parsing(bencher: Bencher<'_, '_>, project_name: &str) {
         let input = parsing_phase::setup(project_name);
 
@@ -97,9 +97,7 @@ mod phases {
 
     /// Resolves the imports of the IR sources, and runs the semantic
     /// analysis over them.
-    ///
-    /// Each sample builds its own input, which is too large to keep many of.
-    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
+    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
     fn semantic(bencher: Bencher<'_, '_>, project_name: &str) {
         let project = tests::setup::setup(project_name);
 
@@ -110,9 +108,7 @@ mod phases {
 
     /// Everything a tool asks of the compilation unit. The unit comes back in the
     /// output, which divan drops outside the timing.
-    ///
-    /// Each sample builds its own input, which is too large to keep many of.
-    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
+    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
     fn queries(bencher: Bencher<'_, '_>, project_name: &str) {
         let project = tests::setup::setup(project_name);
 
@@ -122,9 +118,7 @@ mod phases {
     }
 
     /// Drops the compilation unit, with everything it holds.
-    ///
-    /// Each sample builds its own input, which is too large to keep many of.
-    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
+    #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS)]
     fn teardown(bencher: Bencher<'_, '_>, project_name: &str) {
         let project = tests::setup::setup(project_name);
 
@@ -184,7 +178,7 @@ mod thread_scaling {
     /// Deliberately the same public entry point as the benchmark above, not a
     /// stand-in: one that re-implements the pipeline can drift from it silently,
     /// and then reports a speedup nobody gets.
-    #[divan::bench(args = THREAD_COUNTS, max_time = MAX_TIME_SECS, sample_size = 1)]
+    #[divan::bench(args = THREAD_COUNTS, max_time = MAX_TIME_SECS)]
     fn full_compilation(bencher: Bencher<'_, '_>, threads: usize) {
         let project = tests::slang_v2::full_compilation::setup(PROJECT);
         let pool = build_pool(threads);
