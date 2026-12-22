@@ -10,7 +10,7 @@ The cargo crate contains four benchmark entry points (plus a shared library), ea
 
 - [`benches/comparison`](./cargo/benches/comparison/main.rs): Runs the parsing process in different libraries for a number of [projects], and track the number of cycles/instructions and memory consumption with callgrind.
 - [`benches/slang`](./cargo/benches/slang/main.rs): Runs different processes, like parsing, binding, cursor, etc. for just a couple of [projects]. It also uses callgrind.
-- [`benches/slang_v2`](./cargo/benches/slang_v2/main.rs): Runs everything a user of the public API pays for, split in [three phases](#the-slang_v2-phases) (`lowering`, `semantic`, and `queries`), for just a couple of [projects]. It also uses callgrind.
+- [`benches/slang_v2`](./cargo/benches/slang_v2/main.rs): Runs everything a user of the public API pays for, split in [three phases](#the-slang_v2-phases) (`parsing`, `semantic`, and `queries`), for just a couple of [projects]. It also uses callgrind.
 - [`benches/slang_v2_wall_clock`](./cargo/benches/slang_v2_wall_clock/main.rs): Measures the v2 pipeline in [wall-clock time](#wall-clock-benchmarks) instead, using `divan`. This is the suite that can see parallelism.
 - [`src/lib.rs`](./cargo/src/lib.rs): This library contains the code that is tested in the benches, and it adds smoke tests to ensure that the libraries being tested (including Slang) are working as expected.
 
@@ -29,10 +29,10 @@ Each cargo benchmark identifier has the shape:
 
 - `{file}` is the bench binary: `slang`, `slang_v2`, or `comparison`.
 - `{group}` is one of `cst` or `bindings` for `slang`; `phases` for `slang_v2`; or `parsers` for `comparison`.
-- `{function}` is the pipeline stage (`parser`, `cursor`, `query`, `bindings_build`, …) for `slang`, the phase (`lowering`, `semantic`, `queries`) for `slang_v2`, or the parser implementation (`slang`, `slang_v2`, `solar`, `tree_sitter`) for `comparison`.
+- `{function}` is the pipeline stage (`parser`, `cursor`, `query`, `bindings_build`, …) for `slang`, the phase (`parsing`, `semantic`, `queries`) for `slang_v2`, or the parser implementation (`slang`, `slang_v2`, `solar`, `tree_sitter`) for `comparison`.
 - `<project>` is one of the entries in [`projects.json`](./projects.json), attached as a `#[bench::<project>("<project>")]` attribute on the function. Functions only list the projects they actually support; in `comparison`, that's how per-parser exclusions (e.g., tree-sitter cannot parse `uniswap`) are expressed.
 
-For example, the name of the Slang V2 lowering benchmark over the `merkle_proof` project would be `slang_v2::phases::lowering merkle_proof:(lowering_setup("merkle_proof"))`. The Slang V1 binder-resolve benchmark for the same project would be `slang::bindings::resolve merkle_proof:(...)`.
+For example, the name of the Slang V2 parsing benchmark over the `merkle_proof` project would be `slang_v2::phases::parsing merkle_proof:(parsing_setup("merkle_proof"))`. The Slang V1 binder-resolve benchmark for the same project would be `slang::bindings::resolve merkle_proof:(...)`.
 
 **Note:** Since `bencher` uses the text output of `gungraun`, names are truncated (as shown above).
 
@@ -41,7 +41,7 @@ For example, the name of the Slang V2 lowering benchmark over the `merkle_proof`
 The [`slang_v2`](./cargo/benches/slang_v2/main.rs) suite measures everything a user of the public API pays for, split in three
 phases by how they run:
 
-- `lowering`: parsing every source and lowering it to the IR. This is exactly the part of `CompilationUnit::create()` that runs in
+- `parsing`: parsing every source and building its IR. This is exactly the part of `CompilationUnit::create()` that runs in
   parallel, one task per file.
 - `semantic`: resolving the imports, and running the semantic analysis. This is the rest of `CompilationUnit::create()`, which runs
   serially. Imports are resolved through the benchmark's own `ImportResolver`, an in-memory lookup that stands in for the one a
@@ -51,10 +51,10 @@ phases by how they run:
   JSON, walking and querying the AST, navigating definitions and references, and finally dropping the unit.
 
 Every phase builds the ones before it in its `setup`, outside the measurement. Together, the phases still measure all a user pays
-for: `semantic` consumes the output of `lowering`, and `queries` drops the unit `semantic` builds. Keep in mind:
+for: `semantic` consumes the output of `parsing`, and `queries` drops the unit `semantic` builds. Keep in mind:
 
 - Each benchmark's `setup` makes the calling thread the only worker of `rayon`'s global pool (`build_global`), so the benchmark runs
-  on that one thread: under Valgrind, any other thread makes the measurements depend on scheduling. `lowering` still pays the
+  on that one thread: under Valgrind, any other thread makes the measurements depend on scheduling. `parsing` still pays the
   overhead of scheduling its files through `rayon`.
 - `queries` is one number on purpose, to keep the number of series small: a regression in one cheap query can hide under the
   others. To attribute one, read the per-function inclusive costs in the Callgrind output (or flame graph) of the `queries`
@@ -87,7 +87,7 @@ The [`slang_v2_wall_clock`](./cargo/benches/slang_v2_wall_clock/main.rs) suite c
 uses [`divan`](https://github.com/nvzqz/divan) to measure elapsed time while building a whole
 `CompilationUnit` (parsing, IR building, and semantic analysis behind the public API), each of the
 [phases](#the-slang_v2-phases) of the `slang_v2` suite on its own, and walking the AST of a unit that
-is already built. Unlike in the `slang_v2` suite, they run on `rayon`'s global pool, so `lowering` shows
+is already built. Unlike in the `slang_v2` suite, they run on `rayon`'s global pool, so `parsing` shows
 the per-file parallelism users get. Alongside each timing it reports throughput (MB/s and files/s),
 so results stay comparable across [projects] of different sizes.
 

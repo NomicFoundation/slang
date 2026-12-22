@@ -1,7 +1,7 @@
 //! `CompilationUnit::create()` and what a user does around it, split in three
 //! phases by how they run:
 //!
-//! - [`lowering`]: parsing every source and lowering it to the IR, in parallel
+//! - [`parsing`]: parsing every source and building its IR, in parallel
 //!   over the files.
 //! - [`semantic`]: resolving the imports and running the semantic analysis,
 //!   serially.
@@ -13,7 +13,7 @@
 //! `slang_solidity_v2::compilation::phases`, so they measure exactly what
 //! `create()` runs.
 
-pub mod lowering;
+pub mod parsing;
 pub mod queries;
 pub mod semantic;
 

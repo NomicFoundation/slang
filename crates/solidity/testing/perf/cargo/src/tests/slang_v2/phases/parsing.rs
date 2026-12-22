@@ -1,7 +1,7 @@
-//! The lowering phase: parses every source and lowers it to the IR, through
-//! [`phases::lower`], exactly the first phase of `CompilationUnit::create()`.
+//! The parsing phase: parses every source and builds its IR, through
+//! [`phases::build_ir_sources`], exactly the first phase of `CompilationUnit::create()`.
 
-use slang_solidity_v2::compilation::phases::{self, LoweredSources};
+use slang_solidity_v2::compilation::phases::{self, IrSources};
 use slang_solidity_v2_common::diagnostics::DiagnosticSeverity;
 use slang_solidity_v2_common::versions::LanguageVersion;
 use slang_solidity_v2_ir::ir::visitor::{Visitor, accept_source_unit};
@@ -16,7 +16,7 @@ pub struct Input {
     language_version: LanguageVersion,
 }
 
-pub type Output = LoweredSources;
+pub type Output = IrSources;
 
 pub fn setup(project: &str) -> Input {
     let project = crate::tests::setup::setup(project);
@@ -35,7 +35,7 @@ pub fn run(input: Input) -> Output {
         language_version,
     } = input;
 
-    phases::lower(language_version, sources(project))
+    phases::build_ir_sources(language_version, sources(project))
 }
 
 pub fn test(input: Input) -> Output {
@@ -46,7 +46,7 @@ pub fn test(input: Input) -> Output {
     assert_ne!(
         output.highest_severity(),
         Some(DiagnosticSeverity::Error),
-        "lowering produced errors"
+        "building the IR produced errors"
     );
 
     output

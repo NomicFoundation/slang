@@ -66,12 +66,12 @@ macro_rules! bench_projects {
 }
 
 // The setup functions are named after their phase, so the generated benchmark ID reads
-// `lowering_setup("uniswap")`. Each one first makes the benchmark's thread the only one of
+// `parsing_setup("uniswap")`. Each one first makes the benchmark's thread the only one of
 // rayon's global pool: see `use_current_thread_as_global_pool`.
 
-fn lowering_setup(project: &str) -> tests::slang_v2::phases::lowering::Input {
+fn parsing_setup(project: &str) -> tests::slang_v2::phases::parsing::Input {
     use_current_thread_as_global_pool();
-    tests::slang_v2::phases::lowering::setup(project)
+    tests::slang_v2::phases::parsing::setup(project)
 }
 
 fn semantic_setup(project: &str) -> tests::slang_v2::phases::semantic::Input {
@@ -84,13 +84,13 @@ fn queries_setup(project: &str) -> tests::slang_v2::phases::queries::Input {
     tests::slang_v2::phases::queries::setup(project)
 }
 
-// Parses every source and lowers it to the IR.
+// Parses every source and builds its IR.
 bench_projects! {
-    #[library_benchmark(setup = lowering_setup)]
-    fn lowering(
-        input: tests::slang_v2::phases::lowering::Input,
-    ) -> tests::slang_v2::phases::lowering::Output {
-        black_box(tests::slang_v2::phases::lowering::run(black_box(input)))
+    #[library_benchmark(setup = parsing_setup)]
+    fn parsing(
+        input: tests::slang_v2::phases::parsing::Input,
+    ) -> tests::slang_v2::phases::parsing::Output {
+        black_box(tests::slang_v2::phases::parsing::run(black_box(input)))
     }
 }
 
@@ -117,7 +117,7 @@ bench_projects! {
 library_benchmark_group!(
     name = phases;
     // __SLANG_V2_INFRA_BENCHMARKS_LIST__ (keep in sync)
-    benchmarks = lowering, semantic, queries,
+    benchmarks = parsing, semantic, queries,
 );
 
 main!(

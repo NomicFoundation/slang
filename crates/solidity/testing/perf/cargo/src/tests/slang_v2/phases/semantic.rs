@@ -1,9 +1,9 @@
-//! The semantic phase: resolves the imports of the lowered sources and runs the
+//! The semantic phase: resolves the imports of the IR sources and runs the
 //! semantic analysis over them, through [`phases::analyze`], the second phase
 //! of `CompilationUnit::create()`.
 
 use slang_solidity_v2::compilation::CompilationUnit;
-use slang_solidity_v2::compilation::phases::{self, LoweredSources};
+use slang_solidity_v2::compilation::phases::{self, IrSources};
 use slang_solidity_v2_common::diagnostics::DiagnosticSeverity;
 use slang_solidity_v2_common::evm_targets::EvmTarget;
 
@@ -13,17 +13,17 @@ use crate::tests::slang_v2::common::{ProjectImportResolver, parse_evm_target};
 pub struct Input {
     project: &'static SolidityProject,
     evm_target: EvmTarget,
-    lowered: LoweredSources,
+    ir_sources: IrSources,
 }
 
 pub type Output = CompilationUnit;
 
 pub fn setup(project: &str) -> Input {
-    let lowering_input = super::lowering::setup(project);
+    let parsing_input = super::parsing::setup(project);
     Input {
-        project: lowering_input.project,
-        evm_target: parse_evm_target(lowering_input.project),
-        lowered: super::lowering::test(lowering_input),
+        project: parsing_input.project,
+        evm_target: parse_evm_target(parsing_input.project),
+        ir_sources: super::parsing::test(parsing_input),
     }
 }
 
@@ -34,10 +34,10 @@ pub fn run(input: Input) -> Output {
     let Input {
         project,
         evm_target,
-        lowered,
+        ir_sources,
     } = input;
 
-    phases::analyze(lowered, evm_target, ProjectImportResolver { project })
+    phases::analyze(ir_sources, evm_target, ProjectImportResolver { project })
 }
 
 pub fn test(input: Input) -> Output {

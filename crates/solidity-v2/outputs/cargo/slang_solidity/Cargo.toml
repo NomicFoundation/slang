@@ -29,7 +29,7 @@ slang_solidity_v2_parser = { workspace = true }
 slang_solidity_v2_semantic = { workspace = true }
 
 [features]
-# Exposes `compilation::phases` (`lower`, `analyze`) for the perf benchmarks. Not part of the public API.
+# Exposes `compilation::phases` (`build_ir_sources`, `analyze`) for the perf benchmarks. Not part of the public API.
 __private_testing_utils = []
 
 [dev-dependencies]

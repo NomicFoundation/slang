@@ -13,5 +13,5 @@ pub use unit::CompilationUnit;
 #[cfg(feature = "__private_testing_utils")]
 #[doc(hidden)]
 pub mod phases {
-    pub use super::compile::{LoweredSources, analyze, lower};
+    pub use super::compile::{IrSources, analyze, build_ir_sources};
 }

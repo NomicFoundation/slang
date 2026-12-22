@@ -59,24 +59,28 @@ impl CompilationUnit {
             resolver,
         } = config;
 
-        analyze(lower(language_version, sources), evm_target, resolver)
+        analyze(
+            build_ir_sources(language_version, sources),
+            evm_target,
+            resolver,
+        )
     }
 }
 
-// `LoweredSources`, `lower`, and `analyze` are `pub` only so that the `compilation::phases`
+// `IrSources`, `build_ir_sources`, and `analyze` are `pub` only so that the `compilation::phases`
 // module, gated behind `__private_testing_utils`, can re-export them: `compile` itself is
 // private.
 
-/// The output of [`lower`]: every source file parsed and lowered to the IR,
+/// The output of [`build_ir_sources`]: every source file parsed, and its IR built,
 /// with its imports not resolved yet. [`analyze`] takes it from there.
-pub struct LoweredSources {
+pub struct IrSources {
     language_version: LanguageVersion,
     files: Vec<IrFile>,
     diagnostics: DiagnosticCollection,
 }
 
 #[cfg(feature = "__private_testing_utils")]
-impl LoweredSources {
+impl IrSources {
     /// Returns the severity of the most severe diagnostic collected so far, of
     /// the whole compilation or of any file, or `None` if there are none.
     pub fn highest_severity(&self) -> Option<DiagnosticSeverity> {
@@ -95,18 +99,18 @@ impl LoweredSources {
 }
 
 /// The first phase of [`CompilationUnit::create`]: collects the sources, then
-/// parses each one and lowers it to the IR, in parallel over [`rayon`]'s
+/// parses each one and builds its IR, in parallel over [`rayon`]'s
 /// ambient thread pool.
-pub fn lower<'s>(
+pub fn build_ir_sources<'s>(
     language_version: LanguageVersion,
     sources: impl IntoIterator<Item = (FileId, &'s str)>,
-) -> LoweredSources {
+) -> IrSources {
     let mut diagnostics = DiagnosticCollection::default();
 
     let sources = collect_sources(sources.into_iter(), &mut diagnostics);
     let files = parse_and_build_ir_files(sources, language_version);
 
-    LoweredSources {
+    IrSources {
         language_version,
         files,
         diagnostics,
@@ -114,18 +118,18 @@ pub fn lower<'s>(
 }
 
 /// The second phase of [`CompilationUnit::create`]: resolves the imports of
-/// the output of [`lower`], and runs the semantic analysis over it, on the
+/// the output of [`build_ir_sources`], and runs the semantic analysis over it, on the
 /// calling thread.
 pub fn analyze<R: ImportResolver>(
-    lowered: LoweredSources,
+    ir_sources: IrSources,
     evm_target: EvmTarget,
     mut resolver: R,
 ) -> CompilationUnit {
-    let LoweredSources {
+    let IrSources {
         language_version,
         files: ir_files,
         mut diagnostics,
-    } = lowered;
+    } = ir_sources;
 
     let (files, node_kinds) = merge_ir_files(&mut resolver, ir_files, &mut diagnostics);
 

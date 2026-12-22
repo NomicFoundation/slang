@@ -64,7 +64,7 @@ fn full_compilation(bencher: Bencher<'_, '_>, project_name: &str) {
 }
 
 /// The three phases of the gungraun `slang_v2` suite, timed. Unlike there, they
-/// run on the global pool, so [`lowering`](phases::lowering) shows the per-file
+/// run on the global pool, so [`parsing`](phases::parsing) shows the per-file
 /// parallelism users get.
 mod phases {
     use divan::{Bencher, black_box};
@@ -72,19 +72,19 @@ mod phases {
     use super::{MAX_TIME_SECS, PROJECTS, with_throughput_counters};
     use crate::tests;
     use crate::tests::slang_v2::phases::{
-        lowering as lowering_phase, queries as queries_phase, semantic as semantic_phase,
+        parsing as parsing_phase, queries as queries_phase, semantic as semantic_phase,
     };
 
-    /// Parses every source and lowers it to the IR, in parallel over the files.
+    /// Parses every source and builds its IR, in parallel over the files.
     #[divan::bench(args = PROJECTS, max_time = MAX_TIME_SECS, sample_size = 1)]
-    fn lowering(bencher: Bencher<'_, '_>, project_name: &str) {
-        let input = lowering_phase::setup(project_name);
+    fn parsing(bencher: Bencher<'_, '_>, project_name: &str) {
+        let input = parsing_phase::setup(project_name);
 
         with_throughput_counters(bencher, input.project)
-            .bench(|| black_box(lowering_phase::run(black_box(input))));
+            .bench(|| black_box(parsing_phase::run(black_box(input))));
     }
 
-    /// Resolves the imports of the lowered sources, and runs the semantic
+    /// Resolves the imports of the IR sources, and runs the semantic
     /// analysis over them.
     ///
     /// Each sample builds its own input, which is too large to keep many of.

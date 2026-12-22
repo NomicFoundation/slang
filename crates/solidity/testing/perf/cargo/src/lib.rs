@@ -112,12 +112,12 @@ mod unit_tests {
 
         // __SLANG_V2_INFRA_BENCHMARKS_LIST__ (keep in sync)
         define_payload_test_and_assert_count_eq!(
-            phases::lowering,
+            phases::parsing,
             count_contracts,
             super::CONTRACT_COUNT
         );
         define_payload_test_and_assert_count_eq!(
-            phases::lowering,
+            phases::parsing,
             count_identifiers,
             super::IDENTIFIER_COUNT
         );
