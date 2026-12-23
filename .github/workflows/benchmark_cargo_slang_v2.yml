@@ -16,12 +16,25 @@ on:
     branches:
       - "main"
 
-  # Run on every pull request (only the PR benchmark, on the PR's base and head, non-blocking):
+  # Run on every pull request (only the PR benchmark, on the PR's base and head, non-blocking), unless every file it
+  # changes is one that no V2 benchmark depends on: V1 crates, documentation, or changesets. When in doubt, leave a path
+  # out of this list: that costs a run, while a wrong entry silently skips the benchmark on PRs that change V2.
   pull_request:
     types:
       - "opened"
       - "synchronize"
       - "reopened"
+    paths-ignore:
+      - ".changeset/**"
+      - "crates/codegen/**"
+      - "crates/language/**"
+      - "crates/metaslang/**"
+      - "crates/solidity/inputs/**"
+      - "crates/solidity/outputs/**"
+      - "crates/solidity/testing/snapshots/**"
+      - "crates/solidity/testing/solc/**"
+      - "crates/solidity/testing/sourcify/**"
+      - "documentation/**"
 
 permissions: {}
 

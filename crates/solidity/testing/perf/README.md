@@ -79,7 +79,8 @@ Every pull request runs the whole `slang_v2` suite twice, in one job of
 becomes the only one on the PR's Bencher branch, and the head's is compared against it with the thresholds of
 [`perf:cargo`](../../../../scripts/tasks/perf/cargo/Taskfile.yml) (1% on most measures), so every difference comes from the PR,
 no matter how old its base or what `main` reported since. The result is posted to the PR
-under the `Bencher Report (v2-pr)` check.
+under the `Bencher Report (v2-pr)` check. PRs that only change files no `slang_v2` benchmark depends on (V1 crates,
+documentation, or changesets) skip it: the workflow lists them under `paths-ignore`.
 
 The other suites only build on PRs (a smoke test), and are recorded on each `main` push. Any of them can also run on a PR on
 request, by adding its label: `ci:perf:slang`, `ci:perf:cmp`, or `ci:perf:npm`, or all of them with `ci:perf`. That runs the
