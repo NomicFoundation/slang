@@ -1,5 +1,6 @@
 #![allow(clippy::exit)]
 
+// Validation of #2484: a comment only, so both arms build the same benchmark.
 use std::hint::black_box;
 
 use gungraun::{library_benchmark, library_benchmark_group, main};
