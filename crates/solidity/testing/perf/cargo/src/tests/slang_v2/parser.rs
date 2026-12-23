@@ -1,3 +1,7 @@
+//! Parses every source of the project into a CST, and nothing else, for the
+//! `comparison` suite to measure against the other parsers. The `slang_v2`
+//! suite measures the whole of `CompilationUnit::create()` instead.
+
 use slang_solidity_v2_cst::structured_cst::nodes::{SourceUnit, SourceUnitMember};
 use slang_solidity_v2_parser::{ParseOutput, Parser};
 
