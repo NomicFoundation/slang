@@ -1,3 +1,4 @@
+// Validation of #2484: a v1-only change, which the v2 PR benchmark skips.
 use std::cell::OnceCell;
 use std::collections::BTreeMap;
 use std::rc::Rc;
