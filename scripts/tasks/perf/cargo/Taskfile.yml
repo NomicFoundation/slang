@@ -9,8 +9,11 @@ vars:
   # How to run the benchmarks, and where to report their results. One of:
   # - dry-run: run them locally, without reporting them anywhere (the default).
   # - smoke: install their dependencies, and build them, without running them.
-  # - pr: report them to a temporary Bencher branch of the current PR, compared against its base branch.
-  # - pr-full: same as 'pr', but also runs DHAT, which 'pr' skips for being much slower than Callgrind.
+  # - pr-extras: report them to the current PR's Bencher branch, next to the latest results of 'main', without
+  #   alerting. It skips DHAT, for being much slower than Callgrind. Not for 'slang-v2', which compares every PR against
+  #   its base instead (see 'pr-base/pr-head').
+  # - pr-base/pr-head: the two arms of a PR's base-vs-head comparison ('slang-v2' only): 'pr-base' on the PR's base
+  #   commit, then 'pr-head' on the PR's own commit, in the same job. Only 'pr-head' is compared and alerts. Both run DHAT.
   # - main: report them to the main branch of the Bencher dashboard.
   MODE: '{{.MODE | default "dry-run"}}'
 
@@ -22,7 +25,7 @@ vars:
 
 tasks:
   "comparison":
-    desc: "Run a comparison of parsing Solidity with different crates, with 'MODE=dry-run|smoke|pr|pr-full|main'."
+    desc: "Run a comparison of parsing Solidity with different crates, with 'MODE=dry-run|smoke|pr-extras|main'."
     cmds:
       - task: "gungraun"
         vars:
@@ -30,7 +33,7 @@ tasks:
           PROJECT: "slang-dashboard-cargo-cmp"
 
   "slang":
-    desc: "Run the Slang benchmarks, with 'MODE=dry-run|smoke|pr|pr-full|main'."
+    desc: "Run the Slang benchmarks, with 'MODE=dry-run|smoke|pr-extras|main'."
     cmds:
       - task: "gungraun"
         vars:
@@ -38,12 +41,13 @@ tasks:
           PROJECT: "slang-dashboard-cargo-slang"
 
   "slang-v2":
-    desc: "Run the Slang V2 benchmarks, with 'MODE=dry-run|smoke|pr|pr-full|main'."
+    desc: "Run the Slang V2 benchmarks, with 'MODE=dry-run|smoke|pr-base|pr-head|main'."
     cmds:
       - task: "gungraun"
         vars:
           BENCH: "slang_v2"
           PROJECT: "slang-dashboard-cargo-slang-v2"
+          CI_ID: "v2-pr"
 
   "slang-v2-wall-clock":
     desc: "Run the wall-clock ('divan') benchmarks of the Slang V2 pipeline, with 'MODE=dry-run|smoke'. Arguments after '--' are passed to 'divan'."
@@ -75,8 +79,9 @@ tasks:
           enum:
             - "dry-run"
             - "smoke"
-            - "pr"
-            - "pr-full"
+            - "pr-extras"
+            - "pr-base"
+            - "pr-head"
             - "main"
         - name: "APT_DEPS"
           enum:
@@ -84,6 +89,54 @@ tasks:
             - "false"
     vars:
       REPORTS_DIR: "{{.ROOT_DIR}}/target/gungraun/{{.CARGO_PERF_PACKAGE}}/{{.BENCH}}"
+
+      # The thresholds that alert, on 'pr-head':
+      ALERT_THRESHOLDS:
+        map:
+          # Most measures use a tight 1% threshold:
+          estimated-cycles: "0.01"
+          instructions: "0.01"
+          global-bus-events: "0.01"
+          total-read-write: "0.01"
+          total-bytes: "0.01"
+          total-blocks: "0.01"
+          at-t-end-bytes: "0.01"
+          at-t-end-blocks: "0.01"
+          # The following metrics are alerted at 100% rather than 1%,
+          # we still track them, but only alert on drastic (2x) regressions.
+          #
+          # These metrics are not particularly meaningful to us:
+          #  - `t-gmax` is a whole-process instant; if the global heap peak happens outside our
+          #    benchmarking function (e.g. during `setup`), none of our blocks are alive then and
+          #    the filtered value is 0.
+          #  - `reads-bytes` and `writes-bytes` are attributed by allocation site, not access site,
+          #    so they miss reads/writes to memory allocated outside the benchmark and include those
+          #    done in `setup`/`teardown` to memory the benchmark allocated.
+          at-t-gmax-bytes: "1"
+          at-t-gmax-blocks: "1"
+          reads-bytes: "1"
+          writes-bytes: "1"
+          # l1-hits, ll-hits, and ram-hits have no simple
+          # rule that could catch all cases (ie more l1-hits is better if total bytes read remains the same,
+          # but less l1-hits is also better if it decreases total bytes read).
+          l1-hits: "1"
+          ll-hits: "1"
+          ram-hits: "1"
+
+      # 'pr-extras' compares against the latest results of 'main', which may be older or newer than the PR's base,
+      # so it never alerts. Bencher only shows a measure's difference when it has a threshold, so these are set to
+      # 100,000%. Only on measures that are never 0, since Bencher alerts on any value over a baseline of 0, whatever
+      # the boundary.
+      EXTRAS_THRESHOLDS:
+        map:
+          estimated-cycles: "1000"
+          instructions: "1000"
+          total-read-write: "1000"
+    preconditions:
+      - sh: '[[ {{shellQuote .BENCH}} == "slang_v2" ]] || [[ {{shellQuote .MODE}} != "pr-base" && {{shellQuote .MODE}} != "pr-head" ]]'
+        msg: "'MODE={{.MODE}}' only applies to the Slang V2 benchmarks."
+      - sh: '[[ {{shellQuote .BENCH}} != "slang_v2" || {{shellQuote .MODE}} != "pr-extras" ]]'
+        msg: "'MODE=pr-extras' doesn't apply to the Slang V2 benchmarks: PRs compare them against their base, with 'MODE=pr-base' and 'MODE=pr-head'."
     cmds:
       - task: "install-apt-deps"
         if: '{{eq .APT_DEPS "true"}}'
@@ -105,44 +158,16 @@ tasks:
         vars:
           ADAPTER: "rust_gungraun"
           PROJECT: "{{.PROJECT}}"
-          # DHAT is much slower than Callgrind, so fast PR benchmarks skip it, and run Callgrind only.
+          CI_ID: "{{.CI_ID}}"
+          # DHAT is much slower than Callgrind, so the extras PR benchmarks skip it, and run Callgrind only.
           # __SLANG_PERF_SKIP_DHAT_ENV__ (keep in sync)
-          COMMAND: '{{if eq .MODE "pr"}}SLANG_PERF_SKIP_DHAT=1 {{end}}cargo bench --package {{.CARGO_PERF_PACKAGE}} --bench {{.BENCH}}'
+          COMMAND: '{{if eq .MODE "pr-extras"}}SLANG_PERF_SKIP_DHAT=1 {{end}}cargo bench --package {{.CARGO_PERF_PACKAGE}} --bench {{.BENCH}}'
           # gungraun's metrics come from Valgrind's simulation, so they're deterministic: any change reflects a
           # real code change, not noise. We also keep the window small (only 1 measurement), for the same reason.
           THRESHOLD_MAX_SAMPLE_SIZE: "1"
           # The upper boundary of each measure:
           THRESHOLDS:
-            map:
-              # Most measures use a tight 1% threshold:
-              estimated-cycles: "0.01"
-              instructions: "0.01"
-              global-bus-events: "0.01"
-              total-read-write: "0.01"
-              total-bytes: "0.01"
-              total-blocks: "0.01"
-              at-t-end-bytes: "0.01"
-              at-t-end-blocks: "0.01"
-              # The following metrics are alerted at 100% rather than 1%,
-              # we still track them, but only alert on drastic (2x) regressions.
-              #
-              # These metrics are not particularly meaningful to us:
-              #  - `t-gmax` is a whole-process instant; if the global heap peak happens outside our
-              #    benchmarking function (e.g. during `setup`), none of our blocks are alive then and
-              #    the filtered value is 0.
-              #  - `reads-bytes` and `writes-bytes` are attributed by allocation site, not access site,
-              #    so they miss reads/writes to memory allocated outside the benchmark and include those
-              #    done in `setup`/`teardown` to memory the benchmark allocated.
-              at-t-gmax-bytes: "1"
-              at-t-gmax-blocks: "1"
-              reads-bytes: "1"
-              writes-bytes: "1"
-              # l1-hits, ll-hits, and ram-hits have no simple
-              # rule that could catch all cases (ie more l1-hits is better if total bytes read remains the same,
-              # but less l1-hits is also better if it decreases total bytes read).
-              l1-hits: "1"
-              ll-hits: "1"
-              ram-hits: "1"
+            ref: 'ternary .EXTRAS_THRESHOLDS .ALERT_THRESHOLDS (eq .MODE "pr-extras")'
 
       - cmd: |
           find "{{.REPORTS_DIR}}" -type f -name "callgrind.*.out" | while read -r output; do

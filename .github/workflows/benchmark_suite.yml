@@ -18,16 +18,11 @@ on:
         type: "boolean"
         required: false
         default: false
-      pr-benchmark:
-        description: "Whether this PR runs the full benchmark (uploaded and compared on bencher), instead of a smoke test."
+      extras:
+        description: "On PRs, run the whole suite ('MODE=pr-extras': next to main's results, never alerting), instead of a smoke test."
         type: "boolean"
         required: false
         default: false
-      pr-mode:
-        description: "The 'MODE' that a PR benchmark runs with: 'pr', or 'pr-full' (which also runs DHAT)."
-        type: "string"
-        required: false
-        default: "pr"
       upload-gungraun-data:
         description: "Upload the 'target/gungraun' reports as a workflow artifact."
         type: "boolean"
@@ -82,20 +77,19 @@ jobs:
         run: "${SFW_PREFIX:-} ./bin/task check:npm"
 
       - name: "Smoke Test > task ${{ inputs.perf-task }} MODE=smoke"
-        if: "${{ github.event_name == 'pull_request' && !inputs.pr-benchmark }}"
+        if: "${{ github.event_name == 'pull_request' && !inputs.extras }}"
         run: './bin/task "${PERF_TASK}" MODE=smoke'
 
       - name: "Benchmark > task ${{ inputs.perf-task }}"
-        if: "${{ github.event_name != 'pull_request' || inputs.pr-benchmark }}"
+        if: "${{ github.event_name != 'pull_request' || inputs.extras }}"
         run: './bin/task "${PERF_TASK}" MODE="${MODE}"'
         env:
-          MODE: "${{ github.event_name == 'pull_request' && inputs.pr-mode || (inputs.dry-run && 'dry-run' || 'main') }}"
+          MODE: "${{ github.event_name == 'pull_request' && 'pr-extras' || (inputs.dry-run && 'dry-run' || 'main') }}"
           BENCHER_API_KEY: "${{ secrets.bencher-api-key }}"
-          BENCHER_PR_HEAD_HASH: "${{ github.event.pull_request.head.sha }}"
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
 
       - name: "Benchmark > Upload Benchmarking Data"
-        if: "${{ inputs.upload-gungraun-data && (github.event_name != 'pull_request' || inputs.pr-benchmark) }}"
+        if: "${{ inputs.upload-gungraun-data && (github.event_name != 'pull_request' || inputs.extras) }}"
         uses: "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" # v7.0.2
         with:
           name: "benchmarking-data"
