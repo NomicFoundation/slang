@@ -140,7 +140,7 @@
       "description": "Benchmark comparison deps: grouped so version changes that affect perf baselines land in one PR. Must come after per-manager grouping rules so this groupName takes precedence.",
       "matchPackageNames": ["tree-sitter", "tree-sitter-solidity", "solar", "solar-compiler"],
       "groupName": "benchmark deps",
-      "labels": ["ci:perf"]
+      "labels": ["ci:perf:cmp"]
     },
     {
       "description": "node: keep engines.node (package.json) and Hermit-pinned Node in lockstep — group across npm + hermit so a Node bump always lands in one PR. Must come after per-manager grouping rules so this groupName takes precedence.",
@@ -172,9 +172,9 @@
       "enabled": false
     },
     {
-      "description": "strum: used in CST hot path via derive macros; flag for perf review",
+      "description": "strum: used in CST hot path via derive macros; flag for perf review (the v2 suite runs on every PR anyway)",
       "matchPackageNames": ["strum"],
-      "labels": ["ci:perf"]
+      "labels": ["ci:perf:slang", "ci:perf:npm"]
     },
     {
       "description": "gungraun (hermit): look up the runner's versions on crates.io, where its Cargo library comes from, instead of the Hermit index, which has no release dates. Both pins then see the same releases with the same dates, so minimumReleaseAge holds them back together and they move to the same version. If the Hermit index doesn't list that version yet, 'hermit install' fails and Renovate reports an artifact error on the PR.",
@@ -183,12 +183,12 @@
       "overrideDatasource": "crate"
     },
     {
-      "description": "gungraun: the perf-measurement harness itself (bench-only tooling), not a shipped dep. Give it its own group with a ci:perf label so a bump triggers the full benchmark rather than only the default smoke test — a harness change can shift instruction counts under identical code, and that drift must be caught before it's baked into the main baseline. Group the Cargo library with the Hermit package that provides its runner binary, since the runner rejects any library version that isn't its own, in either direction (the rule above makes both resolve to the same version). Must come after per-manager grouping rules so this groupName takes precedence.",
+      "description": "gungraun: the perf-measurement harness itself (bench-only tooling), not a shipped dep. Give it its own group with the ci:perf:slang and ci:perf:cmp labels so a bump runs those suites rather than only their smoke tests (the v2 suite runs on every PR anyway) — a harness change can shift instruction counts under identical code, and that drift must be caught before it's baked into the main baseline. Group the Cargo library with the Hermit package that provides its runner binary, since the runner rejects any library version that isn't its own, in either direction (the rule above makes both resolve to the same version). Must come after per-manager grouping rules so this groupName takes precedence.",
       "matchManagers": ["cargo", "hermit"],
       "matchPackageNames": ["gungraun"],
       "rangeStrategy": "bump",
       "groupName": "gungraun",
-      "labels": ["ci:perf"]
+      "labels": ["ci:perf:slang", "ci:perf:cmp"]
     }
   ],
   "customManagers": [

@@ -81,18 +81,24 @@ becomes the only one on the PR's Bencher branch, and the head's is compared agai
 no matter how old its base or what `main` reported since. The result is posted to the PR
 under the `Bencher Report (v2-pr)` check.
 
+The other suites only build on PRs (a smoke test), and are recorded on each `main` push. Any of them can also run on a PR on
+request, by adding its label: `ci:perf:slang`, `ci:perf:cmp`, or `ci:perf:npm`, or all of them with `ci:perf`. That runs the
+whole suite as on `main` (`MODE=pr-extras`, without DHAT), and uploads it to the PR's Bencher branch, which starts
+from the reports on `main`. The PR shows the differences against the latest one for the cargo suites, and against their average
+for `npm`, whose wall-clock durations are noisy. Those reports may be older or newer than the PR's base, so the thresholds are
+100,000%, and never alert.
+
 ### Callgrind vs DHAT
 
 Every Valgrind-based cargo benchmark (all of them except [`slang_v2_wall_clock`](#wall-clock-benchmarks)) always runs [`callgrind`](https://kcachegrind.github.io/html/Home.html) (instructions, cache hits, estimated cycles). It can additionally run [`DHAT`](https://valgrind.org/docs/manual/dh-manual.html) for heap-allocation metrics, but DHAT is much slower, so we don't always run it:
 
 - On `main` (and local `MODE=dry-run` runs): all three suites run DHAT.
 - On every PR, both arms of the [`slang_v2` comparison](#benchmarks-on-pull-requests) (`MODE=pr-base` and `MODE=pr-head`) run DHAT.
-- On PR benchmarks (`MODE=pr`, triggered by the `ci:perf` label): the slower `slang` (v1) and `comparison` suites run callgrind only.
-- On full PR benchmarks (`MODE=pr-full`, triggered by the `ci:perf:full` label): the `slang` and `comparison` suites also run DHAT, matching `main`.
+- On the other suites' [PR benchmarks on request](#benchmarks-on-pull-requests) (`MODE=pr-extras`): DHAT never runs.
 
 DHAT accuracy depends on its `num-callers` argument (see [`config.rs`](./cargo/src/config.rs)): `comparison` and `slang_v2` use the maximum (`500`) for accurate attribution, while `slang` (v1) is slow enough that it intentionally uses a smaller value (`12`) and accepts less accurate measurements.
 
-Whether DHAT runs on a given PR is therefore a per-suite CI decision: each workflow picks `MODE=pr` (fast, Callgrind only) or `MODE=pr-full`. The `perf:cargo` tasks just map the mode to DHAT on/off by setting the `SLANG_PERF_SKIP_DHAT` environment variable on the benchmark process (a CLI flag on the bench binary isn't possible, since `iai-callgrind`'s `main!` owns argument parsing).
+The `perf:cargo` tasks map the mode to DHAT on/off by setting the `SLANG_PERF_SKIP_DHAT` environment variable on the benchmark process (a CLI flag on the bench binary isn't possible, since `iai-callgrind`'s `main!` owns argument parsing).
 
 ### Wall-clock benchmarks
 
