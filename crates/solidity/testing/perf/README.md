@@ -71,13 +71,24 @@ own, since a unit computes nothing lazily that `teardown` would then have to dro
   only shows in Callgrind. Allocations whose call stack is deeper than DHAT's `--num-callers` (`500`, its maximum) are not
   attributed to the benchmark at all, though, and a few of the deepest expression-building stacks (in `cooldogs`) already are.
 
+### Benchmarks on pull requests
+
+Every pull request runs the whole `slang_v2` suite twice, in one job of
+[`benchmark_cargo_slang_v2.yml`](../../../../.github/workflows/benchmark_cargo_slang_v2.yml): first on the PR's base commit
+(`MODE=pr-base`), then on the PR itself (`MODE=pr-head`). Each arm is set up and built from its own commit. The base's report
+becomes the only one on the PR's Bencher branch, and the head's is compared against it with the thresholds of
+[`perf:cargo`](../../../../scripts/tasks/perf/cargo/Taskfile.yml) (1% on most measures), so every difference comes from the PR,
+no matter how old its base or what `main` reported since. The result is posted to the PR
+under the `Bencher Report (v2-pr)` check.
+
 ### Callgrind vs DHAT
 
 Every Valgrind-based cargo benchmark (all of them except [`slang_v2_wall_clock`](#wall-clock-benchmarks)) always runs [`callgrind`](https://kcachegrind.github.io/html/Home.html) (instructions, cache hits, estimated cycles). It can additionally run [`DHAT`](https://valgrind.org/docs/manual/dh-manual.html) for heap-allocation metrics, but DHAT is much slower, so we don't always run it:
 
 - On `main` (and local `MODE=dry-run` runs): all three suites run DHAT.
-- On PR benchmarks (`MODE=pr`, triggered by the `ci:perf` label): only the `slang_v2` suite runs DHAT (it's fast enough). The slower `slang` (v1) and `comparison` suites run callgrind only.
-- On full PR benchmarks (`MODE=pr-full`, triggered by the `ci:perf:full` label): the `slang` and `comparison` suites also run DHAT, matching `main`. (`slang_v2` is fast enough that its workflow always passes `MODE=pr-full`, so it runs DHAT on every PR regardless of the `ci:perf:full` label.)
+- On every PR, both arms of the [`slang_v2` comparison](#benchmarks-on-pull-requests) (`MODE=pr-base` and `MODE=pr-head`) run DHAT.
+- On PR benchmarks (`MODE=pr`, triggered by the `ci:perf` label): the slower `slang` (v1) and `comparison` suites run callgrind only.
+- On full PR benchmarks (`MODE=pr-full`, triggered by the `ci:perf:full` label): the `slang` and `comparison` suites also run DHAT, matching `main`.
 
 DHAT accuracy depends on its `num-callers` argument (see [`config.rs`](./cargo/src/config.rs)): `comparison` and `slang_v2` use the maximum (`500`) for accurate attribution, while `slang` (v1) is slow enough that it intentionally uses a smaller value (`12`) and accepts less accurate measurements.
 

@@ -11,6 +11,8 @@ vars:
   # - smoke: install their dependencies, and build them, without running them.
   # - pr: report them to a temporary Bencher branch of the current PR, compared against its base branch.
   # - pr-full: same as 'pr', but also runs DHAT, which 'pr' skips for being much slower than Callgrind.
+  # - pr-base/pr-head: the two arms of a PR's base-vs-head comparison ('slang-v2' only): 'pr-base' on the PR's base
+  #   commit, then 'pr-head' on the PR's own commit, in the same job. Only 'pr-head' is compared and alerts. Both run DHAT.
   # - main: report them to the main branch of the Bencher dashboard.
   MODE: '{{.MODE | default "dry-run"}}'
 
@@ -38,12 +40,13 @@ tasks:
           PROJECT: "slang-dashboard-cargo-slang"
 
   "slang-v2":
-    desc: "Run the Slang V2 benchmarks, with 'MODE=dry-run|smoke|pr|pr-full|main'."
+    desc: "Run the Slang V2 benchmarks, with 'MODE=dry-run|smoke|pr|pr-full|pr-base|pr-head|main'."
     cmds:
       - task: "gungraun"
         vars:
           BENCH: "slang_v2"
           PROJECT: "slang-dashboard-cargo-slang-v2"
+          CI_ID: "v2-pr"
 
   "slang-v2-wall-clock":
     desc: "Run the wall-clock ('divan') benchmarks of the Slang V2 pipeline, with 'MODE=dry-run|smoke'. Arguments after '--' are passed to 'divan'."
@@ -77,6 +80,8 @@ tasks:
             - "smoke"
             - "pr"
             - "pr-full"
+            - "pr-base"
+            - "pr-head"
             - "main"
         - name: "APT_DEPS"
           enum:
@@ -84,6 +89,9 @@ tasks:
             - "false"
     vars:
       REPORTS_DIR: "{{.ROOT_DIR}}/target/gungraun/{{.CARGO_PERF_PACKAGE}}/{{.BENCH}}"
+    preconditions:
+      - sh: '[[ {{shellQuote .BENCH}} == "slang_v2" ]] || [[ {{shellQuote .MODE}} != "pr-base" && {{shellQuote .MODE}} != "pr-head" ]]'
+        msg: "'MODE={{.MODE}}' only applies to the Slang V2 benchmarks."
     cmds:
       - task: "install-apt-deps"
         if: '{{eq .APT_DEPS "true"}}'
@@ -105,6 +113,7 @@ tasks:
         vars:
           ADAPTER: "rust_gungraun"
           PROJECT: "{{.PROJECT}}"
+          CI_ID: "{{.CI_ID}}"
           # DHAT is much slower than Callgrind, so fast PR benchmarks skip it, and run Callgrind only.
           # __SLANG_PERF_SKIP_DHAT_ENV__ (keep in sync)
           COMMAND: '{{if eq .MODE "pr"}}SLANG_PERF_SKIP_DHAT=1 {{end}}cargo bench --package {{.CARGO_PERF_PACKAGE}} --bench {{.BENCH}}'

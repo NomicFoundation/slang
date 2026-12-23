@@ -5,6 +5,11 @@ vars:
   # - dry-run: runs the benchmarks locally, without authenticating or uploading anything to Bencher (the default).
   # - pr/pr-full: uploads to a temporary PR branch in Bencher, compares it against the base branch with
   #   the inline (percentage) thresholds, and posts the results as a PR comment.
+  # - pr-base: the first arm of a PR's base-vs-head comparison, run on the PR's base commit. Its report becomes
+  #   the only one on the PR's Bencher branch, without thresholds, and nothing is posted to the PR.
+  # - pr-head: the second arm, run on the PR's (test merge) commit right after 'pr-base', in the same job. It is
+  #   compared against the previous report on the PR's Bencher branch, which is the base's, with the inline
+  #   (percentage) thresholds, and posts the results to the PR under the GitHub check 'Bencher Report (<CI_ID>)'.
   # - main: uploads the results to the main branch of the Bencher dashboard.
   MODE: '{{.MODE | default "dry-run"}}'
 
@@ -68,13 +73,21 @@ tasks:
             - "dry-run"
             - "pr"
             - "pr-full"
+            - "pr-base"
+            - "pr-head"
             - "main"
     preconditions:
       - sh: '[[ {{shellQuote .MODE}} == "dry-run" || -n "${BENCHER_API_KEY:-}" ]]'
         msg: "BENCHER_API_KEY is not set. Either perform a dry run with 'MODE=dry-run', or set it to the project's Bencher API key: https://bencher.dev/console/projects/{{.PROJECT}}/keys"
+      # 'CI_ID' names the GitHub check that 'pr-head' posts its results under: 'Bencher Report (<CI_ID>)'.
+      - sh: '[[ {{shellQuote .MODE}} != "pr-head" || -n {{shellQuote (.CI_ID | default "")}} ]]'
+        msg: "'MODE=pr-head' requires 'CI_ID'."
     cmds:
       # 'bencher' reads 'BENCHER_API_KEY' from the environment, and the PR variables below are expanded
       # by the shell rather than the template, so that none of their values are printed.
+      #
+      # 'pr-base' and 'pr-head' label each report with the commit it measures. Without a start point, the reset of
+      # 'pr-base' empties the PR's branch, so its report is the only one there, and the one 'pr-head' compares to.
       #
       # 'THRESHOLDS' maps each measure to its upper boundary. When specifying multiple thresholds, 'bencher'
       # requires every one of them to use the same options, so the max sample size is always passed, falling
@@ -87,10 +100,23 @@ tasks:
         {{if eq .MODE "dry-run"}}--dry-run{{end}}
         {{if hasPrefix "pr" .MODE}}
         --branch "${GITHUB_HEAD_REF:?is only set in a PR workflow}"
+        {{end}}
+        {{if or (eq .MODE "pr") (eq .MODE "pr-full")}}
         --start-point "${GITHUB_BASE_REF:?is only set in a PR workflow}"
         --start-point-reset
         --hash "${BENCHER_PR_HEAD_HASH:?}"
         --github-actions "${GITHUB_TOKEN:?}"
+        {{end}}
+        {{if eq .MODE "pr-base"}}
+        --start-point-reset
+        --hash "$(git rev-parse HEAD)"
+        {{end}}
+        {{if eq .MODE "pr-head"}}
+        --hash "$(git rev-parse HEAD)"
+        --github-actions "${GITHUB_TOKEN:?}"
+        --ci-id {{shellQuote .CI_ID}}
+        {{end}}
+        {{if and (hasPrefix "pr" .MODE) (ne .MODE "pr-base")}}
         {{range $measure, $upper_boundary := .THRESHOLDS}}
         --threshold-measure {{shellQuote $measure}}
         --threshold-test "percentage"
