@@ -14,3 +14,4 @@ includes:
   test: "./scripts/tasks/test/Taskfile.yml"
   lint: "./scripts/tasks/lint/Taskfile.yml"
   perf: "./scripts/tasks/perf/Taskfile.yml"
+  publish: "./scripts/tasks/publish/Taskfile.yml"

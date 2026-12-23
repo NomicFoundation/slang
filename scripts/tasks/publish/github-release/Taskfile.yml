@@ -1,0 +1,110 @@
+version: "3"
+
+tasks:
+  "default":
+    desc: "Publish a new release in the GitHub repository, if the workspace version is not released yet. Requires 'DRY_RUN=true' to only print its notes, or 'DRY_RUN=false' to create it."
+    vars:
+      CURRENT_VERSION:
+        sh: "scripts/tasks/_utils/workspace-version.sh"
+
+      PREVIOUS_VERSION:
+        sh: "scripts/tasks/publish/github-release/latest-release-version.sh"
+    requires:
+      vars:
+        - name: "DRY_RUN"
+          enum:
+            - "true"
+            - "false"
+    cmds:
+      - |
+        current_version={{shellQuote .CURRENT_VERSION}}
+        previous_version={{shellQuote .PREVIOUS_VERSION}}
+
+        echo "Current version: ${current_version}"
+        echo "Latest published version: ${previous_version}"
+
+        if [[ "${current_version}" == "${previous_version}" ]]; then
+          echo "Skipping release, since the workspace version is already published."
+          exit 0
+        fi
+
+        # The notes are the lines between the current version's header and the previous one's.
+        # Fail if the changelog is not laid out that way, rather than release with the wrong notes:
+        notes="$(
+          awk -v current="## ${current_version}" -v previous="## ${previous_version}" '
+            function fail(message) {
+              print message > "/dev/stderr"
+              failed = 1
+              exit 1
+            }
+
+            NR == 1 && $0 != "# changelog" {
+              fail("Expected the first line to be \"# changelog\", but found: " $0)
+            }
+
+            /^## / {
+              headers += 1
+
+              if (headers == 1 && $0 != current) {
+                fail("Expected the first version header to be \"" current "\", but found: " $0)
+              }
+
+              if (headers == 2 && $0 != previous) {
+                fail("Expected the second version header to be \"" previous "\", but found: " $0)
+              }
+
+              if (headers == 2) {
+                exit 0
+              }
+
+              next
+            }
+
+            headers == 1 && (started || NF > 0) {
+              started = 1
+              print
+            }
+
+            END {
+              if (!failed && headers < 2) {
+                fail("Expected to find the \"" previous "\" header after \"" current "\".")
+              }
+            }
+          ' CHANGELOG.md
+        )"
+
+        echo "Creating release 'v${current_version}' with contents:"
+        echo
+        sed 's/^/  │ /' <<< "${notes}"
+        echo
+
+        if [[ "{{.DRY_RUN}}" == "true" ]]; then
+          exit 0
+        fi
+
+        gh release create "v${current_version}" --title "v${current_version}" --notes-file - <<< "${notes}"
+
+  "check-if-needed":
+    desc: "Check if the workspace version is not released yet. Prints 'true' or 'false' to stdout."
+    # Opts out of the 'prefixed' output, so callers can read the result from stdout as-is:
+    interactive: true
+    silent: true
+    vars:
+      CURRENT_VERSION:
+        sh: "scripts/tasks/_utils/workspace-version.sh"
+
+      PREVIOUS_VERSION:
+        sh: "scripts/tasks/publish/github-release/latest-release-version.sh"
+    cmds:
+      - |
+        current_version={{shellQuote .CURRENT_VERSION}}
+        previous_version={{shellQuote .PREVIOUS_VERSION}}
+
+        echo >&2 "Current version: ${current_version}"
+        echo >&2 "Latest published version: ${previous_version}"
+
+        if [[ "${current_version}" == "${previous_version}" ]]; then
+          echo "false"
+        else
+          echo "true"
+        fi

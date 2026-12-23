@@ -4,7 +4,6 @@ use std::path::{Path, PathBuf};
 use anyhow::{Context, Result};
 use semver::Version;
 use serde::Deserialize;
-use url::Url;
 
 use crate::paths::PathExtensions;
 
@@ -25,12 +24,8 @@ struct WorkspacePackage {
 }
 
 #[derive(Deserialize)]
-#[serde(untagged)]
-pub enum Dependency {
-    Local { path: PathBuf, version: Version },
-    CratesIO { version: Version },
-    GitBranch { git: Url, branch: String },
-    GitRevision { git: Url, rev: String },
+pub struct Dependency {
+    pub path: Option<PathBuf>,
 }
 
 impl WorkspaceManifest {

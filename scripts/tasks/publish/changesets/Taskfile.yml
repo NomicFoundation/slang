@@ -1,0 +1,84 @@
+version: "3"
+
+# This repository versions and releases all its artifacts together, generating the same changelog.
+# Unfortunately, changesets does not support combining changelogs from multiple packages into one.
+#
+# So, we let changesets bump the version of the single NPM package we ship, and generate its changelog.
+# Then this task copies the new version and the single changelog to other packages and crates.
+
+tasks:
+  "default":
+    desc: "Consume pending changesets, update changelogs and package versions, then stash them for the calling CI workflow to send a PR."
+    vars:
+      PACKAGE_DIR: "crates/solidity/outputs/npm/package"
+
+      WORKSPACE_VERSION:
+        sh: "scripts/tasks/_utils/workspace-version.sh"
+    cmds:
+      - |
+        package_version() {
+          node -p 'require("./{{.PACKAGE_DIR}}/package.json").version'
+        }
+
+        old_version="$(package_version)"
+        echo "Package version: ${old_version}"
+        echo "Workspace version: {{.WORKSPACE_VERSION}}"
+
+        if [[ "${old_version}" != "{{.WORKSPACE_VERSION}}" ]]; then
+          echo >&2 "Package version does not match workspace version."
+          exit 1
+        fi
+
+        # 'changeset version' fails when there is nothing to consume, so check first,
+        # ignoring the same markdown files the CLI ignores:
+        pending_changesets="$(
+          find .changeset -maxdepth 1 -type f -name "*.md" ! -name ".*" \
+            ! -iname "README.md" ! -iname "AGENTS.md" ! -iname "CLAUDE.md" ! -iname "GEMINI.md"
+        )"
+
+        if [[ -z "${pending_changesets}" ]]; then
+          echo "No pending changesets. Skipping."
+          exit 0
+        fi
+
+        # This command will:
+        # 1) Consume/delete any changeset files currently in "$REPO_ROOT/.changeset"
+        # 2) Update the CHANGELOG.md file for the NPM package.
+        # 3) Bump the version in its package.json accordingly.
+        changeset version
+
+        new_version="$(package_version)"
+        echo "Updated version: ${new_version}"
+
+        if [[ "${old_version}" == "${new_version}" ]]; then
+          echo "No version changes. Skipping."
+          exit 0
+        fi
+
+        # Format the updated package files:
+        prettier --write "{{.PACKAGE_DIR}}"
+
+        # Update the Cargo workspace version, and the version of each internal crate in its dependencies:
+        scripts/tasks/publish/changesets/assert-workspace-versions.sh "${old_version}"
+
+        sed -i -E \
+          -e "/^\[workspace\.package\]$/,/^\[.+\]$/ s|^version = \"${old_version//./[.]}\"$|version = \"${new_version}\"|" \
+          -e "s|^([a-z0-9_]+ = \{ path = \"crates/[^\"]+\", version = )\"${old_version//./[.]}\"( })$|\1\"${new_version}\"\2|" \
+          Cargo.toml
+
+        scripts/tasks/publish/changesets/assert-workspace-versions.sh "${new_version}"
+
+        # Update the Cargo lock file:
+        cargo update --workspace
+
+        # Update other CHANGELOG files:
+        scripts/tasks/_utils/list-files.sh ":(glob)**/CHANGELOG.md" ":(exclude){{.PACKAGE_DIR}}/CHANGELOG.md" \
+          | xargs -0 -r -n 1 cp -v "{{.PACKAGE_DIR}}/CHANGELOG.md"
+
+        git -c "user.name=github-actions" -c "user.email=github-actions@users.noreply.github.com" \
+          stash push --include-untracked --message "applied changesets"
+
+        echo
+        echo "Source files are now updated with the new version, and stored in a 'git stash'."
+        echo "The calling CI workflow will now use this stash to create a PR if needed."
+        echo
