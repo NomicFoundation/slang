@@ -37,6 +37,10 @@ pub fn run(input: Input) -> Output {
         ir_sources,
     } = input;
 
+    // Every import is resolved through this `ImportResolver`, inside the measurement. Users pass
+    // their own, and theirs could have different costs, or affect later passes differently.
+    // This one only looks the project's remappings and sources up in memory, by a linear scan per
+    // import, its cost is part of the measurement too.
     phases::analyze(ir_sources, evm_target, ProjectImportResolver { project })
 }
 
