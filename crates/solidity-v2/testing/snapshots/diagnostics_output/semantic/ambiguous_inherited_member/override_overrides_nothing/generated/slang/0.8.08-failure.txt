@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/override-overrides-nothing] Error: The function has 'override' specified but does not override anything.
+    ╭─[input.sol:10:5]
+    │
+ 10 │     function f() external virtual override;
+    │     ───────────────────┬───────────────────  
+    │                        ╰───────────────────── Error occurred here.
+────╯
+
+[semantic/ambiguous-inherited-member] Error: Derived contract must override function 'f', which two or more base classes define with the same name and parameter types.
+    ╭─[input.sol:13:1]
+    │
+ 13 │ abstract contract C is A, I {}
+    │ ───────────────┬──────────────  
+    │                ╰──────────────── Error occurred here.
+────╯

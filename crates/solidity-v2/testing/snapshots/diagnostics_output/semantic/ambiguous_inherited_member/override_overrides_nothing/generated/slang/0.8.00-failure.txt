@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/override-overrides-nothing] Error: The function has 'override' specified but does not override anything.
+    ╭─[input.sol:10:5]
+    │
+ 10 │     function f() external virtual override;
+    │     ───────────────────┬───────────────────  
+    │                        ╰───────────────────── Error occurred here.
+────╯

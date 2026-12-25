@@ -1,0 +1,31 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[Warning 8429] Warning: Virtual modifiers are deprecated and scheduled for removal.
+   ╭─[input.sol:6:5]
+   │
+ 6 │ ╭─▶     modifier m() virtual {
+   ┆ ┆   
+ 8 │ ├─▶     }
+   │ │           
+   │ ╰─────────── Warning occurred here.
+───╯
+
+[Warning 8429] Warning: Virtual modifiers are deprecated and scheduled for removal.
+    ╭─[input.sol:12:5]
+    │
+ 12 │ ╭─▶     modifier m() virtual override {
+    ┆ ┆   
+ 14 │ ├─▶     }
+    │ │           
+    │ ╰─────────── Warning occurred here.
+────╯
+
+[TypeError 6480] Error: Derived contract must override modifier "m". Two or more base classes define modifier with same name.
+    ╭─[input.sol:17:1]
+    │
+ 17 │ contract C is A, B {}
+    │ ──────────┬──────────  
+    │           ╰──────────── Error occurred here.
+────╯

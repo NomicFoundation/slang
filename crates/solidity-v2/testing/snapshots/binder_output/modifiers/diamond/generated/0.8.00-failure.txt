@@ -1,5 +1,18 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
+Diagnostics:
+[semantic/ambiguous-inherited-member] Error: Derived contract must override modifier 'foo', which two or more base classes define with the same name.
+    ╭─[input.sol:15:1]
+    │
+ 15 │ ╭─▶ contract Test is B, A {
+    ┆ ┆   
+ 17 │ ├─▶ }
+    │ │       
+    │ ╰─────── Error occurred here.
+────╯
+
+------------------------------------------------------------------------
+
 Definitions (8):
 - Def: #1 ["Base" @ input.sol:3:10] (contract)
 - Def: #2 ["foo" @ input.sol:4:14] (modifier)

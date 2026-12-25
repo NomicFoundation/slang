@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 6480] Error: Derived contract must override function "f". Two or more base classes define function with same name and parameter types.
+    ╭─[input.sol:17:1]
+    │
+ 17 │ contract C is I, J, A {}
+    │ ────────────┬───────────  
+    │             ╰───────────── Error occurred here.
+────╯

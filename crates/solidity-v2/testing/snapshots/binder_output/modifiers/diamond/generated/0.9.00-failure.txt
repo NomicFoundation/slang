@@ -50,6 +50,15 @@ Diagnostics:
     │                          ────┬───  
     │                              ╰───── Error occurred here.
 ────╯
+[semantic/ambiguous-inherited-modifier] Error: Two or more base classes define modifier with the same name: 'foo'.
+    ╭─[input.sol:15:1]
+    │
+ 15 │ ╭─▶ contract Test is B, A {
+    ┆ ┆   
+ 17 │ ├─▶ }
+    │ │       
+    │ ╰─────── Error occurred here.
+────╯
 
 ------------------------------------------------------------------------
 

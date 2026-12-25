@@ -698,6 +698,28 @@ impl<'a> Overridable<'a> {
         }
     }
 
+    /// The overridable view of the member `definition_id`, or `None` for members
+    /// that don't take part in overriding.
+    pub(crate) fn of_definition(
+        binder: &'a Binder,
+        definition_id: NodeId,
+        in_interface: bool,
+    ) -> Option<Self> {
+        match binder.find_definition_by_id(definition_id)? {
+            Definition::Function(function) => Self::of_function(&function.ir_node, in_interface),
+            Definition::Modifier(modifier) => Some(Self::Modifier(&modifier.ir_node)),
+            Definition::StateVariable(state_variable)
+                if matches!(
+                    state_variable.ir_node.attributes.visibility,
+                    ir::StateVariableVisibility::Public
+                ) =>
+            {
+                Some(Self::StateVariable(&state_variable.ir_node))
+            }
+            _ => None,
+        }
+    }
+
     /// The overridable view of a function definition, for callers that hold
     /// one directly rather than a contract member. `None` for a constructor,
     /// which takes no part in overriding.

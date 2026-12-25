@@ -3387,6 +3387,329 @@ mod runner {
 mod semantic {
     use super::*;
 
+    mod ambiguous_inherited_member {
+        use super::*;
+
+        #[test]
+        fn both_override_paths_reach_unimplemented() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "both_override_paths_reach_unimplemented",
+            )
+        }
+
+        #[test]
+        fn calldata_and_memory_parameters() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "calldata_and_memory_parameters",
+            )
+        }
+
+        #[test]
+        fn common_intermediate_overrides_two_interfaces() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "common_intermediate_overrides_two_interfaces",
+            )
+        }
+
+        #[test]
+        fn diamond() -> Result<()> {
+            run("semantic/ambiguous_inherited_member", "diamond")
+        }
+
+        #[test]
+        fn different_parameters() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "different_parameters",
+            )
+        }
+
+        #[test]
+        fn fallback() -> Result<()> {
+            run("semantic/ambiguous_inherited_member", "fallback")
+        }
+
+        #[test]
+        fn fallback_and_receive() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "fallback_and_receive",
+            )
+        }
+
+        #[test]
+        fn fallback_overridden() -> Result<()> {
+            run("semantic/ambiguous_inherited_member", "fallback_overridden")
+        }
+
+        #[test]
+        fn interface_and_implementation() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "interface_and_implementation",
+            )
+        }
+
+        #[test]
+        fn interface_and_implementation_with_override() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "interface_and_implementation_with_override",
+            )
+        }
+
+        #[test]
+        fn interface_head() -> Result<()> {
+            run("semantic/ambiguous_inherited_member", "interface_head")
+        }
+
+        #[test]
+        fn intermediate_without_override() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "intermediate_without_override",
+            )
+        }
+
+        #[test]
+        fn overridden_member_overrides_nothing() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "overridden_member_overrides_nothing",
+            )
+        }
+
+        #[test]
+        fn override_overrides_nothing() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "override_overrides_nothing",
+            )
+        }
+
+        #[test]
+        fn override_path_bypasses_unimplemented() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "override_path_bypasses_unimplemented",
+            )
+        }
+
+        #[test]
+        fn override_path_reaches_base_of_unimplemented() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "override_path_reaches_base_of_unimplemented",
+            )
+        }
+
+        #[test]
+        fn override_through_intermediate() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "override_through_intermediate",
+            )
+        }
+
+        #[test]
+        fn own_overload_does_not_resolve() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "own_overload_does_not_resolve",
+            )
+        }
+
+        #[test]
+        fn own_public_state_variable() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "own_public_state_variable",
+            )
+        }
+
+        #[test]
+        fn private_functions() -> Result<()> {
+            run("semantic/ambiguous_inherited_member", "private_functions")
+        }
+
+        #[test]
+        fn public_state_variable() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "public_state_variable",
+            )
+        }
+
+        #[test]
+        fn public_state_variable_implements_interface() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "public_state_variable_implements_interface",
+            )
+        }
+
+        #[test]
+        fn receive() -> Result<()> {
+            run("semantic/ambiguous_inherited_member", "receive")
+        }
+
+        #[test]
+        fn shared_base_reached_twice() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "shared_base_reached_twice",
+            )
+        }
+
+        #[test]
+        fn single_base_inherits_ambiguity() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "single_base_inherits_ambiguity",
+            )
+        }
+
+        #[test]
+        fn single_base_inherits_override() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "single_base_inherits_override",
+            )
+        }
+
+        #[test]
+        fn three_definitions() -> Result<()> {
+            run("semantic/ambiguous_inherited_member", "three_definitions")
+        }
+
+        #[test]
+        fn three_members() -> Result<()> {
+            run("semantic/ambiguous_inherited_member", "three_members")
+        }
+
+        #[test]
+        fn triangle() -> Result<()> {
+            run("semantic/ambiguous_inherited_member", "triangle")
+        }
+
+        #[test]
+        fn triangle_unimplemented_top() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "triangle_unimplemented_top",
+            )
+        }
+
+        #[test]
+        fn two_bases() -> Result<()> {
+            run("semantic/ambiguous_inherited_member", "two_bases")
+        }
+
+        #[test]
+        fn two_overloads() -> Result<()> {
+            run("semantic/ambiguous_inherited_member", "two_overloads")
+        }
+
+        #[test]
+        fn unimplemented_in_both_bases() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "unimplemented_in_both_bases",
+            )
+        }
+
+        #[test]
+        fn unimplemented_override_of_unimplemented() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_member",
+                "unimplemented_override_of_unimplemented",
+            )
+        }
+    }
+
+    mod ambiguous_inherited_modifier {
+        use super::*;
+
+        #[test]
+        fn different_parameters() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_modifier",
+                "different_parameters",
+            )
+        }
+
+        #[test]
+        fn modifier_and_private_function() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_modifier",
+                "modifier_and_private_function",
+            )
+        }
+
+        #[test]
+        fn shared_base_reached_twice() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_modifier",
+                "shared_base_reached_twice",
+            )
+        }
+
+        #[test]
+        fn single_base_inherits_ambiguity() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_modifier",
+                "single_base_inherits_ambiguity",
+            )
+        }
+
+        #[test]
+        fn three_bases() -> Result<()> {
+            run("semantic/ambiguous_inherited_modifier", "three_bases")
+        }
+
+        #[test]
+        fn triangle() -> Result<()> {
+            run("semantic/ambiguous_inherited_modifier", "triangle")
+        }
+
+        #[test]
+        fn triangle_unimplemented_top() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_modifier",
+                "triangle_unimplemented_top",
+            )
+        }
+
+        #[test]
+        fn triangle_without_specifiers() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_modifier",
+                "triangle_without_specifiers",
+            )
+        }
+
+        #[test]
+        fn two_bases() -> Result<()> {
+            run("semantic/ambiguous_inherited_modifier", "two_bases")
+        }
+
+        #[test]
+        fn two_paths() -> Result<()> {
+            run("semantic/ambiguous_inherited_modifier", "two_paths")
+        }
+
+        #[test]
+        fn unimplemented_function_in_base() -> Result<()> {
+            run(
+                "semantic/ambiguous_inherited_modifier",
+                "unimplemented_function_in_base",
+            )
+        }
+    }
+
     mod assembly_constants {
         use super::*;
 

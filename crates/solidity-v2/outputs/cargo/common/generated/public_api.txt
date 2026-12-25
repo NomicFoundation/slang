@@ -184,6 +184,8 @@ pub trait slang_solidity_v2_common::collections::DefaultWithCapacity
 pub fn slang_solidity_v2_common::collections::DefaultWithCapacity::default_with_capacity(usize) -> Self
 impl<K, V> slang_solidity_v2_common::collections::DefaultWithCapacity for slang_solidity_v2_common::collections::Map<K, V>
 pub fn slang_solidity_v2_common::collections::Map<K, V>::default_with_capacity(usize) -> Self
+impl<K, V> slang_solidity_v2_common::collections::DefaultWithCapacity for slang_solidity_v2_common::collections::OrderedMap<K, V>
+pub fn slang_solidity_v2_common::collections::OrderedMap<K, V>::default_with_capacity(usize) -> Self
 impl<T> slang_solidity_v2_common::collections::DefaultWithCapacity for slang_solidity_v2_common::collections::Set<T>
 pub fn slang_solidity_v2_common::collections::Set<T>::default_with_capacity(usize) -> Self
 pub type slang_solidity_v2_common::collections::DeterministicState = core::hash::BuildHasherDefault<rustc_hash::FxHasher>
@@ -936,6 +938,8 @@ impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics
 impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
 pub enum slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::AmbiguousInheritedMember(slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::AmbiguousInheritedModifier(slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::BaseConstructorCallWithoutParentheses(slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::BytecodeDependencyValidatorExhausted(slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::CyclicBytecodeDependency(slang_solidity_v2_common::diagnostics::kinds::semantic::CyclicBytecodeDependency)
@@ -986,6 +990,10 @@ pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosti
 impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
@@ -1125,6 +1133,47 @@ impl core::marker::Copy for slang_solidity_v2_common::diagnostics::kinds::semant
 impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::UnsupportedReferenceKind
 impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::UnsupportedReferenceKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::UnsupportedReferenceKind::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember::kind: slang_solidity_v2_common::diagnostics::kinds::semantic::OverridableKind
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember::name: alloc::string::String
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier::name: alloc::string::String
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses
@@ -5522,6 +5571,10 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolutio
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotFunction) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotLibrary> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotLibrary) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::BytecodeDependencyValidatorExhausted> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
@@ -6134,6 +6187,14 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotLibrary::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotLibrary::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::resolution::UsingClauseNotLibrary::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedMember::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::AmbiguousInheritedModifier::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::BaseConstructorCallWithoutParentheses::message(&self) -> alloc::string::String

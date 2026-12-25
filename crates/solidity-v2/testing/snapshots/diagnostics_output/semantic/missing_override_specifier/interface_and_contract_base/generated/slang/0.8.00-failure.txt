@@ -1,6 +1,6 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
-Diagnostics: 2
+Diagnostics: 3
 
 [semantic/missing-override-specifier] Error: Overriding function is missing 'override' specifier.
    ╭─[input.sol:9:5]
@@ -9,6 +9,14 @@ Diagnostics: 2
    │     ─────────────────┬─────────────────  
    │                      ╰─────────────────── Error occurred here.
 ───╯
+
+[semantic/ambiguous-inherited-member] Error: Derived contract must override function 'foo', which two or more base classes define with the same name and parameter types.
+    ╭─[input.sol:14:1]
+    │
+ 14 │ contract Ext is IExt, Base {}
+    │ ──────────────┬──────────────  
+    │               ╰──────────────── Error occurred here.
+────╯
 
 [semantic/missing-override-specifier] Error: Overriding function is missing 'override' specifier.
     ╭─[input.sol:20:5]
