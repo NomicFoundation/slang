@@ -3,9 +3,9 @@
 Diagnostics: 1
 
 [DeclarationError 7920] Error: Identifier not found or not unique.
-    ╭─[input.sol:10:34]
+    ╭─[input.sol:14:34]
     │
- 10 │     function g() public override(f) {}
+ 14 │     function g() public override(f) {}
     │                                  ┬  
     │                                  ╰── Error occurred here.
 ────╯

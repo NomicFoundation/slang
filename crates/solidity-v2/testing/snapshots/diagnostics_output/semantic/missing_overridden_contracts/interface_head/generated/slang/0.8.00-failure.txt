@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/missing-overridden-contracts] Error: The function needs to specify overridden contracts 'A', 'B'.
+    ╭─[input.sol:17:5]
+    │
+ 17 │     function f() external override returns (uint256);
+    │     ────────────────────────┬────────────────────────  
+    │                             ╰────────────────────────── Error occurred here.
+────╯
+
+[semantic/missing-overridden-contracts] Error: The function needs to specify overridden contract 'A'.
+    ╭─[input.sol:18:5]
+    │
+ 18 │     function g() external override(B) returns (uint256);
+    │     ──────────────────────────┬─────────────────────────  
+    │                               ╰─────────────────────────── Error occurred here.
+────╯

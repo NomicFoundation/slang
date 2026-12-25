@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity *;
 
-contract X {
+interface I {
+    function testvar() external view returns (int);
+}
+
+contract X is I {
     int public override override testvar;
 }

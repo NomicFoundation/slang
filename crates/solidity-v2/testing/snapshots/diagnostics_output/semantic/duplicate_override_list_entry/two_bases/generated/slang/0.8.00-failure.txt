@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/duplicate-override-list-entry] Error: Duplicate contract 'A' found in override list of 'f'.
+    ╭─[input.sol:14:40]
+    │
+ 14 │     function f() public override(A, B, A) {}
+    │                                        ┬  
+    │                                        ╰── Error occurred here.
+────╯

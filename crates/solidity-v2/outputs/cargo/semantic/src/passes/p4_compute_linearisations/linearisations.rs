@@ -109,8 +109,6 @@ fn linearise_functions(
             continue;
         }
         kept.push(*candidate);
-        // TODO(validation): if overriding multiple ancestors, the function needs to
-        // specify the bases in a specifier
     }
     kept.into_iter()
         .filter_map(|slot| match slot {

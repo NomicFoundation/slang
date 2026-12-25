@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 2353] Error: Invalid contract specified in override list: "Base".
+    ╭─[input.sol:23:32]
+    │
+ 23 │     function foo() public view override(IBase, Base, T) {}
+    │                                ────────────┬───────────  
+    │                                            ╰───────────── Error occurred here.
+────╯

@@ -1,6 +1,6 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
-Diagnostics: 1
+Diagnostics: 2
 
 [semantic/overriding-non-virtual-member] Error: Trying to override non-virtual function. Did you forget to add 'virtual'?
    ╭─[input.sol:9:5]
@@ -9,3 +9,11 @@ Diagnostics: 1
    │     ───────────────┬───────────────  
    │                    ╰───────────────── Error occurred here.
 ───╯
+
+[semantic/missing-overridden-contracts] Error: The function needs to specify overridden contracts 'Base', 'Root'.
+    ╭─[input.sol:20:5]
+    │
+ 20 │     function foo() public override {}
+    │     ───────────────┬───────────────  
+    │                    ╰───────────────── Error occurred here.
+────╯

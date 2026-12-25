@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 4327] Error: Function needs to specify overridden contracts "I" and "J".
+    ╭─[input.sol:15:5]
+    │
+ 15 │     function f() external {}
+    │     ────────────┬───────────  
+    │                 ╰───────────── Error occurred here.
+────╯

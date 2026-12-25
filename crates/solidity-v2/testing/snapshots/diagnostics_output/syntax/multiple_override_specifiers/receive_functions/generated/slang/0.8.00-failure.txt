@@ -3,9 +3,9 @@
 Diagnostics: 1
 
 [syntax/multiple-override-specifiers] Error: Only a single override specifier can be provided.
-   ╭─[input.sol:5:41]
+   ╭─[input.sol:9:41]
    │
- 5 │     receive() external payable override override {}
+ 9 │     receive() external payable override override {}
    │                                         ────┬───  
    │                                             ╰───── Error occurred here.
 ───╯

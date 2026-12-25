@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[TypeError 4327] Error: Function needs to specify overridden contracts "A" and "B".
+    ╭─[input.sol:17:27]
+    │
+ 17 │     function f() external override returns (uint256);
+    │                           ────┬───  
+    │                               ╰───── Error occurred here.
+────╯
+
+[TypeError 4327] Error: Function needs to specify overridden contract "A".
+    ╭─[input.sol:18:27]
+    │
+ 18 │     function g() external override(B) returns (uint256);
+    │                           ─────┬─────  
+    │                                ╰─────── Error occurred here.
+────╯

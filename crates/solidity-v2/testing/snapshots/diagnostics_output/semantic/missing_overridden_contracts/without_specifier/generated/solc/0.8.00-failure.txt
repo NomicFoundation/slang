@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[TypeError 9456] Error: Overriding function is missing "override" specifier.
+    ╭─[input.sol:15:5]
+    │
+ 15 │     function f() external {}
+    │     ────────────┬───────────  
+    │                 ╰───────────── Error occurred here.
+────╯
+
+[TypeError 9456] Error: Overriding function is missing "override" specifier.
+    ╭─[input.sol:15:5]
+    │
+ 15 │     function f() external {}
+    │     ────────────┬───────────  
+    │                 ╰───────────── Error occurred here.
+────╯
+
+[TypeError 4327] Error: Function needs to specify overridden contracts "I" and "J".
+    ╭─[input.sol:15:5]
+    │
+ 15 │     function f() external {}
+    │     ────────────┬───────────  
+    │                 ╰───────────── Error occurred here.
+────╯

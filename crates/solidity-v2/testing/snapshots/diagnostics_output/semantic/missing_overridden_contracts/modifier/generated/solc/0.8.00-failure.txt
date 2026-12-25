@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 4327] Error: Modifier needs to specify overridden contracts "A" and "B".
+    ╭─[input.sol:18:18]
+    │
+ 18 │     modifier m() override {
+    │                  ────┬───  
+    │                      ╰───── Error occurred here.
+────╯

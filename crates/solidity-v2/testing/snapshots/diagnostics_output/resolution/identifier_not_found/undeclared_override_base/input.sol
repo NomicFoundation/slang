@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity *;
 
-contract C {
+contract A {
+    function f() public virtual {}
+}
+
+contract C is A {
     function f() public override(X) {}
 }

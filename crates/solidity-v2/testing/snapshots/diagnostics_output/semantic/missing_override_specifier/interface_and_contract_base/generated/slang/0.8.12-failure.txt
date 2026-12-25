@@ -1,6 +1,14 @@
 # This file is generated automatically by infrastructure scripts. Please don't edit by hand.
 
-Diagnostics: 1
+Diagnostics: 2
+
+[semantic/missing-overridden-contracts] Error: The function needs to specify overridden contracts 'Base', 'IBase'.
+    ╭─[input.sol:20:5]
+    │
+ 20 │     function foo() public view {}
+    │     ─────────────┬─────────────  
+    │                  ╰─────────────── Error occurred here.
+────╯
 
 [semantic/missing-override-specifier] Error: Overriding function is missing 'override' specifier.
     ╭─[input.sol:20:5]

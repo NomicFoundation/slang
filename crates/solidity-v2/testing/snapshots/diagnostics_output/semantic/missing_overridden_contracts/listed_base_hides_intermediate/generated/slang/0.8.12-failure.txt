@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/missing-overridden-contracts] Error: The function needs to specify overridden contract 'Base'.
+    ╭─[input.sol:19:5]
+    │
+ 19 │     function foo() public view override(IBase) {}
+    │     ─────────────────────┬─────────────────────  
+    │                          ╰─────────────────────── Error occurred here.
+────╯

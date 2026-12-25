@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 4327] Error: Public state variable needs to specify overridden contracts "A" and "B".
+    ╭─[input.sol:18:20]
+    │
+ 18 │     uint256 public override f;
+    │                    ────┬───  
+    │                        ╰───── Error occurred here.
+────╯

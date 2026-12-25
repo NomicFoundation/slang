@@ -3,9 +3,9 @@
 Diagnostics: 1
 
 [resolution/identifier-not-found] Error: Identifier not found.
-   ╭─[input.sol:5:34]
+   ╭─[input.sol:9:34]
    │
- 5 │     function f() public override(X) {}
+ 9 │     function f() public override(X) {}
    │                                  ┬  
    │                                  ╰── Error occurred here.
 ───╯

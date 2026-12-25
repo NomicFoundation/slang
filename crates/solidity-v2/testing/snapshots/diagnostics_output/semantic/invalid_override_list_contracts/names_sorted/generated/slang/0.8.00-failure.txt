@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/invalid-override-list-contracts] Error: Invalid contracts 'Y', 'Z' specified in override list.
+    ╭─[input.sol:14:5]
+    │
+ 14 │     function f() public override(Z, A, Y) {}
+    │     ───────────────────┬──────────────────  
+    │                        ╰──────────────────── Error occurred here.
+────╯

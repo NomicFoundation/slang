@@ -1,12 +1,17 @@
-//! The override check. Validates each member of a contract or interface
-//! against the inherited members it overrides.
+//! The override check. Validates each member of a contract, interface or
+//! library against the inherited members it overrides, and against the
+//! contracts its `override` specifier lists.
+
+use std::ops::Range;
 
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::semantic::{
+    DuplicateOverrideListEntry, InvalidOverrideListContracts, MissingOverriddenContracts,
     MissingOverrideSpecifier, OverrideChangesModifierSignature, OverrideChangesStateMutability,
-    OverrideParameterLocationDiffers, OverrideReturnLocationDiffers, OverrideReturnTypesDiffer,
-    OverrideVisibilityDiffers, OverridingNonVirtualMember, OverridingPublicStateVariable,
-    PublicStateVariableOverridesNonExternal, StateMutability, UnimplementedOverrideOfImplemented,
+    OverrideOverridesNothing, OverrideParameterLocationDiffers, OverrideReturnLocationDiffers,
+    OverrideReturnTypesDiffer, OverrideVisibilityDiffers, OverridingNonVirtualMember,
+    OverridingPublicStateVariable, PublicStateVariableOverridesNonExternal, StateMutability,
+    UnimplementedOverrideOfImplemented,
 };
 use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_common::versions::LanguageVersion;
@@ -35,39 +40,41 @@ impl<'a> HierarchyChecker<'a> {
     }
 
     /// Checks the members of this type against the inherited members they
-    /// override.
+    /// override, and against the contracts their `override` specifiers list.
     pub(super) fn check_overrides(&mut self) {
-        let Some(bases) = direct_bases(self.binder, self.definition_id) else {
-            return;
-        };
+        // A library has no bases, but its members can still have a specifier.
+        let bases = direct_bases(self.binder, self.definition_id).unwrap_or_default();
         for overriding in Overridable::members_of(self.binder, self.definition_id) {
             // From 0.9.0 a modifier cannot be overridden at all:
             if overriding.is_modifier() && self.binder.language_version() >= LanguageVersion::V0_9_0
             {
                 continue;
             }
-            let Some(candidates) = self.overridables_by_name.get(&overriding.name()) else {
-                continue;
-            };
-            let mut overridden: SmallVec<[Overridable<'a>; 2]> = SmallVec::new();
-            for base_id in bases {
-                // A definition reached through two direct bases is checked once.
-                for member in self.find_overridden_members(&overriding, candidates, *base_id) {
-                    if !overridden
-                        .iter()
-                        .any(|known| known.node_id() == member.node_id())
+            let mut overridden = OverridablesWithOwner::new();
+            if let Some(candidates) = self.overridables_by_name.get(&overriding.name()) {
+                for base_id in bases {
+                    // A definition reached through two direct bases is checked once.
+                    for (owner, member) in
+                        self.find_overridden_members(&overriding, candidates, *base_id)
                     {
-                        overridden.push(member);
+                        if !overridden
+                            .iter()
+                            .any(|(_, known)| known.node_id() == member.node_id())
+                        {
+                            overridden.push((owner, member));
+                        }
                     }
                 }
             }
-            for member in &overridden {
+            for (_, member) in &overridden {
                 self.check_override(&overriding, member);
             }
+            self.check_override_list(&overriding, &overridden);
         }
     }
 
-    /// Finds the members `overriding` overrides through the direct base `start_base_id`.
+    /// Finds the members `overriding` overrides through the direct base `start_base_id`,
+    /// each with the base declaring it.
     /// It walks up from `start_base_id` and visits bases in the order they are listed.
     /// A path stops at the first type that declares such a member, which hides
     /// the ones further up.
@@ -76,7 +83,7 @@ impl<'a> HierarchyChecker<'a> {
         overriding: &Overridable<'a>,
         candidates: &OverridablesWithOwner<'a>,
         start_base_id: NodeId,
-    ) -> SmallVec<[Overridable<'a>; 2]> {
+    ) -> OverridablesWithOwner<'a> {
         // Before 0.8.12 a member only overrides the first nearest definition
         // in each direct base. Modifiers keep that rule until 0.9.0, where
         // they can no longer be overridden.
@@ -96,8 +103,8 @@ impl<'a> HierarchyChecker<'a> {
             let declared = candidates.iter().find(|(owner, candidate)| {
                 *owner == base_id && overriding.overrides(self.binder, self.types, candidate)
             });
-            if let Some((_, candidate)) = declared {
-                overridden.push(*candidate);
+            if let Some(declared) = declared {
+                overridden.push(*declared);
                 if first_only {
                     break;
                 }
@@ -244,12 +251,145 @@ impl<'a> HierarchyChecker<'a> {
         }
     }
 
+    /// Checks the contracts the `override` specifier of `overriding` lists
+    /// against the bases declaring the members it overrides.
+    fn check_override_list(
+        &mut self,
+        overriding: &Overridable<'a>,
+        overridden: &OverridablesWithOwner<'a>,
+    ) {
+        let specifier = overriding.override_specifier();
+        // Without a list, a member that overrides at most one member has
+        // nothing to check.
+        if specifier.is_none() && overridden.len() <= 1 {
+            return;
+        }
+        let mut listed: SmallVec<[NodeId; 2]> = SmallVec::new();
+        for path in specifier.into_iter().flat_map(|paths| paths.iter()) {
+            // An entry that names no contract or interface is reported where
+            // it is resolved.
+            let Some(contract_id) = self.listed_contract(path) else {
+                continue;
+            };
+            if listed.contains(&contract_id) {
+                let range = path[0].range.start..path[path.len() - 1].range.end;
+                self.report_at(
+                    overriding,
+                    range,
+                    DuplicateOverrideListEntry {
+                        contract: path
+                            .iter()
+                            .map(|identifier| identifier.unparse())
+                            .collect::<Vec<_>>()
+                            .join("."),
+                        member: member_name(overriding).to_owned(),
+                    },
+                );
+            } else {
+                listed.push(contract_id);
+            }
+        }
+
+        if specifier.is_some() && overridden.is_empty() {
+            self.report(
+                overriding,
+                OverrideOverridesNothing {
+                    kind: overriding.kind(),
+                },
+            );
+        }
+
+        // Members of a single base can be overridden without listing it. Each
+        // base declares at most one overridden member.
+        if overridden.len() > 1 {
+            let missing = self.contract_names(
+                overridden
+                    .iter()
+                    .map(|(owner, _)| *owner)
+                    .filter(|owner| !listed.contains(owner)),
+            );
+            if !missing.is_empty() {
+                self.report(
+                    overriding,
+                    MissingOverriddenContracts {
+                        kind: overriding.kind(),
+                        contracts: missing,
+                    },
+                );
+            }
+        }
+
+        let invalid = self.contract_names(
+            listed
+                .iter()
+                .copied()
+                .filter(|contract_id| !overridden.iter().any(|(owner, _)| owner == contract_id)),
+        );
+        if !invalid.is_empty() {
+            self.report(
+                overriding,
+                InvalidOverrideListContracts { contracts: invalid },
+            );
+        }
+    }
+
+    /// The contract or interface an override list entry names. `None` for an
+    /// entry that names anything else. `p3` rejects such an entry and leaves
+    /// it unresolved.
+    fn listed_contract(&self, path: &ir::IdentifierPath) -> Option<NodeId> {
+        let reference = self
+            .binder
+            .find_reference_by_identifier_node_id(path.last()?.id())?;
+        self.binder
+            .follow_symbol_aliases(reference.resolution.clone())
+            .as_definition_id()
+    }
+
+    /// The names of the contracts `contract_ids`, sorted.
+    fn contract_names(&self, contract_ids: impl Iterator<Item = NodeId>) -> Vec<String> {
+        let mut names: Vec<String> = contract_ids
+            .map(|contract_id| {
+                self.binder
+                    .find_definition_by_id(contract_id)
+                    .expect("a contract is a registered definition")
+                    .identifier()
+                    .unparse()
+                    .to_owned()
+            })
+            .collect();
+        names.sort_unstable();
+        names
+    }
+
     fn report(&mut self, member: &Overridable<'_>, kind: impl Into<DiagnosticKind>) {
+        self.report_at(member, member.range(), kind);
+    }
+
+    fn report_at(
+        &mut self,
+        member: &Overridable<'_>,
+        range: Range<usize>,
+        kind: impl Into<DiagnosticKind>,
+    ) {
         let file_id = self
             .file_node_mapper
             .file_id_from_node_id(member.node_id())
             .to_owned();
-        self.diagnostics.push(file_id, member.range(), kind);
+        self.diagnostics.push(file_id, range, kind);
+    }
+}
+
+/// The name of `member`, or the keyword of a fallback or receive.
+fn member_name<'a>(member: &Overridable<'a>) -> &'a str {
+    if let Some(name) = member.name() {
+        return name;
+    }
+    match member.function_kind() {
+        ir::FunctionKind::Fallback => "fallback",
+        ir::FunctionKind::Receive => "receive",
+        ir::FunctionKind::Regular | ir::FunctionKind::Constructor => {
+            unreachable!("only a fallback or receive has no name")
+        }
     }
 }
 

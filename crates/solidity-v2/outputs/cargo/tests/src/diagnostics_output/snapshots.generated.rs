@@ -4606,6 +4606,128 @@ mod semantic {
         }
     }
 
+    mod duplicate_override_list_entry {
+        use super::*;
+
+        #[test]
+        fn fallback() -> Result<()> {
+            run("semantic/duplicate_override_list_entry", "fallback")
+        }
+
+        #[test]
+        fn modifier() -> Result<()> {
+            run("semantic/duplicate_override_list_entry", "modifier")
+        }
+
+        #[test]
+        fn not_overridden() -> Result<()> {
+            run("semantic/duplicate_override_list_entry", "not_overridden")
+        }
+
+        #[test]
+        fn public_state_variable() -> Result<()> {
+            run(
+                "semantic/duplicate_override_list_entry",
+                "public_state_variable",
+            )
+        }
+
+        #[test]
+        fn qualified_path() -> Result<()> {
+            run("semantic/duplicate_override_list_entry", "qualified_path")
+        }
+
+        #[test]
+        fn receive() -> Result<()> {
+            run("semantic/duplicate_override_list_entry", "receive")
+        }
+
+        #[test]
+        fn repeated_more_than_once() -> Result<()> {
+            run(
+                "semantic/duplicate_override_list_entry",
+                "repeated_more_than_once",
+            )
+        }
+
+        #[test]
+        fn single_base() -> Result<()> {
+            run("semantic/duplicate_override_list_entry", "single_base")
+        }
+
+        #[test]
+        fn two_bases() -> Result<()> {
+            run("semantic/duplicate_override_list_entry", "two_bases")
+        }
+    }
+
+    mod invalid_override_list_contracts {
+        use super::*;
+
+        #[test]
+        fn base_without_member() -> Result<()> {
+            run(
+                "semantic/invalid_override_list_contracts",
+                "base_without_member",
+            )
+        }
+
+        #[test]
+        fn correct_choice_for_base_function() -> Result<()> {
+            run(
+                "semantic/invalid_override_list_contracts",
+                "correct_choice_for_base_function",
+            )
+        }
+
+        #[test]
+        fn missing_and_invalid() -> Result<()> {
+            run(
+                "semantic/invalid_override_list_contracts",
+                "missing_and_invalid",
+            )
+        }
+
+        #[test]
+        fn modifier() -> Result<()> {
+            run("semantic/invalid_override_list_contracts", "modifier")
+        }
+
+        #[test]
+        fn names_sorted() -> Result<()> {
+            run("semantic/invalid_override_list_contracts", "names_sorted")
+        }
+
+        #[test]
+        fn not_a_base() -> Result<()> {
+            run("semantic/invalid_override_list_contracts", "not_a_base")
+        }
+
+        #[test]
+        fn only_other_base_listed() -> Result<()> {
+            run(
+                "semantic/invalid_override_list_contracts",
+                "only_other_base_listed",
+            )
+        }
+
+        #[test]
+        fn public_state_variable() -> Result<()> {
+            run(
+                "semantic/invalid_override_list_contracts",
+                "public_state_variable",
+            )
+        }
+
+        #[test]
+        fn shadowed_ancestor() -> Result<()> {
+            run(
+                "semantic/invalid_override_list_contracts",
+                "shadowed_ancestor",
+            )
+        }
+    }
+
     mod linearisation_impossible {
         use super::*;
 
@@ -4617,6 +4739,82 @@ mod semantic {
         #[test]
         fn interface() -> Result<()> {
             run("semantic/linearisation_impossible", "interface")
+        }
+    }
+
+    mod missing_overridden_contracts {
+        use super::*;
+
+        #[test]
+        fn all_listed() -> Result<()> {
+            run("semantic/missing_overridden_contracts", "all_listed")
+        }
+
+        #[test]
+        fn bare_override() -> Result<()> {
+            run("semantic/missing_overridden_contracts", "bare_override")
+        }
+
+        #[test]
+        fn fallback() -> Result<()> {
+            run("semantic/missing_overridden_contracts", "fallback")
+        }
+
+        #[test]
+        fn interface_head() -> Result<()> {
+            run("semantic/missing_overridden_contracts", "interface_head")
+        }
+
+        #[test]
+        fn listed_base_hides_intermediate() -> Result<()> {
+            run(
+                "semantic/missing_overridden_contracts",
+                "listed_base_hides_intermediate",
+            )
+        }
+
+        #[test]
+        fn modifier() -> Result<()> {
+            run("semantic/missing_overridden_contracts", "modifier")
+        }
+
+        #[test]
+        fn modifier_all_listed() -> Result<()> {
+            run(
+                "semantic/missing_overridden_contracts",
+                "modifier_all_listed",
+            )
+        }
+
+        #[test]
+        fn one_listed() -> Result<()> {
+            run("semantic/missing_overridden_contracts", "one_listed")
+        }
+
+        #[test]
+        fn public_state_variable() -> Result<()> {
+            run(
+                "semantic/missing_overridden_contracts",
+                "public_state_variable",
+            )
+        }
+
+        #[test]
+        fn shared_base_reached_twice() -> Result<()> {
+            run(
+                "semantic/missing_overridden_contracts",
+                "shared_base_reached_twice",
+            )
+        }
+
+        #[test]
+        fn two_paths_listed() -> Result<()> {
+            run("semantic/missing_overridden_contracts", "two_paths_listed")
+        }
+
+        #[test]
+        fn without_specifier() -> Result<()> {
+            run("semantic/missing_overridden_contracts", "without_specifier")
         }
     }
 
@@ -4725,6 +4923,67 @@ mod semantic {
                 "semantic/override_changes_state_mutability",
                 "view_to_nonpayable",
             )
+        }
+    }
+
+    mod override_overrides_nothing {
+        use super::*;
+
+        #[test]
+        fn bases_without_member() -> Result<()> {
+            run(
+                "semantic/override_overrides_nothing",
+                "bases_without_member",
+            )
+        }
+
+        #[test]
+        fn different_parameters() -> Result<()> {
+            run(
+                "semantic/override_overrides_nothing",
+                "different_parameters",
+            )
+        }
+
+        #[test]
+        fn fallback_over_receive() -> Result<()> {
+            run(
+                "semantic/override_overrides_nothing",
+                "fallback_over_receive",
+            )
+        }
+
+        #[test]
+        fn interface_function() -> Result<()> {
+            run("semantic/override_overrides_nothing", "interface_function")
+        }
+
+        #[test]
+        fn library_function() -> Result<()> {
+            run("semantic/override_overrides_nothing", "library_function")
+        }
+
+        #[test]
+        fn modifier() -> Result<()> {
+            run("semantic/override_overrides_nothing", "modifier")
+        }
+
+        #[test]
+        fn no_bases() -> Result<()> {
+            run("semantic/override_overrides_nothing", "no_bases")
+        }
+
+        #[test]
+        fn public_state_variable() -> Result<()> {
+            run(
+                "semantic/override_overrides_nothing",
+                "public_state_variable",
+            )
+        }
+
+        #[test]
+        fn with_list() -> Result<()> {
+            run("semantic/override_overrides_nothing", "with_list")
         }
     }
 

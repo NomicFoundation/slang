@@ -662,7 +662,7 @@ pub(crate) enum Overridable<'a> {
 }
 
 impl<'a> Overridable<'a> {
-    /// The overridable members of the contract or interface `type_id`.
+    /// The overridable members of the contract, interface or library `type_id`.
     pub(crate) fn members_of(
         binder: &'a Binder,
         type_id: NodeId,
@@ -670,7 +670,8 @@ impl<'a> Overridable<'a> {
         let (members, in_interface) = match binder.find_definition_by_id(type_id) {
             Some(Definition::Contract(contract)) => (&contract.ir_node.members[..], false),
             Some(Definition::Interface(interface)) => (&interface.ir_node.members[..], true),
-            _ => unreachable!("a type with bases is a contract or an interface"),
+            Some(Definition::Library(library)) => (&library.ir_node.members[..], false),
+            _ => unreachable!("type should be a contract, interface or library"),
         };
         members
             .iter()
@@ -811,11 +812,16 @@ impl<'a> Overridable<'a> {
     }
 
     pub(crate) fn has_override_specifier(&self) -> bool {
+        self.override_specifier().is_some()
+    }
+
+    /// The contracts the `override` specifier lists, or `None` without one.
+    pub(crate) fn override_specifier(&self) -> Option<&'a ir::OverridePaths> {
         match self {
-            Self::Function { definition, .. } => definition.attributes.override_specifier.is_some(),
-            Self::Modifier(definition) => definition.attributes.override_specifier.is_some(),
+            Self::Function { definition, .. } => definition.attributes.override_specifier.as_ref(),
+            Self::Modifier(definition) => definition.attributes.override_specifier.as_ref(),
             Self::StateVariable(state_variable) => {
-                state_variable.attributes.override_specifier.is_some()
+                state_variable.attributes.override_specifier.as_ref()
             }
         }
     }

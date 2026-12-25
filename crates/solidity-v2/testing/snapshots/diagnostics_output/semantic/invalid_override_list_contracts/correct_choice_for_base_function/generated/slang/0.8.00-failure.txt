@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/invalid-override-list-contracts] Error: Invalid contract 'Base' specified in override list.
+    ╭─[input.sol:23:5]
+    │
+ 23 │     function foo() public view override(IBase, Base, T) {}
+    │     ──────────────────────────┬─────────────────────────  
+    │                               ╰─────────────────────────── Error occurred here.
+────╯
