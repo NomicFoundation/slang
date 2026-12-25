@@ -948,6 +948,8 @@ pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKi
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::LinearisationImpossible(slang_solidity_v2_common::diagnostics::kinds::semantic::LinearisationImpossible)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::MissingOverriddenContracts(slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverriddenContracts)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::MissingOverrideSpecifier(slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::ModifierOverridesFunction(slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction)
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::ModifierRedefined(slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::OverrideChangesModifierSignature(slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::OverrideChangesStateMutability(slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesStateMutability)
 pub slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::OverrideOverridesNothing(slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideOverridesNothing)
@@ -1008,6 +1010,10 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic:
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverriddenContracts) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesStateMutability> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
@@ -1355,6 +1361,45 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined
+pub slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined::name: alloc::string::String
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined> for slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::SemanticDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature
@@ -2017,6 +2062,7 @@ pub slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnostic
 pub slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind::NamedFunctionTypeReturnParameter(slang_solidity_v2_common::diagnostics::kinds::structure::NamedFunctionTypeReturnParameter)
 pub slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind::NestedUncheckedBlock(slang_solidity_v2_common::diagnostics::kinds::structure::NestedUncheckedBlock)
 pub slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind::NonAbstractContractInternalConstructor(slang_solidity_v2_common::diagnostics::kinds::structure::NonAbstractContractInternalConstructor)
+pub slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind::OverrideOnNonPublicStateVariable(slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable)
 pub slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind::PayableInternalOrPrivateFunction(slang_solidity_v2_common::diagnostics::kinds::structure::PayableInternalOrPrivateFunction)
 pub slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind::PlaceholderInUncheckedBlock(slang_solidity_v2_common::diagnostics::kinds::structure::PlaceholderInUncheckedBlock)
 pub slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind::RedefinedBuiltInError(slang_solidity_v2_common::diagnostics::kinds::structure::RedefinedBuiltInError)
@@ -2138,6 +2184,8 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::structure::NestedUncheckedBlock) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure::NonAbstractContractInternalConstructor> for slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::structure::NonAbstractContractInternalConstructor) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable> for slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure::PayableInternalOrPrivateFunction> for slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::structure::PayableInternalOrPrivateFunction) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure::PlaceholderInUncheckedBlock> for slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind
@@ -3108,6 +3156,25 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::NonAbstractContractInternalConstructor::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::NonAbstractContractInternalConstructor::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::NonAbstractContractInternalConstructor::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+pub struct slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable
+impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable
+impl core::cmp::Eq for slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable
+impl core::cmp::PartialEq for slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable::eq(&self, &slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable) -> bool
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable> for slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::structure::StructureDiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable) -> Self
+impl core::fmt::Debug for slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+impl core::marker::StructuralPartialEq for slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable
+impl serde_core::ser::Serialize for slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable::serialize<__S>(&self, __S) -> core::result::Result<<__S as serde_core::ser::Serializer>::Ok, <__S as serde_core::ser::Serializer>::Error> where __S: serde_core::ser::Serializer
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 pub struct slang_solidity_v2_common::diagnostics::kinds::structure::PayableInternalOrPrivateFunction
 impl core::clone::Clone for slang_solidity_v2_common::diagnostics::kinds::structure::PayableInternalOrPrivateFunction
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::PayableInternalOrPrivateFunction::clone(&self) -> slang_solidity_v2_common::diagnostics::kinds::structure::PayableInternalOrPrivateFunction
@@ -5479,6 +5546,10 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic:
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverriddenContracts) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesStateMutability> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
@@ -5639,6 +5710,8 @@ impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::structure::NestedUncheckedBlock) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure::NonAbstractContractInternalConstructor> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::structure::NonAbstractContractInternalConstructor) -> Self
+impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
+pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure::PayableInternalOrPrivateFunction> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
 pub fn slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind::from(slang_solidity_v2_common::diagnostics::kinds::structure::PayableInternalOrPrivateFunction) -> Self
 impl core::convert::From<slang_solidity_v2_common::diagnostics::kinds::structure::PlaceholderInUncheckedBlock> for slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind
@@ -6109,6 +6182,14 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::MissingOverrideSpecifier::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierOverridesFunction::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::ModifierRedefined::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::semantic::OverrideChangesModifierSignature::message(&self) -> alloc::string::String
@@ -6429,6 +6510,10 @@ impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solid
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::NonAbstractContractInternalConstructor::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::NonAbstractContractInternalConstructor::message(&self) -> alloc::string::String
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::NonAbstractContractInternalConstructor::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
+impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable
+pub fn slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable::code(&self) -> &'static str
+pub fn slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable::message(&self) -> alloc::string::String
+pub fn slang_solidity_v2_common::diagnostics::kinds::structure::OverrideOnNonPublicStateVariable::severity(&self) -> slang_solidity_v2_common::diagnostics::DiagnosticSeverity
 impl slang_solidity_v2_common::diagnostics::DiagnosticExtensions for slang_solidity_v2_common::diagnostics::kinds::structure::PayableInternalOrPrivateFunction
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::PayableInternalOrPrivateFunction::code(&self) -> &'static str
 pub fn slang_solidity_v2_common::diagnostics::kinds::structure::PayableInternalOrPrivateFunction::message(&self) -> alloc::string::String

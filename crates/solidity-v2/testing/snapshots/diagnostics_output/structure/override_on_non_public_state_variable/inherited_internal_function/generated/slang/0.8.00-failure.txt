@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[structure/override-on-non-public-state-variable] Error: 'override' can only be used with 'public' state variables.
+   ╭─[input.sol:9:5]
+   │
+ 9 │     uint256 internal override f;
+   │     ──────────────┬─────────────  
+   │                   ╰─────────────── Error occurred here.
+───╯
+
+[resolution/identifier-redeclaration] Error: Identifier already declared.
+   ╭─[input.sol:9:31]
+   │
+ 9 │     uint256 internal override f;
+   │                               ┬  
+   │                               ╰── Error occurred here.
+───╯

@@ -1,0 +1,35 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 4
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+   ╭─[input.sol:5:18]
+   │
+ 5 │     modifier m() virtual {
+   │                  ───┬───  
+   │                     ╰───── Error occurred here.
+───╯
+
+[semantic/modifier-overrides-function] Error: Override changes function or public state variable to modifier.
+    ╭─[input.sol:16:5]
+    │
+ 16 │     modifier m() override {
+    │     ───────────┬──────────  
+    │                ╰──────────── Error occurred here.
+────╯
+
+[semantic/modifier-redefined] Error: Modifier 'm' is already defined in a base contract and cannot be overridden.
+    ╭─[input.sol:16:5]
+    │
+ 16 │     modifier m() override {
+    │     ───────────┬──────────  
+    │                ╰──────────── Error occurred here.
+────╯
+
+[syntax/incompatible-syntax-version] Error: This syntax was deprecated in version '__CURRENT_SLANG_LANGUAGE_VERSION__'.
+    ╭─[input.sol:16:18]
+    │
+ 16 │     modifier m() override {
+    │                  ────┬───  
+    │                      ╰───── Error occurred here.
+────╯

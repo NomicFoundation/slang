@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/overriding-non-virtual-member] Error: Trying to override non-virtual modifier. Did you forget to add 'virtual'?
+   ╭─[input.sol:5:5]
+   │
+ 5 │     modifier m() {
+   │     ──────┬──────  
+   │           ╰──────── Error occurred here.
+───╯
+
+[semantic/missing-override-specifier] Error: Overriding modifier is missing 'override' specifier.
+    ╭─[input.sol:13:5]
+    │
+ 13 │     modifier m() {
+    │     ──────┬──────  
+    │           ╰──────── Error occurred here.
+────╯

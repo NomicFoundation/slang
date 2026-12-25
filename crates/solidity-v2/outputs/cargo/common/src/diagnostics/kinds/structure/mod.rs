@@ -46,6 +46,7 @@ mod multiple_receive_functions;
 mod named_function_type_return_parameter;
 mod nested_unchecked_block;
 mod non_abstract_contract_internal_constructor;
+mod override_on_non_public_state_variable;
 mod payable_internal_or_private_function;
 mod placeholder_in_unchecked_block;
 mod redefined_built_in_error;
@@ -115,6 +116,7 @@ pub use multiple_receive_functions::MultipleReceiveFunctions;
 pub use named_function_type_return_parameter::NamedFunctionTypeReturnParameter;
 pub use nested_unchecked_block::NestedUncheckedBlock;
 pub use non_abstract_contract_internal_constructor::NonAbstractContractInternalConstructor;
+pub use override_on_non_public_state_variable::OverrideOnNonPublicStateVariable;
 pub use payable_internal_or_private_function::PayableInternalOrPrivateFunction;
 pub use placeholder_in_unchecked_block::PlaceholderInUncheckedBlock;
 pub use redefined_built_in_error::RedefinedBuiltInError;
@@ -302,6 +304,9 @@ define_diagnostic_kind! {
 
         /// A `constant` is declared without an initializer value.
         UninitializedConstant(UninitializedConstant),
+
+        /// A state variable that is not `public` has an `override` specifier.
+        OverrideOnNonPublicStateVariable(OverrideOnNonPublicStateVariable),
 
         /// A variable declaration is used as the un-braced body of a control-flow
         /// statement, rather than inside a block.

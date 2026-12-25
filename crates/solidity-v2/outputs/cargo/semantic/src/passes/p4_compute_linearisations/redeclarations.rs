@@ -34,7 +34,6 @@ impl<'a> HierarchyChecker<'a> {
             if slot.clashes_with(definition)
                 && self.reported_redeclaration.insert(definition.node_id())
             {
-                // TODO: should we emit a different diagnostic for SDR[1259]
                 let file_id = self
                     .file_node_mapper
                     .file_id_from_node_id(definition.node_id());

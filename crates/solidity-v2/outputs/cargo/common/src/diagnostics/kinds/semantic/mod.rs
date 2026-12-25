@@ -10,6 +10,8 @@ mod invalid_override_list_contracts;
 mod linearisation_impossible;
 mod missing_overridden_contracts;
 mod missing_override_specifier;
+mod modifier_overrides_function;
+mod modifier_redefined;
 mod overridable_kind;
 mod override_changes_modifier_signature;
 mod override_changes_state_mutability;
@@ -55,6 +57,8 @@ pub use invalid_override_list_contracts::InvalidOverrideListContracts;
 pub use linearisation_impossible::LinearisationImpossible;
 pub use missing_overridden_contracts::MissingOverriddenContracts;
 pub use missing_override_specifier::MissingOverrideSpecifier;
+pub use modifier_overrides_function::ModifierOverridesFunction;
+pub use modifier_redefined::ModifierRedefined;
 pub use overridable_kind::OverridableKind;
 pub use override_changes_modifier_signature::OverrideChangesModifierSignature;
 pub use override_changes_state_mutability::{OverrideChangesStateMutability, StateMutability};
@@ -213,5 +217,11 @@ define_diagnostic_kind! {
         /// An override list names contracts whose members the member does not
         /// override.
         InvalidOverrideListContracts(InvalidOverrideListContracts),
+        /// A modifier has the name of an inherited function or `public` state
+        /// variable.
+        ModifierOverridesFunction(ModifierOverridesFunction),
+        /// A modifier has the name of an inherited modifier, in a version where
+        /// modifiers cannot be overridden.
+        ModifierRedefined(ModifierRedefined),
     }
 }

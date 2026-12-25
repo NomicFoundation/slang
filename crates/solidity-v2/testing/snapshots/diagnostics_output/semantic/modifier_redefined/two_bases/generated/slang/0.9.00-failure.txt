@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/modifier-redefined] Error: Modifier 'm' is already defined in a base contract and cannot be overridden.
+    ╭─[input.sol:17:5]
+    │
+ 17 │     modifier m() {
+    │     ──────┬──────  
+    │           ╰──────── Error occurred here.
+────╯

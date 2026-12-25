@@ -1,0 +1,27 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 3
+
+[semantic/overriding-non-virtual-member] Error: Trying to override non-virtual modifier. Did you forget to add 'virtual'?
+   ╭─[input.sol:5:5]
+   │
+ 5 │     modifier m(uint256 a) {
+   │     ───────────┬──────────  
+   │                ╰──────────── Error occurred here.
+───╯
+
+[semantic/missing-override-specifier] Error: Overriding modifier is missing 'override' specifier.
+    ╭─[input.sol:11:5]
+    │
+ 11 │     modifier m(uint8 a) {
+    │     ──────────┬─────────  
+    │               ╰─────────── Error occurred here.
+────╯
+
+[semantic/override-changes-modifier-signature] Error: Override changes modifier signature.
+    ╭─[input.sol:11:5]
+    │
+ 11 │     modifier m(uint8 a) {
+    │     ──────────┬─────────  
+    │               ╰─────────── Error occurred here.
+────╯

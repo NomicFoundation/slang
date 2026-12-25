@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 8022] Error: Override can only be used with public state variables.
+    ╭─[input.sol:11:5]
+    │
+ 11 │     uint256 private override f;
+    │     ─────────────┬────────────  
+    │                  ╰────────────── Error occurred here.
+────╯

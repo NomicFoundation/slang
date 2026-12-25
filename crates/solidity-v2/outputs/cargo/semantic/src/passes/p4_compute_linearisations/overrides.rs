@@ -7,11 +7,11 @@ use std::ops::Range;
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::semantic::{
     DuplicateOverrideListEntry, InvalidOverrideListContracts, MissingOverriddenContracts,
-    MissingOverrideSpecifier, OverrideChangesModifierSignature, OverrideChangesStateMutability,
-    OverrideOverridesNothing, OverrideParameterLocationDiffers, OverrideReturnLocationDiffers,
-    OverrideReturnTypesDiffer, OverrideVisibilityDiffers, OverridingNonVirtualMember,
-    OverridingPublicStateVariable, PublicStateVariableOverridesNonExternal, StateMutability,
-    UnimplementedOverrideOfImplemented,
+    MissingOverrideSpecifier, ModifierOverridesFunction, ModifierRedefined,
+    OverrideChangesModifierSignature, OverrideChangesStateMutability, OverrideOverridesNothing,
+    OverrideParameterLocationDiffers, OverrideReturnLocationDiffers, OverrideReturnTypesDiffer,
+    OverrideVisibilityDiffers, OverridingNonVirtualMember, OverridingPublicStateVariable,
+    PublicStateVariableOverridesNonExternal, StateMutability, UnimplementedOverrideOfImplemented,
 };
 use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_common::versions::LanguageVersion;
@@ -45,10 +45,12 @@ impl<'a> HierarchyChecker<'a> {
         // A library has no bases, but its members can still have a specifier.
         let bases = direct_bases(self.binder, self.definition_id).unwrap_or_default();
         for overriding in Overridable::members_of(self.binder, self.definition_id) {
-            // From 0.9.0 a modifier cannot be overridden at all:
-            if overriding.is_modifier() && self.binder.language_version() >= LanguageVersion::V0_9_0
-            {
-                continue;
+            if overriding.is_modifier() {
+                self.check_modifier_name(&overriding);
+                // From 0.9.0 a modifier cannot be overridden at all.
+                if self.binder.language_version() >= LanguageVersion::V0_9_0 {
+                    continue;
+                }
             }
             let mut overridden = OverridablesWithOwner::new();
             if let Some(candidates) = self.overridables_by_name.get(&overriding.name()) {
@@ -115,6 +117,30 @@ impl<'a> HierarchyChecker<'a> {
             }
         }
         overridden
+    }
+
+    /// Checks that `modifier` does not take the name of an inherited member it
+    /// cannot override.
+    fn check_modifier_name(&mut self, modifier: &Overridable<'a>) {
+        let Some(candidates) = self.overridables_by_name.get(&modifier.name()) else {
+            return;
+        };
+        let overrides_function = candidates.iter().any(|(_, member)| !member.is_modifier());
+        let redefines_modifier = self.binder.language_version() >= LanguageVersion::V0_9_0
+            && candidates.iter().any(|(_, member)| member.is_modifier());
+        // A modifier cannot override a function or a public state variable.
+        if overrides_function {
+            self.report(modifier, ModifierOverridesFunction);
+        }
+        // From 0.9.0 a modifier cannot override another modifier either.
+        if redefines_modifier {
+            self.report(
+                modifier,
+                ModifierRedefined {
+                    name: member_name(modifier).to_owned(),
+                },
+            );
+        }
     }
 
     /// Reports the rules `overriding` breaks by overriding `overridden`.
