@@ -149,6 +149,18 @@ fn check_built_in_definitions(analysis: &mut Analysis) {
                 }
             }
         }
+
+        let mut reserved_symbols = HashSet::new();
+
+        for reserved_name in built_in_context.reserved_names.iter().flatten() {
+            let symbol = &reserved_name.symbol;
+
+            if !reserved_symbols.insert(&**symbol) {
+                analysis
+                    .errors
+                    .add(symbol, &Errors::ExistingReservedName(symbol));
+            }
+        }
     }
 }
 
@@ -293,6 +305,8 @@ enum Errors<'err> {
     ExistingBuiltInDefinition(&'err Identifier),
     #[error("A built-in with the symbol '{0}' already exists in this scope.")]
     ExistingBuiltInSymbol(&'err str),
+    #[error("A reserved name with the symbol '{0}' already exists in this context.")]
+    ExistingReservedName(&'err str),
     #[error("All operators under the same expression must have the same model and type.")]
     OperatorMismatch,
 }

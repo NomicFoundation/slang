@@ -1,0 +1,6 @@
+{
+  "override_evm_target": {
+    "value": "SpuriousDragon",
+    "reason": "Spurious Dragon is the last target before Byzantium and is accepted by every supported solc."
+  }
+}

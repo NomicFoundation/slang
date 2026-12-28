@@ -3,6 +3,7 @@ use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
 use slang_solidity_v2_common::diagnostics::kinds::resolution::{
     BuiltInRedeclaration, ExternalDeclarationShadowing, IdentifierRedeclaration,
 };
+use slang_solidity_v2_common::diagnostics::kinds::semantic::YulReservedIdentifier;
 use slang_solidity_v2_common::evm_targets::EvmTarget;
 use slang_solidity_v2_common::nodes::NodeId;
 use slang_solidity_v2_ir::ir;
@@ -194,6 +195,12 @@ impl<'a> Pass<'a> {
         ) {
             Some(YulConflict::BuiltInRedeclaration) => Some(
                 BuiltInRedeclaration {
+                    name: symbol.to_owned(),
+                }
+                .into(),
+            ),
+            Some(YulConflict::ReservedIdentifier) => Some(
+                YulReservedIdentifier {
                     name: symbol.to_owned(),
                 }
                 .into(),

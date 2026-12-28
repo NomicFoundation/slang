@@ -211,6 +211,7 @@ fn definition() {
                         },
                     ],
                 }],
+                reserved_names: None,
             }],
         }
         .into(),

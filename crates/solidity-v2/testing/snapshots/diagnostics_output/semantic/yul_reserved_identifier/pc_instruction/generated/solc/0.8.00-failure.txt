@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[ParserError 5568] Error: Cannot use builtin function name "pc" as identifier name.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             let pc := 0
+   │                 ─┬  
+   │                  ╰── Error occurred here.
+───╯

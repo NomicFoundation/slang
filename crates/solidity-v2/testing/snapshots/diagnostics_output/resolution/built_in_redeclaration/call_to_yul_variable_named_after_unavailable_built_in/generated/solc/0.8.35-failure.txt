@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[Warning 5470] Warning: "mcopy" will be promoted to Yul reserved identifier in the future and will not be allowed anymore as an identifier.
+    ╭─[input.sol:10:17]
+    │
+ 10 │             let mcopy := 1
+    │                 ──┬──  
+    │                   ╰──── Warning occurred here.
+────╯
+
+[TypeError 4202] Error: Attempt to call variable instead of function.
+    ╭─[input.sol:11:13]
+    │
+ 11 │             mcopy(1, 2, 3)
+    │             ──┬──  
+    │               ╰──── Error occurred here.
+────╯

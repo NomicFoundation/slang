@@ -1,6 +1,6 @@
 use indexmap::IndexSet;
 use language_v2_definition::model::{
-    BuiltInArity, BuiltInDefinition, EvmTargetSpecifier, Language, VersionSpecifier,
+    BuiltInArity, BuiltInDefinition, EvmTargetSpecifier, Language, ReservedName, VersionSpecifier,
 };
 use serde::Serialize;
 
@@ -9,6 +9,7 @@ pub struct BuiltInContextModel {
     pub name: String,
     pub internal_parameters: Vec<String>,
     pub scopes: Vec<BuiltInScopeModel>,
+    pub reserved_names: Vec<ReservedName>,
 }
 
 #[derive(Serialize)]
@@ -69,6 +70,7 @@ pub fn build_built_ins_model(language: &Language) -> Vec<BuiltInContextModel> {
                     .into_iter()
                     .collect(),
                 scopes,
+                reserved_names: context.reserved_names.clone().unwrap_or_default(),
             }
         })
         .collect()

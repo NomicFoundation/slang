@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-reserved-identifier] Error: The identifier 'difficulty' is reserved.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             let difficulty := 0
+   │                 ─────┬────  
+   │                      ╰────── Error occurred here.
+───╯

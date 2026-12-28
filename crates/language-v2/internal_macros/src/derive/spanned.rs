@@ -131,6 +131,7 @@ fn get_spanned_type(input: Type) -> Type {
         | "PrecedenceOperator"
         | "PrimaryExpression"
         | "RepeatedItem"
+        | "ReservedName"
         | "Section"
         | "SeparatedItem"
         | "StructItem"

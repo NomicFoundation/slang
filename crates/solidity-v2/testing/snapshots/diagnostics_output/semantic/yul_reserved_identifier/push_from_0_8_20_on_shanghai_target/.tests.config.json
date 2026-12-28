@@ -1,0 +1,13 @@
+{
+  "override_language_versions": {
+    "specifier": {
+      "type": "From",
+      "from": "0.8.20"
+    },
+    "reason": "Shanghai is only a target solc accepts from '0.8.20', so earlier versions would only measure solc declining the target."
+  },
+  "override_evm_target": {
+    "value": "Shanghai",
+    "reason": "Shanghai introduces the `push0` instruction; companion to `push_from_0_8_20_on_pre_shanghai_target`, which pins a target before it."
+  }
+}

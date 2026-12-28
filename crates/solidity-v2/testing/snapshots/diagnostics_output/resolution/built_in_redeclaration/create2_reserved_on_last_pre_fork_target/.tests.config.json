@@ -1,0 +1,6 @@
+{
+  "override_evm_target": {
+    "value": "Byzantium",
+    "reason": "Byzantium is the last target before Constantinople and is accepted by every supported solc."
+  }
+}

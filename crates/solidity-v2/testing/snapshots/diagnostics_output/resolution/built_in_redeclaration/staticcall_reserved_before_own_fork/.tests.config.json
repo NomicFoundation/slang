@@ -1,0 +1,6 @@
+{
+  "override_evm_target": {
+    "value": "Homestead",
+    "reason": "Homestead precedes Byzantium and is accepted by every supported solc."
+  }
+}
