@@ -10,8 +10,8 @@ use slang_solidity_v2_common::diagnostics::kinds::type_system::PartiallyAppliedF
 use super::support::diagnostic_kinds;
 use super::{Analyse, Analysis, expression, expression_statement_types, expressions};
 use crate::types::{
-    ByteArrayType, BytesType, CallMode, ContractType, DataLocation, IntegerType, LibraryType,
-    StringType, TupleType, Type,
+    ByteArrayType, BytesType, CallMode, ContractType, DataLocation, FixedSizeArrayType,
+    IntegerType, LibraryType, StringType, TupleType, Type,
 };
 
 /// The recovered type of each expression statement in the body of `function`,
@@ -417,6 +417,48 @@ fn test_partially_applied_function_does_not_unify_into_array() {
         Some(None::<Type>),
         "an array with a partially applied element should not type",
     );
+}
+
+#[test]
+fn test_function_value_mobile_type_drops_declaration_and_receiver() {
+    // A function named by a declaration knows its declaration and the
+    // contract it is declared in. Once it flows through an expression, it is a
+    // plain function value, of the same type as one named by a type name.
+    let source = r#"
+        pragma solidity *;
+        contract Test {
+            bool c;
+            function(uint256) internal fp;
+            function a(uint256) internal {}
+            function b(uint256) internal {}
+            function __test() internal {
+                c ? a : b;
+                [a, b];
+                fp;
+            }
+        }
+        "#;
+
+    let analysis = Analysis::of_source(source)
+        .run(Analyse::References)
+        .expect_no_diagnostics();
+    let typings = statement_types(&analysis, "Test", "__test");
+    let [Some(conditional), Some(array), Some(type_name)] = typings.as_slice() else {
+        panic!("expected the three statements to be typed, got {typings:?}");
+    };
+
+    let Type::Function(function_type) = type_name else {
+        panic!("expected `fp` to be typed as a function, got {type_name:?}");
+    };
+    assert_eq!(function_type.definition_id, None);
+    assert_eq!(function_type.implicit_receiver_type, None);
+
+    assert_eq!(conditional, type_name);
+
+    let Type::FixedSizeArray(FixedSizeArrayType { element_type, .. }) = array else {
+        panic!("expected `[a, b]` to be typed as a fixed-size array, got {array:?}");
+    };
+    assert_eq!(analysis.types().get_type_by_id(*element_type), type_name);
 }
 
 // A partially applied function (bound first argument or pre-applied call
