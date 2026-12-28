@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[DeclarationError 4619] Error: Function "helper" not found.
+   ╭─[input.sol:8:13]
+   │
+ 8 │             helper()
+   │             ───┬──  
+   │                ╰──── Error occurred here.
+───╯

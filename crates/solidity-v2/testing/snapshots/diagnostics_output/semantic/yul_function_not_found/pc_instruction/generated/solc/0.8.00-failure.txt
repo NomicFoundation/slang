@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[SyntaxError 2450] Error: PC instruction is a low-level EVM feature. Because of that PC is disallowed in strict assembly.
+   ╭─[input.sol:8:17]
+   │
+ 8 │             pop(pc())
+   │                 ─┬  
+   │                  ╰── Error occurred here.
+───╯

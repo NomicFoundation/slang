@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/yul-call-to-variable] Error: A variable cannot be called.
+    ╭─[input.sol:10:13]
+    │
+ 10 │             x(g)
+    │             ┬  
+    │             ╰── Error occurred here.
+────╯
+
+[semantic/yul-function-not-called] Error: Function 'g' must be called.
+    ╭─[input.sol:10:15]
+    │
+ 10 │             x(g)
+    │               ┬  
+    │               ╰── Error occurred here.
+────╯

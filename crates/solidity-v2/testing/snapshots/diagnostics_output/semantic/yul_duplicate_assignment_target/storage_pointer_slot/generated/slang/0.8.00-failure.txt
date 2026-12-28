@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-duplicate-assignment-target] Error: Variable 'p.slot' is assigned more than once in the same assignment.
+    ╭─[input.sol:12:13]
+    │
+ 12 │             p.slot, p.slot := pair()
+    │             ────────────┬───────────  
+    │                         ╰───────────── Error occurred here.
+────╯

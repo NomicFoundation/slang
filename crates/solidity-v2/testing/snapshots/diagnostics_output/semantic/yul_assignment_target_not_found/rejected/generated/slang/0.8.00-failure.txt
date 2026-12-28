@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-assignment-target-not-found] Error: The assignment target is not a declared variable.
+   ╭─[input.sol:8:13]
+   │
+ 8 │             y := 1
+   │             ┬  
+   │             ╰── Error occurred here.
+───╯

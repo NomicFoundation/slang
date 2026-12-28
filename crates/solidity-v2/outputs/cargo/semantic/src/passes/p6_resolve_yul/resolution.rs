@@ -1,9 +1,93 @@
+use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
+use slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierNotFound;
+use slang_solidity_v2_common::diagnostics::kinds::semantic::{
+    YulAssignmentRequiresVariable, YulAssignmentTargetNotFound, YulAssignmentToBuiltIn,
+    YulBuiltInNotCalled, YulCallToVariable, YulFunctionNotCalled, YulFunctionNotFound,
+    YulUsedBeforeDeclared,
+};
+use slang_solidity_v2_ir::ir;
+
 use super::Pass;
+use super::reference_checks::AccessKind;
 use crate::binder::{Definition, Resolution, ScopeId};
 use crate::built_ins::{BuiltInsResolver, InternalBuiltIn, is_built_in_available};
 use crate::passes::common::filter_overridden_definitions;
 
 impl Pass<'_> {
+    /// Reports the identifiers that resolved to nothing. An identifier declared
+    /// further down gets "used before declared"; any other gets "not found".
+    pub(super) fn report_unresolved_yul_identifiers(&mut self) {
+        if self.unresolved_identifiers.is_empty() {
+            return;
+        }
+        for (identifier, scope_id, access) in std::mem::take(&mut self.unresolved_identifiers) {
+            let name = identifier.unparse().to_owned();
+            match access {
+                AccessKind::Call => {
+                    self.push_diagnostic(&identifier, YulFunctionNotFound { name });
+                }
+                _ if self.is_declared_later(scope_id, &name) => {
+                    self.push_diagnostic(&identifier, YulUsedBeforeDeclared { name });
+                }
+                AccessKind::Read => self.push_diagnostic(&identifier, IdentifierNotFound),
+                AccessKind::Write => {
+                    self.push_diagnostic(&identifier, YulAssignmentTargetNotFound);
+                }
+            }
+        }
+    }
+
+    /// Whether `name`, unresolved in `scope_id` where it is used, names a Yul
+    /// variable now that every declaration is in place.
+    fn is_declared_later(&self, scope_id: ScopeId, name: &str) -> bool {
+        let Resolution::Definition(definition_id) = self.binder.resolve_in_scope(scope_id, name)
+        else {
+            return false;
+        };
+        matches!(
+            self.binder.find_definition_by_id(definition_id),
+            Some(Definition::YulVariable(_))
+        )
+    }
+
+    /// Reports `identifier` when what it names cannot be accessed as `access`.
+    pub(super) fn check_yul_identifier_access(
+        &mut self,
+        identifier: &ir::Identifier,
+        resolution: &Resolution,
+        access: AccessKind,
+    ) {
+        let name = || identifier.unparse().to_owned();
+        let kind: Option<DiagnosticKind> = match resolution {
+            Resolution::BuiltIn(built_in) if built_in.arity().is_some() => match access {
+                AccessKind::Read => Some(YulBuiltInNotCalled { name: name() }.into()),
+                AccessKind::Write => Some(YulAssignmentToBuiltIn { name: name() }.into()),
+                AccessKind::Call => None,
+            },
+            Resolution::Definition(definition_id) => {
+                match (access, self.binder.find_definition_by_id(*definition_id)) {
+                    (AccessKind::Read, Some(Definition::YulFunction(_))) => {
+                        Some(YulFunctionNotCalled { name: name() }.into())
+                    }
+                    (AccessKind::Write, Some(Definition::YulFunction(_))) => {
+                        Some(YulAssignmentRequiresVariable.into())
+                    }
+                    (AccessKind::Call, Some(Definition::YulFunction(_))) => None,
+                    (
+                        AccessKind::Call,
+                        Some(Definition::YulVariable(_) | Definition::YulParameter(_)),
+                    ) => Some(YulCallToVariable.into()),
+                    (AccessKind::Call, _) => Some(YulFunctionNotFound { name: name() }.into()),
+                    _ => None,
+                }
+            }
+            _ => None,
+        };
+        if let Some(kind) = kind {
+            self.push_diagnostic(identifier, kind);
+        }
+    }
+
     // Records a Solidity definition referenced from within the assembly block.
     // Yul definitions (functions/parameters/variables) and non-`Definition`
     // resolutions (built-ins, ambiguous, unresolved) are ignored, and each

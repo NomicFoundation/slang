@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-call-to-variable] Error: A variable cannot be called.
+   ╭─[input.sol:9:17]
+   │
+ 9 │                 r()
+   │                 ┬  
+   │                 ╰── Error occurred here.
+───╯

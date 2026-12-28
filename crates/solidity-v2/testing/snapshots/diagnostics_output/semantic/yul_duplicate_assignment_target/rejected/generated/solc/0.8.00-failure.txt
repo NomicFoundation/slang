@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[DeclarationError 9005] Error: Variable a occurs multiple times on the left-hand side of the assignment.
+    ╭─[input.sol:10:13]
+    │
+ 10 │             a, a := pair()
+    │             ───────┬──────  
+    │                    ╰──────── Error occurred here.
+────╯

@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[ParserError 6272] Error: Cannot assign to builtin function "gas".
+   ╭─[input.sol:8:17]
+   │
+ 8 │             gas := 1
+   │                 ─┬  
+   │                  ╰── Error occurred here.
+───╯

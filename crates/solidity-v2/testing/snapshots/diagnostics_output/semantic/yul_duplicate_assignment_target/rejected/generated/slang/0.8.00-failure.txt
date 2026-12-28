@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-duplicate-assignment-target] Error: Variable 'a' is assigned more than once in the same assignment.
+    ╭─[input.sol:10:13]
+    │
+ 10 │             a, a := pair()
+    │             ───────┬──────  
+    │                    ╰──────── Error occurred here.
+────╯

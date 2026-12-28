@@ -1434,6 +1434,38 @@ mod resolution {
         fn use_out_of_block_scope() -> Result<()> {
             run("resolution/identifier_not_found", "use_out_of_block_scope")
         }
+
+        #[test]
+        fn yul_enclosing_function_parameter_in_nested_yul_function() -> Result<()> {
+            run(
+                "resolution/identifier_not_found",
+                "yul_enclosing_function_parameter_in_nested_yul_function",
+            )
+        }
+
+        #[test]
+        fn yul_enclosing_function_variable_in_nested_yul_function() -> Result<()> {
+            run(
+                "resolution/identifier_not_found",
+                "yul_enclosing_function_variable_in_nested_yul_function",
+            )
+        }
+
+        #[test]
+        fn yul_later_outer_variable_in_yul_function() -> Result<()> {
+            run(
+                "resolution/identifier_not_found",
+                "yul_later_outer_variable_in_yul_function",
+            )
+        }
+
+        #[test]
+        fn yul_outer_variable_in_yul_function() -> Result<()> {
+            run(
+                "resolution/identifier_not_found",
+                "yul_outer_variable_in_yul_function",
+            )
+        }
     }
 
     mod identifier_not_modifier {
@@ -3989,6 +4021,14 @@ mod semantic {
         }
 
         #[test]
+        fn global_function_suffix_call() -> Result<()> {
+            run(
+                "semantic/assembly_references",
+                "global_function_suffix_call",
+            )
+        }
+
+        #[test]
         fn immutable_assignment() -> Result<()> {
             run("semantic/assembly_references", "immutable_assignment")
         }
@@ -5214,6 +5254,342 @@ mod semantic {
         }
     }
 
+    mod yul_assignment_requires_variable {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_assignment_requires_variable", "accepted")
+        }
+
+        #[test]
+        fn among_several_targets() -> Result<()> {
+            run(
+                "semantic/yul_assignment_requires_variable",
+                "among_several_targets",
+            )
+        }
+
+        #[test]
+        fn assigned_uncalled_function() -> Result<()> {
+            run(
+                "semantic/yul_assignment_requires_variable",
+                "assigned_uncalled_function",
+            )
+        }
+
+        #[test]
+        fn function_declared_later() -> Result<()> {
+            run(
+                "semantic/yul_assignment_requires_variable",
+                "function_declared_later",
+            )
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_assignment_requires_variable", "rejected")
+        }
+    }
+
+    mod yul_assignment_target_not_found {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_assignment_target_not_found", "accepted")
+        }
+
+        #[test]
+        fn outer_variable_in_yul_function() -> Result<()> {
+            run(
+                "semantic/yul_assignment_target_not_found",
+                "outer_variable_in_yul_function",
+            )
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_assignment_target_not_found", "rejected")
+        }
+    }
+
+    mod yul_assignment_to_built_in {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_assignment_to_built_in", "accepted")
+        }
+
+        #[test]
+        fn among_several_targets() -> Result<()> {
+            run(
+                "semantic/yul_assignment_to_built_in",
+                "among_several_targets",
+            )
+        }
+
+        #[test]
+        fn assigned_uncalled_built_in() -> Result<()> {
+            run(
+                "semantic/yul_assignment_to_built_in",
+                "assigned_uncalled_built_in",
+            )
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_assignment_to_built_in", "rejected")
+        }
+
+        #[test]
+        fn zero_argument_built_in() -> Result<()> {
+            run(
+                "semantic/yul_assignment_to_built_in",
+                "zero_argument_built_in",
+            )
+        }
+    }
+
+    mod yul_built_in_not_called {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_built_in_not_called", "accepted")
+        }
+
+        #[test]
+        fn assigned_value() -> Result<()> {
+            run("semantic/yul_built_in_not_called", "assigned_value")
+        }
+
+        #[test]
+        fn call_argument() -> Result<()> {
+            run("semantic/yul_built_in_not_called", "call_argument")
+        }
+
+        #[test]
+        fn if_condition() -> Result<()> {
+            run("semantic/yul_built_in_not_called", "if_condition")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_built_in_not_called", "rejected")
+        }
+
+        #[test]
+        fn zero_argument_built_in() -> Result<()> {
+            run("semantic/yul_built_in_not_called", "zero_argument_built_in")
+        }
+    }
+
+    mod yul_call_to_variable {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_call_to_variable", "accepted")
+        }
+
+        #[test]
+        fn argument_is_uncalled_function() -> Result<()> {
+            run(
+                "semantic/yul_call_to_variable",
+                "argument_is_uncalled_function",
+            )
+        }
+
+        #[test]
+        fn parameter() -> Result<()> {
+            run("semantic/yul_call_to_variable", "parameter")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_call_to_variable", "rejected")
+        }
+
+        #[test]
+        fn return_variable() -> Result<()> {
+            run("semantic/yul_call_to_variable", "return_variable")
+        }
+
+        #[test]
+        fn with_arguments() -> Result<()> {
+            run("semantic/yul_call_to_variable", "with_arguments")
+        }
+    }
+
+    mod yul_duplicate_assignment_target {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_duplicate_assignment_target", "accepted")
+        }
+
+        #[test]
+        fn not_adjacent() -> Result<()> {
+            run("semantic/yul_duplicate_assignment_target", "not_adjacent")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_duplicate_assignment_target", "rejected")
+        }
+
+        #[test]
+        fn storage_pointer_slot() -> Result<()> {
+            run(
+                "semantic/yul_duplicate_assignment_target",
+                "storage_pointer_slot",
+            )
+        }
+
+        #[test]
+        fn three_times() -> Result<()> {
+            run("semantic/yul_duplicate_assignment_target", "three_times")
+        }
+    }
+
+    mod yul_fixed_point_access {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_fixed_point_access", "accepted")
+        }
+
+        #[test]
+        fn assigned_constant() -> Result<()> {
+            run("semantic/yul_fixed_point_access", "assigned_constant")
+        }
+
+        #[test]
+        fn contract_constant() -> Result<()> {
+            run("semantic/yul_fixed_point_access", "contract_constant")
+        }
+
+        #[test]
+        fn file_constant() -> Result<()> {
+            run("semantic/yul_fixed_point_access", "file_constant")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_fixed_point_access", "rejected")
+        }
+    }
+
+    mod yul_function_not_called {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_function_not_called", "accepted")
+        }
+
+        #[test]
+        fn assigned_value() -> Result<()> {
+            run("semantic/yul_function_not_called", "assigned_value")
+        }
+
+        #[test]
+        fn call_argument() -> Result<()> {
+            run("semantic/yul_function_not_called", "call_argument")
+        }
+
+        #[test]
+        fn declared_later() -> Result<()> {
+            run("semantic/yul_function_not_called", "declared_later")
+        }
+
+        #[test]
+        fn function_with_parameters() -> Result<()> {
+            run(
+                "semantic/yul_function_not_called",
+                "function_with_parameters",
+            )
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_function_not_called", "rejected")
+        }
+    }
+
+    mod yul_function_not_found {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_function_not_found", "accepted")
+        }
+
+        #[test]
+        fn eof_built_in() -> Result<()> {
+            run("semantic/yul_function_not_found", "eof_built_in")
+        }
+
+        #[test]
+        fn literal_callee() -> Result<()> {
+            run("semantic/yul_function_not_found", "literal_callee")
+        }
+
+        #[test]
+        fn object_built_in() -> Result<()> {
+            run("semantic/yul_function_not_found", "object_built_in")
+        }
+
+        #[test]
+        fn pc_instruction() -> Result<()> {
+            run("semantic/yul_function_not_found", "pc_instruction")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_function_not_found", "rejected")
+        }
+
+        #[test]
+        fn solidity_function() -> Result<()> {
+            run("semantic/yul_function_not_found", "solidity_function")
+        }
+
+        #[test]
+        fn unreserved_object_built_in() -> Result<()> {
+            run(
+                "semantic/yul_function_not_found",
+                "unreserved_object_built_in",
+            )
+        }
+    }
+
+    mod yul_local_variable_in_function {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_local_variable_in_function", "accepted")
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_local_variable_in_function", "rejected")
+        }
+
+        #[test]
+        fn storage_pointer_slot() -> Result<()> {
+            run(
+                "semantic/yul_local_variable_in_function",
+                "storage_pointer_slot",
+            )
+        }
+    }
+
     mod yul_reserved_identifier {
         use super::*;
 
@@ -5412,6 +5788,36 @@ mod semantic {
         #[test]
         fn yul_function_return() -> Result<()> {
             run("semantic/yul_reserved_identifier", "yul_function_return")
+        }
+    }
+
+    mod yul_used_before_declared {
+        use super::*;
+
+        #[test]
+        fn accepted() -> Result<()> {
+            run("semantic/yul_used_before_declared", "accepted")
+        }
+
+        #[test]
+        fn assigned_before_declaration() -> Result<()> {
+            run(
+                "semantic/yul_used_before_declared",
+                "assigned_before_declaration",
+            )
+        }
+
+        #[test]
+        fn initializer_reads_own_variable() -> Result<()> {
+            run(
+                "semantic/yul_used_before_declared",
+                "initializer_reads_own_variable",
+            )
+        }
+
+        #[test]
+        fn rejected() -> Result<()> {
+            run("semantic/yul_used_before_declared", "rejected")
         }
     }
 }

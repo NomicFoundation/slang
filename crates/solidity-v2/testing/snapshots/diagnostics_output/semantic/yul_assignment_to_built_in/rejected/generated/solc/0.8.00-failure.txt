@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[ParserError 6272] Error: Cannot assign to builtin function "mload".
+   ╭─[input.sol:8:19]
+   │
+ 8 │             mload := 1
+   │                   ─┬  
+   │                    ╰── Error occurred here.
+───╯
