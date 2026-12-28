@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/yul-declaration-count-mismatch] Error: The declaration has 2 variables but 1 value.
+   ╭─[input.sol:9:13]
+   │
+ 9 │             let a, b := g(1)
+   │             ────────┬───────  
+   │                     ╰───────── Error occurred here.
+───╯
+
+[semantic/yul-wrong-argument-count] Error: Function 'g' takes 0 arguments but is given 1.
+   ╭─[input.sol:9:25]
+   │
+ 9 │             let a, b := g(1)
+   │                         ┬  
+   │                         ╰── Error occurred here.
+───╯

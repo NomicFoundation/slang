@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 7000] Error: Function "log4" expects 6 arguments but got 5.
+   ╭─[input.sol:8:13]
+   │
+ 8 │             log4(0, 0, 0, 0, 0)
+   │             ──┬─  
+   │               ╰─── Error occurred here.
+───╯

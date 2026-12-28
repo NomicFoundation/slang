@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-unused-values] Error: An expression statement must yield no value, but this one yields 1.
+   ╭─[input.sol:8:13]
+   │
+ 8 │             mload(0)
+   │             ────┬───  
+   │                 ╰───── Error occurred here.
+───╯

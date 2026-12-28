@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/yul-expected-single-value] Error: This expression must yield one value, but yields 0.
+    ╭─[input.sol:10:20]
+    │
+ 10 │             switch none()
+    │                    ───┬──  
+    │                       ╰──── Error occurred here.
+────╯
+
+[semantic/yul-expected-single-value] Error: This expression must yield one value, but yields 2.
+    ╭─[input.sol:12:20]
+    │
+ 12 │             switch two()
+    │                    ──┬──  
+    │                      ╰──── Error occurred here.
+────╯

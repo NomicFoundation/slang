@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[DeclarationError 3812] Error: Variable count mismatch for declaration of "a": 1 variables and 2 values.
+   ╭─[input.sol:9:13]
+   │
+ 9 │             let a := pair()
+   │             ───────┬───────  
+   │                    ╰───────── Error occurred here.
+───╯

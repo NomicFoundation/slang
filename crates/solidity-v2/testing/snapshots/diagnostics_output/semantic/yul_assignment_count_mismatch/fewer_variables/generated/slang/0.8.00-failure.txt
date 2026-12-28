@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[semantic/yul-assignment-count-mismatch] Error: The assignment has 1 target but 2 values.
+    ╭─[input.sol:10:13]
+    │
+ 10 │             a := pair()
+    │             ─────┬─────  
+    │                  ╰─────── Error occurred here.
+────╯

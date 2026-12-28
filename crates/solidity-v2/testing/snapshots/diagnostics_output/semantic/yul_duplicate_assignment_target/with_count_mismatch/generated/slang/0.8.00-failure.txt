@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/yul-assignment-count-mismatch] Error: The assignment has 2 targets but 1 value.
+   ╭─[input.sol:9:13]
+   │
+ 9 │             a, a := 1
+   │             ────┬────  
+   │                 ╰────── Error occurred here.
+───╯
+
+[semantic/yul-duplicate-assignment-target] Error: Variable 'a' is assigned more than once in the same assignment.
+   ╭─[input.sol:9:13]
+   │
+ 9 │             a, a := 1
+   │             ────┬────  
+   │                 ╰────── Error occurred here.
+───╯

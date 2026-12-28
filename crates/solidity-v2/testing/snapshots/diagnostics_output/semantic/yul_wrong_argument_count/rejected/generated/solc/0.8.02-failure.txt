@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 7000] Error: Function "g" expects 1 arguments but got 0.
+   ╭─[input.sol:9:13]
+   │
+ 9 │             g()
+   │             ┬  
+   │             ╰── Error occurred here.
+───╯
