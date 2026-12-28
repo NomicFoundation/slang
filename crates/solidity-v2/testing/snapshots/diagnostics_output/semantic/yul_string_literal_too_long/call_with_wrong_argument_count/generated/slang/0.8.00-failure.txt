@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[semantic/yul-wrong-argument-count] Error: Function 'mstore' takes 2 arguments but is given 1.
+   ╭─[input.sol:8:13]
+   │
+ 8 │             mstore("abcdefghijklmnopqrstuvwxyz0123456")
+   │             ───┬──  
+   │                ╰──── Error occurred here.
+───╯
+
+[semantic/yul-string-literal-too-long] Error: This string literal is 33 bytes long, more than the 32 bytes a word holds.
+   ╭─[input.sol:8:20]
+   │
+ 8 │             mstore("abcdefghijklmnopqrstuvwxyz0123456")
+   │                    ─────────────────┬─────────────────  
+   │                                     ╰─────────────────── Error occurred here.
+───╯

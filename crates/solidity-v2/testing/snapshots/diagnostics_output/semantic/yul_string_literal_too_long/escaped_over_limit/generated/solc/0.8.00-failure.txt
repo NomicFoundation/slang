@@ -1,0 +1,11 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 1
+
+[TypeError 3069] Error: String literal too long (33 > 32)
+   ╭─[input.sol:8:22]
+   │
+ 8 │             let x := "\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41\x41"
+   │                      ───────────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────  
+   │                                                                                         ╰──────────────────────────────────────────────────────────────────── Error occurred here.
+───╯

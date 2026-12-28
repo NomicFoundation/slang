@@ -1,0 +1,19 @@
+# This file is generated automatically by infrastructure scripts. Please don't edit by hand.
+
+Diagnostics: 2
+
+[TypeError 7000] Error: Function expects 2 arguments but got 1.
+   ╭─[input.sol:8:13]
+   │
+ 8 │             mstore("abcdefghijklmnopqrstuvwxyz0123456")
+   │             ───┬──  
+   │                ╰──── Error occurred here.
+───╯
+
+[TypeError 3069] Error: String literal too long (33 > 32)
+   ╭─[input.sol:8:20]
+   │
+ 8 │             mstore("abcdefghijklmnopqrstuvwxyz0123456")
+   │                    ─────────────────┬─────────────────  
+   │                                     ╰─────────────────── Error occurred here.
+───╯

@@ -48,6 +48,7 @@ mod yul_multiple_suffixes;
 mod yul_reserved_identifier;
 mod yul_storage_suffix;
 mod yul_storage_variable_access;
+mod yul_string_literal_too_long;
 mod yul_suffix_on_constant;
 mod yul_unsupported_constant;
 mod yul_unsupported_reference;
@@ -107,6 +108,7 @@ pub use yul_multiple_suffixes::YulMultipleSuffixes;
 pub use yul_reserved_identifier::YulReservedIdentifier;
 pub use yul_storage_suffix::YulStorageSuffix;
 pub use yul_storage_variable_access::YulStorageVariableAccess;
+pub use yul_string_literal_too_long::YulStringLiteralTooLong;
 pub use yul_suffix_on_constant::YulSuffixOnConstant;
 pub use yul_unsupported_constant::YulUnsupportedConstant;
 pub use yul_unsupported_reference::{UnsupportedReferenceKind, YulUnsupportedReference};
@@ -231,6 +233,8 @@ define_diagnostic_kind! {
         YulAssignmentTargetNotFound(YulAssignmentTargetNotFound),
         /// A Yul declaration takes a reserved name.
         YulReservedIdentifier(YulReservedIdentifier),
+        /// A Yul string literal is longer than a word.
+        YulStringLiteralTooLong(YulStringLiteralTooLong),
         /// A Yul function references a local Solidity variable.
         YulLocalVariableInFunction(YulLocalVariableInFunction),
         /// Inline assembly references a fixed-point variable.
