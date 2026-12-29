@@ -4581,6 +4581,7 @@ pub fn slang_solidity_v2_ir::ir::VersionPragmaSpecifierExtensions::is_valid(&sel
 impl slang_solidity_v2_ir::ir::VersionPragmaSpecifierExtensions for slang_solidity_v2_ir::ir::VersionPragmaSpecifier
 pub fn slang_solidity_v2_ir::ir::VersionPragmaSpecifier::is_valid(&self) -> bool
 pub fn slang_solidity_v2_ir::ir::build(&slang_solidity_v2_common::files::FileId, &slang_solidity_v2_cst::structured_cst::nodes::SourceUnit, &impl slang_solidity_v2_ir::ir::Source, slang_solidity_v2_common::versions::version::LanguageVersion, &mut slang_solidity_v2_ir::ir::NodeIdGenerator) -> slang_solidity_v2_ir::ir::BuildOutput
+pub fn slang_solidity_v2_ir::ir::build_version_pragma_for_inference(&slang_solidity_v2_common::files::FileId, &slang_solidity_v2_cst::structured_cst::nodes::VersionPragma, &impl slang_solidity_v2_ir::ir::Source, slang_solidity_v2_common::versions::version::LanguageVersion, &mut slang_solidity_v2_ir::ir::NodeIdGenerator) -> slang_solidity_v2_ir::ir::VersionPragma
 pub type slang_solidity_v2_ir::ir::AbicoderPragma = alloc::sync::Arc<slang_solidity_v2_ir::ir::AbicoderPragmaStruct>
 pub type slang_solidity_v2_ir::ir::AdditiveExpression = alloc::sync::Arc<slang_solidity_v2_ir::ir::AdditiveExpressionStruct>
 pub type slang_solidity_v2_ir::ir::AddressType = alloc::sync::Arc<slang_solidity_v2_ir::ir::AddressTypeStruct>

@@ -39,21 +39,25 @@ pub fn build_source_unit(
     language_version: LanguageVersion,
     id_generator: &mut NodeIdGenerator,
 ) -> BuildOutput {
-    let mut builder = CstToIrBuilder {
-        source,
-        file_id,
-        language_version,
-        id_generator,
-        is_abicoder_specified: false,
-        diagnostics: DiagnosticCollection::default(),
-    };
-
+    let mut builder = CstToIrBuilder::new(file_id, source, language_version, id_generator);
     let ir_root = builder.build_source_unit(source_unit);
 
     BuildOutput {
         ir_root,
         diagnostics: builder.diagnostics,
     }
+}
+
+/// Read a version constraint without checking it against the version used to parse it.
+pub fn build_version_pragma_for_inference(
+    file_id: &FileId,
+    pragma: &input::VersionPragma,
+    source: &impl Source,
+    language_version: LanguageVersion,
+    id_generator: &mut NodeIdGenerator,
+) -> output::VersionPragma {
+    CstToIrBuilder::new(file_id, source, language_version, id_generator)
+        .lower_version_pragma(pragma)
 }
 
 pub(crate) struct CstToIrBuilder<'a, S: Source> {
@@ -65,7 +69,23 @@ pub(crate) struct CstToIrBuilder<'a, S: Source> {
     diagnostics: DiagnosticCollection,
 }
 
-impl<S: Source> CstToIrBuilder<'_, S> {
+impl<'a, S: Source> CstToIrBuilder<'a, S> {
+    fn new(
+        file_id: &'a FileId,
+        source: &'a S,
+        language_version: LanguageVersion,
+        id_generator: &'a mut NodeIdGenerator,
+    ) -> Self {
+        Self {
+            source,
+            file_id,
+            language_version,
+            id_generator,
+            is_abicoder_specified: false,
+            diagnostics: DiagnosticCollection::default(),
+        }
+    }
+
     fn next_id(&mut self, kind: output::NodeKind) -> output::NodeId {
         self.id_generator.next_id_of(kind)
     }
