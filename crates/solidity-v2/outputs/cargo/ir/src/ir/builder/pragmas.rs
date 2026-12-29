@@ -132,7 +132,7 @@ impl<S: Source> CstToIrBuilder<'_, S> {
         }
     }
 
-    pub(super) fn build_version_pragma(
+    pub(super) fn lower_version_pragma(
         &mut self,
         source: &input::VersionPragma,
     ) -> output::VersionPragma {
@@ -141,7 +141,14 @@ impl<S: Source> CstToIrBuilder<'_, S> {
 
         let sets = self.build_version_expression_sets(&source.sets);
 
-        let pragma = Arc::new(output::VersionPragmaStruct { id, range, sets });
+        Arc::new(output::VersionPragmaStruct { id, range, sets })
+    }
+
+    pub(super) fn build_version_pragma(
+        &mut self,
+        source: &input::VersionPragma,
+    ) -> output::VersionPragma {
+        let pragma = self.lower_version_pragma(source);
 
         // A literal we could not read admits every version, so a pragma already
         // reported as invalid does not also report an incompatibility.

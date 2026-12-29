@@ -18,7 +18,7 @@ pub use node_extensions::{VersionPragmaComponentExtensions, VersionPragmaSpecifi
 
 mod builder;
 pub use builder::node_id_generator::{NodeIdGenerator, NodeIdGroups, NodeKindHistogram};
-pub use builder::{BuildOutput, build_source_unit as build};
+pub use builder::{BuildOutput, build_source_unit as build, build_version_pragma_for_inference};
 
 mod source;
 pub use source::Source;

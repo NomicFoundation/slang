@@ -1,8 +1,7 @@
-use std::sync::Arc;
-
 use semver::Version;
 use slang_solidity_v2_common::files::FileId;
 use slang_solidity_v2_common::versions::LanguageVersion;
+use slang_solidity_v2_cst::structured_cst::nodes::{Pragma, SourceUnitMember};
 use slang_solidity_v2_ir::ir::{self, NodeIdGenerator, NodeIdGroups};
 use slang_solidity_v2_parser::{LexemeKind, Lexer, ParseOutput, Parser};
 
@@ -125,19 +124,20 @@ fn build_version_pragma(
     // constraints.
     let ParseOutput { source_unit, .. } = Parser::parse(file_id, directive, SCAN_LANGUAGE_VERSION);
 
-    let ir::BuildOutput { ir_root, .. } = ir::build(
-        file_id,
-        &source_unit,
-        &directive,
-        SCAN_LANGUAGE_VERSION,
-        id_generator,
-    );
+    source_unit.members.elements.iter().find_map(|member| {
+        let SourceUnitMember::PragmaDirective(directive_node) = member else {
+            return None;
+        };
+        let Pragma::VersionPragma(pragma) = &directive_node.pragma else {
+            return None;
+        };
 
-    ir_root.members.iter().find_map(|member| match member {
-        ir::SourceUnitMember::PragmaDirective(pragma_directive) => match &pragma_directive.pragma {
-            ir::Pragma::VersionPragma(pragma) => Some(Arc::clone(pragma)),
-            _ => None,
-        },
-        _ => None,
+        Some(ir::build_version_pragma_for_inference(
+            file_id,
+            pragma,
+            &directive,
+            SCAN_LANGUAGE_VERSION,
+            id_generator,
+        ))
     })
 }
