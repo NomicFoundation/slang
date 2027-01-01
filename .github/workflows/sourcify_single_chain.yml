@@ -41,7 +41,7 @@ permissions: {}
 
 jobs:
   buildSlang:
-    runs-on: "ubuntu-24.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
+    runs-on: "ubuntu-26.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
 
     permissions:
       contents: "read"
@@ -71,7 +71,7 @@ jobs:
           retention-days: 1
 
   singleShard:
-    runs-on: "ubuntu-24.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
+    runs-on: "ubuntu-26.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
     needs: "buildSlang"
 
     permissions:
@@ -177,7 +177,7 @@ jobs:
         run: 'echo "__SLANG_SOURCIFY_SHARD_RESULTS__${{ matrix.shard_index }}=$(cat target/__SLANG_SOURCIFY_SHARD_RESULTS__.json)" >> "$GITHUB_OUTPUT"'
 
   combinedResults:
-    runs-on: "ubuntu-24.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
+    runs-on: "ubuntu-26.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
 
     permissions:
       contents: "read"

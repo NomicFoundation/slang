@@ -58,7 +58,7 @@ jobs:
       (github.event_name == 'pull_request'
        && github.event.pull_request.head.repo.full_name == github.repository)
       || github.ref_name == 'main'
-    runs-on: "ubuntu-24.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
+    runs-on: "ubuntu-26.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
     steps:
       - run: "true"
 
@@ -73,7 +73,7 @@ jobs:
     if: >-
       github.event_name == 'push'
       || github.event_name == 'workflow_dispatch'
-    runs-on: "ubuntu-24.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
+    runs-on: "ubuntu-26.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
     permissions:
       contents: "write" # to create new branches
       pull-requests: "write" # to create new pull requests for changesets
@@ -148,7 +148,7 @@ jobs:
       !cancelled()
       && needs.repo-check.result == 'success'
       && (needs.changesets.result == 'success' || needs.changesets.result == 'skipped')
-    runs-on: "ubuntu-24.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
+    runs-on: "ubuntu-26.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
     permissions:
       contents: "read"
     outputs:
@@ -200,7 +200,7 @@ jobs:
       !cancelled()
       && needs.repo-check.result == 'success'
       && needs.prepare.result == 'success'
-    runs-on: "ubuntu-24.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
+    runs-on: "ubuntu-26.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
     permissions:
       contents: "read"
     steps:
@@ -269,7 +269,7 @@ jobs:
       github.event_name != 'pull_request'
       && needs.changesets.outputs.hasChangesets == 'false'
       && needs.changesets.outputs.publishNeeded == 'true'
-    runs-on: "ubuntu-24.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
+    runs-on: "ubuntu-26.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
     steps:
       - name: "Notify review requested"
         continue-on-error: true
@@ -325,7 +325,7 @@ jobs:
       github.event_name != 'pull_request'
       && needs.changesets.outputs.hasChangesets == 'false'
       && needs.changesets.outputs.publishNeeded == 'true'
-    runs-on: "ubuntu-24.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
+    runs-on: "ubuntu-26.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
     environment: "slang-release"
     permissions:
       contents: "write" # to create new releases
