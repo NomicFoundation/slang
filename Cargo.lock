@@ -1670,9 +1670,9 @@ dependencies = [
 
 [[package]]
 name = "gungraun"
-version = "0.20.1"
+version = "0.20.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "567eb0538f181f11abc51c5f57ade9e14cfbb1177443da39ac8eafb4e66e4cab"
+checksum = "1687599398f5c59d0308c1862d375c86af78e1d83987ff8e753d3fa169c92fa8"
 dependencies = [
  "bincode-next",
  "derive_more",
@@ -1690,9 +1690,9 @@ checksum = "bc270ba55639babb5806b62d4bfbc35e15ca15791e3ec00c7b92b39c62a9d8eb"
 
 [[package]]
 name = "gungraun-macros"
-version = "0.10.1"
+version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "92fff1f80eb96bbc641fcc020ebb2dcd8b646ea1583e5356535ca8779621d854"
+checksum = "e5fa05ea62ce874bc7a09c5cae3ce0979d3e9e0b79a829900904926f8ef079bd"
 dependencies = [
  "derive_more",
  "proc-macro-error3",
@@ -1706,9 +1706,9 @@ dependencies = [
 
 [[package]]
 name = "gungraun-runner"
-version = "0.20.1"
+version = "0.20.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddce5549f1001ba4682a8cb0ae27e49d61327c746db6934f3386a03154cd125f"
+checksum = "03a8014b32d3147ea76769f1910a57fbb66a105fa53ba3b7af1598938d401c9f"
 dependencies = [
  "either-or-both",
  "serde",
