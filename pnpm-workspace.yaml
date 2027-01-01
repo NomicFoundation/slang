@@ -6,7 +6,7 @@ packages:
 
 catalog:
   "@bytecodealliance/preview2-shim": "^0.32.0"
-  "@changesets/changelog-github": "^1.0.0"
+  "@changesets/changelog-github": "^2.0.0"
   "@changesets/cli": "^3.0.0"
   "@ignored/slang-jco": "^1.9.1-slang.1"
   "@openzeppelin/contracts": "^5.6.1"
