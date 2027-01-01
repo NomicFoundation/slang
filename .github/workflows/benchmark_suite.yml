@@ -47,7 +47,7 @@ permissions: {}
 
 jobs:
   benchmark:
-    runs-on: "ubuntu-24.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
+    runs-on: "ubuntu-26.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
 
     permissions:
       contents: "read"

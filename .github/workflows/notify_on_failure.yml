@@ -20,7 +20,7 @@ permissions: {}
 
 jobs:
   notify:
-    runs-on: "ubuntu-24.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
+    runs-on: "ubuntu-26.04" # _SLANG_DEV_CONTAINER_BASE_IMAGE_ (keep in sync)
     if: >-
       contains(fromJSON('["failure", "startup_failure", "timed_out"]'), github.event.workflow_run.conclusion)
       && github.repository == 'NomicFoundation/slang'
