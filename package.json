@@ -1,10 +1,10 @@
 {
   "name": "@slang-private/workspace",
   "private": true,
-  "packageManager": "pnpm@11.28.8",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": "^24.15.0",
-    "pnpm": "11.28.8"
+    "pnpm": "12.31.0"
   },
   "devDependencies": {
     "@changesets/changelog-github": "catalog:",
