@@ -162,12 +162,12 @@ pub(super) fn find_file_scope_conflicts<'a>(
 
         // Collect the scopes each directive transitively brings in once; both
         // import detectors below iterate them.
-        let directive_scopes: Vec<(&DefaultImport, Vec<&FileScope>)> = file_scope
+        let directive_scopes: Vec<_> = file_scope
             .default_imports
             .iter()
             .map(|import| {
                 let imported_scopes =
-                    transitive_file_scopes(binder, &import.file_id, &file_scope.file_id);
+                    directive_file_scopes(binder, import, file_scope.default_import_closure[0]);
                 (import, imported_scopes)
             })
             .collect();
@@ -247,14 +247,14 @@ fn find_own_declaration_conflicts(
 // paths (eg. diamond imports) is legal, as are clashes between symbols
 // brought in by a single directive (those are reported when processing the
 // imported file itself).
-fn find_imported_symbol_conflicts<'a>(
+fn find_imported_symbol_conflicts(
     binder: &Binder,
     file_scope: &FileScope,
-    directive_scopes: &[(&DefaultImport, Vec<&'a FileScope>)],
+    directive_scopes: &[(&DefaultImport, ImportedScopes<'_>)],
     conflicts: &mut Vec<(FileId, Range<usize>)>,
 ) {
     // All the symbols imported by the directives processed so far.
-    let mut seen: Map<&'a str, Vec<NodeId>> = Map::default();
+    let mut seen: Map<&str, Vec<NodeId>> = Map::default();
 
     let mut import_iter = directive_scopes.iter().peekable();
     while let Some((import, imported_scopes)) = import_iter.next() {
@@ -264,7 +264,9 @@ fn find_imported_symbol_conflicts<'a>(
         // NOTE: if we ever add secondary diagnostics (eg. "first declared here"
         // information), ordering would be relevant.
         let imported: Vec<(&str, NodeId)> = imported_scopes
+            .as_slice()
             .iter()
+            .map(|&id| file_scope_by_id(binder, id))
             .flat_map(|scope| {
                 scope
                     .definitions
@@ -314,12 +316,12 @@ fn find_imported_symbol_conflicts<'a>(
 fn find_local_definition_conflicts(
     binder: &Binder,
     file_scope: &FileScope,
-    directive_scopes: &[(&DefaultImport, Vec<&FileScope>)],
+    directive_scopes: &[(&DefaultImport, ImportedScopes<'_>)],
     conflicts: &mut Vec<(FileId, Range<usize>)>,
 ) {
     if directive_scopes
         .iter()
-        .all(|(_, imported_scopes)| imported_scopes.is_empty())
+        .all(|(_, imported_scopes)| imported_scopes.as_slice().is_empty())
     {
         return;
     }
@@ -328,7 +330,9 @@ fn find_local_definition_conflicts(
     for symbol in symbols {
         for (default_import, imported_scopes) in directive_scopes {
             let imported: Vec<NodeId> = imported_scopes
+                .as_slice()
                 .iter()
+                .map(|&id| file_scope_by_id(binder, id))
                 .flat_map(|scope| scope.lookup_symbol(symbol))
                 .copied()
                 .collect();
@@ -359,40 +363,65 @@ fn find_local_definition_conflicts(
     }
 }
 
-// Collects the file scopes reachable through (transitive) default imports
-// starting from the `start` file IDs, excluding `excluded_file_id`.
-// Mutually-recursive imports are handled by the `visited` set, which is
-// seeded with the excluded file so its scope is never collected (even when
-// reached through a cycle).
-fn transitive_file_scopes<'a>(
-    binder: &'a Binder,
-    starting_file_id: &FileId,
-    excluded_file_id: &FileId,
-) -> Vec<&'a FileScope> {
-    let mut found = Vec::new();
-    let mut visited = Set::default();
-    visited.insert(excluded_file_id);
+enum ImportedScopes<'a> {
+    Cached(&'a [ScopeId]),
+    Single(ScopeId),
+    Cyclic(Vec<ScopeId>),
+}
 
-    let mut queue: VecDeque<&FileId> = [starting_file_id].into_iter().collect();
-
-    while let Some(imported_file_id) = queue.pop_front() {
-        if !visited.insert(imported_file_id) {
-            continue;
+impl ImportedScopes<'_> {
+    fn as_slice(&self) -> &[ScopeId] {
+        match self {
+            Self::Cached(ids) => ids,
+            Self::Single(id) => std::slice::from_ref(id),
+            Self::Cyclic(ids) => ids,
         }
-        let Some(scope_id) = binder.scope_id_for_file_id(imported_file_id) else {
-            continue;
-        };
-        let Scope::File(imported_scope) = binder.get_scope_by_id(scope_id) else {
-            unreachable!("expected a file scope");
-        };
-        found.push(imported_scope);
-        queue.extend(
-            imported_scope
-                .default_imports
-                .iter()
-                .map(|import| &import.file_id),
-        );
+    }
+}
+
+fn file_scope_by_id(binder: &Binder, id: ScopeId) -> &FileScope {
+    let Scope::File(scope) = binder.get_scope_by_id(id) else {
+        unreachable!("default imports should only reach file scopes");
+    };
+    scope
+}
+
+fn directive_file_scopes<'a>(
+    binder: &'a Binder,
+    import: &DefaultImport,
+    importer: ScopeId,
+) -> ImportedScopes<'a> {
+    let Some(target) = binder.scope_id_for_file_id(&import.file_id) else {
+        return ImportedScopes::Cached(&[]);
+    };
+    if target == importer {
+        return ImportedScopes::Cached(&[]);
+    }
+    let scope = file_scope_by_id(binder, target);
+    if scope.default_imports.is_empty() {
+        // Leaf scopes have no precomputed closure.
+        return ImportedScopes::Single(target);
+    }
+    if !scope.default_import_closure.contains(&importer) {
+        return ImportedScopes::Cached(&scope.default_import_closure);
     }
 
-    found
+    // Stop at the importer so sibling directives cannot contribute scopes
+    // that are only reachable by passing through it.
+    let mut found = Vec::new();
+    let mut visited = Set::default();
+    visited.insert(importer);
+    let mut queue = VecDeque::from([target]);
+    while let Some(id) = queue.pop_front() {
+        if visited.insert(id) {
+            found.push(id);
+            queue.extend(
+                file_scope_by_id(binder, id)
+                    .default_imports
+                    .iter()
+                    .filter_map(|import| binder.scope_id_for_file_id(&import.file_id)),
+            );
+        }
+    }
+    ImportedScopes::Cyclic(found)
 }
