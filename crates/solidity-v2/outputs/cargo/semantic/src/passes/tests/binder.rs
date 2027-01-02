@@ -1,5 +1,6 @@
 use slang_solidity_v2_common::collections::Map;
 use slang_solidity_v2_common::diagnostics::kinds::DiagnosticKind;
+use slang_solidity_v2_common::diagnostics::kinds::resolution::IdentifierRedeclaration;
 use slang_solidity_v2_common::diagnostics::kinds::type_system::TypeSystemDiagnosticKind;
 use slang_solidity_v2_common::versions::LanguageVersion;
 
@@ -367,4 +368,23 @@ fn test_import_of_an_unknown_file_stays_unresolved() {
         Resolution::Unresolved,
         analysis.binder().follow_symbol_aliases(resolution)
     );
+}
+
+#[test]
+fn test_cyclic_default_import_redeclaration_at_later_directive() {
+    const A: &str = r#"import "B.sol"; import "C.sol";"#;
+    let analysis = Analysis::builder()
+        .file("A.sol", A)
+        .file("B.sol", r#"import "A.sol"; contract X {}"#)
+        .file("C.sol", "contract X {}")
+        .run(Analyse::Definitions);
+
+    let mut diagnostics = analysis
+        .diagnostics
+        .iter()
+        .filter(|diagnostic| diagnostic.file_id().as_str() == "A.sol");
+    let conflict = diagnostics.next().expect("expected a redeclaration in A");
+    assert_eq!(conflict.kind(), &IdentifierRedeclaration.into());
+    assert_eq!(&A[conflict.text_range().clone()], r#""C.sol""#);
+    assert!(diagnostics.next().is_none());
 }
